@@ -230,4 +230,4 @@ Run [`spotube-release-binary.yml`](.github/workflows/spotube-release-binary.yml)
 
 ByAzen is open source and licensed under the [AGPL-3.0-or-later](/LICENSE) License.
 
-<div align="center"><h4>© Copyright Spotube 2026</h4></div>
+<div align="center"><h4>© Copyright ByAzen 2026</h4></div>
