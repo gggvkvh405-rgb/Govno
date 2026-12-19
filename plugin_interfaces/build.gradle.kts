@@ -104,7 +104,7 @@ mavenPublishing {
     )
     pom {
         name = "plugin_interfaces"
-        description = "Plugin interfaces for Spotube"
+        description = "Plugin interfaces for ByAzen"
         inceptionYear = "2026"
         url = "https://github.com/team-spotube/spotube"
         licenses {
@@ -117,7 +117,7 @@ mavenPublishing {
         developers {
             developer {
                 id = "team-spotube"
-                name = "Team Spotube"
+                name = "Team ByAzen"
                 url = "https://github.com/team-spotube/"
                 email = "team.spotube@proton.me"
             }

@@ -41,7 +41,7 @@ import kotlin.test.Test
 /** Dev tool: renders the "Customize" section of a theme's details (Modern's real parameters) for review. */
 class ThemeCustomizeGalleryTest {
     private fun card(accent: String) = ThemeCardUi(
-        id = "builtin:modern", name = "", version = null, author = "Spotube Team", description = null, logo = null,
+        id = "builtin:modern", name = "", version = null, author = "ByAzen Team", description = null, logo = null,
         isModern = true, selected = true, repository = null, bugs = null, homepage = null, contact = null,
         license = null, licenseText = null, fontFiles = 0, icons = 0, problems = emptyList(), hasCustomParameters = true,
         parameters = listOf(
@@ -67,7 +67,7 @@ class ThemeCustomizeGalleryTest {
             val settings = UserSettings(theme = if (dark) Theme.DARK else Theme.LIGHT)
             val modern = PrecompiledTheme.create(BuiltInThemes.loadModern("build/tmp/theme-gallery-cache"), settings.palette)
             ImageComposeScene(460, 420) {
-                SpotubeTheme(settings, modern) {
+                ByAzenTheme(settings, modern) {
                     androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().background(MillenniumTheme.colors.background).padding(16.dp)) {
                         ThemeCustomize(card("blue"), onSet = { _, _ -> }, onReset = {})
                     }

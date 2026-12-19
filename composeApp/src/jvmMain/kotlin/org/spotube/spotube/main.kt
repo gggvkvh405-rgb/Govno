@@ -228,7 +228,7 @@ fun main(args: Array<String>) {
                     exitApplication()
                 }
             },
-            title = "Spotube",
+            title = "ByAzen",
             icon = painterResource(Res.drawable.spotube_logo),
             visible = isWindowVisible
         ) {

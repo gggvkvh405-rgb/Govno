@@ -297,7 +297,7 @@ mod tests {
         // One 16-bit mono sample at 8 kHz, enough for a valid waveform container.
         file.write_all(b"RIFF\x26\x00\x00\x00WAVEfmt \x10\x00\x00\x00\x01\x00\x01\x00\x40\x1f\x00\x00\x80\x3e\x00\x00\x02\x00\x10\x00data\x02\x00\x00\x00\x00\x00").unwrap();
         let result = write_audio_metadata_to_descriptor(file.as_raw_fd(), "test.wav".into(),
-            "Permission test".into(), "Spotube".into(), None, None, None, None, None);
+            "Permission test".into(), "ByAzen".into(), None, None, None, None, None);
         let observed = read_audio_metadata(path.to_string_lossy().into_owned());
         let from_descriptor = read_audio_metadata_from_descriptor(file.as_raw_fd(), "test.wav".into());
         let handle_still_open = file.rewind().is_ok();
@@ -330,7 +330,7 @@ mod tests {
         let mut file = OpenOptions::new().read(true).write(true).create_new(true).open(&path).unwrap();
         file.write_all(original).unwrap();
         let result = write_audio_metadata_to_descriptor(file.as_raw_fd(), "test.wma".into(),
-            "Permission test".into(), "Spotube".into(), None, None, None, None, None);
+            "Permission test".into(), "ByAzen".into(), None, None, None, None, None);
         let observed = std::fs::read(&path).unwrap();
         std::fs::remove_file(path).unwrap();
 

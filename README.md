@@ -1,5 +1,5 @@
 <div align="center">
-  <img width="600" src="assets/branding/spotube_banner.png" alt="Spotube Logo">
+  <img width="600" src="assets/branding/spotube_banner.png" alt="ByAzen Logo">
 
 A cross-platform extensible open-source music streaming platform.<br>
 Bring your own music metadata/playlist/audio-source with plugins created by community or by
@@ -17,8 +17,8 @@ yourself. A small step towards the decentralized music streaming era!
 
 ---
 
-![Spotube Desktop](assets/feature-graphics/readme-hero.png)
-![Spotube Mobile](assets/feature-graphics/readme-mobile.png)
+![ByAzen Desktop](assets/feature-graphics/readme-hero.png)
+![ByAzen Mobile](assets/feature-graphics/readme-mobile.png)
 
 ****</div>
 
@@ -37,12 +37,12 @@ yourself. A small step towards the decentralized music streaming era!
 
 ### ⬇️ Download
 
-Download Spotube from the Official Website: https://spotube.org
+Download ByAzen from the Official Website: https://spotube.org
 
 ### 🔄 Nightly Builds
 
 Grab the latest nightly builds of
-Spotube [from the Offical Website](https://spotube.org/downloads/nightly).
+ByAzen [from the Offical Website](https://spotube.org/downloads/nightly).
 
 <details>
 <summary>
@@ -51,7 +51,7 @@ Spotube [from the Offical Website](https://spotube.org/downloads/nightly).
 <hr/>
 <a href="https://github.com/team-spotube/spotube/actions"><img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/KRTirtho/spotube/spotube-release-binary.yml?+label=Build%20Status"></a>
 
-Spotube is a Compose Multiplatform app.
+ByAzen is a Compose Multiplatform app.
 
 ### 1. Prerequisites
 
@@ -219,7 +219,7 @@ Run [`spotube-release-binary.yml`](.github/workflows/spotube-release-binary.yml)
 **Plugins**
 - [Zipline](https://github.com/cashapp/zipline): runs the JS plugins
 
-## 👥 The Spotube team
+## 👥 The ByAzen team
 
 - [Kingkor Roy Tirtho](https://github.com/team-spotube) - The Founder, Maintainer and Lead Developer
 - [Owen Connor](https://github.com/owencz1998) - The Cool Discord Moderator
@@ -228,6 +228,6 @@ Run [`spotube-release-binary.yml`](.github/workflows/spotube-release-binary.yml)
 
 ## 💼 License
 
-Spotube is open source and licensed under the [AGPL-3.0-or-later](/LICENSE) License.
+ByAzen is open source and licensed under the [AGPL-3.0-or-later](/LICENSE) License.
 
 <div align="center"><h4>© Copyright Spotube 2026</h4></div>

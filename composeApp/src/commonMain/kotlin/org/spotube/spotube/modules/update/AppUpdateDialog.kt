@@ -32,7 +32,7 @@ import spotube.composeapp.generated.resources.update_action_ignore
 import spotube.composeapp.generated.resources.update_action_update
 
 /**
- * Prompts the user that a newer Spotube release is available on GitHub. [onUpdate]
+ * Prompts the user that a newer ByAzen release is available on GitHub. [onUpdate]
  * should take the user to the downloads page; [onIgnore] persistently silences this
  * specific release tag so the check moves on to the next newer one.
  */

@@ -50,7 +50,7 @@ class ThemePerformanceTest {
     private fun frameMillis(theme: LoadedTheme?, frames: Int = 90): Double {
         var total = 0L
         ImageComposeScene(1000, 700) {
-            SpotubeTheme(UserSettings(theme = Theme.LIGHT), theme = theme) {
+            ByAzenTheme(UserSettings(theme = Theme.LIGHT), theme = theme) {
                 LazyColumn(Modifier.fillMaxSize()) {
                     items((0 until 400).toList()) { i ->
                         MillenniumListTile(

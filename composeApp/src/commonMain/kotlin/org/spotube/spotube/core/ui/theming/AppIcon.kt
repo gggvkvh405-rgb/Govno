@@ -65,7 +65,7 @@ fun AppIcon(
     theme: MillenniumIconTheme = MillenniumTheme.iconTheme,
 ) {
     val override = LocalThemeIcons.current[imageVector.name]
-    // Vector overrides are applied by MillenniumIcon itself (LocalMillenniumIconResolver, set in SpotubeTheme).
+    // Vector overrides are applied by MillenniumIcon itself (LocalMillenniumIconResolver, set in ByAzenTheme).
     if (override == null || override is ThemeIcon.Vector) {
         MillenniumIcon(imageVector, contentDescription, modifier, tint, state, size, alpha, tintAnimationMillis, theme)
         return

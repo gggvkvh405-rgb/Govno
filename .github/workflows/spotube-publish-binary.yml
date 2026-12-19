@@ -95,8 +95,8 @@ jobs:
       - name: Download release assets
         run: |
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir release-assets \
-            --pattern 'spotube-linux-*.tar.xz' --pattern 'Spotube-windows-x86_64-setup.exe' \
-            --pattern 'Spotube-macos-apple-silicon.dmg' --pattern 'Spotube-macos-intel.dmg'
+            --pattern 'spotube-linux-*.tar.xz' --pattern 'ByAzen-windows-x86_64-setup.exe' \
+            --pattern 'ByAzen-macos-apple-silicon.dmg' --pattern 'ByAzen-macos-intel.dmg'
 
       - name: Render packages
         env:
@@ -130,7 +130,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: windows-installer
-          path: release-assets/Spotube-windows-x86_64-setup.exe
+          path: release-assets/ByAzen-windows-x86_64-setup.exe
 
   flathub:
     name: Flathub
@@ -205,7 +205,7 @@ jobs:
       VERSION: ${{ needs.render.outputs.version }}
       UPSTREAM: microsoft/winget-pkgs
       FORK: team-spotube/winget-pkgs
-      MANIFEST_DIR: manifests/k/KRTirtho/Spotube
+      MANIFEST_DIR: manifests/k/KRTirtho/ByAzen
     steps:
       - uses: actions/download-artifact@v8
         with:

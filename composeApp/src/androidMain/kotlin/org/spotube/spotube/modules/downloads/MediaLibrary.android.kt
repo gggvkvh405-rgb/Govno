@@ -124,7 +124,7 @@ private fun writeToMediaStoreDownloads(
     val relativePath = if (targetFolder.startsWith(storageRoot)) {
         targetFolder.removePrefix(storageRoot).trim('/')
     } else {
-        "${Environment.DIRECTORY_DOWNLOADS}/Spotube"
+        "${Environment.DIRECTORY_DOWNLOADS}/ByAzen"
     }
     val resolver = context.contentResolver
     val values = ContentValues().apply {

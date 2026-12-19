@@ -10,7 +10,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.use
-import org.spotube.spotube.core.ui.theming.SpotubeTheme
+import org.spotube.spotube.core.ui.theming.ByAzenTheme
 import org.spotube.spotube.core.ui.theming.appBackground
 import org.spotube.spotube.modules.settings.Theme
 import org.spotube.spotube.modules.settings.UserSettings
@@ -39,7 +39,7 @@ class LocalCollectionLayoutTest {
         for (width in listOf(390, 1080)) {
             for (type in listOf("playlist", "album", "artist")) {
                 ImageComposeScene(width, 720) {
-                    SpotubeTheme(UserSettings(theme = Theme.LIGHT)) {
+                    ByAzenTheme(UserSettings(theme = Theme.LIGHT)) {
                         Box(Modifier.fillMaxSize().appBackground()) {
                             LocalCollectionScreen(
                                 title = when (type) {

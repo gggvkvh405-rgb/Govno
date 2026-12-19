@@ -328,7 +328,7 @@ class DownloadManager(
             runCatching { fileSystem.delete(stagedPath) }
 
             // Publish public/custom downloads to Android's media library. App-private downloads
-            // are indexed by Spotube's own local media scanner and should stay out of public media.
+            // are indexed by ByAzen's own local media scanner and should stay out of public media.
             val appPrivateDownload = settings.overloadedDownloadFolder.isNullOrBlank() &&
                 (settings.downloadFolderLocation == DownloadFolderLocation.APP_DATA ||
                     settings.downloadFolderLocation == DownloadFolderLocation.APP_CACHE)

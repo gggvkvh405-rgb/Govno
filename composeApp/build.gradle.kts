@@ -81,7 +81,7 @@ val isProductionBuild = providers.gradleProperty("production").map { it.toBoolea
         }
     }
 )
-val targetName = "Spotube"
+val targetName = "ByAzen"
 val homePageUrl = "https://spotube.org"
 val repositoryUrl = "https://github.com/team-spotube/spotube"
 val appVersionName = if (betaNumber != null) "$version-beta.$betaNumber" else version
@@ -117,9 +117,9 @@ listOf("linux", "aur", "flatpak", "winget", "chocolatey", "homebrew").forEach { 
             mapOf(
                 "linuxX86_64" to "spotube-linux-$packagingVersion-x86_64.tar.xz",
                 "linuxAarch64" to "spotube-linux-$packagingVersion-aarch64.tar.xz",
-                "windowsX64" to "Spotube-windows-x86_64-setup.exe",
-                "macosArm64" to "Spotube-macos-apple-silicon.dmg",
-                "macosX64" to "Spotube-macos-intel.dmg",
+                "windowsX64" to "ByAzen-windows-x86_64-setup.exe",
+                "macosArm64" to "ByAzen-macos-apple-silicon.dmg",
+                "macosX64" to "ByAzen-macos-intel.dmg",
             )
         )
         artifactsDir.set(packagingArtifactsDir)
@@ -470,7 +470,7 @@ nucleus.application {
         packageName = bundleId
         // User-facing name (.app bundle, DMG productName, Launchpad/Dock); packageName above is the reverse-DNS id.
         // The GraalVM DMG task reads only appName ?: packageName, not macOS.packageName
-        appName = if (isNightly) "Spotube Nightly" else "Spotube"
+        appName = if (isNightly) "ByAzen Nightly" else "ByAzen"
         packageVersion = version
         licenseFile = project.file("../LICENSE")
 
@@ -494,7 +494,7 @@ nucleus.application {
         linux {
             iconFile.set(project.file("$desktopIconDir/icon.png"))
             modules("jdk.security.auth")
-            debMaintainer = "Team Spotube <team.spotube@proton.me>"
+            debMaintainer = "Team ByAzen <team.spotube@proton.me>"
             rpmLicenseType = "AGPL-3.0-or-later"
             // deb/rpm use the distro's shared libraries (only the AppImage bundles VLC). VLC is not
             // bundled on Linux otherwise, the webview needs WebKitGTK 4.1, and the window/tray/MPRIS

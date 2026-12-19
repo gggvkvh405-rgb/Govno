@@ -46,7 +46,7 @@ import spotube.composeapp.generated.resources.devices_error_connection_lost
 import spotube.composeapp.generated.resources.devices_error_send_failed
 
 /**
- * WebSocket client for controlling a remote Spotube instance.
+ * WebSocket client for controlling a remote ByAzen instance.
  * Connects to the remote device's `/control` endpoint and sends commands.
  */
 class RemoteControlClient(httpClientFactory: HttpClientFactory) {

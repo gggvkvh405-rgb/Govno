@@ -14,7 +14,7 @@
                   <BuildableReference
                      BuildableIdentifier = "primary"
                      BlueprintIdentifier = "CBFC97515810713C553A7541"
-                     BuildableName = "Spotube.app"
+                     BuildableName = "ByAzen.app"
                      BlueprintName = "iosApp"
                      ReferencedContainer = "container:iosApp.xcodeproj">
                   </BuildableReference>
@@ -32,7 +32,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "CBFC97515810713C553A7541"
-               BuildableName = "Spotube.app"
+               BuildableName = "ByAzen.app"
                BlueprintName = "iosApp"
                ReferencedContainer = "container:iosApp.xcodeproj">
             </BuildableReference>
@@ -61,7 +61,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "CBFC97515810713C553A7541"
-            BuildableName = "Spotube.app"
+            BuildableName = "ByAzen.app"
             BlueprintName = "iosApp"
             ReferencedContainer = "container:iosApp.xcodeproj">
          </BuildableReference>

@@ -225,7 +225,7 @@ actual class AudioPlayer actual constructor(context: Any) : AudioPlayerInterface
             ) {
                 // libVLC emits -1.0 when no audio output is attached; never treat it as a volume.
                 if (volume < 0f) return
-                // Spotube owns userVolume via setVolume(). libVLC's volumeChanged fires asynchronously
+                // ByAzen owns userVolume via setVolume(). libVLC's volumeChanged fires asynchronously
                 // with stale values (crossfade steps, previous track's loudness gain, or PulseAudio
                 // restoring a tail player's 0% volume onto a newly opened stream). Never overwrite
                 // userVolume or emit _volume from here; instead re-enforce the expected output volume.

@@ -15,7 +15,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.use
 import androidx.lifecycle.viewModelScope
-import org.spotube.spotube.core.ui.theming.SpotubeTheme
+import org.spotube.spotube.core.ui.theming.ByAzenTheme
 import org.spotube.spotube.modules.settings.components.LocalMediaFoldersEditorContent
 import java.io.File
 import kotlinx.coroutines.CompletableDeferred
@@ -188,7 +188,7 @@ class LocalMediaFoldersEditorTest {
                 for ((name, state) in cases) {
                     var added = 0
                     ImageComposeScene(width, 660) {
-                        SpotubeTheme(UserSettings(theme = theme)) {
+                        ByAzenTheme(UserSettings(theme = theme)) {
                             Box(
                                 Modifier.fillMaxSize().background(MillenniumTheme.colors.background)
                             ) {

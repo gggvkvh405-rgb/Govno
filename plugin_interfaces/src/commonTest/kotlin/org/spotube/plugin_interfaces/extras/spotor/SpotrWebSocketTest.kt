@@ -137,7 +137,7 @@ class SpotrWebSocketTest {
             defaultUrl = "https://api.example.com"
             defaultHeaders {
                 set("Authorization", "Bearer default-token")
-                set("X-App", "Spotube")
+                set("X-App", "ByAzen")
             }
             serializer = JsonContentSerializer()
         }
@@ -157,7 +157,7 @@ class SpotrWebSocketTest {
 
         assertEquals("wss://api.example.com/events?room=42", fakeWs.lastUrl)
         assertEquals(
-            mapOf("Authorization" to "Bearer override-token", "X-App" to "Spotube"),
+            mapOf("Authorization" to "Bearer override-token", "X-App" to "ByAzen"),
             fakeWs.lastHeaders
         )
         assertEquals(WebSocketConfig(pingIntervalMillis = 15_000L, maxFrameSize = 65_536L), fakeWs.lastConfig)

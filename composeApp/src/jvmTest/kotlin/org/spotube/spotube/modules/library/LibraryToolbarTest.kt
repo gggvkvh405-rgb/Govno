@@ -17,7 +17,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.use
 import androidx.lifecycle.viewModelScope
-import org.spotube.spotube.core.ui.theming.SpotubeTheme
+import org.spotube.spotube.core.ui.theming.ByAzenTheme
 import org.spotube.spotube.modules.settings.Theme
 import org.spotube.spotube.modules.settings.UserSettings
 import java.io.File
@@ -156,7 +156,7 @@ class LibraryToolbarTest {
                     canChangeView = tab != LibraryTab.LocalTracks
                 )
                 ImageComposeScene(width, 88) {
-                    SpotubeTheme(UserSettings(theme = Theme.DARK)) {
+                    ByAzenTheme(UserSettings(theme = Theme.DARK)) {
                         MillenniumTopAppBar(
                             title = {
                                 LibraryToolbarTitle(
@@ -239,7 +239,7 @@ class LibraryToolbarTest {
             canCreatePlaylist = true
         )
         ImageComposeScene(960, 88) {
-            SpotubeTheme(UserSettings(theme = Theme.DARK)) {
+            ByAzenTheme(UserSettings(theme = Theme.DARK)) {
                 MillenniumTopAppBar(
                     title = {},
                     actions = {

@@ -198,7 +198,7 @@ const typeStyles = ['displaySmall', 'headlineLarge', 'headlineMedium', 'headline
 const schema = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',
   $id: `https://docs.spotube.org/schemas/theme/${version}.json`,
-  title: 'Spotube theme (theme.json)',
+  title: 'ByAzen theme (theme.json)',
   description: `Theme format ${version}. Semver: a theme of the same major always loads; a newer minor loads with its newer parts ignored. Latest ${major}.x: https://docs.spotube.org/schemas/theme/${major}.json`,
   'x-schemaVersion': version,
   type: 'object',

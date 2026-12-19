@@ -28,7 +28,7 @@ export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
 
 notify_failure() {
   echo "error: $1"
-  osascript -e "display notification \"$1 See iosApp/build/ensure-pods.log\" with title \"Spotube: pod install failed\"" >/dev/null 2>&1
+  osascript -e "display notification \"$1 See iosApp/build/ensure-pods.log\" with title \"ByAzen: pod install failed\"" >/dev/null 2>&1
   exit 1
 }
 

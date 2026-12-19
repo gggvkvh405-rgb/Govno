@@ -28,7 +28,7 @@ import androidx.compose.ui.use
 import org.spotube.spotube.core.ui.component.cards.AvatarCard
 import org.spotube.spotube.core.ui.component.cards.PlayableCard
 import org.spotube.spotube.core.ui.component.cards.PlayableListTile
-import org.spotube.spotube.core.ui.theming.SpotubeTheme
+import org.spotube.spotube.core.ui.theming.ByAzenTheme
 import org.spotube.spotube.modules.downloads.DownloadItem
 import org.spotube.spotube.modules.downloads.DownloadRowAction
 import org.spotube.spotube.modules.downloads.DownloadStatus
@@ -156,7 +156,7 @@ class MediaLibraryUiTest {
         var cleared = 0
         val state = downloadsUiState(downloadItems)
         ImageComposeScene(960, 660) {
-            SpotubeTheme(UserSettings(theme = Theme.DARK)) {
+            ByAzenTheme(UserSettings(theme = Theme.DARK)) {
                 Column(Modifier.fillMaxSize()) {
                     MillenniumTopAppBar(
                         title = { DownloadsToolbarTitle() },
@@ -194,7 +194,7 @@ class MediaLibraryUiTest {
             ), ""
         )
         ImageComposeScene(360, 48) {
-            SpotubeTheme(UserSettings(theme = Theme.DARK)) {
+            ByAzenTheme(UserSettings(theme = Theme.DARK)) {
                 LocalTracksBreadcrumb(
                     state,
                     { navigatedUp++ },
@@ -320,7 +320,7 @@ class MediaLibraryUiTest {
         for (avatar in listOf(false, true)) {
             var clicks = 0
             ImageComposeScene(192, 260) {
-                SpotubeTheme(UserSettings(theme = Theme.DARK)) {
+                ByAzenTheme(UserSettings(theme = Theme.DARK)) {
                     Box(
                         Modifier.fillMaxSize().background(MillenniumTheme.colors.background)
                             .padding(16.dp)
@@ -374,7 +374,7 @@ class MediaLibraryUiTest {
         var navigations = 0
         var plays = 0
         ImageComposeScene(360, 100) {
-            SpotubeTheme(UserSettings(theme = Theme.DARK)) {
+            ByAzenTheme(UserSettings(theme = Theme.DARK)) {
                 PlayableListTile(tracks[0].name, onClick = { navigations++ }, onPlay = { plays++ })
             }
         }.use { scene ->
@@ -410,7 +410,7 @@ class MediaLibraryUiTest {
             var played = false
             val width = if (trigger == "long press") 380 else 1000
             ImageComposeScene(width, 720) {
-                SpotubeTheme(UserSettings(theme = Theme.DARK)) {
+                ByAzenTheme(UserSettings(theme = Theme.DARK)) {
                     BrowserTrackRow(BrowserTrack("track", "Explorer test", "Album", null),
                         selected = false, selecting = false, actionsEnabled = true,
                         onClick = { played = true }, onPlay = { played = true }, onToggleSelection = {},
@@ -454,7 +454,7 @@ class MediaLibraryUiTest {
             val browser = if (transferring) MusicBrowserState(transfer = TrackTransfer(2, move = true), canPaste = true)
             else MusicBrowserState(isSelecting = true, selected = setOf("a", "b"))
             ImageComposeScene(620, 160) {
-                SpotubeTheme(UserSettings(theme = Theme.DARK)) {
+                ByAzenTheme(UserSettings(theme = Theme.DARK)) {
                     MillenniumTopAppBar(
                         title = { BrowserFileActionLabel(browser) },
                         actions = {
@@ -495,7 +495,7 @@ class MediaLibraryUiTest {
         content: @Composable () -> Unit
     ) {
         ImageComposeScene(width, 660) {
-            SpotubeTheme(UserSettings(theme = theme)) {
+            ByAzenTheme(UserSettings(theme = theme)) {
                 Box(
                     Modifier.fillMaxSize().background(MillenniumTheme.colors.background)
                 ) { content() }

@@ -27,7 +27,7 @@ UDID=$(xcrun simctl list devices | grep -F "$TARGET" | grep -m1 -oE '\([0-9A-F-]
 UDID="${UDID:-$TARGET}"
 
 # Outside the project, or Android Studio indexes Xcode's build output.
-DERIVED="$HOME/Library/Developer/Xcode/DerivedData/Spotube-run-simulator"
+DERIVED="$HOME/Library/Developer/Xcode/DerivedData/ByAzen-run-simulator"
 echo "▶ Building (Debug)…"
 # The scheme's pre-action runs scripts/ensure-pods.sh, so pods are installed as needed.
 LOG="$PWD/build/run-simulator-build.log"
@@ -39,7 +39,7 @@ if ! xcodebuild -workspace iosApp.xcworkspace -scheme iosApp -configuration Debu
   exit 1
 fi
 echo "✔ Build succeeded."
-APP="$DERIVED/Build/Products/Debug-iphonesimulator/Spotube.app"
+APP="$DERIVED/Build/Products/Debug-iphonesimulator/ByAzen.app"
 
 BUNDLE_ID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")
 echo "▶ Installing ${BUNDLE_ID}…"

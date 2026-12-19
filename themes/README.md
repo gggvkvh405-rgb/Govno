@@ -1,4 +1,4 @@
-# Spotube themes
+# ByAzen themes
 
 A theme is a **package** (a `.zip`), like a plugin: it has metadata (author, repository, license, logo), it is installed from **Settings → Look & feel → Themes**, shows up as a card next to the built-in themes (Millennium, whose accent is Blue, Orange or Lime, and the bundled Modern theme, which is itself written in this format), and can be selected, updated or removed. Build one by zipping a folder that has `theme.json` at its root (for example `cd my-theme && zip -r ../my-theme.zip .`). Any `themes/<name>/` folder you add here is packed, loaded and rendered (light and dark) by `ThemeGalleryTest` and checked by `ThemeFolderValidationTest`: zero warnings, required metadata, and every parameter choice must compile cleanly in light and dark. The same check runs against another folder of themes with `THEMES_DIR=/path ./gradlew :composeApp:jvmTest --tests '*ThemeFolderValidationTest*'` (renders go to `composeApp/build/theme-gallery/external`); the official collection and the authoring tool (`@team-spotube/theme-tool`, `pnpm create spotube-theme`) live in the separate `team-spotube/themes` repository.
 
@@ -25,7 +25,7 @@ my-theme.zip
 | `contact` | no | an email address or an `http(s)` URL |
 | `license` | no | SPDX id or a short name; ship the text as `LICENSE` |
 | `logo` | no | path of a `.png` inside the zip |
-| `updates` | no | `{ "github": "https://github.com/owner/repo", "asset": "my-theme.zip" }` (since 1.2.0): where Spotube looks for newer versions. It reads the repository's published releases, takes the newest whose tag is a semver (with or without `v`) and that has an asset named `asset`, and offers an update when it is newer than `version`. The selected theme is checked automatically when the app starts; the Appearance page's refresh button checks all installed themes |
+| `updates` | no | `{ "github": "https://github.com/owner/repo", "asset": "my-theme.zip" }` (since 1.2.0): where ByAzen looks for newer versions. It reads the repository's published releases, takes the newest whose tag is a semver (with or without `v`) and that has an asset named `asset`, and offers an update when it is newer than `version`. The selected theme is checked automatically when the app starts; the Appearance page's refresh button checks all installed themes |
 | `schema` | yes | the theme format version this theme is written for, semver (`"1.1.0"`; declare the lowest version that has every feature you use). See [Schema and versioning](https://docs.spotube.org/themes/schema-versioning); the JSON Schema is `schema/theme.schema.json` (also `https://docs.spotube.org/schemas/theme/1.json`) |
 | `$schema` | no | editor hint: `"https://docs.spotube.org/schemas/theme/1.json"` |
 

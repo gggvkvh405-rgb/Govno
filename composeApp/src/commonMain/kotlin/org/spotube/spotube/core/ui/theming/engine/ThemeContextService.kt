@@ -51,7 +51,7 @@ fun playerThemeContext(
     ),
 )
 
-/** Publishes [playerThemeContext] for `SpotubeTheme`. */
+/** Publishes [playerThemeContext] for `ByAzenTheme`. */
 class ThemeContextService(audioPlayer: AudioPlayerInterface) {
     private val scope = CoroutineScope(Dispatchers.Default + SupervisorJob())
 

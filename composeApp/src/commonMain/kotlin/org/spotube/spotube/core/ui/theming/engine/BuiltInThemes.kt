@@ -56,7 +56,7 @@ internal const val MODERN_JSON = """
   "id": "modern",
   "name": "Modern",
   "version": "1.0.0",
-  "author": "Spotube Team",
+  "author": "ByAzen Team",
   "description": "Neutral, flat and minimal.",
 
   "parameters": {

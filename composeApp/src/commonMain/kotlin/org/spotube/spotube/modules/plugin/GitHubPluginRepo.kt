@@ -80,7 +80,7 @@ data class GitHubAsset(
 class GitHubPluginRepository(private val github: GitHubClient) {
     private val json = Json { ignoreUnknownKeys = true }
 
-    suspend fun searchSpotubePlugins(page: Int = 1, perPage: Int = 30, force: Boolean = false): GitHubRepoSearchResponse =
+    suspend fun searchByAzenPlugins(page: Int = 1, perPage: Int = 30, force: Boolean = false): GitHubRepoSearchResponse =
         json.decodeFromString(
             github.get(
                 "https://api.github.com/search/repositories", GitHubTtl.SEARCH, force,

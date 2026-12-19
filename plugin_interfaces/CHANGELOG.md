@@ -9,4 +9,4 @@
 
 ### Changed
 
-- Bump the plugin interfaces artifact and Spotube plugin API to `0.2.0`. Plugins requesting NewPipe must declare the `newpipe` capability.
+- Bump the plugin interfaces artifact and ByAzen plugin API to `0.2.0`. Plugins requesting NewPipe must declare the `newpipe` capability.
