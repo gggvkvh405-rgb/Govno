@@ -1,0 +1,155 @@
+name: android-apk
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - '**'
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-apk.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: ByAzen APK
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '17'
+          distribution: temurin
+
+      - name: Export cache key
+        working-directory: android
+        run: buildscripts/include/ci.sh export >> "$GITHUB_ENV"
+
+      - uses: actions/cache@v6
+        with:
+          path: android/buildscripts/gh-cache
+          key: ${{ env.CACHE_IDENTIFIER }}-${{ github.run_id }}
+          restore-keys: ${{ env.CACHE_IDENTIFIER }}
+
+      - name: Install build packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y autoconf pkgconf libtool ninja-build python3-pip gperf nasm unzip wget
+          python3 -m pip install --break-system-packages meson
+
+      - name: Build dependencies, libmpv and the app
+        working-directory: android
+        env:
+          CACHE_MODE: folder
+          CACHE_FOLDER: ${{ github.workspace }}/android/buildscripts/gh-cache
+          BYAZEN_SRC: ${{ github.workspace }}
+          DONT_BUILD_RELEASE: '1'
+        run: |
+          set -o pipefail
+          buildscripts/include/ci.sh install 2>&1 | tee -a "$GITHUB_WORKSPACE/ci-build.log"
+          buildscripts/include/ci.sh build 2>&1 | tee -a "$GITHUB_WORKSPACE/ci-build.log"
+
+      - name: Collect APKs
+        run: |
+          mkdir -p dist
+          find android/app/build/outputs/apk -name '*.apk' -print
+          for f in android/app/build/outputs/apk/default/debug/*.apk; do
+            [ -e "$f" ] || continue
+            base=$(basename "$f" .apk)
+            case "$base" in
+              *universal*) new=byazen-universal-debug.apk ;;
+              *arm64*)     new=byazen-arm64-v8a-debug.apk ;;
+              *armeabi*)   new=byazen-armeabi-v7a-debug.apk ;;
+              *)           new="$base.apk" ;;
+            esac
+            cp "$f" "dist/$new"
+          done
+          for f in android/app/build/outputs/apk/allstorage/debug/*.apk; do
+            [ -e "$f" ] || continue
+            base=$(basename "$f" .apk)
+            case "$base" in
+              *universal*) new=byazen-allstorage-universal-debug.apk ;;
+              *arm64*)     new=byazen-allstorage-arm64-v8a-debug.apk ;;
+              *armeabi*)   new=byazen-allstorage-armeabi-v7a-debug.apk ;;
+              *)           new="$base.apk" ;;
+            esac
+            cp "$f" "dist/$new"
+          done
+          ls -lh dist
+
+      - name: Publish failure log
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, glob
+          token = os.environ.get("GITHUB_TOKEN", "")
+          repo = os.environ["GITHUB_REPOSITORY"]
+          run_id = os.environ["GITHUB_RUN_ID"]
+          try:
+              log = open("ci-build.log", errors="replace").read()
+          except OSError:
+              log = "no ci-build.log"
+          for extra in ("android/buildscripts/deps/mpv/_build_arm64/meson-logs/meson-log.txt",
+                        "android/buildscripts/deps/mpv/_build_armv7l/meson-logs/meson-log.txt"):
+              for f in glob.glob(extra):
+                  try:
+                      log += "\n=== %s (tail) ===\n" % f + open(f, errors="replace").read()[-8000:]
+                  except OSError:
+                      pass
+          body = "run %s\n\n```\n%s\n```" % (run_id, log[-60000:])
+          data = json.dumps({"title": "Android CI log %s" % run_id, "body": body}).encode()
+          req = urllib.request.Request(
+              "https://api.github.com/repos/%s/issues" % repo,
+              data=data,
+              headers={"Authorization": "Bearer %s" % token,
+                       "Accept": "application/vnd.github+json"})
+          try:
+              print("issue status", urllib.request.urlopen(req).status)
+          except Exception as e:
+              print("issue post failed", e)
+          PY
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/upload-artifact@v7
+        if: success()
+        with:
+          name: byazen-apk-${{ github.run_id }}
+          path: dist/*.apk
+
+  release:
+    name: Publish APK release
+    needs: apk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: byazen-apk-${{ github.run_id }}
+          path: out
+
+      - name: Create release with the APKs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          TAG="android-$(date -u +%Y%m%d)-$GITHUB_RUN_ID"
+          gh release create "$TAG" out/*.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "ByAzen for Android ($TAG)" \
+            --notes "Android build of ByAzen.
+
+          * \`byazen-universal-debug.apk\` — install this one on any phone
+          * \`byazen-arm64-v8a-debug.apk\` — 64-bit ARM only (smaller)
+          * \`byazen-armeabi-v7a-debug.apk\` — 32-bit ARM only
+          * \`byazen-allstorage-*\` — variant with full storage access (Android 11+)
+
+          Built from \`$GITHUB_SHA\` by workflow run $GITHUB_RUN_ID."

@@ -1,0 +1,13 @@
+ByAzen is a lightweight video player for Android based on <a href="https://github.com/mpv-player/mpv">libmpv</a>.
+
+Features:
+* Hardware and software video decoding
+* Gesture-based seeking, volume/brightness control and more
+* libass support for styled subtitles
+* Secondary (or dual) subtitle support
+* High-quality rendering with advanced settings (scalers, debanding, interpolation, ...)
+* Play network streams with the "Open URL" function
+* Background playback, Picture-in-Picture, keyboard input supported
+* Strictly monochrome black & white design
+
+ByAzen is free and open source software (GPLv2+ / LGPLv2.1+).
