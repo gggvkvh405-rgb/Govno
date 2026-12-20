@@ -75,6 +75,24 @@ them would break compatibility for scripts, clients and existing media):
   stream protocol and the `MPV_*` macros in public headers.
 - Third-party/upstream license headers, which keep the original attribution.
 
+## Android app
+
+`android/` is a fork of mpv-android that is built against this tree:
+
+- App label `ByAzen` in every locale, application id `app.byazen`
+  (`app.byazen.allstorage` for the full-storage flavour), version
+  `0.42.0-byazen`.
+- Strictly monochrome icon set generated from
+  `assets/branding/byazen-icon-source.png`: legacy launcher icons
+  (48–192 px), adaptive-icon foreground (108–432 px), monochrome layer,
+  vector `ic_mpv_symbolic.xml` / `mpv_logo.xml`, TV banner and store graphics.
+- Palette: black `#000000` and white `#FFFFFF` only.
+- The app's config file is `byazen.conf` in the app's private storage.
+
+The Java/Kotlin package stays `is.xyz.mpv` and the JNI entry points are
+unchanged — same rule as for `libmpv` above: internal names that are part of an
+interface are not renamed.
+
 ## Legal
 
 ByAzen is distributed under GPLv2+ / LGPLv2.1+, exactly like mpv. All upstream

@@ -37,6 +37,14 @@ Builds are published on the repository's
 recipes (AUR, winget, Homebrew, Flatpak, Chocolatey…) are kept in
 `packaging/`-style directories inherited from mpv where applicable.
 
+### Android
+
+The phone app is built by the `android-apk` workflow and attached to the
+`android-*` releases. Download `byazen-universal-debug.apk`, allow installing
+from unknown sources and open it. The app is a rebranded
+[mpv-android](https://github.com/mpv-android/mpv-android) (`app.byazen`) whose
+`libmpv` is built from this very tree — see [`android/README.md`](android/README.md).
+
 ## Building from source
 
 Dependencies are the same as for mpv; see
