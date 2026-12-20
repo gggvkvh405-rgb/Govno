@@ -53,7 +53,9 @@ jobs:
       - name: Cache dependency downloads
         uses: actions/cache/restore@v6
         with:
-          path: ${{ env.CCACHE_DIR }}
+          path: |
+            ${{ env.CCACHE_DIR }}
+            mingw_prefix
           key: ${{ env.TARGET }}-${{ github.run_id }}
           restore-keys: ${{ env.TARGET }}-
 
@@ -120,6 +122,14 @@ jobs:
               log = open("ci-build.log", errors="replace").read()
           except OSError:
               log = "no ci-build.log"
+          import glob
+          for extra in ("ffmpeg/builddir/ffbuild/config.log",
+                        "ffmpeg/builddir/ffbuild/config.mak"):
+              for f in glob.glob(extra):
+                  try:
+                      log += "\n=== %s (tail) ===\n" % f + open(f, errors="replace").read()[-8000:]
+                  except OSError:
+                      pass
           body = "run %s\n\n```\n%s\n```" % (run_id, log[-60000:])
           data = json.dumps({"title": "CI log %s" % run_id, "body": body}).encode()
           req = urllib.request.Request(
@@ -139,5 +149,7 @@ jobs:
         if: always()
         uses: actions/cache/save@v6
         with:
-          path: ${{ env.CCACHE_DIR }}
+          path: |
+            ${{ env.CCACHE_DIR }}
+            mingw_prefix
           key: ${{ env.TARGET }}-${{ github.run_id }}
