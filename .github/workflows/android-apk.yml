@@ -84,6 +84,13 @@ jobs:
           done
           ls -lh dist
 
+      - name: Inspect the universal APK
+        run: |
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          echo "using $AAPT"
+          "$AAPT" dump badging dist/byazen-universal-debug.apk > dist/badging.txt || true
+          head -40 dist/badging.txt
+
       - name: Publish failure log
         if: failure()
         run: |
@@ -130,7 +137,7 @@ jobs:
         if: success()
         with:
           name: byazen-apk-${{ github.run_id }}
-          path: dist/*.apk
+          path: dist/*
 
   release:
     name: Publish APK release
@@ -150,14 +157,24 @@ jobs:
         run: |
           set -e
           TAG="android-$(date -u +%Y%m%d)-$GITHUB_RUN_ID"
+          {
+            echo "Android build of **ByAzen**, generated from \`$GITHUB_SHA\` (run $GITHUB_RUN_ID)."
+            echo
+            echo "| APK | What it is |"
+            echo "| --- | --- |"
+            echo "| \`byazen-universal-debug.apk\` | install this one on any phone (both ABIs) |"
+            echo "| \`byazen-arm64-v8a-debug.apk\` | 64-bit ARM phones only, smaller |"
+            echo "| \`byazen-armeabi-v7a-debug.apk\` | 32-bit ARM phones only, smaller |"
+            echo "| \`byazen-allstorage-*\` | same, plus full storage access (Android 11+) |"
+            echo
+            echo "Sideloading: allow installation from unknown sources, then open the APK."
+            echo
+            echo "### APK identity"
+            echo '```'
+            grep -E "^(package|application-label|sdkVersion|targetSdkVersion|native-code|application-icon-640)" out/badging.txt || head -20 out/badging.txt
+            echo '```'
+          } > notes.md
           gh release create "$TAG" out/*.apk \
             --repo "$GITHUB_REPOSITORY" \
             --title "ByAzen for Android ($TAG)" \
-            --notes "Android build of ByAzen.
-
-          * \`byazen-universal-debug.apk\` — install this one on any phone
-          * \`byazen-arm64-v8a-debug.apk\` — 64-bit ARM only (smaller)
-          * \`byazen-armeabi-v7a-debug.apk\` — 32-bit ARM only
-          * \`byazen-allstorage-*\` — variant with full storage access (Android 11+)
-
-          Built from \`$GITHUB_SHA\` by workflow run $GITHUB_RUN_ID."
+            --notes-file notes.md
