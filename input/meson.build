@@ -1,6 +1,6 @@
 icons = ['16', '32', '64', '128']
 foreach size: icons
-    name = 'mpv-icon-8bit-'+size+'x'+size+'.png'
+    name = 'byazen-icon-8bit-'+size+'x'+size+'.png'
     icon = custom_target(name,
         input: name,
         output: name + '.inc',

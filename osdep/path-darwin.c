@@ -36,9 +36,9 @@ static void path_init(void)
     char *xdg_config = getenv("XDG_CONFIG_HOME");
 
     if (xdg_config && xdg_config[0] == '/') {
-        snprintf(mpv_home, sizeof(mpv_home), "%s/mpv", xdg_config);
+        snprintf(mpv_home, sizeof(mpv_home), "%s/byazen", xdg_config);
     } else if (home && home[0]) {
-        snprintf(mpv_home, sizeof(mpv_home), "%s/.config/mpv", home);
+        snprintf(mpv_home, sizeof(mpv_home), "%s/.config/byazen", home);
     }
 
     // Maintain compatibility with old ~/.mpv
@@ -48,7 +48,7 @@ static void path_init(void)
     }
 
     if (home && home[0])
-        snprintf(mpv_cache, sizeof(mpv_cache), "%s/Library/Caches/io.mpv", home);
+        snprintf(mpv_cache, sizeof(mpv_cache), "%s/Library/Caches/app.byazen", home);
 
     // If the old ~/.mpv exists, and the XDG config dir doesn't, use the old
     // config dir only.

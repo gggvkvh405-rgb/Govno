@@ -63,7 +63,7 @@ static const struct m_sub_options ao_jack_conf = {
         {0}
     },
     .defaults = &(const struct jack_opts) {
-        .client_name = "mpv",
+        .client_name = "byazen",
         .connect = true,
     },
     .size = sizeof(struct jack_opts),

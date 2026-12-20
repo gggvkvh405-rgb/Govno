@@ -142,7 +142,7 @@ if features['libcurl']
 endif
 
 if get_option('libmpv')
-    file = join_paths(source_root, 'etc', 'mpv-icon-8bit-16x16.png')
+    file = join_paths(source_root, 'etc', 'byazen-icon-8bit-16x16.png')
 
     exe = executable('libmpv-test-file-loading', 'libmpv_test_file_loading.c',
                      include_directories: incdir, dependencies: libmpv_dep)

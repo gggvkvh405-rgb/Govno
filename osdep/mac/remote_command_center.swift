@@ -64,7 +64,7 @@ class RemoteCommandCenter: EventSubscriber {
     var coverThumb: NSImage? { didSet { updateInfoCenter() } }
     var defaultCover: NSImage
 
-    let queue: DispatchQueue = DispatchQueue(label: "io.mpv.remote.queue")
+    let queue: DispatchQueue = DispatchQueue(label: "app.byazen.remote.queue")
     var infoCenter: MPNowPlayingInfoCenter { return MPNowPlayingInfoCenter.default() }
     var commandCenter: MPRemoteCommandCenter { return MPRemoteCommandCenter.shared() }
 

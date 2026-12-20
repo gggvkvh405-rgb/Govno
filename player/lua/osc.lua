@@ -367,16 +367,13 @@ local state = {
 }
 
 local logo_lines = {
-    -- White border
-    "{\\c&HE5E5E5&\\p6}m 895 10 b 401 10 0 410 0 905 0 1399 401 1800 895 1800 1390 1800 1790 1399 1790 905 1790 410 1390 10 895 10 {\\p0}",
-    -- Purple fill
-    "{\\c&H682167&\\p6}m 925 42 b 463 42 87 418 87 880 87 1343 463 1718 925 1718 1388 1718 1763 1343 1763 880 1763 418 1388 42 925 42{\\p0}",
-    -- Darker fill
-    "{\\c&H430142&\\p6}m 1605 828 b 1605 1175 1324 1456 977 1456 631 1456 349 1175 349 828 349 482 631 200 977 200 1324 200 1605 482 1605 828{\\p0}",
-    -- White fill
-    "{\\c&HDDDBDD&\\p6}m 1296 910 b 1296 1131 1117 1310 897 1310 676 1310 497 1131 497 910 497 689 676 511 897 511 1117 511 1296 689 1296 910{\\p0}",
-    -- Triangle
-    "{\\c&H691F69&\\p6}m 762 1113 l 762 708 b 881 776 1000 843 1119 911 1000 978 881 1046 762 1113{\\p0}",
+    -- ByAzen mark: black rounded square with the white play/A glyph
+    -- Black rounded square
+    "{\\c&H000000&\\p6}m 291 0 l 1509 0 b 1670 0 1800 130 1800 291 l 1800 1509 b 1800 1670 1639 1800 1509 1800 l 291 1800 b 161 1800 0 1639 0 1509 l 0 291 b 0 130 161 0 291 0{\\p0}",
+    -- White byazen mark
+    "{\\c&HFFFFFF&\\p6}m 1335 1471 l 1125 1472 l 1120 1470 l 988 1106 l 984 1101 l 613 1240 l 513 1471 l 306 1472 l 301 1470 l 332 1399 l 699 580 l 698 576 l 662 555 l 657 553 l 655 555 l 486 929 l 485 919 l 485 383 l 487 367 l 491 358 l 497 348 l 508 337 l 522 329 l 539 326 l 555 326 l 565 328 l 582 334 l 1451 848 l 1460 854 l 1471 865 l 1479 882 l 1482 903 l 1477 923 l 1472 932 l 1465 941 l 1449 952 l 1204 1096 l 1201 1100 l 1335 1466 l 1336 1470{\\p0}",
+    -- Counter (cut-out)
+    "{\\c&H000000&\\p6}m 702 1043 l 927 959 l 933 955 l 843 703 l 838 711 l 702 1031 l 698 1042{\\p0}",
 }
 
 local santa_hat_lines = {
@@ -1554,7 +1551,7 @@ local function window_controls(topbar)
     ne.content = function ()
         local title = mp.command_native({"expand-text", mp.get_property("title")})
         title = title:gsub("\n", " ")
-        return title ~= "" and mp.command_native({"escape-ass", title}) or "mpv"
+        return title ~= "" and mp.command_native({"escape-ass", title}) or "ByAzen"
     end
     local left_pad = 5
     local right_pad = 10
@@ -2398,7 +2395,7 @@ local function osc_init()
         local title = state.forced_title or
                       mp.command_native({"expand-text", user_opts.title})
         title = title:gsub("\n", " ")
-        return title ~= "" and mp.command_native({"escape-ass", title}) or "mpv"
+        return title ~= "" and mp.command_native({"escape-ass", title}) or "ByAzen"
     end
     bind_mouse_buttons("title")
 

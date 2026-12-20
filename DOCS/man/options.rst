@@ -8841,7 +8841,7 @@ Miscellaneous
     VO backend which allows clipboard to work properly.
 
 ``--register``
-    (Windows only) (available also as mpv-register helper)
+    (Windows only) (available also as byazen-register helper)
 
     Registers mpv as a media player on Windows. This includes adding registry
     entries to associate mpv with media files and protocols, as well as enabling

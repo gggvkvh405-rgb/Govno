@@ -29,13 +29,13 @@ VS_VERSION_INFO VERSIONINFO
     {
         BLOCK "StringFileInfo" {
             BLOCK "000004b0" {
-                VALUE "Comments", "mpv is distributed under the terms of the GNU General Public License Version 2 or later."
-                VALUE "CompanyName", "mpv"
-                VALUE "FileDescription", "mpv"
+                VALUE "Comments", "ByAzen is distributed under the terms of the GNU General Public License Version 2 or later."
+                VALUE "CompanyName", "ByAzen"
+                VALUE "FileDescription", "ByAzen media player"
                 VALUE "FileVersion", VERSION
                 VALUE "LegalCopyright", MPVCOPYRIGHT_W
-                VALUE "OriginalFilename", "mpv.exe"
-                VALUE "ProductName", "mpv"
+                VALUE "OriginalFilename", "byazen.exe"
+                VALUE "ProductName", "ByAzen"
                 VALUE "ProductVersion", VERSION
             }
         }
@@ -44,7 +44,7 @@ VS_VERSION_INFO VERSIONINFO
         }
     }
 
-IDI_ICON1 ICON DISCARDABLE  "etc/mpv-icon.ico"
+IDI_ICON1 ICON DISCARDABLE  "etc/byazen-icon.ico"
 
 // for some reason RT_MANIFEST does not work
-1 24 "mpv.exe.manifest"
+1 24 "byazen.exe.manifest"

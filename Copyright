@@ -70,7 +70,7 @@ The following files are still GPL only (-Dgpl=false disables them):
     video/vdpau_mixer.*             actual code must be rewritten
     DOCS/man/                       GPLv2+
     etc/mplayer-input.conf          unknown license, probably GPLv2+
-    etc/mpv.desktop                 unknown license, probably GPLv2+
+    etc/byazen.desktop                 unknown license, probably GPLv2+
     etc/restore-old-bindings.conf   unknown license, probably GPLv2+
 
 None of the cases listed above affect the final binary if it's built as

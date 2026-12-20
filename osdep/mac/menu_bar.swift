@@ -43,14 +43,14 @@ class MenuBar: Menu, EventSubscriber {
         super.init(input: appHub.input, option: appHub.option)
 
         let appMenuConfigs = [
-            Config(name: "About mpv", action: #selector(about), target: self),
+            Config(name: "About ByAzen", action: #selector(about), target: self),
             Config(type: .separator),
             Config(
                 name: "Settings…",
                 key: ",",
                 action: #selector(settings(_:)),
                 target: self,
-                url: "mpv.conf"
+                url: "byazen.conf"
             ),
             Config(
                 name: "Keyboard Shortcuts Config…",
@@ -61,12 +61,12 @@ class MenuBar: Menu, EventSubscriber {
             Config(type: .separator),
             Config(name: "Services", type: .menuServices),
             Config(type: .separator),
-            Config(name: "Hide mpv", key: "h", action: #selector(NSApp.hide(_:))),
+            Config(name: "Hide ByAzen", key: "h", action: #selector(NSApp.hide(_:))),
             Config(name: "Hide Others", key: "h", modifiers: [.command, .option], action: #selector(NSApp.hideOtherApplications(_:))),
             Config(name: "Show All", action: #selector(NSApp.unhideAllApplications(_:))),
             Config(type: .separator),
             Config(name: "Quit and Remember Position", action: #selector(command(_:)), target: self, command: "quit-watch-later"),
-            Config(name: "Quit mpv", key: "q", action: #selector(command(_:)), target: self, command: "quit")
+            Config(name: "Quit ByAzen", key: "q", action: #selector(command(_:)), target: self, command: "quit")
         ]
 
         let fileMenuConfigs = [
@@ -176,15 +176,13 @@ class MenuBar: Menu, EventSubscriber {
         ]
 
         var helpMenuConfigs = [
-            Config(name: "mpv Website…", action: #selector(url(_:)), target: self, url: "https://mpv.io"),
-            Config(name: "mpv on GitHub…", action: #selector(url(_:)), target: self, url: "https://github.com/mpv-player/mpv"),
+            Config(name: "ByAzen on GitHub…", action: #selector(url(_:)), target: self, url: "https://github.com/gggvkvh405-rgb/Govno"),
             Config(type: .separator),
-            Config(name: "Online Manual…", action: #selector(url(_:)), target: self, url: "https://mpv.io/manual/master/"),
-            Config(name: "Online Wiki…", action: #selector(url(_:)), target: self, url: "https://github.com/mpv-player/mpv/wiki"),
-            Config(name: "Release Notes…", action: #selector(url(_:)), target: self, url: "https://github.com/mpv-player/mpv/blob/master/RELEASE_NOTES"),
-            Config(name: "Keyboard Shortcuts…", action: #selector(url(_:)), target: self, url: "https://github.com/mpv-player/mpv/blob/master/etc/input.conf"),
+            Config(name: "Online Manual…", action: #selector(url(_:)), target: self, url: "https://github.com/gggvkvh405-rgb/Govno/blob/main/DOCS/man/byazen.rst"),
+            Config(name: "Release Notes…", action: #selector(url(_:)), target: self, url: "https://github.com/gggvkvh405-rgb/Govno/blob/main/RELEASE_NOTES"),
+            Config(name: "Keyboard Shortcuts…", action: #selector(url(_:)), target: self, url: "https://github.com/gggvkvh405-rgb/Govno/blob/main/etc/input.conf"),
             Config(type: .separator),
-            Config(name: "Report Issue…", action: #selector(url(_:)), target: self, url: "https://github.com/mpv-player/mpv/issues/new/choose")
+            Config(name: "Report Issue…", action: #selector(url(_:)), target: self, url: "https://github.com/gggvkvh405-rgb/Govno/issues/new")
         ]
         if AppHub.shared.isBundle {
             helpMenuConfigs += [
@@ -223,7 +221,7 @@ class MenuBar: Menu, EventSubscriber {
 
     @objc func about() {
         NSApp.orderFrontStandardAboutPanel(options: [
-            .applicationName: "mpv",
+            .applicationName: "ByAzen",
             .applicationIcon: appIcon,
             .applicationVersion: String(cString: swift_mpv_version),
             .init(rawValue: "Copyright"): String(cString: swift_mpv_copyright)

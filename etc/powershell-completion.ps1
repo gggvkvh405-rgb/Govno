@@ -15,7 +15,7 @@
 # License along with mpv.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-# PowerShell command line completion for the mpv media player.
+# PowerShell command line completion for the ByAzen media player.
 
 # It can be installed by dot sourcing it in the PowerShell profile.
 
@@ -41,7 +41,7 @@ Function SetOptions
 {
     try
     {
-        $optionContent = mpv --no-config --list-options
+        $optionContent = byazen --no-config --list-options
     }
     catch
     {
@@ -133,7 +133,7 @@ Function Update-Option($name)
     {
         if ($name -eq $opt.name)
         {
-            $output = mpv ('--' + $opt.name + '=help') | Select-Object -Skip 1 |
+            $output = byazen ('--' + $opt.name + '=help') | Select-Object -Skip 1 |
                  Select-String ($opt.pattern) -AllMatches |
                  ForEach-Object { $_.matches.Groups[1].Value } |
                  Select-Object -Unique | Sort-Object
@@ -270,7 +270,7 @@ Function Get-Completion($cursorPosition, $wordToComplete, $commandName)
     }
 }
 
-Register-ArgumentCompleter -Native -CommandName mpv -ScriptBlock {
+Register-ArgumentCompleter -Native -CommandName byazen -ScriptBlock {
     param($commandName, $wordToComplete, $cursorPosition)
 
     Get-Completion $cursorPosition "$wordToComplete" "$commandName" | ForEach-Object {

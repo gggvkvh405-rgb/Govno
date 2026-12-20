@@ -108,7 +108,7 @@ jobs:
 
       - name: Functional test
         run: |
-          cd artifact && wine ./mpv.com -v --no-config
+          cd artifact && wine ./byazen.com -v --no-config
         env:
           WINEDEBUG: '+loaddll'
 
@@ -128,7 +128,7 @@ jobs:
           VERSION_FILE=$(find . -path "*/common/version.h" -type f | head -n 1)
           VER=$(grep VERSION "$VERSION_FILE" | cut -d'"' -f2)
           PR=${{ github.event.pull_request.number && format('-pr{0}', github.event.pull_request.number) || '' }}
-          echo "name=mpv-$VER$PR-${{ github.run_id }}-$TARGET" >> "$GITHUB_OUTPUT"
+          echo "name=byazen-$VER$PR-${{ github.run_id }}-$TARGET" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v7
         with:
@@ -172,7 +172,7 @@ jobs:
       - name: Functional test
         if: ${{ matrix.target == 'win64' }}
         run: |
-          cd artifact && wine ./mpv.com -v --no-config
+          cd artifact && wine ./byazen.com -v --no-config
 
       - name: Run meson tests
         if: ${{ matrix.target == 'win64' }}
@@ -191,13 +191,13 @@ jobs:
           VERSION_FILE=$(find . -path "*/common/version.h" -type f | head -n 1)
           VER=$(grep VERSION "$VERSION_FILE" | cut -d'"' -f2)
           PR=${{ github.event.pull_request.number && format('-pr{0}', github.event.pull_request.number) || '' }}
-          echo "mpv=mpv-$VER$PR-${{ github.run_id }}-$FFBUILD_TOOLCHAIN-full" >> "$GITHUB_OUTPUT"
+          echo "byazen=byazen-$VER$PR-${{ github.run_id }}-$FFBUILD_TOOLCHAIN-full" >> "$GITHUB_OUTPUT"
           echo "libmpv=libmpv-$VER$PR-${{ github.run_id }}-$FFBUILD_TOOLCHAIN-${{ matrix.variant }}" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v7
         if: ${{ matrix.variant == 'gpl' }}
         with:
-          name: ${{ steps.artifact.outputs.mpv }}
+          name: ${{ steps.artifact.outputs.byazen }}
           path: artifact/*
 
       - uses: actions/upload-artifact@v7
@@ -318,25 +318,25 @@ jobs:
           $VERSION_FILE = gci . -r -Filter "version.h" | ? { $_.FullName -match "[/\\]common[/\\]version\.h$" } | select -First 1 -exp FullName
           $VER = (sls $VERSION_FILE -Pattern 'VERSION').Line -replace '.*"([^"]+)".*', '$1'
           $PR = if ("${{ github.event.pull_request.number }}") { "-pr${{ github.event.pull_request.number }}" } else { "" }
-          $name = "mpv-$VER$PR-${{ github.run_id }}-${{ matrix.target }}"
+          $name = "byazen-$VER$PR-${{ github.run_id }}-${{ matrix.target }}"
           "name=$name" >> $env:GITHUB_OUTPUT
 
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.artifact.outputs.name }}
           path: |
-            build/mpv.???
-            build/mpv-*.bat
+            build/byazen.???
+            build/byazen-*.bat
             build/vulkan-*.dll
             build/build-details.md
-            !build/mpv.lib
-            !build/mpv.pdb
+            !build/byazen.lib
+            !build/byazen.pdb
 
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.artifact.outputs.name }}-pdb
           path: |
-            build/mpv.pdb
+            build/byazen.pdb
 
       - name: Save Cache
         uses: actions/cache/save@v6
@@ -433,7 +433,7 @@ jobs:
         if: ${{ matrix.target-os != 'test' }}
         run: |
           meson compile -C build macos-bundle
-          tar -czvf mpv.tar.gz -C build mpv.app
+          tar -czvf byazen.tar.gz -C build byazen.app
 
       - name: Print meson log
         if: ${{ failure() && steps.build.outcome == 'failure' }}
@@ -456,14 +456,14 @@ jobs:
           VERSION_FILE=$(find . -path "*/common/version.h" -type f | head -n 1)
           VER=$(grep VERSION "$VERSION_FILE" | cut -d'"' -f2)
           PR=${{ github.event.pull_request.number && format('-pr{0}', github.event.pull_request.number) || '' }}
-          echo "name=mpv-$VER$PR-${{ github.run_id }}-${{matrix.target-os}}" >> "$GITHUB_OUTPUT"
+          echo "name=byazen-$VER$PR-${{ github.run_id }}-${{matrix.target-os}}" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v7
         if: ${{ matrix.target-os != 'test' }}
         with:
           name: ${{ steps.artifact.outputs.name }}
           path: |
-            mpv.tar.gz
+            byazen.tar.gz
             build-details.md
 
       - name: Save Cache

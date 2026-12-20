@@ -134,17 +134,17 @@
       </dict>
     </array>
     <key>CFBundleExecutable</key>
-    <string>mpv</string>
+    <string>byazen</string>
     <key>CFBundleIconFile</key>
     <string>icon</string>
     <key>CFBundleIconName</key>
     <string>icon</string>
     <key>CFBundleIdentifier</key>
-    <string>io.mpv</string>
+    <string>app.byazen</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>mpv</string>
+    <string>ByAzen</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -168,7 +168,7 @@
         <key>LSHandlerRank</key>
         <string>Default</string>
         <key>CFBundleURLName</key>
-        <string>mpv Custom Protocol</string>
+        <string>ByAzen Custom Protocol</string>
         <key>CFBundleURLSchemes</key>
         <array>
           <string>mpv</string>

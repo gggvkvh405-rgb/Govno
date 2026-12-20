@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+    <id>app.byazen.ByAzen</id>
+    <name>ByAzen</name>
+    <summary>A free, open source, cross-platform media player</summary>
+    <description>
+        <p>ByAzen is a free (as in freedom) media player for the command line. It supports a wide variety of media file formats, audio and video codecs, and subtitle types.</p>
+        <p>ByAzen has an OpenGL, Vulkan, and D3D11 based video output that is capable of many features loved by videophiles, such as video scaling with popular high quality algorithms, color management, frame timing, interpolation, HDR, and more.</p>
+        <p>While ByAzen strives for minimalism and provides no real GUI, it has a small controller on top of the video for basic control.</p>
+        <p>ByAzen can leverage most hardware decoding APIs on all platforms. Hardware decoding can be enabled at runtime on demand.</p>
+        <p>Powerful scripting capabilities can make the player do almost anything. A large selection of user scripts is available for the mpv-based ecosystem.</p>
+        <p>A straightforward C API was designed from the ground up to make the player usable as a library and facilitate easy integration into other applications.</p>
+    </description>
+    <metadata_license>CC0-1.0</metadata_license>
+    <project_license>GPL-2.0-or-later AND LGPL-2.0-or-later</project_license>
+    <developer_name>ByAzen</developer_name>
+    <launchable type="desktop-id">byazen.desktop</launchable>
+    <content_rating type="oars-1.1" />
+    <url type="homepage">https://github.com/gggvkvh405-rgb/Govno</url>
+    <url type="bugtracker">https://github.com/gggvkvh405-rgb/Govno/issues</url>
+    <url type="help">https://github.com/gggvkvh405-rgb/Govno/blob/main/DOCS/man/byazen.rst</url>
+</component>

@@ -118,19 +118,19 @@ typedef struct
 } MotifWmHints;
 
 static const char x11_icon_16[] =
-#include "etc/mpv-icon-8bit-16x16.png.inc"
+#include "etc/byazen-icon-8bit-16x16.png.inc"
 ;
 
 static const char x11_icon_32[] =
-#include "etc/mpv-icon-8bit-32x32.png.inc"
+#include "etc/byazen-icon-8bit-32x32.png.inc"
 ;
 
 static const char x11_icon_64[] =
-#include "etc/mpv-icon-8bit-64x64.png.inc"
+#include "etc/byazen-icon-8bit-64x64.png.inc"
 ;
 
 static const char x11_icon_128[] =
-#include "etc/mpv-icon-8bit-128x128.png.inc"
+#include "etc/byazen-icon-8bit-128x128.png.inc"
 ;
 
 #define ICON_ENTRY(var) { (char *)var, sizeof(var) }
@@ -886,7 +886,7 @@ static void vo_x11_classhint(struct vo *vo, Window window, const char *name)
     long pid = getpid();
 
     wmClass.res_name = opts->winname ? opts->winname : (char *)name;
-    wmClass.res_class = "mpv";
+    wmClass.res_class = "byazen";
     XSetClassHint(x11->display, window, &wmClass);
     XChangeProperty(x11->display, window, XA(x11, _NET_WM_PID), XA_CARDINAL,
                     32, PropModeReplace, (unsigned char *) &pid, 1);

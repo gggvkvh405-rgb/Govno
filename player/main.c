@@ -99,7 +99,7 @@ enum exit_reason {
 };
 
 const char mp_help_text[] =
-"Usage:   mpv [options] [url|path/]filename\n"
+"Usage:   byazen [options] [url|path/]filename\n"
 "\n"
 "Basic options:\n"
 " --start=<time>    seek to given (percent, seconds, or hh:mm:ss) position\n"
@@ -109,7 +109,7 @@ const char mp_help_text[] =
 " --sub-file=<file> specify subtitle file to use\n"
 " --playlist=<file> specify playlist file\n"
 "\n"
-" --list-options    list all mpv options\n"
+" --list-options    list all ByAzen options\n"
 " --h=<string>      print options which contain the given string in their name\n";
 
 static mp_static_mutex terminal_owner_lock = MP_STATIC_MUTEX_INITIALIZER;

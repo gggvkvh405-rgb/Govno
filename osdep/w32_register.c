@@ -32,7 +32,7 @@
 
 #include "windows_utils.h"
 
-#define MPV_NAME L"mpv"
+#define MPV_NAME L"byazen"
 #define MPV_FRIENDLY_NAME L"mpv media player"
 
 #define KEY_AUTOPLAY L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers"
@@ -464,7 +464,7 @@ static void w32_register(struct MPContext *mpctx)
     reg_add_str(log, root, KEY_MPV_UNINSTALL, L"UninstallString", L"mpv.exe --no-config --unregister");
     reg_add_dwr(log, root, KEY_MPV_UNINSTALL, L"NoModify", 1);
     reg_add_dwr(log, root, KEY_MPV_UNINSTALL, L"NoRepair", 1);
-    reg_add_str(log, root, KEY_MPV_UNINSTALL, L"Publisher", L"mpv");
+    reg_add_str(log, root, KEY_MPV_UNINSTALL, L"Publisher", L"ByAzen");
     reg_add_str(log, root, KEY_MPV_UNINSTALL, L"HelpLink", L"https://mpv.io/manual");
     reg_add_str(log, root, KEY_MPV_UNINSTALL, L"Readme", L"https://mpv.io/community");
     reg_add_str(log, root, KEY_MPV_UNINSTALL, L"URLInfoAbout", L"https://mpv.io");

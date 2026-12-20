@@ -3306,7 +3306,7 @@ static bool create_xdg_surface(struct vo_wayland_state *wl)
 #if HAVE_WAYLAND_PROTOCOLS_1_48
     if (wl->xdg_session) {
         wl->xdg_toplevel_session =
-            xdg_session_v1_restore_toplevel(wl->xdg_session, wl->xdg_toplevel, "mpv");
+            xdg_session_v1_restore_toplevel(wl->xdg_session, wl->xdg_toplevel, "byazen");
     }
 #endif
 
@@ -4244,7 +4244,7 @@ int vo_wayland_allocate_memfd(struct vo *vo, size_t size)
 #if !HAVE_MEMFD_CREATE
     return VO_ERROR;
 #else
-    int fd = memfd_create("mpv", MFD_CLOEXEC | MFD_ALLOW_SEALING);
+    int fd = memfd_create("byazen", MFD_CLOEXEC | MFD_ALLOW_SEALING);
     if (fd < 0) {
         MP_ERR(vo, "Failed to allocate memfd: %s\n", mp_strerror(errno));
         return VO_ERROR;

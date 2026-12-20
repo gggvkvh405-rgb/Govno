@@ -3,10 +3,10 @@
     <assemblyIdentity
         version="0.0.9.0"
         processorArchitecture="*"
-        name="mpv"
+        name="byazen"
         type="win32"
     />
-    <description>mpv - The Movie Player</description>
+    <description>ByAzen media player</description>
     <application xmlns="urn:schemas-microsoft-com:asm.v3">
         <windowsSettings>
             <consoleAllocationPolicy xmlns="http://schemas.microsoft.com/SMI/2024/WindowsSettings">detached</consoleAllocationPolicy>

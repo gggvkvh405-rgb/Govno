@@ -45,9 +45,9 @@ static void path_init(void)
 
     bool err = false;
     if (xdg_config && xdg_config[0] == '/') {
-        err = err || MKPATH(mpv_home, "%s/mpv", xdg_config);
+        err = err || MKPATH(mpv_home, "%s/byazen", xdg_config);
     } else if (home && home[0]) {
-        err = err || MKPATH(mpv_home, "%s/.config/mpv", home);
+        err = err || MKPATH(mpv_home, "%s/.config/byazen", home);
     }
 
     // Maintain compatibility with old ~/.mpv
@@ -57,15 +57,15 @@ static void path_init(void)
     }
 
     if (xdg_cache && xdg_cache[0] == '/') {
-        err = err || MKPATH(mpv_cache, "%s/mpv", xdg_cache);
+        err = err || MKPATH(mpv_cache, "%s/byazen", xdg_cache);
     } else if (home && home[0]) {
-        err = err || MKPATH(mpv_cache, "%s/.cache/mpv", home);
+        err = err || MKPATH(mpv_cache, "%s/.cache/byazen", home);
     }
 
     if (xdg_state && xdg_state[0] == '/') {
-        err = err || MKPATH(mpv_state, "%s/mpv", xdg_state);
+        err = err || MKPATH(mpv_state, "%s/byazen", xdg_state);
     } else if (home && home[0]) {
-        err = err || MKPATH(mpv_state, "%s/.local/state/mpv", home);
+        err = err || MKPATH(mpv_state, "%s/.local/state/byazen", home);
     }
 
     char xdg_user_dirs[CONF_MAX] = {0};

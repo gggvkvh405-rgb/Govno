@@ -170,7 +170,7 @@ void mp_flush_wakeup_pipe(int pipe_end)
 int mp_open(const char *filename, int oflag, ...)
 {
     if (oflag & (O_WRONLY | O_RDWR | O_CREAT | O_TRUNC))
-        return memfd_create("mpv", oflag & O_CLOEXEC ? MFD_CLOEXEC : 0);
+        return memfd_create("byazen", oflag & O_CLOEXEC ? MFD_CLOEXEC : 0);
     return (open)(filename, oflag);
 }
 

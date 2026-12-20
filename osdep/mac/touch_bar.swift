@@ -18,7 +18,7 @@
 import Cocoa
 
 extension NSTouchBar.CustomizationIdentifier {
-    public static let customId: NSTouchBar.CustomizationIdentifier = "io.mpv.touchbar"
+    public static let customId: NSTouchBar.CustomizationIdentifier = "app.byazen.touchbar"
 }
 
 extension NSTouchBarItem.Identifier {

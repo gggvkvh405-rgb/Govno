@@ -23,7 +23,7 @@ class LogHelper {
 #if HAVE_MACOS_11_FEATURES
     @available(macOS 11.0, *)
     var logger: Logger? {
-        return Logger(subsystem: "io.mpv", category: "mpv")
+        return Logger(subsystem: "app.byazen", category: "byazen")
     }
 #endif
 

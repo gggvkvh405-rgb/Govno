@@ -157,7 +157,7 @@ const struct m_sub_options ao_conf = {
     .defaults = &(const OPT_BASE_STRUCT){
         .audio_buffer = 0.2,
         .audio_device = "auto",
-        .audio_client_name = "mpv",
+        .audio_client_name = "byazen",
     },
 };
 

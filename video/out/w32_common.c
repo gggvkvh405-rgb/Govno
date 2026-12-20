@@ -52,7 +52,7 @@
 #include "misc/rendezvous.h"
 #include "mpv_talloc.h"
 
-#define MPV_WINDOW_CLASS_NAME L"mpv"
+#define MPV_WINDOW_CLASS_NAME L"byazen"
 
 EXTERN_C IMAGE_DOS_HEADER __ImageBase;
 #define HINST_THISCOMPONENT ((HINSTANCE)&__ImageBase)

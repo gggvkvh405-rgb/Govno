@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-# Modify X-KDE-Protocols in the mpv.desktop file based on output from
+# Modify X-KDE-Protocols in the byazen.desktop file based on output from
 # mpv --list-protocols.
 
 #
@@ -28,7 +28,7 @@ if __name__ == "__main__":
         mpv_desktop = dict([line.split("=", 1) for line in f])
 
     if not mpv_desktop["X-KDE-Protocols"]:
-        raise ValueError("Missing X-KDE-Protocols entry in mpv.desktop file")
+        raise ValueError("Missing X-KDE-Protocols entry in byazen.desktop file")
 
     with open(sys.argv[2], encoding="UTF-8") as mpv_protocols_f:
         mpv_protocols = {
@@ -38,7 +38,7 @@ if __name__ == "__main__":
         }
 
     if len(mpv_protocols) == 0:
-        raise ValueError("Unable to parse any protocols from mpv '--list-protocols'")
+        raise ValueError("Unable to parse any protocols from byazen '--list-protocols'")
 
     protocol_list = set(mpv_desktop["X-KDE-Protocols"].strip().split(","))
     compatible_protocols = sorted(mpv_protocols & protocol_list)

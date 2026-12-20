@@ -92,7 +92,7 @@ void mp_parse_cfgfiles(struct MPContext *mpctx)
 
     load_all_cfgfiles(mpctx, NULL, "encoding-profiles.conf");
 
-    load_all_cfgfiles(mpctx, section, "mpv.conf|config");
+    load_all_cfgfiles(mpctx, section, "byazen.conf|mpv.conf|config");
 
     if (encoding) {
         m_config_set_profile(mpctx->mconfig, SECT_ENCODE, 0);
@@ -131,7 +131,7 @@ static void mp_load_per_file_config(struct MPContext *mpctx)
         const char *name = mp_basename(cfg);
 
         bstr dir = mp_dirname(cfg);
-        char *dircfg = mp_path_join_bstr(NULL, dir, bstr0("mpv.conf"));
+        char *dircfg = mp_path_join_bstr(NULL, dir, bstr0("byazen.conf"));
         try_load_config(mpctx, dircfg, FILE_LOCAL_FLAGS, MSGL_INFO);
         talloc_free(dircfg);
 

@@ -71,7 +71,7 @@ class Application: NSApplication, NSApplicationDelegate {
     @objc func handleQuit(event: NSAppleEventDescriptor?, replyEvent: NSAppleEventDescriptor?) {
         // send quit to core, terminates mpv_main called in playbackThread,
         if !appHub.input.command("quit") {
-            appHub.log.warning("Could not properly shut down mpv")
+            appHub.log.warning("Could not properly shut down ByAzen")
             exit(1)
         }
     }

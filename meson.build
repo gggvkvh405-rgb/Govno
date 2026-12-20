@@ -1,8 +1,8 @@
-project('mpv',
+project('byazen',
         'c',
         license: ['GPL2+', 'LGPL2.1+'],
         license_files: ['LICENSE.GPL', 'LICENSE.LGPL', 'Copyright'],
-        version: files('./MPV_VERSION'),
+        version: files('./VERSION'),
         meson_version: '>=1.3.0',
         default_options: [
             'backend_max_links=16',
@@ -614,7 +614,7 @@ tools_directory = join_paths(source_root, 'TOOLS')
 docutils_wrapper = find_program(join_paths(tools_directory, 'docutils-wrapper.py'))
 file2string = find_program(join_paths(tools_directory, 'file2string.py'))
 matroska = find_program(join_paths(tools_directory, 'matroska.py'))
-mpv_desktop = find_program(join_paths(tools_directory, 'gen-mpv-desktop.py'))
+mpv_desktop = find_program(join_paths(tools_directory, 'gen-byazen-desktop.py'))
 
 ebml_defs = custom_target('ebml_defs.inc',
     output: 'ebml_defs.inc',
@@ -1723,19 +1723,19 @@ endif
 
 
 # manpages
-manpage = 'DOCS/man/mpv.rst'
+manpage = 'DOCS/man/byazen.rst'
 rst2man = find_program('rst2man', 'rst2man.py', required: get_option('manpage-build'))
 if rst2man.found()
     mandir = get_option('mandir')
     custom_target('manpages',
         input: manpage,
-        output: 'mpv.1',
+        output: 'byazen.1',
         command: [
           docutils_wrapper, rst2man,
           '--record-dependencies', '@DEPFILE@',
           '--strip-elements-with-class=contents',
           '--output=@OUTPUT@', '@INPUT@'],
-        depfile: 'mpv.1.dep',
+        depfile: 'byazen.1.dep',
         install: true,
         install_tag: 'man',
         install_dir: join_paths(mandir, 'man1')
@@ -1747,15 +1747,15 @@ if rst2html.found()
     datadir = get_option('datadir')
     custom_target('html-manpages',
         input: manpage,
-        output: 'mpv.html',
+        output: 'byazen.html',
         command: [
           docutils_wrapper, rst2html,
           '--record-dependencies', '@DEPFILE@',
           '@INPUT@', '@OUTPUT@'],
-        depfile: 'mpv.html.dep',
+        depfile: 'byazen.html.dep',
         install: true,
         install_tag: 'doc',
-        install_dir: join_paths(datadir, 'doc', 'mpv')
+        install_dir: join_paths(datadir, 'doc', 'byazen')
     )
 endif
 
@@ -1765,16 +1765,16 @@ if rst2pdf.found()
     datadir = get_option('datadir')
     custom_target('pdf-manpages',
         input: manpage,
-        output: 'mpv.pdf',
+        output: 'byazen.pdf',
         command: [
             docutils_wrapper, rst2pdf,
             '-c', '-b', '1', '--repeat-table-rows',
             dependency_file ? ['--record-dependencies', '@DEPFILE@'] : [],
             '@INPUT@', '-o', '@OUTPUT@'],
-        depfile: 'mpv.pdf.dep',
+        depfile: 'byazen.pdf.dep',
         install: true,
         install_tag: 'doc',
-        install_dir: join_paths(datadir, 'doc', 'mpv')
+        install_dir: join_paths(datadir, 'doc', 'byazen')
     )
 endif
 
@@ -1809,7 +1809,7 @@ sys.stdout.write(features)
 '''
 feature_str = run_command(python, '-c', feature_sort, feature_keys, check: true).stdout()
 conf_data.set_quoted('FULLCONFIG', feature_str)
-conf_data.set_quoted('MPV_CONFDIR', join_paths(get_option('prefix'), get_option('sysconfdir'), 'mpv'))
+conf_data.set_quoted('MPV_CONFDIR', join_paths(get_option('prefix'), get_option('sysconfdir'), 'byazen'))
 conf_data.set_quoted('PLATFORM', host_machine.system())
 configure_file(output : 'config.h', configuration : conf_data)
 message('List of enabled features: ' + feature_str)
@@ -1828,10 +1828,10 @@ if win32
     # Hence, these includes are needed.
     res_includes = [source_root, build_root]
 
-    resources = ['etc/mpv-icon.ico',
-                 'osdep/mpv.exe.manifest']
+    resources = ['etc/byazen-icon.ico',
+                 'osdep/byazen.exe.manifest']
 
-    sources += windows.compile_resources('osdep/mpv.rc', args: res_flags, depend_files: resources,
+    sources += windows.compile_resources('osdep/byazen.rc', args: res_flags, depend_files: resources,
                                          depends: version_h, include_directories: res_includes)
 endif
 
@@ -1853,7 +1853,7 @@ libmpv = library('mpv', sources, dependencies: dependencies, gnu_symbol_visibili
 if get_option('libmpv')
     pkg = import('pkgconfig')
     pkg.generate(libmpv, version: client_api_version,
-                 description: 'mpv media player client library')
+                 description: 'ByAzen media player client library')
 
     headers = ['include/mpv/client.h', 'include/mpv/render.h',
                'include/mpv/render_d3d11.h', 'include/mpv/render_gl.h',
@@ -1868,76 +1868,76 @@ endif
 if get_option('cplayer')
     datadir = get_option('datadir')
 
-    conf_files = ['etc/mpv.conf', 'etc/encoding-profiles.conf', 'etc/input.conf',
+    conf_files = ['etc/byazen.conf', 'etc/encoding-profiles.conf', 'etc/input.conf',
                   'etc/mplayer-input.conf', 'etc/restore-old-bindings.conf',
                   'etc/restore-osc-bindings.conf']
-    install_data(conf_files, install_tag: 'doc', install_dir: join_paths(datadir, 'doc', 'mpv'))
+    install_data(conf_files, install_tag: 'doc', install_dir: join_paths(datadir, 'doc', 'byazen'))
 
     bash_install_dir = join_paths(datadir, 'bash-completion', 'completions')
-    install_data('etc/mpv.bash-completion', install_tag: 'bash', install_dir: bash_install_dir, rename: 'mpv')
+    install_data('etc/byazen.bash-completion', install_tag: 'bash', install_dir: bash_install_dir, rename: 'byazen')
 
     zsh_install_dir = join_paths(datadir, 'zsh', 'site-functions')
-    install_data('etc/_mpv.zsh', install_tag: 'zsh', install_dir: zsh_install_dir, rename: '_mpv')
+    install_data('etc/_byazen.zsh', install_tag: 'zsh', install_dir: zsh_install_dir, rename: '_byazen')
 
     fish_install_dir = join_paths(datadir, 'fish', 'vendor_completions.d')
-    install_data('etc/mpv.fish', install_tag: 'fish', install_dir: fish_install_dir, rename: 'mpv.fish')
+    install_data('etc/byazen.fish', install_tag: 'fish', install_dir: fish_install_dir, rename: 'byazen.fish')
 
-    install_data('etc/mpv.metainfo.xml', install_tag: 'xdg', install_dir: join_paths(datadir, 'metainfo'))
+    install_data('etc/byazen.metainfo.xml', install_tag: 'xdg', install_dir: join_paths(datadir, 'metainfo'))
 
     foreach size: ['16x16', '32x32', '64x64', '128x128']
         icon_dir = join_paths(datadir, 'icons', 'hicolor', size, 'apps')
-        install_data('etc/mpv-icon-8bit-' + size + '.png', install_tag: 'xdg',
-                     install_dir: icon_dir, rename: 'mpv.png')
+        install_data('etc/byazen-icon-8bit-' + size + '.png', install_tag: 'xdg',
+                     install_dir: icon_dir, rename: 'byazen.png')
     endforeach
 
     hicolor_dir = join_paths(datadir, 'icons', 'hicolor')
-    install_data('etc/mpv-gradient.svg', install_tag: 'xdg',
-                 install_dir: join_paths(hicolor_dir, 'scalable', 'apps'), rename: 'mpv.svg')
-    install_data('etc/mpv-symbolic.svg', install_tag: 'xdg',
+    install_data('etc/byazen.svg', install_tag: 'xdg',
+                 install_dir: join_paths(hicolor_dir, 'scalable', 'apps'))
+    install_data('etc/byazen-symbolic.svg', install_tag: 'xdg',
                  install_dir: join_paths(hicolor_dir, 'symbolic', 'apps'))
 
-    mpv = executable('mpv', main_fn_source, objects: libmpv.extract_all_objects(recursive: true), dependencies: dependencies,
+    byazen_exe = executable('byazen', main_fn_source, objects: libmpv.extract_all_objects(recursive: true), dependencies: dependencies,
                      win_subsystem: get_option('win32-subsystem'), install: true)
 
     if win32
         if get_option('win32-subsystem') != 'console'
             wrapper_sources = 'osdep/win32-console-wrapper.c'
-            executable('mpv', wrapper_sources, c_args: ['-municode', '-fno-asynchronous-unwind-tables', '-fno-stack-protector', '-Os'],
+            executable('byazen', wrapper_sources, c_args: ['-municode', '-fno-asynchronous-unwind-tables', '-fno-stack-protector', '-Os'],
                        link_args: ['-municode', '-nostartfiles', '-nodefaultlibs'],
                        override_options: ['b_sanitize=none'],
                        name_suffix: 'com', install: true)
         endif
-        install_data(['etc/mpv-register.bat', 'etc/mpv-unregister.bat'],
+        install_data(['etc/byazen-register.bat', 'etc/byazen-unregister.bat'],
                      install_dir: get_option('bindir'))
     endif
 
     if darwin
         osxbundle = find_program(join_paths(tools_directory, 'osxbundle.py'), required: true)
         custom_target('macos-bundle',
-            output: 'mpv.app',
+            output: 'byazen.app',
             depends: version_h,
-            command: [osxbundle, mpv, '@SOURCE_ROOT@', '-c', get_option('macos-bundle-category')],
+            command: [osxbundle, byazen_exe, '@SOURCE_ROOT@', '-c', get_option('macos-bundle-category')],
         )
     endif
 
     if not win32 and not darwin
         if meson.can_run_host_binaries()
-            mpv_protocols = custom_target('mpv_protocols',
-                output: 'mpv_protocols',
-                command: [mpv, '--no-config','--list-protocols'],
+            byazen_protocols = custom_target('byazen_protocols',
+                output: 'byazen_protocols',
+                command: [byazen_exe, '--no-config','--list-protocols'],
                 capture: true,
             )
-            mpv_desktop_path = join_paths(source_root, 'etc', 'mpv.desktop')
-            custom_target('mpv.desktop',
-                input: mpv_protocols,
-                output: 'mpv.desktop',
-                command: [mpv_desktop, mpv_desktop_path, '@INPUT@', '@OUTPUT@'],
+            byazen_desktop_path = join_paths(source_root, 'etc', 'byazen.desktop')
+            custom_target('byazen.desktop',
+                input: byazen_protocols,
+                output: 'byazen.desktop',
+                command: [mpv_desktop, byazen_desktop_path, '@INPUT@', '@OUTPUT@'],
                 install: true,
                 install_tag: 'xdg',
                 install_dir: join_paths(datadir, 'applications'),
             )
         else
-            install_data('etc/mpv.desktop', install_tag: 'xdg',
+            install_data('etc/byazen.desktop', install_tag: 'xdg',
                          install_dir: join_paths(datadir, 'applications'))
         endif
     endif
