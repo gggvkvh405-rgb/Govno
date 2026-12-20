@@ -92,18 +92,26 @@ jobs:
           token = os.environ.get("GITHUB_TOKEN", "")
           repo = os.environ["GITHUB_REPOSITORY"]
           run_id = os.environ["GITHUB_RUN_ID"]
+          import re
           try:
               log = open("ci-build.log", errors="replace").read()
           except OSError:
               log = "no ci-build.log"
+          errs = [l for l in log.splitlines() if re.search(r"error|FAILED|fatal|Error", l)]
+          tail = "\n".join(log.splitlines()[-120:])
+          body_log = ("=== last lines ===\n" + tail +
+                      "\n\n=== error lines ===\n" + "\n".join(errs[-200:]))
           for extra in ("android/buildscripts/deps/mpv/_build_arm64/meson-logs/meson-log.txt",
                         "android/buildscripts/deps/mpv/_build_armv7l/meson-logs/meson-log.txt"):
               for f in glob.glob(extra):
                   try:
-                      log += "\n=== %s (tail) ===\n" % f + open(f, errors="replace").read()[-8000:]
+                      t = open(f, errors="replace").read()
+                      if "ERROR:" in t:
+                          body_log += "\n\n=== %s (errors) ===\n" % f + "\n".join(
+                              [l for l in t.splitlines() if "ERROR:" in l or "error:" in l][-60:])
                   except OSError:
                       pass
-          body = "run %s\n\n```\n%s\n```" % (run_id, log[-60000:])
+          body = "run %s\n\n```\n%s\n```" % (run_id, body_log[-60000:])
           data = json.dumps({"title": "Android CI log %s" % run_id, "body": body}).encode()
           req = urllib.request.Request(
               "https://api.github.com/repos/%s/issues" % repo,
