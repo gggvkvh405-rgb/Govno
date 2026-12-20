@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      issues: write
     container:
       image: ubuntu:26.10
       # https://github.com/actions/runner-images/issues/14790
@@ -107,21 +108,32 @@ jobs:
             artifact/*
             byazen-*-win64.zip
 
-      - name: Publish failure log to the branch
+      - name: Publish failure log
         if: failure()
         run: |
-          {
-            echo "# windows-exe failure, run $GITHUB_RUN_ID"
-            echo
-            echo '```'
-            tail -n 250 ci-build.log 2>/dev/null || echo "no ci-build.log"
-            echo '```'
-          } > ci-error.log
-          git config user.name "byazen-ci"
-          git config user.email "ci@byazen.invalid"
-          git add -f ci-error.log
-          git commit -m "ci: failure log for run $GITHUB_RUN_ID [skip ci]" || exit 0
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          python3 - <<'PY'
+          import json, os, urllib.request
+          token = os.environ.get("GITHUB_TOKEN", "")
+          repo = os.environ["GITHUB_REPOSITORY"]
+          run_id = os.environ["GITHUB_RUN_ID"]
+          try:
+              log = open("ci-build.log", errors="replace").read()
+          except OSError:
+              log = "no ci-build.log"
+          body = "run %s\n\n```\n%s\n```" % (run_id, log[-60000:])
+          data = json.dumps({"title": "CI log %s" % run_id, "body": body}).encode()
+          req = urllib.request.Request(
+              "https://api.github.com/repos/%s/issues" % repo,
+              data=data,
+              headers={"Authorization": "Bearer %s" % token,
+                       "Accept": "application/vnd.github+json"})
+          try:
+              print("issue status", urllib.request.urlopen(req).status)
+          except Exception as e:
+              print("issue post failed", e)
+          PY
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Save cache
         if: always()
