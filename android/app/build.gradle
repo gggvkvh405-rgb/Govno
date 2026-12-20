@@ -5,11 +5,11 @@ ext.universalBase = 8000
 
 android {
     namespace 'is.xyz.mpv'
-    // ByAzen application id (the internal package name stays as-is)
-    applicationId 'app.byazen'
     compileSdk = 36
 
     defaultConfig {
+        // ByAzen application id (the internal Java package name stays as-is)
+        applicationId 'app.byazen'
         minSdkVersion 23
         targetSdk 36
 
