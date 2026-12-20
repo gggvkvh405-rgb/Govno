@@ -357,6 +357,8 @@ jobs:
     if: ${{ inputs.platform == 'all' || inputs.platform == 'windows' }}
     timeout-minutes: 120
     runs-on: windows-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
 
@@ -384,10 +386,34 @@ jobs:
           restore-keys: graalvm-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Package EXE
+        shell: pwsh
         env:
           # Nucleus lists GraalVM CE releases via the GitHub API; unauthenticated calls hit the 60/hour limit
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :composeApp:packageGraalvmExe -Pnightly=${{ inputs.release_type == 'nightly' }} -PbuildNumber=${{ github.run_number }}
+        run: |
+          ./gradlew :composeApp:packageGraalvmExe -Pnightly=${{ inputs.release_type == 'nightly' }} -PbuildNumber=${{ github.run_number }} --stacktrace *>&1 | Tee-Object -FilePath build.log
+          exit $LASTEXITCODE
+
+      # CI diagnostics: surface the real Gradle error as a check annotation, and stash the log on a
+      # throwaway branch so it can be read without the (unreachable from some environments) logs API.
+      - name: Report Windows build failure
+        if: failure() && !cancelled()
+        shell: pwsh
+        run: |
+          if (-not (Test-Path build.log)) { Write-Output "::error::No build.log produced"; exit 0 }
+          $hits = Select-String -Path build.log -Pattern 'FAILURE:|What went wrong|^e: |error:|Caused by:|Execution failed|> Task .* FAILED|Could not ' |
+            Select-Object -Last 30
+          foreach ($hit in $hits) {
+            $line = $hit.Line -replace '%', '%25' -replace "`r", ''
+            Write-Output "::error::$line"
+          }
+          Get-Content build.log -Tail 8000 -Encoding utf8 | Set-Content build-failure.log -Encoding utf8
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "ci-logs/windows-${{ github.run_id }}"
+          git add -f build-failure.log
+          git commit -m "ci: windows build log for run ${{ github.run_id }}"
+          git push origin "HEAD:refs/heads/ci-logs/windows-${{ github.run_id }}"
 
       - name: Rename Windows artifacts
         shell: pwsh
