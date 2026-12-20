@@ -382,6 +382,13 @@ kotlin {
     }
 }
 
+// Compose Resources derives the generated `Res` package from group + project name, so renaming
+// rootProject.name off "Spotube" moves the package away from `spotube.composeapp.generated.resources`,
+// which every source set imports. Pin it explicitly instead of depending on the project name.
+compose.resources {
+    packageOfResClass = "spotube.composeapp.generated.resources"
+}
+
 android {
     namespace = "org.spotube.spotube"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
