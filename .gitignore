@@ -1,3 +1,8 @@
 /subprojects/*
 !/subprojects/packagefiles
 !/subprojects/*.wrap
+
+# local build output
+dist/
+ci-build.log
+ci-error.log
