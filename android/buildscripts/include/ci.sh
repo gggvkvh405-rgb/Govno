@@ -67,7 +67,7 @@ elif [ "$1" = "install" ]; then
 	mkdir -p deps/mpv
 	if [ -n "$BYAZEN_SRC" ]; then
 		msg "Using the ByAzen source tree at $BYAZEN_SRC"
-		git -C "$BYAZEN_SRC" archive --format=tar HEAD | tar -x -C deps/mpv --exclude=android
+		git -C "$BYAZEN_SRC" archive --format=tar HEAD -- ':(exclude)android' | tar -x -C deps/mpv
 		# no .git in the archive, so pin a clean version instead of "UNKNOWN"
 		[ -f deps/mpv/VERSION ] && echo "0.42.0" > deps/mpv/VERSION
 	else
