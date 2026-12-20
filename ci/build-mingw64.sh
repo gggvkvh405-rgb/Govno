@@ -392,7 +392,7 @@ meson compile -C $build
 if [ "$2" = pack ]; then
     mkdir -p artifact/tmp
     echo "Copying:"
-    cp -pv $build/mpv.com $build/mpv.exe etc/mpv-*.bat artifact/
+    cp -pv $build/byazen.com $build/byazen.exe etc/byazen-*.bat artifact/
 
     echo "Adding DLLs:"
     # grab everything we can get our hands on

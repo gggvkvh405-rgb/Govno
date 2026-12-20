@@ -1,0 +1,111 @@
+name: windows-exe
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - 'release/**'
+    paths:
+      - '*.c'
+      - '*.h'
+      - 'meson.build'
+      - 'meson.options'
+      - 'ci/**'
+      - 'etc/**'
+      - '.github/workflows/windows-exe.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  win64:
+    name: ByAzen for Windows x86_64
+    runs-on: ubuntu-latest
+    container:
+      image: ubuntu:26.10
+      # https://github.com/actions/runner-images/issues/14790
+      options: --security-opt seccomp=unconfined
+      env:
+        WINEPREFIX: /tmp/wine
+    env:
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 500M
+      DOWNLOAD_CACHE: ${{ github.workspace }}/.ccache/downloads
+      TARGET: x86_64-w64-mingw32
+      RUST_TARGET: x86_64-pc-windows-gnu
+    steps:
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install --no-install-recommends -y ca-certificates ccache cmake g++-mingw-w64 git make meson nasm ninja-build pkgconf rustup wget xz-utils zip wine64 wine
+          rustup default stable
+          rustup target add ${{ env.RUST_TARGET }}
+        env:
+          DEBIAN_FRONTEND: noninteractive
+
+      - uses: actions/checkout@v7
+
+      - name: Cache dependency downloads
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ${{ env.TARGET }}-${{ github.run_id }}
+          restore-keys: ${{ env.TARGET }}-
+
+      - name: Install Meson wraps
+        run: |
+          mkdir subprojects -p
+          meson wrap install mujs
+          meson subprojects download
+
+      - name: Build third party libraries
+        run: ./ci/build-mingw64.sh
+
+      - name: Build ByAzen
+        id: build
+        run: |
+          ./ci/build-mingw64.sh meson pack
+          cat artifact/build-details.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Print meson log on failure
+        if: ${{ failure() && steps.build.outcome == 'failure' }}
+        run: cat ./mingw_build/meson-logs/meson-log.txt
+
+      - name: Functional test (wine)
+        run: |
+          cd artifact && wine ./byazen.com -v --no-config
+
+      - name: Run meson tests
+        id: tests
+        run: meson test -C mingw_build
+
+      - name: Print test log on failure
+        if: ${{ failure() && steps.tests.outcome == 'failure' }}
+        run: cat ./mingw_build/meson-logs/testlog.txt
+
+      - name: Package
+        run: |
+          VERSION_FILE=$(find . -path "*/common/version.h" -type f | head -n 1)
+          VER=$(grep VERSION "$VERSION_FILE" | cut -d'"' -f2)
+          echo "BYAZEN_VERSION=$VER" >> "$GITHUB_ENV"
+          cd artifact
+          zip -9 -r ../byazen-${VER}-win64.zip .
+          cd ..
+          ls -lh byazen-${VER}-win64.zip
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: byazen-win64-${{ github.run_id }}
+          path: |
+            artifact/*
+            byazen-*-win64.zip
+
+      - name: Save cache
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ${{ env.TARGET }}-${{ github.run_id }}

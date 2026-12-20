@@ -159,12 +159,12 @@ if $gpl; then
     license=LICENSE.GPL
 fi
 mkdir -p artifact artifact-libmpv/include/mpv
-cp -p build/mpv.{exe,com} etc/mpv-*.bat "$license" artifact/
+cp -p build/byazen.{exe,com} etc/byazen-*.bat "$license" artifact/
 cp -p build/libmpv*.dll build/libmpv*.dll.a "$license" artifact-libmpv/
 cp -p include/mpv/*.h artifact-libmpv/include/mpv/
 cp -p "$FFBUILD_PREFIX"/share/java/libbluray-*.jar artifact/
 cp -p "$FFBUILD_PREFIX"/share/java/libbluray-*.jar artifact-libmpv/
-"${FFBUILD_CROSS_PREFIX}strip" artifact/mpv.{exe,com} artifact-libmpv/libmpv*.dll
+"${FFBUILD_CROSS_PREFIX}strip" artifact/byazen.{exe,com} artifact-libmpv/libmpv*.dll
 # The image has no sources of its libraries. List the ones that meson links,
 # and the ones that have only headers, by pkg-config version.
 prefix_libs() {
