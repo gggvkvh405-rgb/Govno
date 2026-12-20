@@ -42,7 +42,7 @@ jobs:
       - name: Install dependencies
         run: |
           apt-get update
-          apt-get install --no-install-recommends -y ca-certificates ccache cmake g++-mingw-w64 git make meson nasm ninja-build pkgconf rustup wget xz-utils zip wine64 wine
+          apt-get install --no-install-recommends -y ca-certificates ccache cmake g++-mingw-w64 gcc gcc-multilib git make meson nasm ninja-build pkgconf rustup wget xz-utils zip wine64 wine
           rustup default stable
           rustup target add ${{ env.RUST_TARGET }}
         env:
