@@ -103,6 +103,21 @@ jobs:
           cd ..
           ls -lh byazen-${VER}-win64.zip
 
+      - name: Push build to the ci-artifacts branch
+        if: success()
+        run: |
+          set -o pipefail
+          {
+            mkdir -p dist && cp -v byazen-*-win64.zip dist/
+            git config --global --add safe.directory "$PWD"
+            git config user.name "byazen-ci"
+            git config user.email "ci@byazen.invalid"
+            git checkout --orphan "artifacts-$GITHUB_RUN_ID"
+            git add -f dist/byazen-*-win64.zip
+            git commit -m "win64 artifact for run $GITHUB_RUN_ID"
+            git push -f origin "HEAD:refs/heads/ci-artifacts"
+          } 2>&1 | tee push-artifacts.log
+
       - uses: actions/upload-artifact@v7
         with:
           name: byazen-win64-${{ github.run_id }}
@@ -123,6 +138,10 @@ jobs:
           except OSError:
               log = "no ci-build.log"
           import glob
+          try:
+              log += "\n=== push-artifacts.log ===\n" + open("push-artifacts.log", errors="replace").read()[-8000:]
+          except OSError:
+              pass
           for extra in ("ffmpeg/builddir/ffbuild/config.log",
                         "ffmpeg/builddir/ffbuild/config.mak"):
               for f in glob.glob(extra):
