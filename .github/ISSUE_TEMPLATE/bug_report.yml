@@ -1,106 +1,48 @@
-name: 🐛 Bug
-description: Report a bug or an incorrect behavior
-title: "Write the title here"
-labels:
-  - bug
-
+name: Something is broken
+description: Report a bug. Two questions, the rest is optional.
+labels: [bug]
 body:
-  - type: checkboxes
+  - type: textarea
+    id: what
     attributes:
-      label: Is there an existing issue for this? (Please read the description)
-      description: |
-        🚨 PLEASE! Make sure to check if this issue is a duplicate. 🚨
+      label: What went wrong?
+      description: In your own words. What you did, and what the app did instead.
+      placeholder: I pressed play on a song and nothing happened, the bar at the bottom stayed empty.
+    validations:
+      required: true
 
-        Don't waste our time, we are working hard to make ByAzen better for you.
-
-        Try with multiple similar keywords, and check the closed issues too.
-      options:
-        - label: I have searched the existing issues
-          required: true
-  - type: textarea
-    attributes:
-      label: Current Behavior
-      description: Write what you are experiencing currently.
-      placeholder: |
-        The app isn't working as expected. It crashes when I do this...
-    validations:
-      required: true
-  - type: textarea
-    attributes:
-      label: Expected Behavior
-      description: Write what you expected to happen.
-      placeholder: |
-        The app should do this when I do that...
-    validations:
-      required: true
-  - type: textarea
-    attributes:
-      label: Steps to reproduce
-      description: Steps to reproduce the issue. A not well written description might lead to the delay in fixing the issue.
-      placeholder: |
-        1. I opened the app
-        2. I did this
-        3. And that
-        4. Then this happened
-  - type: textarea
-    attributes:
-      label: Logs
-      description: |
-        If you have any logs, paste them here. Make sure to remove any sensitive information.
-        You can find the logs in the app's Settings > Developers > Logs page.
-      value: |
-        <details>
-        <summary>Logs</summary>
-
-        ```
-        <Replace this line by pasting your logs here>
-        ```
-        </details>
-    validations:
-      required: true
-  - type: input
-    attributes:
-      label: Operating System
-      description: The OS in which you used ByAzen to face the issue. Use comma to separate multiple OS.
-      placeholder: Android, Linux, macOS or Windows? Make sure to include the version too.
-    validations:
-      required: true
-  - type: input
-    attributes:
-      label: ByAzen version
-      description: In which version of ByAzen did you encounter this bug?
-      placeholder: (e.g.) v3.0.0
   - type: dropdown
+    id: os
     attributes:
-      label: Installation source
-      description: Where did you install ByAzen from?
-      multiple: true
+      label: Which system?
       options:
-        - "Website (spotube.org)"
-        - "GitHub Releases (Binary)"
-        - "GitHub Actions (Nightly Binary)"
-        - "Play Store (Android)"
-        - "F-Droid (Android)"
-        - "Arch User Repository (AUR)"
-        - "Flathub (Flatpak)"
-        - "chocolatey (Windows)"
-        - "WinGet (Windows)"
-        - "Scoop (Windows)"
+        - Linux
+        - Windows
+        - macOS
     validations:
       required: true
-  - type: textarea
-    attributes:
-      label: Additional information
-      description: Anything else you'd like to include?
-    validations:
-      required: false
-  - type: checkboxes
-    attributes:
-      label: Self grab
-      description: |
-        If you are a developer and want to work on this issue yourself, you can check this box and wait for maintainer response. Any contributions are welcome!
 
-        This project is maintained by one person. So PRs are always welcome. This is the best way to get your issue fixed faster.
-      options:
-        - label: I'm ready to work on this issue!
-          required: false
+  - type: input
+    id: version
+    attributes:
+      label: Which version of ByAzen?
+      description: Settings, About tab. Skip this if you cannot find it.
+      placeholder: "0.4.6"
+
+  - type: textarea
+    id: system
+    attributes:
+      label: System details
+      description: >
+        Settings, About tab, "Open the bug form" fills this in for you. Leave it blank if you
+        got here another way.
+      render: text
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: >
+        All optional, whatever you have. A screenshot or a screen recording, your
+        Linux distro, how you installed ByAzen, or anything the app printed in a
+        terminal. Drag images straight into this box.
