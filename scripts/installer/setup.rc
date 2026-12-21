@@ -2,6 +2,11 @@
 
 1 ICON "ByAzen.ico"
 
+// Данные установщика лежат в PE-ресурсах (а не «склеены» с хвостом exe —
+// приклеенные к PE данные триггерят эвристики антивирусов типа self-extracting).
+101 RCDATA "app.zip"
+102 RCDATA "bootstrap.ps1"
+
 1 VERSIONINFO
 FILEVERSION 1,0,0,0
 PRODUCTVERSION 1,0,0,0

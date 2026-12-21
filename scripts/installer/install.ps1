@@ -1,11 +1,16 @@
+# GUI-установщик ByAzen. Запускается bootstrap.ps1 после распаковки payload.
+# Скачивание Electron выполняет нативный лаунчер (URLDownloadToFile) —
+# сюда приходит готовый архив: -ElectronZip.
 param(
-  [Parameter(Mandatory = $true)][string]$Exe,
-  [Parameter(Mandatory = $true)][string]$Stage
+  [Parameter(Mandatory = $true)][string]$ElectronZip
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+# Распакованный payload: install.ps1, ByAzen.ico, app\
+$Stage = $PSScriptRoot
 
 $form = New-Object System.Windows.Forms.Form
 $form.Text = 'ByAzen - Установка'
@@ -60,62 +65,37 @@ $btn.Add_Click({ $script:closed = $true; $form.Close() })
 
 $form.Add_Shown({
     try {
-      [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
       $target = Join-Path $env:LOCALAPPDATA 'Programs\ByAzen'
       [void][IO.Directory]::CreateDirectory($target)
 
-      # 1. Download Electron runtime (the user's machine has unrestricted internet)
-      Set-Status "Скачивание движка ByAzen (130 МБ, может занять несколько минут)..." 4
-      $zip = Join-Path $env:TEMP ('byazen-electron-' + [Guid]::NewGuid().ToString('N') + '.zip')
-      $uri = '__ELECTRON_URL__'
-      $wc = New-Object System.Net.WebClient
-      $script:done = $false
-      $script:err = $null
-      $wc.add_DownloadProgressChanged({
-          param($src, $ev)
-          $p = 4 + [int]($ev.ProgressPercentage * 0.66)
-          if ($p -gt 70) { $p = 70 }
-          if ($p -gt $bar.Value) { $bar.Value = $p; [System.Windows.Forms.Application]::DoEvents() }
-        })
-      $wc.add_DownloadFileCompleted({
-          param($src, $ev)
-          if ($ev.Error) { $script:err = $ev.Error }
-          $script:done = $true
-        })
-      $wc.DownloadFileAsync([Uri]$uri, $zip)
-      while (-not $script:done) {
-        [System.Windows.Forms.Application]::DoEvents()
-        Start-Sleep -Milliseconds 40
-      }
-      if ($script:err) { throw $script:err }
-
-      # 2. Extract Electron (via temp dir: ZipFile refuses to overwrite on re-install)
-      Set-Status 'Распаковка движка...' 73
-      [System.Windows.Forms.Application]::DoEvents()
+      # 1. Extract Electron (архив скачан лаунчером до запуска скрипта)
+      Set-Status 'Распаковка движка ByAzen...' 30
+      if (-not [IO.File]::Exists($ElectronZip)) { throw "Не найден архив движка: $ElectronZip" }
       $elWork = Join-Path $env:TEMP ('byazen-el-' + [Guid]::NewGuid().ToString('N'))
-      [IO.Compression.ZipFile]::ExtractToDirectory($zip, $elWork)
-      Remove-Item $zip -Force -ErrorAction SilentlyContinue
+      [IO.Compression.ZipFile]::ExtractToDirectory($ElectronZip, $elWork)
+      Remove-Item $ElectronZip -Force -ErrorAction SilentlyContinue
       Copy-Item (Join-Path $elWork '*') $target -Recurse -Force
       Remove-Item $elWork -Recurse -Force -ErrorAction SilentlyContinue
       $defaultAsar = Join-Path $target 'resources\default_app.asar'
       if ([IO.File]::Exists($defaultAsar)) { Remove-Item $defaultAsar -Force }
 
-      # 3. Install application files
-      Set-Status 'Установка файлов приложения...' 86
+      # 2. Install application files
+      Set-Status 'Установка файлов приложения...' 70
       [System.Windows.Forms.Application]::DoEvents()
       $appSrc = Join-Path $Stage 'app'
+      if (-not [IO.Directory]::Exists($appSrc)) { throw 'В payload нет каталога app' }
       $appDst = Join-Path $target 'resources\app'
       if ([IO.Directory]::Exists($appDst)) { [IO.Directory]::Delete($appDst, $true) }
       Copy-Item $appSrc $appDst -Recurse -Force
       Copy-Item (Join-Path $Stage 'ByAzen.ico') (Join-Path $target 'ByAzen.ico') -Force
 
-      # 4. Rename the launcher
-      Set-Status 'Финализация...' 93
+      # 3. Rename the launcher
+      Set-Status 'Финализация...' 86
       $my = Join-Path $target 'ByAzen.exe'
       if ([IO.File]::Exists($my)) { Remove-Item $my -Force }
       Rename-Item (Join-Path $target 'electron.exe') 'ByAzen.exe'
 
-      # 5. Shortcuts
+      # 4. Shortcuts
       $ws = New-Object -ComObject WScript.Shell
       $sm = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\ByAzen.lnk'
       $sc = $ws.CreateShortcut($sm)
@@ -130,7 +110,7 @@ $form.Add_Shown({
       $sc2.IconLocation = (Join-Path $target 'ByAzen.ico')
       $sc2.Save()
 
-      # 6. Launch
+      # 5. Launch
       Set-Status 'Запуск ByAzen...' 100
       Start-Process -FilePath $my -WorkingDirectory $target
       $label.ForeColor = [System.Drawing.Color]::ForestGreen
