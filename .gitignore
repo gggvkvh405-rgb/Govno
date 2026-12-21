@@ -17,3 +17,6 @@ yt-cookies.txt
 .yt-logged-out
 *.log
 .DS_Store
+
+# Windows installer artifact
+ByAzen-Setup.exe
