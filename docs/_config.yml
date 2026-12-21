@@ -1,0 +1,121 @@
+title: ByAzen
+byazen_version: "0.18.0"
+description: A fast, lightweight Spotify app for Linux, macOS, and Windows.
+lang: en-US
+timezone: Europe/Berlin
+url: https://gggvkvh405-rgb.github.io
+baseurl: /Govno
+logo: /assets/images/logo.svg
+image: /screenshot.png
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+permalink: pretty
+theme: jekyll-vitepress-theme
+
+collections:
+  guide:
+    output: true
+    permalink: "/:name/"
+  reference:
+    output: true
+    permalink: "/:name/"
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+      image: /screenshot.png
+      topics:
+        - Spotify client
+        - Rust
+        - egui
+        - fastframe
+        - librespot
+        - Spotify Connect
+        - Linux music player
+  - scope:
+      type: guide
+    values:
+      layout: default
+  - scope:
+      type: reference
+    values:
+      layout: default
+
+jekyll_vitepress:
+  versions:
+    next: true
+  seo:
+    page_type: TechArticle
+    image:
+      path: /screenshot.png
+      alt: ByAzen showing a playlist with the queue open and a track playing
+    publisher:
+      type: Organization
+      name: ByAzen contributors
+      url: https://github.com/gggvkvh405-rgb/Govno
+      same_as:
+        - https://github.com/gggvkvh405-rgb/Govno
+  llms:
+    title: ByAzen
+    description: >-
+      Documentation for a native Spotify client for Linux, macOS,
+      and Windows. It covers local playback, library access, and Spotify
+      Connect.
+    full: true
+    details: >-
+      Covers installation, sign-in, everyday use, settings, and Spotify
+      connections. Source is on
+      [GitHub](https://github.com/gggvkvh405-rgb/Govno).
+  branding:
+    site_title: ByAzen
+    logo:
+      default: /assets/images/logo.svg
+      alt: ByAzen
+  syntax:
+    light_theme: github
+    dark_theme: github.dark
+  footer:
+    enabled: true
+    show_on_docs: false
+    message: >-
+      ByAzen is an independent, MIT-licensed fork of
+      <a href="https://github.com/crmne/spotifast" target="_blank" rel="noreferrer">Spotifast</a>.
+    copyright: >-
+      <span class="footer-built-with">Docs built with <a href="https://jekyll-vitepress.dev" target="_blank" rel="noreferrer">Jekyll VitePress</a>. ByAzen is not affiliated with or endorsed by Spotify AB. Spotify is a trademark of Spotify AB.</span>
+  doc_footer:
+    enabled: true
+    previous_label: Previous page
+    next_label: Next page
+  last_updated:
+    enabled: true
+    text: Last updated
+    format: "%Y-%m-%d %H:%M"
+  edit_link:
+    enabled: true
+    pattern: "https://github.com/gggvkvh405-rgb/Govno/edit/main/docs/:path"
+    text: Edit this page on GitHub
+  github_star:
+    enabled: true
+    repository: gggvkvh405-rgb/Govno
+    text: Star
+    show_count: true
+  github_sponsor:
+    enabled: false
+
+plugins:
+  - jekyll-redirect-from
+  - jekyll-vitepress-theme
+
+exclude:
+  - _site
+  - .jekyll-cache
+  - .sass-cache
+  - .bundle
+  - vendor
+  - Gemfile
+  - Gemfile.lock

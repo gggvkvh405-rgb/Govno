@@ -1,0 +1,37 @@
+# The release workflow's Flatpak: the binary the Linux job built, packaged
+# into the same sandbox as io.github.gggvkvh405-rgb.ByAzen.yml describes. The
+# job unpacks the release tarball into built/ beside this file first.
+id: io.github.gggvkvh405-rgb.ByAzen
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+command: byazen
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  - --socket=pulseaudio
+  # Soloist's private audio route, for its equalizer and visualizers.
+  - --filesystem=xdg-run/pipewire-0
+  - --share=network
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --own-name=org.mpris.MediaPlayer2.byazen
+  - --persist=.local/state
+modules:
+  - name: byazen
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 byazen /app/bin/byazen
+      - install -Dm644 packaging/applications/*.desktop /app/share/applications/io.github.gggvkvh405-rgb.ByAzen.desktop
+      - sed -i 's/^Icon=.*$/Icon=io.github.gggvkvh405-rgb.ByAzen/;s/^StartupWMClass=byazen$/StartupWMClass=io.github.gggvkvh405-rgb.ByAzen/' /app/share/applications/io.github.gggvkvh405-rgb.ByAzen.desktop
+      - install -Dm644 packaging/icons/*.svg /app/share/icons/hicolor/scalable/apps/io.github.gggvkvh405-rgb.ByAzen.svg
+      - install -Dm644 packaging/flatpak/io.github.gggvkvh405-rgb.ByAzen.metainfo.xml /app/share/metainfo/io.github.gggvkvh405-rgb.ByAzen.metainfo.xml
+      - install -Dm644 LICENSE /app/share/licenses/byazen/LICENSE
+    sources:
+      - type: dir
+        path: built
+      # Metainfo belongs to this packaging checkout, not the portable archive.
+      - type: file
+        path: io.github.gggvkvh405-rgb.ByAzen.metainfo.xml
+        dest: packaging/flatpak
