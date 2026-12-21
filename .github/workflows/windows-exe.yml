@@ -1,0 +1,50 @@
+name: Build ByAzen Windows EXE
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "build.rs"
+      - "src/**"
+      - "assets/**"
+      - "packaging/windows/**"
+      - "packaging/icons/**"
+      - ".github/workflows/windows-exe.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-x64:
+    name: Windows x64 executable
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      CMAKE_GENERATOR: Ninja
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.98.0
+      - name: Install GLEW for MilkDrop
+        run: vcpkg install glew:x64-windows-static
+      - name: Configure MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Build ByAzen
+        run: cargo build --locked --release --target x86_64-pc-windows-msvc
+      - name: Verify executable
+        shell: pwsh
+        run: |
+          $binary = "target\x86_64-pc-windows-msvc\release\byazen.exe"
+          if (-not (Test-Path $binary)) { throw "Missing $binary" }
+          $version = (& $binary --version | Out-String).Trim()
+          if ($version -notmatch '^byazen \d+\.\d+\.\d+$') { throw "Unexpected version: $version" }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ByAzen-Windows-x64
+          path: target/x86_64-pc-windows-msvc/release/byazen.exe
+          if-no-files-found: error
+          retention-days: 14

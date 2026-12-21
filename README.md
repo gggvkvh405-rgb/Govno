@@ -1,233 +1,214 @@
-<div align="center">
-  <img width="600" src="assets/branding/spotube_banner.png" alt="ByAzen Logo">
+<p align="center">
+  <img src="docs/assets/images/logo.svg" alt="ByAzen logo" width="88" height="88">
+</p>
 
-A cross-platform extensible open-source music streaming platform.<br>
-Bring your own music metadata/playlist/audio-source with plugins created by community or by
-yourself. A small step towards the decentralized music streaming era!
+<h1 align="center">ByAzen</h1>
 
-<a href="https://spotube.org"><img alt="Visit the website" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/documentation/website_vector.svg"></a>
-<a href="https://discord.gg/uJ94vxB6vg"><img alt="Discord Server" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/social/discord-plural_vector.svg"></a>
+<p align="center"><strong>Spotify, native and fast.</strong><br>A lightweight music app for Linux, macOS, and Windows.</p>
 
-<a href="https://patreon.com/krtirtho"><img alt="Support me on Patron" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/patreon-singular_vector.svg"></a>
-<a href="https://www.buymeacoffee.com/krtirtho"><img alt="Buy me a Coffee" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/buymeacoffee-singular_vector.svg"></a>
+<p align="center">
+  <a href="https://github.com/gggvkvh405-rgb/Govno/releases"><strong>Download</strong></a> ·
+  <a href="docs/_guide/getting-started.md">Getting started</a> ·
+  <a href="docs/_guide/using-byazen.md">User guide</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
-[![HackerNews](https://hackerbadge.vercel.app/api?id=39066136&type=dark)](https://news.ycombinator.com/item?id=39066136)
+<p align="center">
+  <a href="Cargo.toml"><img src="https://img.shields.io/badge/Built_with-Rust-1ed760" alt="Built with Rust"></a>
+  <a href="https://github.com/gggvkvh405-rgb/Govno/releases"><img src="https://img.shields.io/badge/Linux_%C2%B7_macOS_%C2%B7_Windows-24292f" alt="Linux, macOS, and Windows"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1ed760" alt="MIT license"></a>
+</p>
 
-<a href="https://opencollective.com/spotube"><img src="https://opencollective.com/spotube/donate/button.png?color=blue" alt="Donate to our Open Collective" height="45"></a>
+ByAzen is a Spotify client written in Rust with
+[egui](https://www.egui.rs) and [fastframe](https://fastframe.dev), the
+framework behind a family of native desktop apps. It plays music through
+[Spotify Soloist](https://gggvkvh405-rgb.github.io/Govno/soloist/) or the built-in
+[librespot](https://github.com/librespot-org/librespot) player, and has no browser engine.
 
----
+The interface includes complete
+[translations for all supported languages](docs/_reference/translating.md#languages-and-coverage).
 
-![ByAzen Desktop](assets/feature-graphics/readme-hero.png)
-![ByAzen Mobile](assets/feature-graphics/readme-mobile.png)
+**Playback needs Spotify Premium.** Free accounts can browse and search, but
+cannot play music through ByAzen.
 
-****</div>
-
-## 🌃 Features
-
-- 🧩 Plugin powered, supports any platform or custom music service through plugins.
-- 🗺️ Community driven plugins for popular platforms or create your own.
-- ⬇️ Freely downloadable tracks with tagged **metadata**.
-- 🖥️ 📱 Cross-platform support.
-- 🪶 Small size & less data usage.
-- 🕒 Time synced lyrics regardless of the plugin support.
-- ✋ No telemetry, diagnostics or user data collection.
-- 🚀 Native performance.
-- 📖 Open source/libre software.
-- 🔉 Playback control is done locally, not on the server.
-
-### ⬇️ Download
-
-Download ByAzen from the Official Website: https://spotube.org
-
-### 🔄 Nightly Builds
-
-Grab the latest nightly builds of
-ByAzen [from the Offical Website](https://spotube.org/downloads/nightly).
+![ByAzen Home with the playlist library, recommendations, queue, and player visible](docs/screenshot.png)
 
 <details>
-<summary>
-<h3 style="display: inline;">🕳️ Building from source [Click to expand]</h3>
-</summary>
-<hr/>
-<a href="https://github.com/team-spotube/spotube/actions"><img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/KRTirtho/spotube/spotube-release-binary.yml?+label=Build%20Status"></a>
+<summary><strong>Watch ByAzen in action</strong></summary>
 
-ByAzen is a Compose Multiplatform app.
-
-### 1. Prerequisites
-
-- **JDK 21** to run Gradle (the Gradle daemon JDK and GraalVM are provisioned automatically).
-- **Rust** (`rustup` + `cargo`), for the `composeApp` library built
-  through [Gobley](https://gobley.dev).
-- **Android SDK**, only for Android builds.
-- **[ComposeNativeWebview](https://github.com/kdroidFilter/ComposeNativeWebview)**, which isn't on
-  Maven Central yet. Clone it at the commit pinned as `COMPOSE_WEBVIEW_COMMIT` in [
-  `spotube-release-binary.yml`](.github/workflows/spotube-release-binary.yml) and run
-  `./gradlew publishToMavenLocal` in it.
-- **Linux only: runtime libraries, including VLC.** Needed to run the app, including
-  `:composeApp:run`:
-
-  | Distro                   | Command                                                                                                                                                          |
-  | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-  | Debian/Ubuntu            | `sudo apt-get install libvlc5 vlc-plugin-base libwebkit2gtk-4.1-0 libgtk-3-0 libasound2 libgl1 libxtst6 libxi6 libxrender1`                                      |
-  | Fedora                   | `sudo dnf install vlc-libs webkit2gtk4.1 gtk3 alsa-lib mesa-libGL libXtst libXi libXrender` (`vlc-libs` needs [RPM Fusion](https://rpmfusion.org/Configuration)) |
-  | Arch / CachyOS / Manjaro | `sudo pacman -S vlc webkit2gtk-4.1 gtk3 alsa-lib libglvnd libxtst libxi libxrender`                                                                              |
-  | openSUSE                 | `sudo zypper install libvlc5 libwebkit2gtk-4_1-0 libgtk-3-0 libasound2 Mesa-libGL1 libXtst6 libXi6 libXrender1`                                                  |
-
-  On Ubuntu 24.04+/Debian 13, `libgtk-3-0` and `libasound2` are `libgtk-3-0t64` and `libasound2t64`;
-  apt resolves this itself.
-
-### 2. Run in development
-
-Desktop (JVM), fastest edit/run loop
-```bash
-./gradlew :composeApp:run
-```
-
-Android debug APK
-```bash
-./gradlew :composeApp:assembleStableDebug
-```
-> Use `./gradlew :composeApp:assembleNightlyDebug` for the nightly channel.
-
-Development builds stay fast: the release-only optimizations below are skipped.
-
-### 3. Build the desktop app
-
-A native build takes **about 10 minutes**, uses **every CPU core** and peaks at **~15 GB of RAM**.
-It only happens for the tasks below, never for `run`.
-
-**Native toolchain** (Nucleus downloads GraalVM CE on the first build; set `GRAALVM_HOME` to use
-your own):
-
-| OS      | Requirements                                                                                                                                                                                                                                                    |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Linux   | `gcc`, `zlib` headers, `patchelf`; `rpm` for `.rpm`, `fuse` + `zstd` for `.AppImage`. <br/>Debian/Ubuntu: `sudo apt-get install build-essential zlib1g-dev patchelf rpm fuse zstd`. <br/>Fedora: `sudo dnf install gcc zlib-devel patchelf rpm-build fuse zstd` |
-| macOS   | Xcode Command Line Tools (`xcode-select --install`)                                                                                                                                                                                                             |
-| Windows | Visual Studio Build Tools with "Desktop development with C++" (use an "x64 Native Tools" prompt if `native-image` can't find MSVC)                                                                                                                              |
-
-**Build and run the app folder:**
-
-```bash
-./gradlew :composeApp:createGraalvmNativeDistributable
-```
-> Output folder: composeApp/build/compose/binaries/main/graalvm-app/
-
-Build and launch in one step
-```bash
-./gradlew :composeApp:runGraalvmNativeDistributable
-```
-
-Keep the `spotube` binary next to the libraries it was built with; it loads them from its own
-folder.
-
-**Installers** (each OS builds only its own):
-
-| OS               | Command                                                                 |
-| ---------------- | ----------------------------------------------------------------------- |
-| Linux            | `./gradlew :composeApp:packageGraalvmDeb :composeApp:packageGraalvmRpm` |
-| Linux (AppImage) | `./gradlew :composeApp:packageGraalvmAppImage -PappImage=true`          |
-| Windows          | `./gradlew :composeApp:packageGraalvmExe` (or `packageGraalvmMsi`)      |
-| macOS            | `./gradlew :composeApp:packageGraalvmDmg`                               |
-> Output folder: `composeApp/build/compose/binaries/main/graalvm-<format>`
-
-> [!Tip]
-> Add `-Pnightly=true` for the nightly channel (separate icons and name).
-
-<details>
-<summary>How the Linux AppImage bundle works</summary>
-
-- [`DownloadLinuxGtkBundleTask`](buildSrc/src/main/kotlin/org/spotube/gradle/DownloadLinuxGtkBundleTask.kt)
-  downloads the Ubuntu 24.04 packages (audio-only VLC via
-  [vlcj-bundler](https://github.com/team-spotube/vlcj-bundler-gradle-plugin), GTK 3, WebKitGTK 4.1,
-  glib-networking), keeps only what GTK/WebKit reach and relocates the libraries with `patchelf`.
-  Needs `ar`, `tar`, `zstd`, `readelf`, `patchelf`.
-- WebKitGTK has its helper-process path compiled in, so
-  [`AppImageEnvironment`](composeApp/src/jvmMain/kotlin/org/spotube/spotube/core/appimage/AppImageEnvironment.kt)
-  patches it to a relative path and moves to that directory at startup. It also sets
-  `GIO_EXTRA_MODULES` and `WEBKIT_DISABLE_DMABUF_RENDERER=1` (the bundled WebKitGTK 2.44 never
-  paints against a newer host Mesa).
-- `main()` must call `GraalVmInitializer.initialize()` first: the VLC loader and the environment
-  setup read `compose.application.resources.dir`.
+https://github.com/user-attachments/assets/a5f669ce-b3b7-4f8e-9933-976a78876c7e
 
 </details>
 
-### 4. Native build breaks, JVM works
+[Features](#your-music-on-your-desktop) · [Install](#install) · [First playback](#start-listening) · [Mini player](#the-winamp-mini-player) · [MilkDrop](#music-in-motion) · [Help](#guides-and-help)
 
-A native image is a closed world: everything reached through reflection, JNI or JNA (vlcj, Zipline,
-NewPipe, ktor, datastore, ...) must be declared at build time. Nucleus generates most of it; the
-rest lives in [`composeApp/graalvm/reachability-metadata.json`](composeApp/graalvm/reachability-metadata.json).
+Since 0.15, setup leads with Spotify's
+[Soloist player](https://gggvkvh405-rgb.github.io/Govno/soloist/), with guided key setup,
+one-time pairing and automatic renewal of expiring builds. New listeners and
+people updating see this choice once after sign-in on supported platforms.
+**Use the built-in player** keeps librespot, with ByAzen's EQ, visualizers,
+local files and full queue editing. The choice is remembered.
+On Linux with PipeWire, Soloist also supports ByAzen’s EQ and visualizers
+through a private audio route. [Native audio support](https://gggvkvh405-rgb.github.io/Govno/soloist/#native-audio)
+adds EQ and visualizers on macOS 14.2 or newer, and visualizers on Windows 11,
+including MilkDrop. Windows Soloist playback does not support audible EQ.
+The Mac route keeps Soloist at full volume after redirecting its output,
+then applies ByAzen’s volume after the visualizers, including mute. Phone
+volume changes adjust that output level; Spotify’s indicator returns to 100%.
+Windows visuals keep their level as Soloist’s volume falls and stop only when it is muted.
+When enabled, Soloist appears as **This computer**; settings show the controls
+that apply to it. Turning it off restores the built-in player's preferences.
+While Soloist starts and its account is verified, the Spotify loading screen shows
+**Verifying Soloist…** and waits to accept playback commands. Setup takes three
+steps, and ends with choosing the named device in Spotify, with the built-in
+player available as a quiet alternative below the card. If Soloist stops later,
+a banner over the app says so while ByAzen restarts it, and offers **Try
+again** if that does not work. **Settings → Spotify Soloist → Spotify access**
+connects the separate Spotify session for Made for you, listening activity and
+Spotify lyrics without changing players.
 
-Symptoms: `ClassNotFoundException`, `NoSuchMethodException` or `MissingReflectionRegistrationError`
-in the native binary, while `:composeApp:run` works.
+## Your music, on your desktop
 
-1. `./gradlew :composeApp:runWithNativeAgent` starts the app on the JVM with GraalVM's tracing agent.
-2. Use the broken feature, then **close the window normally**. Ctrl+C discards the recording.
-3. Commit the updated JSON in `composeApp/graalvm/` and rebuild.
+| Feature | What you can do |
+|---|---|
+| **Library and search** | Browse playlists, Liked Songs, albums, artists, and podcasts. Discover upcoming albums on artist pages and open their countdown to pre-save. Search the catalogue and edit playlists you own. Copy a song's link, title, or artists from its menu. |
+| **Local files** | Play the local files your playlists list from a folder you choose in Settings, at any sample rate. Names show spaces and accents correctly, including in cached playlists. |
+| **Lyrics** | Spotify lyrics when the playback session is signed in, with LRCLIB as fallback. Temporary LRCLIB overloads retry and try search; older cached lyrics remain available during outages. |
+| **Spotify Connect** | Play on this computer or control playback on your other devices, including Google Cast speakers and groups. Cast devices appear as they are discovered; frequently and recently chosen outputs rise to the top. Remote volume keeps your chosen level while Spotify updates. |
+| **Queue** | Add songs to the queue, or choose **Play next** to put a song or selection first when playing on this computer. |
+| **Themes** | Choose light, dark, system appearance, or custom colours, with one theme for light mode and one for dark mode that switch with the system. On Omarchy, follow your desktop theme, in the panel, selection and muted shades each theme defines ([details](https://gggvkvh405-rgb.github.io/Govno/settings-and-files/#follow-an-omarchy-theme)). |
+| **Desktop controls** | Use keyboard shortcuts and media keys. Keep music playing from the tray when supported by your desktop and settings, and start ByAzen with your computer, with its window or in the tray. |
+| **Winamp mini player** | Use classic skins with an equalizer, playlist, and animated sound displays. |
+| **MilkDrop** | Watch music-reactive visuals in a separate window or full screen. See platform availability below. |
 
-> [!Tip]
-> `./gradlew :composeApp:runGraalvmNative` is a faster debug loop: a quick `-Ob` build that names the
-> missing registration.
+## Install
 
-> [!Warning]
-> Keep the hand-written `uk.co.caprica.vlcj.binding.lib.LibVlc` entry, or playback fails to initialize.
+On Linux and macOS, run:
 
-### 5. Production vs development builds
+```sh
+curl -fsSL https://gggvkvh405-rgb.github.io/Govno/install | sh
+```
 
-Production mode turns on automatically for `package*`, `create*`, `notarize*` and
-`nativeImageCompile` tasks. Force it with `-Pproduction=true|false`.
+On Linux it adds Plenty's signed package repository and installs ByAzen,
+so it updates with your system; on a Mac it uses Homebrew. On Windows, run
+the installer from the [Download page](https://gggvkvh405-rgb.github.io/Govno/download/#windows).
+If none of that fits, the Download page has
+[every other way to install](https://gggvkvh405-rgb.github.io/Govno/download/#if-the-installer-doesnt-work).
 
-| Area        | Development            | Production                                                                                                               |
-| ----------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Rust lib    | fast `debug` profile   | `release` with LTO and stripping (31 MB → 1.8 MB)                                                                        |
-| Desktop app | hot-reloadable JVM app | size-optimized (`-Os`) GraalVM native image                                                                              |
-| Native libs | all                    | host OS/CPU only; Skia loaded from `lib/`; on Linux ~10 KB `libjvm.so`/`libjava.so` shims instead of the JDK's 28 MB one |
+## Start listening
 
-Android picks the Rust profile from its build type.
+1. Register ByAzen with Spotify, as the sign-in screen shows: in the
+   [Spotify developer dashboard](https://developer.spotify.com/dashboard),
+   click **Create app**, Spotify's name for this registration, with the
+   redirect URI `http://127.0.0.1:8989/login` and **Web API** ticked. It takes
+   about two minutes and gives you a Client ID. Spotify requires Premium on the
+   account that registers, so a Free account can't do this step itself.
+   [Getting started](https://gggvkvh405-rgb.github.io/Govno/getting-started/#make-a-spotify-app)
+   has the steps.
+2. Paste the Client ID into ByAzen and choose **Sign in with Spotify**.
+   Approve access in your browser, then return to the app to see your library.
+3. To listen on this computer, open the device menu in the bottom player bar
+   and choose **Set up playback here**, also available in Settings.
+4. Complete the separate playback approval in your browser. Your computer
+   appears as a Spotify Connect device named **ByAzen**.
 
-### 6. Releases
+Library access and local playback have separate approvals. ByAzen remembers
+both using your computer's protected storage. See
+[Getting started](https://gggvkvh405-rgb.github.io/Govno/getting-started/) for the full walkthrough
+and [How it connects](https://gggvkvh405-rgb.github.io/Govno/how-it-connects/) for the details.
 
-Run [`spotube-release-binary.yml`](.github/workflows/spotube-release-binary.yml) manually
-(`workflow_dispatch`) as `stable`, `beta` or `nightly`.
+## The Winamp mini player
 
-- **Beta:** the stable build as a draft, tagged `v<version>-beta.N`. Set `betaNumber` in
-  `composeApp/build.gradle.kts` to N, and back to `null` for stable.
-- **Desktop:** each platform (Linux x86_64 and aarch64, Windows, macOS Apple silicon and Intel) builds its installers on its
-  own runner.
-- **Android:** a signed APK.
+A classic look for your music, with Winamp 2 `.wsz` and Windows Media Player `.wmz` skins, an equalizer,
+a playlist, and animated sound displays. Switch with **Ctrl+M**
+(**Cmd+Shift+M** on macOS), the shrink button, or Settings.
+The spectrum analyser and oscilloscope also work in the collapsed title bar.
 
-</details>
-<hr/>
+<p align="center">
+  <img src="docs/assets/images/winamp.png" alt="ByAzen's Winamp mini player with the built-in skin, equalizer, and playlist" width="320">
+</p>
 
-## 📚 Resources
+[Explore the mini player](https://gggvkvh405-rgb.github.io/Govno/winamp/), including skins,
+window sizes, controls, and the return to the main player.
 
-**Core stack**
-- [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform.html)
-- [Compose Multiplatform](https://www.jetbrains.com/compose-multiplatform/)
-- [Compose Hot Reload](https://github.com/JetBrains/compose-hot-reload)
-- [Koin for KMP](https://insert-koin.io/docs/reference/koin-mp/kmp)
-- [Ktor client](https://ktor.io/docs/client-create-multiplatform-application.html)
-- [DataStore for KMP](https://developer.android.com/kotlin/multiplatform/datastore)
+## Music in motion
 
-**Desktop and native**
-- [Nucleus](https://github.com/kdroidFilter/Nucleus): desktop packaging and GraalVM integration
-- [ComposeNativeWebview](https://github.com/kdroidFilter/ComposeNativeWebview)
-- [GraalVM Native Image](https://www.graalvm.org/latest/reference-manual/native-image/) and its
-  [reachability metadata](https://www.graalvm.org/latest/reference-manual/native-image/metadata/)
-- [Gobley](https://gobley.dev): Rust in Kotlin Multiplatform
-- [vlcj](https://github.com/caprica/vlcj): VLC bindings for audio playback
+MilkDrop reacts to music playing on this computer, with more than 10,000
+presets downloaded on first use. Open it from the visualiser button,
+Settings, or the mini player's **V** menu.
 
-**Plugins**
-- [Zipline](https://github.com/cashapp/zipline): runs the JS plugins
+![MilkDrop visualiser displaying coloured concentric patterns in ByAzen](docs/assets/images/milkdrop-poster.jpg)
 
-## 👥 The ByAzen team
+Included on **Linux**, **macOS**, and **Windows Intel/AMD** builds.
+It is not included in the Windows on ARM download.
+[Read the MilkDrop guide](https://gggvkvh405-rgb.github.io/Govno/milkdrop/) for presets,
+controls, and fullscreen mode.
 
-- [Kingkor Roy Tirtho](https://github.com/team-spotube) - The Founder, Maintainer and Lead Developer
-- [Owen Connor](https://github.com/owencz1998) - The Cool Discord Moderator
-- [Piotr Rogowski](https://github.com/karniv00l) - The MacOS Developer
-- [Rusty Apple](https://github.com/RustyApple) - The Mysterious Unknown Guy
+## Guides and help
 
-## 💼 License
+The complete guides are in the [`docs/`](docs/) directory.
 
-ByAzen is open source and licensed under the [AGPL-3.0-or-later](/LICENSE) License.
+| You want to… | Read |
+|---|---|
+| Sign in, set up playback, or configure themes, fonts, and proxies | [Getting started](https://gggvkvh405-rgb.github.io/Govno/getting-started/) |
+| Learn shortcuts, command-line controls, and updates | [Everyday use](https://gggvkvh405-rgb.github.io/Govno/using-byazen/) |
+| Check storage sizes, clear cached audio and find stored files | [Settings and files](https://gggvkvh405-rgb.github.io/Govno/settings-and-files/) |
+| Understand scrolling performance and reduce loading delays | [Make it even faster](https://gggvkvh405-rgb.github.io/Govno/make-it-even-faster/) |
+| Fix "Spotify refused the audio key" or "Spotify is being slow" | [When something goes wrong](https://gggvkvh405-rgb.github.io/Govno/troubleshooting/) |
+| Understand what is stored and sent | [Privacy](https://gggvkvh405-rgb.github.io/Govno/privacy/) · [How it connects](https://gggvkvh405-rgb.github.io/Govno/how-it-connects/) |
+| Check Spotify and librespot limitations | [What Spotify allows](https://gggvkvh405-rgb.github.io/Govno/what-spotify-allows/) |
+| Is it safe for my account? | [Account safety](https://gggvkvh405-rgb.github.io/Govno/what-is-byazen/#account-safety) |
+| Report a bug or propose a feature | Read [Contributing](CONTRIBUTING.md), then use the [issue forms](https://github.com/gggvkvh405-rgb/Govno/issues/new/choose). |
 
-<div align="center"><h4>© Copyright ByAzen 2026</h4></div>
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull
+request. To look at the interface without a Spotify account, run:
+
+```sh
+cargo run --features demo -- --demo
+```
+
+Translations live in `assets/i18n/`; see
+[Translating ByAzen](docs/_reference/translating.md). Release packaging
+is described in [PACKAGING.md](PACKAGING.md).
+
+## Spotify Connect updates
+
+With local playback enabled, Spotify pushes changes from other devices over
+ByAzen's existing Connect session. Playback changes trigger a refresh.
+Volume-only changes appear directly for the active playback device without
+an extra request; an unconfirmed volume change made in ByAzen takes
+precedence. Push-triggered refreshes are at least a second apart and wait for
+a pending playback read to finish. Changes received during that read are
+folded into one follow-up.
+Connect pushes are ignored when this computer is the active device both
+before and after. A seek on another device triggers a refresh; the position
+updates Spotify sends as a song plays on cause no requests. Regular polling
+remains the fallback.
+
+## Sonos playback
+
+Sonos speakers use the Spotify Connect session for playback control. Enable
+local playback first, then select the speaker in the device picker.
+
+## Acknowledgements
+
+ByAzen uses [librespot](https://github.com/librespot-org/librespot),
+[egui](https://www.egui.rs), [fastframe](https://fastframe.dev), the [Inter](https://rsms.me/inter/)
+typeface (OFL), and [Lucide](https://lucide.dev) icons (ISC).
+
+ByAzen is a rebranded fork of [Spotifast](https://github.com/crmne/spotifast).
+It is independent of Spotify and is not endorsed by Spotify AB. Spotify is a
+trademark of Spotify AB.
+
+Licensed under the [MIT License](LICENSE).
+
+## Star history
+
+<a href="https://www.star-history.com/?repos=gggvkvh405-rgb%2FGovno&amp;type=date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=gggvkvh405-rgb/Govno&amp;type=date&amp;theme=dark">
+    <img alt="ByAzen GitHub stars over time" src="https://api.star-history.com/chart?repos=gggvkvh405-rgb/Govno&amp;type=date">
+  </picture>
+</a>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="ByAzen">
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="#000"/>
+  <path fill="#fff" fill-rule="evenodd" d="M18 23h30c19 0 30 10 30 26 0 10-5 17-15 21 12 3 19 11 19 24 0 17-12 26-33 26H18V23zm18 17v21h12c8 0 12-4 12-11s-4-10-12-10H36zm0 38v25h13c9 0 14-4 14-12s-5-13-14-13H36z"/>
+  <path fill="#fff" fill-rule="evenodd" d="M73 120 91 28h14l18 92h-17l-4-21H93l-4 21H73zm23-36h8l-4-23-4 23z"/>
+</svg>

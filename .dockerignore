@@ -1,6 +1,4 @@
-build
-dist
-.dart_tool
-.idea
-.github
-.git
+# The checks image needs only the toolchain pin; the checkout reaches a job
+# through Takt, not the build context.
+*
+!rust-toolchain.toml

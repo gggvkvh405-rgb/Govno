@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=ByAzen
+GenericName=Music Player
+Comment=A native Spotify client
+Exec=byazen %u
+Terminal=false
+Categories=AudioVideo;Audio;Player;Music;
+Keywords=spotify;music;player;streaming;byazen;
+Icon=byazen
+StartupNotify=true
+StartupWMClass=byazen
+MimeType=x-scheme-handler/spotify;

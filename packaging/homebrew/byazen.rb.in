@@ -1,0 +1,21 @@
+cask "byazen" do
+  version "@VERSION@"
+  sha256 "@MACOS_SHA256@"
+
+  url "https://github.com/gggvkvh405-rgb/Govno/releases/download/v#{version}/byazen-v#{version}-macos-universal.dmg"
+  name "ByAzen"
+  desc "Native Spotify client"
+  homepage "https://gggvkvh405-rgb.github.io/Govno"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  app "ByAzen.app"
+
+  zap trash: [
+    "~/Library/Application Support/me.paolino.byazen",
+    "~/Library/Caches/me.paolino.byazen",
+  ]
+end

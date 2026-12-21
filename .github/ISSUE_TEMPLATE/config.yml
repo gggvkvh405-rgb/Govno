@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Ask a question
-    url: https://github.com/team-spotube/spotube/discussions/new?category=q-a
-    about: The place for questions, support and feature requests
+  - name: Contribution and project scope
+    url: https://github.com/gggvkvh405-rgb/Govno/blob/main/CONTRIBUTING.md
+    about: Check product boundaries and contribution requirements before opening an issue or pull request.
+  - name: Documentation
+    url: https://gggvkvh405-rgb.github.io/Govno
+    about: Install steps, settings, and where ByAzen keeps its files and logs.
