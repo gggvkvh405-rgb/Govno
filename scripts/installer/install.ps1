@@ -116,10 +116,16 @@ $form.Add_Shown({
       $label.ForeColor = [System.Drawing.Color]::ForestGreen
       $label.Text = 'Готово! ByAzen установлен и запущен.'
       $btn.Visible = $true
-      $tm = New-Object System.Windows.Forms.Timer
-      $tm.Interval = 2000
-      $tm.Add_Tick({ $tm.Stop(); $form.Close() })
-      $tm.Start()
+      # Обработчик Tick выполняется ПОСЛЕ возврата из Add_Shown: локальная
+      # переменная оттуда недоступна и дала бы $null ("method on null").
+      # Держим таймер в script-scope и страхуемся try/catch.
+      $script:tm = New-Object System.Windows.Forms.Timer
+      $script:tm.Interval = 2000
+      $script:tm.Add_Tick({
+          try { $script:tm.Stop() } catch {}
+          try { $form.Close() } catch {}
+      })
+      $script:tm.Start()
     }
     catch {
       $label.ForeColor = [System.Drawing.Color]::Firebrick

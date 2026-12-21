@@ -7,7 +7,10 @@ param(
 $ErrorActionPreference = 'Stop'
 
 function Fail([string]$m) {
-  try { [System.Windows.Forms.MessageBox]::Show($m, 'ByAzen — ошибка', 'OK', 'Error') | Out-Null } catch { Write-Host $m }
+  try {
+    Add-Type -AssemblyName System.Windows.Forms -ErrorAction Stop
+    [System.Windows.Forms.MessageBox]::Show($m, 'ByAzen — ошибка', 'OK', 'Error') | Out-Null
+  } catch { Write-Host $m }
   exit 1
 }
 
