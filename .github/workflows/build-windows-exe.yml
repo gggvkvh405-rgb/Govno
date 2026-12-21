@@ -113,10 +113,24 @@ jobs:
           set -euo pipefail
           tauri build --bundles nsis --config '{"build":{"beforeBuildCommand":""},"bundle":{"createUpdaterArtifacts":false}}'
 
+      - name: Portable folder (exe + the DLLs it needs)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $out = "portable\ByAzen"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          Copy-Item "target\release\byazen-app.exe" $out
+          Copy-Item "src-tauri\libmpv-2.dll" $out
+          Copy-Item "src-tauri\vcruntime\*.dll" $out
+          # Anything else tauri placed next to the exe (resources, sidecars) comes along too.
+          Get-ChildItem "target\release" -File -Filter "*.dll" | ForEach-Object { Copy-Item $_.FullName $out -Force }
+          Compress-Archive -Path "$out\*" -DestinationPath "portable\ByAzen-portable-windows-x64.zip" -Force
+          Get-ChildItem $out | Format-Table Name, Length
+
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ByAzen-windows-exe
           path: |
             target/release/bundle/nsis/*-setup.exe
-            target/release/byazen-app.exe
+            portable/ByAzen-portable-windows-x64.zip
           if-no-files-found: error
