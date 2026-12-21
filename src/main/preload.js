@@ -3,8 +3,8 @@ const { contextBridge, ipcRenderer, webFrame } = require('electron');
 
 contextBridge.exposeInMainWorld('electronAPI', {
   serverToken: (() => {
-    const arg = process.argv.find((a) => a.startsWith('--riff-token='));
-    return arg ? arg.slice('--riff-token='.length) : '';
+    const arg = process.argv.find((a) => a.startsWith('--byazen-token='));
+    return arg ? arg.slice('--byazen-token='.length) : '';
   })(),
   minimizeWindow: () => ipcRenderer.send('window-minimize'),
   maximizeWindow: () => ipcRenderer.send('window-maximize'),

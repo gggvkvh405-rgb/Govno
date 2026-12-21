@@ -45,7 +45,7 @@ const BUILTINS = new Set([
   'Element', 'HTMLElement', 'HTMLMediaElement', 'HTMLAudioElement', 'Node', 'DocumentFragment',
   'PerformanceObserver', 'TextEncoder', 'TextDecoder', 'WebSocket', 'Worker',
   'atob', 'btoa', 'structuredClone', 'queueMicrotask', 'crypto',
-  'Hls', 'ColorThief', 'require', '__riffLogError', 'AudioWorkletNode',
+  'Hls', 'ColorThief', 'require', '__byazenLogError', 'AudioWorkletNode',
   'getComputedStyle'
 ]);
 

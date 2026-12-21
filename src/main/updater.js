@@ -109,7 +109,7 @@ async function verifyDownloadedAssetHash(filePath, assetName, expectedMeta) {
     for (const u of ymlMirrors) {
       try {
         const res = await fetch(u, {
-          headers: { 'User-Agent': 'Riff-Player' },
+          headers: { 'User-Agent': 'ByAzen-Player' },
           signal: AbortSignal.timeout(8000)
         });
         if (res.ok) {
@@ -167,7 +167,7 @@ function initUpdater(getWindow) {
   if (pkg.version) {
     app.setVersion(pkg.version);
   }
-  const releasesUrl = `${pkg.homepage || 'https://github.com/rootscripts/riff'}/releases`;
+  const releasesUrl = `${pkg.homepage || 'https://github.com/gggvkvh405-rgb/Govno'}/releases`;
   let manualCheck = false;
   let installNow = false;
   let current = null;
@@ -189,7 +189,7 @@ function initUpdater(getWindow) {
     if (isDownloadingAsset) return;
     isDownloadingAsset = true;
 
-    const safeName = path.basename(String(assetName || 'riff-update.bin'));
+    const safeName = path.basename(String(assetName || 'byazen-update.bin'));
     const mirrors = [assetUrl, `https://ghfast.top/${assetUrl}`, `https://ghp.ci/${assetUrl}`];
     const tmpFile = path.join(os.tmpdir(), safeName);
     let downloaded = false;
@@ -209,7 +209,7 @@ function initUpdater(getWindow) {
         resetTimer();
         const res = await fetch(url, {
           signal: controller.signal,
-          headers: { 'User-Agent': 'Riff-Player' }
+          headers: { 'User-Agent': 'ByAzen-Player' }
         });
         if (!res.ok) {
           throw new Error(`HTTP ${res.status}`);
@@ -296,7 +296,7 @@ function initUpdater(getWindow) {
     if (process.platform === 'win32') {
       try {
         if (process.env.PORTABLE_EXECUTABLE_FILE) {
-          const batFile = path.join(os.tmpdir(), `riff-update-${Date.now()}.bat`);
+          const batFile = path.join(os.tmpdir(), `byazen-update-${Date.now()}.bat`);
           const targetExe = process.env.PORTABLE_EXECUTABLE_FILE;
           const batContent = `@echo off\r\ntimeout /t 2 /nobreak >nul\r\ncopy /y "${tmpFile}" "${targetExe}"\r\nstart "" "${targetExe}"\r\ndel "%~f0"\r\n`;
           fs.writeFileSync(batFile, batContent);
@@ -330,8 +330,8 @@ function initUpdater(getWindow) {
       const currentVersion = pkg.version || app.getVersion();
       let json = null;
       try {
-        const res = await fetch('https://api.github.com/repos/rootscripts/riff/releases/latest', {
-          headers: { 'User-Agent': 'Riff-Player' },
+        const res = await fetch('https://api.github.com/repos/gggvkvh405-rgb/Govno/releases/latest', {
+          headers: { 'User-Agent': 'ByAzen-Player' },
           signal: AbortSignal.timeout(9000)
         });
         if (res.ok) json = await res.json();
@@ -345,7 +345,7 @@ function initUpdater(getWindow) {
           const ymlName = getPlatformYmlFilename();
           const ymlAsset = assets.find(a => a && a.name === ymlName) || assets.find(a => a && /^latest.*\.yml$/i.test(a.name || ''));
           const ymlUrl = (ymlAsset && ymlAsset.browser_download_url)
-            || `https://github.com/rootscripts/riff/releases/download/v${latestVer}/${ymlName}`;
+            || `https://github.com/gggvkvh405-rgb/Govno/releases/download/v${latestVer}/${ymlName}`;
           const assetDigest = matchedAsset && typeof matchedAsset.digest === 'string' && matchedAsset.digest.startsWith('sha256:')
             ? matchedAsset.digest.slice(7).trim()
             : '';
@@ -383,12 +383,12 @@ function initUpdater(getWindow) {
       }
 
       const ymlName = getPlatformYmlFilename();
-      const rawYmlUrl = `https://github.com/rootscripts/riff/releases/latest/download/${ymlName}`;
+      const rawYmlUrl = `https://github.com/gggvkvh405-rgb/Govno/releases/latest/download/${ymlName}`;
       const ymlMirrors = [rawYmlUrl, `https://ghfast.top/${rawYmlUrl}`, `https://ghp.ci/${rawYmlUrl}`];
       for (const u of ymlMirrors) {
         try {
           const r = await fetch(u, {
-            headers: { 'User-Agent': 'Riff-Player' },
+            headers: { 'User-Agent': 'ByAzen-Player' },
             signal: AbortSignal.timeout(8000)
           });
           if (!r.ok) continue;
@@ -400,7 +400,7 @@ function initUpdater(getWindow) {
             if (isNewer(latestVer, currentVersion)) {
               const assetName = pathMatch && pathMatch[1] ? pathMatch[1].trim() : '';
               const parsedHash = parseExpectedHashFromYml(ymlText, assetName);
-              const assetUrl = assetName ? `https://github.com/rootscripts/riff/releases/download/v${latestVer}/${assetName}` : null;
+              const assetUrl = assetName ? `https://github.com/gggvkvh405-rgb/Govno/releases/download/v${latestVer}/${assetName}` : null;
               const htmlUrl = `${releasesUrl}/tag/v${latestVer}`;
               const canInstallFromAsset = (process.platform === 'win32' || (process.platform === 'linux' && !!process.env.APPIMAGE)) && !!assetUrl;
               current = {

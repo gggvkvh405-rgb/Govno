@@ -1,5 +1,5 @@
 {
-  description = "Riff - a desktop audio player (Electron)";
+  description = "ByAzen - a desktop audio player (Electron)";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -8,9 +8,9 @@
 
   outputs = { self, nixpkgs, flake-utils, ... }:
     let
-      mkRiff = pkgs:
+      mkByAzen = pkgs:
         pkgs.buildNpmPackage rec {
-          pname = "riff";
+          pname = "byazen";
           version = "0.8.2";
           src = self;
 
@@ -24,16 +24,16 @@
 
           installPhase =
             let
-              appDir = "$out/share/riff";
+              appDir = "$out/share/byazen";
               runtimeDeps = pkgs.lib.makeBinPath [ pkgs.yt-dlp pkgs.ffmpeg ];
               desktop = pkgs.makeDesktopItem {
-                name = "Riff";
-                desktopName = "Riff";
+                name = "ByAzen";
+                desktopName = "ByAzen";
                 genericName = "Audio Player";
-                exec = "riff";
-                icon = "riff";
+                exec = "byazen";
+                icon = "byazen";
                 categories = [ "AudioVideo" "Audio" "Player" ];
-                startupWMClass = "riff";
+                startupWMClass = "byazen";
               };
             in
             ''
@@ -43,7 +43,7 @@
               cp -r src assets search-text.js package.json node_modules ${appDir}/
 
               mkdir -p $out/bin
-              makeWrapper ${pkgs.electron}/bin/electron $out/bin/riff \
+              makeWrapper ${pkgs.electron}/bin/electron $out/bin/byazen \
                 --add-flags ${appDir} \
                 --prefix PATH : ${runtimeDeps}
 
@@ -51,16 +51,16 @@
               cp ${desktop}/share/applications/*.desktop $out/share/applications/
 
               mkdir -p $out/share/icons/hicolor/256x256/apps
-              cp ${appDir}/assets/icon.png $out/share/icons/hicolor/256x256/apps/riff.png
+              cp ${appDir}/assets/icon.png $out/share/icons/hicolor/256x256/apps/byazen.png
 
               runHook postInstall
             '';
 
           meta = with pkgs.lib; {
-            description = "Riff - audio player made for humans";
-            homepage = "https://github.com/rootscripts/riff";
+            description = "ByAzen - audio player made for humans";
+            homepage = "https://github.com/gggvkvh405-rgb/Govno";
             license = licenses.mit;
-            mainProgram = "riff";
+            mainProgram = "byazen";
             platforms = platforms.linux ++ platforms.darwin;
           };
         };
@@ -71,8 +71,8 @@
       in
       {
         packages = {
-          default = mkRiff pkgs;
-          riff = mkRiff pkgs;
+          default = mkByAzen pkgs;
+          byazen = mkByAzen pkgs;
         };
 
         devShells.default = pkgs.mkShell {
@@ -84,14 +84,14 @@
           ];
 
           shellHook = ''
-            echo "Riff dev shell. Install deps and run with:"
+            echo "ByAzen dev shell. Install deps and run with:"
             echo "  npm install && npm start"
           '';
         };
       })
     // {
       overlays.default = final: prev: {
-        riff = mkRiff final;
+        byazen = mkByAzen final;
       };
     };
 }

@@ -338,10 +338,10 @@ async function handleHttpRequest(req, res) {
     pathname = new URL(req.url || '/', 'http://127.0.0.1').pathname;
   } catch (_) {}
 
-  if (req.method === 'GET' && pathname === '/riff-sync/ping') {
+  if (req.method === 'GET' && pathname === '/byazen-sync/ping') {
     const curTrack = latestPlaybackState.track;
     sendJson(res, 200, {
-      app: 'riff',
+      app: 'byazen',
       id: DEVICE_ID,
       deviceName: os.hostname(),
       platform: 'desktop',
@@ -360,10 +360,10 @@ async function handleHttpRequest(req, res) {
     return;
   }
 
-  if (req.method === 'GET' && pathname === '/riff-sync/state') {
+  if (req.method === 'GET' && pathname === '/byazen-sync/state') {
     const stateData = await requestLivePlaybackState();
     sendJson(res, 200, {
-      app: 'riff',
+      app: 'byazen',
       id: DEVICE_ID,
       deviceName: os.hostname(),
       platform: 'desktop',
@@ -377,7 +377,7 @@ async function handleHttpRequest(req, res) {
     return;
   }
 
-  if (req.method === 'POST' && pathname === '/riff-sync/handoff') {
+  if (req.method === 'POST' && pathname === '/byazen-sync/handoff') {
     try {
       const body = await readJsonBody(req);
       const clientIp = extractClientIp(req, body.ip);
@@ -421,7 +421,7 @@ async function handleHttpRequest(req, res) {
     return;
   }
 
-  if (req.method === 'POST' && pathname === '/riff-sync/merge-account') {
+  if (req.method === 'POST' && pathname === '/byazen-sync/merge-account') {
     try {
       const body = await readJsonBody(req);
       const clientIp = extractClientIp(req, body.ip);
@@ -462,8 +462,8 @@ function sendUdpMessage(payload, address, port) {
 
 function broadcastDiscover() {
   const payload = {
-    type: 'RIFF_SYNC_DISCOVER',
-    app: 'riff',
+    type: 'BYAZEN_SYNC_DISCOVER',
+    app: 'byazen',
     id: DEVICE_ID,
     name: os.hostname(),
     deviceName: os.hostname(),
@@ -501,17 +501,17 @@ function startUdpDiscovery() {
       const raw = msgBuf.toString('utf8').trim();
       if (!raw) return;
       let msg = null;
-      if (raw === 'RIFF_SYNC_DISCOVER' || raw === 'RIFF_SYNC_HELLO') {
-        msg = { type: raw, app: 'riff', port: HTTP_PORT };
+      if (raw === 'BYAZEN_SYNC_DISCOVER' || raw === 'BYAZEN_SYNC_HELLO') {
+        msg = { type: raw, app: 'byazen', port: HTTP_PORT };
       } else {
         try { msg = JSON.parse(raw); } catch (_) { return; }
       }
-      if (!msg || (msg.app && msg.app !== 'riff')) return;
+      if (!msg || (msg.app && msg.app !== 'byazen')) return;
       if (msg.id && msg.id === DEVICE_ID) return;
       const ownIps = new Set(getLocalIPv4s());
       if (ownIps.has(rinfo.address) && (Number(msg.port) || HTTP_PORT) === HTTP_PORT) return;
       const msgType = String(msg.type || '');
-      if (msgType === 'RIFF_SYNC_DISCOVER') {
+      if (msgType === 'BYAZEN_SYNC_DISCOVER') {
         upsertDevice({
           id: msg.id || rinfo.address,
           name: msg.name || msg.deviceName || rinfo.address,
@@ -522,8 +522,8 @@ function startUdpDiscovery() {
           status: 'online'
         });
         sendUdpMessage({
-          type: 'RIFF_SYNC_HELLO',
-          app: 'riff',
+          type: 'BYAZEN_SYNC_HELLO',
+          app: 'byazen',
           id: DEVICE_ID,
           name: os.hostname(),
           deviceName: os.hostname(),
@@ -531,7 +531,7 @@ function startUdpDiscovery() {
           version: app.getVersion(),
           port: HTTP_PORT
         }, rinfo.address, rinfo.port || UDP_PORT);
-      } else if (msgType === 'RIFF_SYNC_HELLO') {
+      } else if (msgType === 'BYAZEN_SYNC_HELLO') {
         upsertDevice({
           id: msg.id || rinfo.address,
           name: msg.name || msg.deviceName || rinfo.address,
@@ -552,9 +552,9 @@ function startUdpDiscovery() {
 }
 
 async function pingDevice(ip, port, markManual = false) {
-  const data = await httpJsonRequest(ip, port, '/riff-sync/ping', 'GET', null, 3000);
-  if (!data || data.app !== 'riff') {
-    throw new Error('Not a Riff device');
+  const data = await httpJsonRequest(ip, port, '/byazen-sync/ping', 'GET', null, 3000);
+  if (!data || data.app !== 'byazen') {
+    throw new Error('Not a ByAzen device');
   }
   const dev = upsertDevice({
     id: data.id || `${ip}:${port}`,
@@ -635,7 +635,7 @@ function register(windowGetter) {
     const target = parseHostPort(p.port ? `${p.ip}:${p.port}` : p.ip);
     if (!target) return { ok: false, error: 'Invalid target device' };
     try {
-      const data = await httpJsonRequest(target.ip, target.port, '/riff-sync/handoff', 'POST', {
+      const data = await httpJsonRequest(target.ip, target.port, '/byazen-sync/handoff', 'POST', {
         id: DEVICE_ID,
         deviceName: os.hostname(),
         platform: 'desktop',
@@ -660,7 +660,7 @@ function register(windowGetter) {
     const target = parseHostPort(p.port ? `${p.ip}:${p.port}` : p.ip);
     if (!target) return { ok: false, error: 'Invalid target device' };
     try {
-      const stateData = await httpJsonRequest(target.ip, target.port, '/riff-sync/state', 'GET', null, 5000);
+      const stateData = await httpJsonRequest(target.ip, target.port, '/byazen-sync/state', 'GET', null, 5000);
       return { ok: true, state: stateData };
     } catch (err) {
       return { ok: false, error: err && err.message ? err.message : 'Could not fetch playback state' };
@@ -672,7 +672,7 @@ function register(windowGetter) {
     const target = parseHostPort(p.port ? `${p.ip}:${p.port}` : p.ip);
     if (!target) return { ok: false, error: 'Invalid target device' };
     try {
-      const res = await httpJsonRequest(target.ip, target.port, '/riff-sync/merge-account', 'POST', {
+      const res = await httpJsonRequest(target.ip, target.port, '/byazen-sync/merge-account', 'POST', {
         id: DEVICE_ID,
         deviceName: os.hostname(),
         platform: 'desktop',

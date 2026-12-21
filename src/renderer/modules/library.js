@@ -81,7 +81,7 @@ window.HomeCache = HomeCache;
 
   migrateAddedAt();
 
-  if (typeof applyFont === 'function' && typeof state !== 'undefined' && state) applyFont(state.riffFont);
+  if (typeof applyFont === 'function' && typeof state !== 'undefined' && state) applyFont(state.byazenFont);
 
   var cachedTrackIds = new Set();
   window.cachedTrackIds = cachedTrackIds;
@@ -132,7 +132,7 @@ window.HomeCache = HomeCache;
 
   const rpcEnabled = (() => {
     try {
-      const v = localStorage.getItem('riff_discord_rpc') ?? localStorage.getItem('devsize_discord_rpc');
+      const v = localStorage.getItem('byazen_discord_rpc') ?? localStorage.getItem('devsize_discord_rpc');
       if (v === null || v === undefined) return true;
       try { return JSON.parse(v) !== false; } catch (_) { return v !== '0' && v !== 'false'; }
     } catch (_) {
@@ -652,7 +652,7 @@ window.HomeCache = HomeCache;
     return Boolean(ka && kb && ka === kb);
   }
 
-  function getTrackTrims() { return safeJson('riff_track_trims', {}); }
+  function getTrackTrims() { return safeJson('byazen_track_trims', {}); }
   function getTrackTrim(track) {
     if (!track) return null;
     const cid = getTrackCanonicalId(track);
@@ -668,12 +668,12 @@ window.HomeCache = HomeCache;
     } else {
       all[cid] = { start: Math.round(startSec * 10) / 10, end: Math.round(endSec * 10) / 10, updatedAt: Date.now() };
     }
-    try { localStorage.setItem('riff_track_trims', JSON.stringify(all)); } catch (_) {}
+    try { localStorage.setItem('byazen_track_trims', JSON.stringify(all)); } catch (_) {}
   }
 
   function getTrackArt(t) {
     try {
-      return JSON.parse(localStorage.getItem('riff_track_art') || '{}')[getTrackCanonicalId(t)] || {};
+      return JSON.parse(localStorage.getItem('byazen_track_art') || '{}')[getTrackCanonicalId(t)] || {};
     } catch (e) {
       return {};
     }
@@ -682,17 +682,17 @@ window.HomeCache = HomeCache;
   function setTrackArt(t, patch) {
     let all = {};
     try {
-      all = JSON.parse(localStorage.getItem('riff_track_art') || '{}');
+      all = JSON.parse(localStorage.getItem('byazen_track_art') || '{}');
     } catch (e) {}
     const id = getTrackCanonicalId(t);
     if (!id) return;
     const cur = { ...(all[id] || {}), ...patch };
     for (const k in cur) if (cur[k] === undefined || cur[k] === null || cur[k] === '') delete cur[k];
     if (Object.keys(cur).length) all[id] = cur; else delete all[id];
-    localStorage.setItem('riff_track_art', JSON.stringify(all));
+    localStorage.setItem('byazen_track_art', JSON.stringify(all));
   }
 
-  function getTrackRenames() { return safeJson('riff_track_renames', {}); }
+  function getTrackRenames() { return safeJson('byazen_track_renames', {}); }
   function saveTrackRename(canonicalId, title, artist, album, url) {
     if (!canonicalId) return;
     const all = getTrackRenames();
@@ -703,7 +703,7 @@ window.HomeCache = HomeCache;
     if (album !== undefined) entry.album = album;
     if (url !== undefined) entry.url = url;
     all[canonicalId] = entry;
-    try { localStorage.setItem('riff_track_renames', JSON.stringify(all)); } catch (_) {}
+    try { localStorage.setItem('byazen_track_renames', JSON.stringify(all)); } catch (_) {}
   }
   function applyTrackRenames(t) {
     if (!t) return t;
@@ -717,7 +717,7 @@ window.HomeCache = HomeCache;
     }
     return t;
   }
-  function buildRiffShareUrl(track, directStream = '', resolvedUrl = '', maxLen = 0) {
+  function buildByAzenShareUrl(track, directStream = '', resolvedUrl = '', maxLen = 0) {
     if (!track) return 'https://riff.hs.vc/share/';
     applyTrackRenames(track);
     const isHttpUrl = (u) => typeof u === 'string' && (u.startsWith('http://') || u.startsWith('https://')) && !u.includes('127.0.0.1');
@@ -766,7 +766,7 @@ window.HomeCache = HomeCache;
   function getMixFeedback() {
     const defaultVal = { likedArtists: [], dislikedArtists: [], likedTracks: [], dislikedTracks: [], ratingsByMix: {} };
     try {
-      const raw = localStorage.getItem('riff_mix_feedback');
+      const raw = localStorage.getItem('byazen_mix_feedback');
       const val = raw ? JSON.parse(raw) : defaultVal;
       if (!val || typeof val !== 'object') return defaultVal;
       if (!Array.isArray(val.likedArtists)) val.likedArtists = [];
@@ -783,7 +783,7 @@ window.HomeCache = HomeCache;
 
   function saveMixFeedback(data) {
     try {
-      localStorage.setItem('riff_mix_feedback', JSON.stringify(data || {}));
+      localStorage.setItem('byazen_mix_feedback', JSON.stringify(data || {}));
     } catch (_) {}
   }
   window.saveMixFeedback = saveMixFeedback;
@@ -903,7 +903,7 @@ window.HomeCache = HomeCache;
   window.handleDailyMixRating = handleDailyMixRating;
 
 
-  var SEARCH_HISTORY_KEY = 'riff_search_history_v2';
+  var SEARCH_HISTORY_KEY = 'byazen_search_history_v2';
   var VERIFIED_CHECK_SVG = '<svg class="verified-check" width="14" height="14" viewBox="0 0 24 24" aria-label="Verified artist"><circle cx="12" cy="12" r="11" fill="currentColor"></circle><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="var(--md-sys-color-on-primary, #000)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 
   function stripFeaturing(title) {
@@ -1221,7 +1221,7 @@ window.HomeCache = HomeCache;
 
 
   function getPinnedPlaylists() {
-    return safeJson('riff_pinned_playlists', []);
+    return safeJson('byazen_pinned_playlists', []);
   }
 
   function isPlaylistPinned(plId) {
@@ -1244,7 +1244,7 @@ window.HomeCache = HomeCache;
       list.unshift(sId);
       pinned = true;
     }
-    localStorage.setItem('riff_pinned_playlists', JSON.stringify(list));
+    localStorage.setItem('byazen_pinned_playlists', JSON.stringify(list));
     if (typeof renderPlaylistsList === 'function') renderPlaylistsList();
     if (typeof renderSidebarLibraryFeed === 'function') renderSidebarLibraryFeed();
     showToast(pinned ? 'Playlist pinned' : 'Playlist unpinned');
@@ -1371,9 +1371,9 @@ window.HomeCache = HomeCache;
       const updated = state.localTracks || state.localFiles || [];
       const serialized = JSON.stringify(updated);
       localStorage.setItem('devsize_local_tracks', serialized);
-      localStorage.setItem('riff_local_tracks', serialized);
+      localStorage.setItem('byazen_local_tracks', serialized);
       localStorage.setItem('devsize_local_files', serialized);
-      localStorage.setItem('riff_local_files', serialized);
+      localStorage.setItem('byazen_local_files', serialized);
     } catch (_) {}
   }
   window.saveLocalTracks = saveLocalTracks;
@@ -1410,14 +1410,14 @@ window.HomeCache = HomeCache;
     fetch('http://127.0.0.1:' + state.serverPort + '/api/library-remove', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids: tracksToRemove.map(t => t?.id).filter(Boolean), clearAll: (state.localFiles || []).length === 0 }) }).catch(() => {});
 
     try {
-      const removedBlacklist = safeJson('riff_removed_local_paths', []);
+      const removedBlacklist = safeJson('byazen_removed_local_paths', []);
       const mergedBlacklist = Array.from(new Set([...removedBlacklist, ...pathsToRemove, ...idsToRemove]));
-      localStorage.setItem('riff_removed_local_paths', JSON.stringify(mergedBlacklist));
+      localStorage.setItem('byazen_removed_local_paths', JSON.stringify(mergedBlacklist));
       const serialized = JSON.stringify(updated);
       localStorage.setItem('devsize_local_tracks', serialized);
-      localStorage.setItem('riff_local_tracks', serialized);
+      localStorage.setItem('byazen_local_tracks', serialized);
       localStorage.setItem('devsize_local_files', serialized);
-      localStorage.setItem('riff_local_files', serialized);
+      localStorage.setItem('byazen_local_files', serialized);
       if (typeof saveLocalTracks === 'function') saveLocalTracks();
     } catch (_) {}
 
@@ -1449,7 +1449,7 @@ window.HomeCache = HomeCache;
     }
 
     const query = el.favoritesSearchInput ? el.favoritesSearchInput.value.trim().toLowerCase() : '';
-    const userNick = localStorage.getItem('riff_user_nickname') || 'User';
+    const userNick = localStorage.getItem('byazen_user_nickname') || 'User';
     const totalSec = (state.favorites || []).reduce((acc, t) => acc + (t.duration || 0), 0);
     const totalMin = Math.round(totalSec / 60);
     const hrs = Math.floor(totalSec / 3600);
@@ -1484,7 +1484,7 @@ window.HomeCache = HomeCache;
     if (emptyHint) emptyHint.remove();
 
     const query = el.favoritesSearchInput ? el.favoritesSearchInput.value.trim().toLowerCase() : '';
-    const userNick = localStorage.getItem('riff_user_nickname') || 'User';
+    const userNick = localStorage.getItem('byazen_user_nickname') || 'User';
     const totalSec = (state.favorites || []).reduce((acc, t) => acc + (Number(t && t.duration) || 0), 0);
     const totalMin = Math.round(totalSec / 60);
     const hrs = Math.floor(totalSec / 3600);
@@ -1618,10 +1618,10 @@ window.HomeCache = HomeCache;
     if (typeof renderSidebarLibraryFeed === 'function') renderSidebarLibraryFeed();
   }
 
-  var TRACK_SORT_KEYS = { favorites: 'riff_favorites_sort', playlist: 'riff_playlist_sort' };
+  var TRACK_SORT_KEYS = { favorites: 'byazen_favorites_sort', playlist: 'byazen_playlist_sort' };
 
   function getTrackSortMode(kind) {
-    const key = (typeof TRACK_SORT_KEYS !== 'undefined' && TRACK_SORT_KEYS && TRACK_SORT_KEYS[kind]) || (kind ? `riff_${kind}_sort` : null);
+    const key = (typeof TRACK_SORT_KEYS !== 'undefined' && TRACK_SORT_KEYS && TRACK_SORT_KEYS[kind]) || (kind ? `byazen_${kind}_sort` : null);
     const stored = key ? localStorage.getItem(key) : null;
     const modes = (typeof TRACK_SORT_MODES !== 'undefined' && Array.isArray(TRACK_SORT_MODES)) ? TRACK_SORT_MODES : ['manual', 'title', 'artist', 'album', 'duration', 'date'];
     return modes.includes(stored) ? stored : 'manual';
@@ -1631,7 +1631,7 @@ window.HomeCache = HomeCache;
     localStorage.setItem(TRACK_SORT_KEYS[kind], TRACK_SORT_MODES.includes(mode) ? mode : 'manual');
   }
 
-  var PINNED_TRACKS_KEY = 'riff_pinned_tracks';
+  var PINNED_TRACKS_KEY = 'byazen_pinned_tracks';
 
   function pinScopeFor(kind, playlistId) {
     if (kind === 'favorites') return 'favorites';
@@ -1733,7 +1733,7 @@ window.HomeCache = HomeCache;
     const hrs = Math.floor(totalSec / 3600);
     const mins = Math.floor((totalSec % 3600) / 60);
     const totalDurStr = totalSec > 0 ? (hrs > 0 ? `, ${hrs} hr ${mins} min` : `, ${totalMin || 1} min`) : '';
-    const userNick = localStorage.getItem('riff_user_nickname') || 'User';
+    const userNick = localStorage.getItem('byazen_user_nickname') || 'User';
     if (el.favoritesSubtitle) {
       el.favoritesSubtitle.textContent = query
         ? `${userNick} • ${filtered.length} of ${state.favorites.length} songs${totalDurStr}`
@@ -1854,7 +1854,7 @@ window.HomeCache = HomeCache;
     });
   }
 
-  var TABLE_COL_STORAGE_KEY = 'riff_table_col_widths';
+  var TABLE_COL_STORAGE_KEY = 'byazen_table_col_widths';
   var TABLE_COL_DEFAULTS = { title: 2.2, album: 1.05, plays: 0.58, date: 0.9, dur: 54 };
   var TABLE_COL_MINS = { title: 130, album: 88, plays: 64, date: 112, dur: 46 };
   var TABLE_COL_MAXS = { title: 820, album: 480, plays: 240, date: 280, dur: 110 };
@@ -1912,8 +1912,8 @@ window.HomeCache = HomeCache;
   }
 
   function initTrackTableHeaderInteractions() {
-    if (window.__riffTableHeadInit) return;
-    window.__riffTableHeadInit = true;
+    if (window.__byazenTableHeadInit) return;
+    window.__byazenTableHeadInit = true;
     loadTableColWidths();
 
     const triggerColumnSort = (cell) => {
@@ -2126,7 +2126,7 @@ window.HomeCache = HomeCache;
     if (!sec || !listEl) return;
     if (isAddingFavRec) return;
 
-    if (localStorage.getItem('riff_show_fav_recs') === '0' || !state.favorites || !state.favorites.length) {
+    if (localStorage.getItem('byazen_show_fav_recs') === '0' || !state.favorites || !state.favorites.length) {
       sec.classList.add('hidden');
       return;
     }
@@ -2209,7 +2209,7 @@ window.HomeCache = HomeCache;
       state.queueHistory = [];
       if (state.isShuffle) {
         state.isShuffle = false;
-        localStorage.setItem('riff_shuffle', '0');
+        localStorage.setItem('byazen_shuffle', '0');
         if (el.btnShuffle) el.btnShuffle.classList.remove('active');
         const tvkShuffle = document.getElementById('btn-tvk-shuffle');
         if (tvkShuffle) tvkShuffle.classList.remove('active');
@@ -2228,7 +2228,7 @@ window.HomeCache = HomeCache;
       state.queueHistory = [];
       if (!state.isShuffle) {
         state.isShuffle = true;
-        localStorage.setItem('riff_shuffle', '1');
+        localStorage.setItem('byazen_shuffle', '1');
         if (el.btnShuffle) el.btnShuffle.classList.add('active');
         const tvkShuffle = document.getElementById('btn-tvk-shuffle');
         if (tvkShuffle) tvkShuffle.classList.add('active');
@@ -2315,7 +2315,7 @@ window.HomeCache = HomeCache;
     
 
     try {
-      const removedBlacklist = safeJson('riff_removed_local_paths', []);
+      const removedBlacklist = safeJson('byazen_removed_local_paths', []);
       if (Array.isArray(removedBlacklist) && removedBlacklist.length > 0) {
         const addedSet = new Set();
         for (const t of newTracks) {
@@ -2326,7 +2326,7 @@ window.HomeCache = HomeCache;
           if (t.id) addedSet.add(String(t.id));
         }
         const updatedBlacklist = removedBlacklist.filter(p => !addedSet.has(String(p)));
-        localStorage.setItem('riff_removed_local_paths', JSON.stringify(updatedBlacklist));
+        localStorage.setItem('byazen_removed_local_paths', JSON.stringify(updatedBlacklist));
       }
     } catch (_) {}
 
@@ -2347,9 +2347,9 @@ window.HomeCache = HomeCache;
     state.localTracks = state.localFiles;
     const serialized = JSON.stringify(state.localFiles);
     try {
-      localStorage.setItem('riff_local_files', serialized);
+      localStorage.setItem('byazen_local_files', serialized);
       localStorage.setItem('devsize_local_files', serialized);
-      localStorage.setItem('riff_local_tracks', serialized);
+      localStorage.setItem('byazen_local_tracks', serialized);
       localStorage.setItem('devsize_local_tracks', serialized);
       if (typeof saveLocalTracks === 'function') saveLocalTracks();
     } catch (_) {}
@@ -2388,10 +2388,10 @@ window.HomeCache = HomeCache;
 
   async function renderLocalFiles(forceFetch = false) {
     if (!Array.isArray(state.localFiles)) {
-      state.localFiles = safeArray('riff_local_files');
+      state.localFiles = safeArray('byazen_local_files');
     }
 
-    const removedBlacklist = new Set(safeJson('riff_removed_local_paths', []).map(String));
+    const removedBlacklist = new Set(safeJson('byazen_removed_local_paths', []).map(String));
     const shouldKeepLocal = (t) => {
       if (!t) return false;
       const p = String(t.path || t.filePath || t.url || '');
@@ -2428,9 +2428,9 @@ window.HomeCache = HomeCache;
             });
             if (updated) {
               const serialized = JSON.stringify(state.localFiles);
-              localStorage.setItem('riff_local_files', serialized);
+              localStorage.setItem('byazen_local_files', serialized);
               localStorage.setItem('devsize_local_files', serialized);
-              localStorage.setItem('riff_local_tracks', serialized);
+              localStorage.setItem('byazen_local_tracks', serialized);
               localStorage.setItem('devsize_local_tracks', serialized);
               state.localTracks = state.localFiles;
               if (state.currentView === 'local') {
@@ -2442,7 +2442,7 @@ window.HomeCache = HomeCache;
       }
     }
 
-    const isAimpMode = localStorage.getItem('riff_local_view_mode') === 'aimp';
+    const isAimpMode = localStorage.getItem('byazen_local_view_mode') === 'aimp';
     const viewLocalEl = el.viewLocal || document.getElementById('view-local');
     if (viewLocalEl) viewLocalEl.classList.toggle('aimp-local-mode', isAimpMode);
 
@@ -2537,7 +2537,7 @@ window.HomeCache = HomeCache;
         (t.album && t.album.toLowerCase().includes(query))
       );
     }
-    const localSortMode = localStorage.getItem('riff_local_sort') || 'manual';
+    const localSortMode = localStorage.getItem('byazen_local_sort') || 'manual';
     if (localSortMode === 'title-asc') {
       filtered = [...filtered].sort((a, b) => (a.title || '').localeCompare(b.title || ''));
     } else if (localSortMode === 'added-desc') {
@@ -2744,10 +2744,10 @@ window.HomeCache = HomeCache;
 
   var localSortSelect = document.getElementById('local-sort');
   if (localSortSelect) {
-    localSortSelect.value = localStorage.getItem('riff_local_sort') || 'manual';
+    localSortSelect.value = localStorage.getItem('byazen_local_sort') || 'manual';
     localSortSelect.addEventListener('change', () => {
       const val = localSortSelect.value;
-      localStorage.setItem('riff_local_sort', val);
+      localStorage.setItem('byazen_local_sort', val);
       renderLocalFiles(false);
     });
     setupSortDropdown('local-sort-dropdown', 'local-sort-trigger', 'local-sort-menu', 'local-sort-label', localSortSelect);
@@ -2901,7 +2901,7 @@ window.HomeCache = HomeCache;
     renderFallback();
   }
 
-  var FOLDER_STORAGE_KEY = typeof PLAYLIST_FOLDERS_KEY !== 'undefined' ? PLAYLIST_FOLDERS_KEY : 'riff_playlist_folders';
+  var FOLDER_STORAGE_KEY = typeof PLAYLIST_FOLDERS_KEY !== 'undefined' ? PLAYLIST_FOLDERS_KEY : 'byazen_playlist_folders';
   var SOLAR_FOLDER_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path fill="currentColor" d="M2.06935 5.00839C2 5.37595 2 5.81722 2 6.69975V13.75C2 17.5212 2 19.4069 3.17157 20.5784C4.34315 21.75 6.22876 21.75 10 21.75H14C17.7712 21.75 19.6569 21.75 20.8284 20.5784C22 19.4069 22 17.5212 22 13.75V11.5479C22 8.91554 22 7.59935 21.2305 6.74383C21.1598 6.66514 21.0849 6.59024 21.0062 6.51946C20.1506 5.75 18.8345 5.75 16.2021 5.75H15.8284C14.6747 5.75 14.0979 5.75 13.5604 5.59678C13.2651 5.5126 12.9804 5.39471 12.7121 5.24543C12.2237 4.97367 11.8158 4.56578 11 3.75L10.4497 3.19975C10.1763 2.92633 10.0396 2.78961 9.89594 2.67051C9.27652 2.15704 8.51665 1.84229 7.71557 1.76738C7.52976 1.75 7.33642 1.75 6.94975 1.75C6.06722 1.75 5.62595 1.75 5.25839 1.81935C3.64031 2.12464 2.37464 3.39031 2.06935 5.00839Z"/></svg>';
   var SOLAR_FOLDER_ADD_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path fill="currentColor" fill-rule="evenodd" d="M2.06935 5.00839C2 5.37595 2 5.81722 2 6.69975V13.75C2 17.5212 2 19.4069 3.17157 20.5784C4.34315 21.75 6.22876 21.75 10 21.75H14C17.7712 21.75 19.6569 21.75 20.8284 20.5784C22 19.4069 22 17.5212 22 13.75V11.5479C22 8.91554 22 7.59935 21.2305 6.74383C21.1598 6.66514 21.0849 6.59024 21.0062 6.51946C20.1506 5.75 18.8345 5.75 16.2021 5.75H15.8284C14.6747 5.75 14.0979 5.75 13.5604 5.59678C13.2651 5.5126 12.9804 5.39471 12.7121 5.24543C12.2237 4.97367 11.8158 4.56578 11 3.75L10.4497 3.19975C10.1763 2.92633 10.0396 2.78961 9.89594 2.67051C9.27652 2.15704 8.51665 1.84229 7.71557 1.76738C7.52976 1.75 7.33642 1.75 6.94975 1.75C6.06722 1.75 5.62595 1.75 5.25839 1.81935C3.64031 2.12464 2.37464 3.39031 2.06935 5.00839ZM12 11C12.4142 11 12.75 11.3358 12.75 11.75V13H14C14.4142 13 14.75 13.3358 14.75 13.75C14.75 14.1642 14.4142 14.5 14 14.5H12.75V15.75C12.75 16.1642 12.4142 16.5 12 16.5C11.5858 16.5 11.25 16.1642 11.25 15.75V14.5H10C9.58579 14.5 9.25 14.1642 9.25 13.75C9.25 13.3358 9.58579 13 10 13H11.25V11.75C11.25 11.3358 11.5858 11 12 11Z" clip-rule="evenodd"/></svg>';
   var SOLAR_CHEVRON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path fill="currentColor" d="M8.51192 4.43057C8.82641 4.161 9.29989 4.19743 9.56946 4.51192L15.5695 11.5119C15.8102 11.7928 15.8102 12.2072 15.5695 12.4881L9.56946 19.4881C9.29989 19.8026 8.82641 19.839 8.51192 19.5695C8.19743 19.2999 8.161 18.8264 8.43057 18.5119L14.0122 12L8.43057 5.48811C8.161 5.17361 8.19743 4.70014 8.51192 4.43057Z"/></svg>';
@@ -2914,9 +2914,9 @@ window.HomeCache = HomeCache;
   var pendingRenameFolderId = null;
 
   (function injectPlaylistFolderStyles() {
-    if (document.getElementById('riff-playlist-folders-style')) return;
+    if (document.getElementById('byazen-playlist-folders-style')) return;
     const style = document.createElement('style');
-    style.id = 'riff-playlist-folders-style';
+    style.id = 'byazen-playlist-folders-style';
     style.textContent = [
       '.pl-folder-group{display:flex;flex-direction:column;border-radius:10px;transition:background 160ms ease;font-family:"Inter","Google Sans",sans-serif;}',
       '.pl-folder-group.pl-folder-drop-target{background:color-mix(in srgb,var(--md-sys-color-primary) 16%,transparent);}',
@@ -3553,7 +3553,7 @@ window.HomeCache = HomeCache;
   }
 
   function installPlaylistFolderContextMenuHook() {
-    if (typeof window.openPlaylistInAppMenu !== 'function' || window.openPlaylistInAppMenu._riffFolderWrapped) return;
+    if (typeof window.openPlaylistInAppMenu !== 'function' || window.openPlaylistInAppMenu._byazenFolderWrapped) return;
     const origOpen = window.openPlaylistInAppMenu;
     const wrapped = function(e, plId) {
       const origShow = window.showInAppContextMenu;
@@ -3574,7 +3574,7 @@ window.HomeCache = HomeCache;
         }
       }
     };
-    wrapped._riffFolderWrapped = true;
+    wrapped._byazenFolderWrapped = true;
     window.openPlaylistInAppMenu = wrapped;
   }
 
@@ -3585,8 +3585,8 @@ window.HomeCache = HomeCache;
     if (leakedBottomBtn) leakedBottomBtn.remove();
 
     const btnPopoverFolder = document.getElementById('btn-popover-folder');
-    if (btnPopoverFolder && !btnPopoverFolder._riffFolderBound) {
-      btnPopoverFolder._riffFolderBound = true;
+    if (btnPopoverFolder && !btnPopoverFolder._byazenFolderBound) {
+      btnPopoverFolder._byazenFolderBound = true;
       btnPopoverFolder.addEventListener('click', (e) => {
         e.stopPropagation();
         const popover = document.getElementById('sb-create-popover');
@@ -3617,7 +3617,7 @@ window.HomeCache = HomeCache;
     groupEl.addEventListener('drop', (e) => {
       e.preventDefault();
       groupEl.classList.remove('pl-folder-drop-target');
-      const pid = (e.dataTransfer && (e.dataTransfer.getData('application/x-riff-playlist') || e.dataTransfer.getData('text/plain'))) || '';
+      const pid = (e.dataTransfer && (e.dataTransfer.getData('application/x-byazen-playlist') || e.dataTransfer.getData('text/plain'))) || '';
       if (pid && (state.playlists || []).some(p => String(p.id) === String(pid))) {
         movePlaylistToFolder(pid, folderId);
       }
@@ -3625,8 +3625,8 @@ window.HomeCache = HomeCache;
   }
 
   (function initSidebarFolderPointerDnd() {
-    if (window.__riffFolderDndInstalled) return;
-    window.__riffFolderDndInstalled = true;
+    if (window.__byazenFolderDndInstalled) return;
+    window.__byazenFolderDndInstalled = true;
     let dragCtx = null;
     let suppressNextClick = false;
 
@@ -3725,7 +3725,7 @@ window.HomeCache = HomeCache;
       cleanupGhost();
       if (!ctx.active) return;
       if (ctx.hoveredFolderId && ctx.hoveredFolderId !== ctx.sourceFolderId) {
-        window.__riffFolderDropHandledAt = Date.now();
+        window.__byazenFolderDropHandledAt = Date.now();
         suppressNextClick = true;
         movePlaylistToFolder(ctx.playlistId, ctx.hoveredFolderId);
         setTimeout(() => {
@@ -3736,7 +3736,7 @@ window.HomeCache = HomeCache;
           suppressNextClick = false;
         }, 190);
       } else if (ctx.sourceFolderId && ctx.dropToRoot) {
-        window.__riffFolderDropHandledAt = Date.now();
+        window.__byazenFolderDropHandledAt = Date.now();
         suppressNextClick = true;
         movePlaylistToFolder(ctx.playlistId, null);
         setTimeout(() => { suppressNextClick = false; }, 100);
@@ -4121,7 +4121,7 @@ window.HomeCache = HomeCache;
       } catch (e) {}
 
       if (isDragging) {
-        if (Date.now() - (window.__riffFolderDropHandledAt || 0) < 250) {
+        if (Date.now() - (window.__byazenFolderDropHandledAt || 0) < 250) {
           item.classList.remove('is-dragging');
           item.style.removeProperty('transform');
           item.style.transition = '';
@@ -4249,7 +4249,7 @@ window.HomeCache = HomeCache;
         const hrs = Math.floor(totalSec / 3600);
         const mins = Math.floor((totalSec % 3600) / 60);
         const totalDurStr = totalSec > 0 ? (hrs > 0 ? `, ${hrs} hr ${mins} min` : `, ${totalMin || 1} min`) : '';
-        const userNick = localStorage.getItem('riff_user_nickname') || 'User';
+        const userNick = localStorage.getItem('byazen_user_nickname') || 'User';
         el.favoritesSubtitle.textContent = `${userNick} • ${state.favorites.length} songs${totalDurStr}`;
       }
       if (el.mainContent) el.mainContent.scrollTop = savedScroll;
@@ -4503,7 +4503,7 @@ window.HomeCache = HomeCache;
   }
 
   function formatRelativeTime(ts) {
-    const lang = (localStorage.getItem('riff_ui_lang') || localStorage.getItem('riff_lang') || 'en').toLowerCase();
+    const lang = (localStorage.getItem('byazen_ui_lang') || localStorage.getItem('byazen_lang') || 'en').toLowerCase();
     if (!ts || typeof ts !== 'number' || isNaN(ts)) {
       if (lang === 'ru') return 'только что';
       if (lang === 'uk') return 'щойно';
@@ -4808,7 +4808,7 @@ window.HomeCache = HomeCache;
     const listEl = document.getElementById('playlist-recs-list');
     if (!sec || !listEl) return;
 
-    if (localStorage.getItem('riff_show_playlist_recs') === '0') {
+    if (localStorage.getItem('byazen_show_playlist_recs') === '0') {
       sec.classList.add('hidden');
       return;
     }
@@ -5344,7 +5344,7 @@ window.HomeCache = HomeCache;
       if (isPreview && pl._loadingTracks) {
         el.playlistTracksList.style.paddingTop = '0px';
         el.playlistTracksList.style.paddingBottom = '0px';
-        el.playlistTracksList.innerHTML = '<div class="view-loading-spinner-wrap"><svg class="riff-g-spinner lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></div>';
+        el.playlistTracksList.innerHTML = '<div class="view-loading-spinner-wrap"><svg class="byazen-g-spinner lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></div>';
       } else {
         renderTracks(el.playlistTracksList, filtered, 'playlist');
       }
@@ -5883,10 +5883,10 @@ window.HomeCache = HomeCache;
     const badges = typeof getAccountBadges === 'function' ? getAccountBadges() : { isOwner: false, isDonator: false };
     let html = '';
     if (badges.isOwner) {
-      html += `<span class="account-badge-pill" data-badge="owner" data-tooltip="Riff Owner" title="Riff Owner" aria-label="Riff Owner"><img class="account-badge-img" src="../../assets/ownerbadge.png" alt="Riff Owner" draggable="false" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/assets/ownerbadge.png';}else{this.parentElement.style.display='none';}" /></span>`;
+      html += `<span class="account-badge-pill" data-badge="owner" data-tooltip="ByAzen Owner" title="ByAzen Owner" aria-label="ByAzen Owner"><img class="account-badge-img" src="../../assets/ownerbadge.png" alt="ByAzen Owner" draggable="false" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/assets/ownerbadge.png';}else{this.parentElement.style.display='none';}" /></span>`;
     }
     if (badges.isDonator) {
-      html += `<span class="account-badge-pill" data-badge="donator" data-tooltip="Riff Supporter" title="Riff Supporter" aria-label="Riff Supporter"><img class="account-badge-img" src="../../assets/donatorbadge.png" alt="Riff Supporter" draggable="false" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/assets/donatorbadge.png';}else{this.parentElement.style.display='none';}" /></span>`;
+      html += `<span class="account-badge-pill" data-badge="donator" data-tooltip="ByAzen Supporter" title="ByAzen Supporter" aria-label="ByAzen Supporter"><img class="account-badge-img" src="../../assets/donatorbadge.png" alt="ByAzen Supporter" draggable="false" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/assets/donatorbadge.png';}else{this.parentElement.style.display='none';}" /></span>`;
     }
     const heroBadges = document.getElementById('account-hero-badges');
     const navBadges = document.getElementById('settings-nav-account-badges');
@@ -5896,8 +5896,8 @@ window.HomeCache = HomeCache;
   window.renderAccountBadgesUI = renderAccountBadgesUI;
 
   function syncLocalAccountUI() {
-    const nick = (localStorage.getItem('riff_user_nickname') || '').trim() || 'User';
-    const avatar = (localStorage.getItem('riff_user_avatar') || '').trim() || DEFAULT_USER_AVATAR;
+    const nick = (localStorage.getItem('byazen_user_nickname') || '').trim() || 'User';
+    const avatar = (localStorage.getItem('byazen_user_avatar') || '').trim() || DEFAULT_USER_AVATAR;
     const navName = document.getElementById('settings-nav-account-name');
     const nickInput = document.getElementById('account-nickname-input');
     const navAvatar = document.getElementById('settings-nav-avatar');
@@ -5955,14 +5955,14 @@ window.HomeCache = HomeCache;
   if (accountNicknameInput) {
     accountNicknameInput.addEventListener('input', (e) => {
       const val = e.target.value;
-      localStorage.setItem('riff_user_nickname', val);
+      localStorage.setItem('byazen_user_nickname', val);
       const navName = document.getElementById('settings-nav-account-name');
       if (navName) navName.textContent = val.trim() || 'User';
     });
     accountNicknameInput.addEventListener('blur', () => {
       if (!accountNicknameInput.value.trim()) {
         accountNicknameInput.value = 'User';
-        localStorage.setItem('riff_user_nickname', 'User');
+        localStorage.setItem('byazen_user_nickname', 'User');
         syncLocalAccountUI();
       }
     });
@@ -5982,7 +5982,7 @@ window.HomeCache = HomeCache;
       if (window.electronAPI && window.electronAPI.pickMedia) {
         const url = await window.electronAPI.pickMedia();
         if (url) {
-          localStorage.setItem('riff_user_avatar', url);
+          localStorage.setItem('byazen_user_avatar', url);
           syncLocalAccountUI();
         }
       }
@@ -5992,7 +5992,7 @@ window.HomeCache = HomeCache;
   var btnResetAccountAvatar = document.getElementById('btn-reset-account-avatar');
   if (btnResetAccountAvatar) {
     btnResetAccountAvatar.addEventListener('click', () => {
-      localStorage.removeItem('riff_user_avatar');
+      localStorage.removeItem('byazen_user_avatar');
       syncLocalAccountUI();
     });
   }
@@ -6055,8 +6055,8 @@ window.HomeCache = HomeCache;
 
       try { await window.electronAPI?.googleLogout?.(); } catch (_) {}
       try { localStorage.clear(); } catch (_) {}
-      if (typeof window.__riffFlushIdbStorage === 'function') {
-        try { await window.__riffFlushIdbStorage(); } catch (_) {}
+      if (typeof window.__byazenFlushIdbStorage === 'function') {
+        try { await window.__byazenFlushIdbStorage(); } catch (_) {}
       } else if (window.electronAPI?.storageSaveSync) {
         try { window.electronAPI.storageSaveSync({}); } catch (_) {}
       }
@@ -6544,7 +6544,7 @@ window.HomeCache = HomeCache;
       if (cid) {
         const all = getTrackTrims();
         delete all[cid];
-        try { localStorage.setItem('riff_track_trims', JSON.stringify(all)); } catch (_) {}
+        try { localStorage.setItem('byazen_track_trims', JSON.stringify(all)); } catch (_) {}
       }
       trimDraft.start = 0;
       trimDraft.end = trimDraft.dur;
@@ -6556,7 +6556,7 @@ window.HomeCache = HomeCache;
 
   function setDownloadFormat(fmt) {
     selectedFormat = fmt || 'mp3';
-    localStorage.setItem('riff_download_format', selectedFormat);
+    localStorage.setItem('byazen_download_format', selectedFormat);
     document.querySelectorAll('.format-chip').forEach(c => {
       c.classList.toggle('active', c.dataset.format === selectedFormat);
     });
@@ -6573,7 +6573,7 @@ window.HomeCache = HomeCache;
       badge.className = 'lossless-warn-badge hidden';
       document.body.appendChild(badge);
     }
-    const isRu = (localStorage.getItem('riff_ui_lang') || localStorage.getItem('riff_lang') || 'en').startsWith('ru');
+    const isRu = (localStorage.getItem('byazen_ui_lang') || localStorage.getItem('byazen_lang') || 'en').startsWith('ru');
     const fmtName = (fmt || 'flac').toUpperCase();
     badge.textContent = isRu
       ? `${fmtName} — не магия: стриминговый звук не станет студийным lossless`
@@ -6738,7 +6738,7 @@ window.HomeCache = HomeCache;
       for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
     };
 
-    writeStr(0, 'RIFF');
+    writeStr(0, 'BYAZEN');
     view.setUint32(4, 36 + dataSize, true);
     writeStr(8, 'WAVE');
     writeStr(12, 'fmt ');
@@ -6777,7 +6777,7 @@ window.HomeCache = HomeCache;
           if (el.downloadBtnText) el.downloadBtnText.textContent = `Downloading ${i + 1}/${tracks.length}`;
           if (el.btnConfirmDownload) el.btnConfirmDownload.title = `Downloading ${i + 1}/${tracks.length}`;
           try {
-            const customDir = state.downloadDir || localStorage.getItem('riff_download_dir') || '';
+            const customDir = state.downloadDir || localStorage.getItem('byazen_download_dir') || '';
             const thumbUrl = getTrackThumbUrl(t) || t.thumbnail || t.cover || '';
             const downloadUrl = `http://127.0.0.1:${state.serverPort}/api/download?url=${encodeURIComponent(t.url || '')}&id=${encodeURIComponent(t.id || '')}&title=${encodeURIComponent(t.title || '')}&artist=${encodeURIComponent(t.artist || '')}&format=${selectedFormat}&quality=${selectedQuality}&thumbnail=${encodeURIComponent(thumbUrl)}&customDir=${encodeURIComponent(customDir)}&subfolder=${encodeURIComponent(playlistSubfolder)}`;
             const res = await fetch(downloadUrl);
@@ -6825,7 +6825,7 @@ window.HomeCache = HomeCache;
       }
       const spinnerEl = el.downloadSpinner || document.getElementById('download-spinner');
       if (spinnerEl) {
-        spinnerEl.innerHTML = `<svg class="riff-g-spinner sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+        spinnerEl.innerHTML = `<svg class="byazen-g-spinner sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
       }
 
       showToast(`Downloading: ${t.title || 'Track'} (.${selectedFormat})`, 'info');
@@ -6997,7 +6997,7 @@ window.HomeCache = HomeCache;
             thumbUrl = decodeURIComponent(String(thumbUrl).replace(/^file:\/\//, ''));
           }
         }
-        const customDir = state.downloadDir || localStorage.getItem('riff_download_dir') || '';
+        const customDir = state.downloadDir || localStorage.getItem('byazen_download_dir') || '';
         const encodeUrl = `http://127.0.0.1:${state.serverPort}/api/encode?title=${encodeURIComponent(t.title || 'untitled')}&artist=${encodeURIComponent(t.artist || 'unknown artist')}&format=${selectedFormat}&quality=${selectedQuality}&thumbnail=${encodeURIComponent(thumbUrl)}&customDir=${encodeURIComponent(customDir)}`;
         const resEncode = await fetch(encodeUrl, {
           method: 'POST',
@@ -7052,7 +7052,7 @@ window.HomeCache = HomeCache;
       state.queueHistory = [];
       if (!state.isShuffle) {
         state.isShuffle = true;
-        localStorage.setItem('riff_shuffle', '1');
+        localStorage.setItem('byazen_shuffle', '1');
         if (el.btnShuffle) el.btnShuffle.classList.add('active');
         const btnTvkShuffle = document.getElementById('btn-tvk-shuffle');
         if (btnTvkShuffle) btnTvkShuffle.classList.add('active');
@@ -7071,7 +7071,7 @@ window.HomeCache = HomeCache;
       state.queueHistory = [];
       if (state.isShuffle) {
         state.isShuffle = false;
-        localStorage.setItem('riff_shuffle', '0');
+        localStorage.setItem('byazen_shuffle', '0');
         if (el.btnShuffle) el.btnShuffle.classList.remove('active');
         const btnTvkShuffle = document.getElementById('btn-tvk-shuffle');
         if (btnTvkShuffle) btnTvkShuffle.classList.remove('active');
@@ -7096,7 +7096,7 @@ window.HomeCache = HomeCache;
   var analysisCache = new Map();
   myWaveCurrentTracks = (Array.isArray(myWaveCurrentTracks) && myWaveCurrentTracks.length > 0) ? myWaveCurrentTracks : [];
   var jumpBackCurrentTracks = [];
-  var homeMode = localStorage.getItem('riff_home_pane') === 'recent' ? 'recent' : 'wave';
+  var homeMode = localStorage.getItem('byazen_home_pane') === 'recent' ? 'recent' : 'wave';
   var isExtendingMyWave = false;
 
 
@@ -7105,7 +7105,7 @@ window.HomeCache = HomeCache;
     const cleanId = String(trackId).replace(/[^a-zA-Z0-9_-]/g, '_');
     if (analysisCache.has(cleanId)) return analysisCache.get(cleanId);
     try {
-      const stored = localStorage.getItem(`riff_audio_analysis_${cleanId}`);
+      const stored = localStorage.getItem(`byazen_audio_analysis_${cleanId}`);
       if (stored) {
         const parsed = JSON.parse(stored);
         analysisCache.set(cleanId, parsed);
@@ -7120,7 +7120,7 @@ window.HomeCache = HomeCache;
     const cleanId = String(trackId).replace(/[^a-zA-Z0-9_-]/g, '_');
     analysisCache.set(cleanId, analysis);
     try {
-      localStorage.setItem(`riff_audio_analysis_${cleanId}`, JSON.stringify(analysis));
+      localStorage.setItem(`byazen_audio_analysis_${cleanId}`, JSON.stringify(analysis));
       fetch(`http://127.0.0.1:${state.serverPort}/api/track-analysis`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -7201,8 +7201,8 @@ window.HomeCache = HomeCache;
     return false;
   }
 
-  var WAVE_SKIPS_KEY = 'riff_wave_skips';
-  var FAILED_TRACKS_KEY = 'riff_failed_tracks';
+  var WAVE_SKIPS_KEY = 'byazen_wave_skips';
+  var FAILED_TRACKS_KEY = 'byazen_failed_tracks';
 
 
   function normalizeArtistName(name) {
@@ -7216,10 +7216,10 @@ window.HomeCache = HomeCache;
 
   function getWaveSkips() {
     try {
-      const targetKey = (typeof WAVE_SKIPS_KEY === 'string' && WAVE_SKIPS_KEY) ? WAVE_SKIPS_KEY : 'riff_wave_skips';
+      const targetKey = (typeof WAVE_SKIPS_KEY === 'string' && WAVE_SKIPS_KEY) ? WAVE_SKIPS_KEY : 'byazen_wave_skips';
       let raw = localStorage.getItem(targetKey);
       if (!raw) {
-        raw = localStorage.getItem('riff_wave_skips') || localStorage.getItem('undefined');
+        raw = localStorage.getItem('byazen_wave_skips') || localStorage.getItem('undefined');
       }
       return Array.isArray(JSON.parse(raw)) ? JSON.parse(raw) : [];
     } catch (e) {
@@ -7238,7 +7238,7 @@ window.HomeCache = HomeCache;
       skips.splice(0, skips.length - 200);
     }
     try {
-      const targetKey = (typeof WAVE_SKIPS_KEY === 'string' && WAVE_SKIPS_KEY) ? WAVE_SKIPS_KEY : 'riff_wave_skips';
+      const targetKey = (typeof WAVE_SKIPS_KEY === 'string' && WAVE_SKIPS_KEY) ? WAVE_SKIPS_KEY : 'byazen_wave_skips';
       localStorage.setItem(targetKey, JSON.stringify(skips));
       if (localStorage.getItem('undefined')) {
         localStorage.removeItem('undefined');
@@ -7251,7 +7251,7 @@ window.HomeCache = HomeCache;
 
   function getBlockedArtists() {
     try {
-      const raw = localStorage.getItem('riff_blocked_artists');
+      const raw = localStorage.getItem('byazen_blocked_artists');
       return Array.isArray(JSON.parse(raw)) ? JSON.parse(raw) : [];
     } catch (_) {
       return [];
@@ -7260,7 +7260,7 @@ window.HomeCache = HomeCache;
 
   function getBlockedTracks() {
     try {
-      const raw = localStorage.getItem('riff_blocked_tracks');
+      const raw = localStorage.getItem('byazen_blocked_tracks');
       return Array.isArray(JSON.parse(raw)) ? JSON.parse(raw) : [];
     } catch (_) {
       return [];
@@ -7317,7 +7317,7 @@ window.HomeCache = HomeCache;
       list.push(clean);
       blocked = true;
     }
-    localStorage.setItem('riff_blocked_artists', JSON.stringify(list));
+    localStorage.setItem('byazen_blocked_artists', JSON.stringify(list));
     showToast(blocked ? `Blocked artist "${clean}"` : `Unblocked artist "${clean}"`, 'info');
     renderBlockedItemsSettings();
     syncArtistBlockButtonUI();
@@ -7352,7 +7352,7 @@ window.HomeCache = HomeCache;
       list.push({ key: trackKey, id: trackId, title, artist });
       blocked = true;
     }
-    localStorage.setItem('riff_blocked_tracks', JSON.stringify(list));
+    localStorage.setItem('byazen_blocked_tracks', JSON.stringify(list));
     showToast(blocked ? `Blocked track "${title || 'Track'}"` : `Unblocked track "${title || 'Track'}"`, 'info');
     renderBlockedItemsSettings();
     return blocked;
@@ -7888,7 +7888,7 @@ window.HomeCache = HomeCache;
 
   async function generateDailyMixes(force = false) {
     if (!getAdv('my_wave', true)) return null;
-    const sp = (localStorage.getItem('riff_home_layout') || 'spotify') === 'spotify';
+    const sp = (localStorage.getItem('byazen_home_layout') || 'spotify') === 'spotify';
     if (!sp) return null;
     if (!hasEnoughForYouData()) return null;
 
@@ -8292,7 +8292,7 @@ window.HomeCache = HomeCache;
         phCard.className = 'sp-card';
         const coverWrap = document.createElement('div');
         coverWrap.className = 'sp-card-cover';
-        coverWrap.innerHTML = '<div class="riff-skel riff-skel-fill" aria-hidden="true"></div>';
+        coverWrap.innerHTML = '<div class="byazen-skel byazen-skel-fill" aria-hidden="true"></div>';
         const titleEl = document.createElement('div');
         titleEl.className = 'sp-card-title sp-fade';
         titleEl.textContent = `Daily Mix ${n}`;
@@ -8333,11 +8333,11 @@ window.HomeCache = HomeCache;
       btnResetRecommendations.disabled = true;
       try {
         const recKeys = [
-          'riff_daily_mixes',
-          'riff_my_wave_cache',
-          'riff_wave_skips',
-          'riff_failed_tracks',
-          'riff_mix_feedback'
+          'byazen_daily_mixes',
+          'byazen_my_wave_cache',
+          'byazen_wave_skips',
+          'byazen_failed_tracks',
+          'byazen_mix_feedback'
         ];
         recKeys.forEach(k => {
           try { localStorage.removeItem(k); } catch (_) {}
@@ -8711,7 +8711,7 @@ window.HomeCache = HomeCache;
       }
     };
 
-    const storedRaw = localStorage.getItem('riff_cache_limit_gb');
+    const storedRaw = localStorage.getItem('byazen_cache_limit_gb');
     const initialLimit = storedRaw !== null ? normalizeLimit(storedRaw) : 5;
     applySelection(initialLimit, false);
 
@@ -8719,7 +8719,7 @@ window.HomeCache = HomeCache;
       window.electronAPI.getCacheLimit().then((res) => {
         if (res && typeof res.limitGb === 'number' && validLimits.includes(res.limitGb)) {
           if (storedRaw === null) {
-            localStorage.setItem('riff_cache_limit_gb', String(res.limitGb));
+            localStorage.setItem('byazen_cache_limit_gb', String(res.limitGb));
             applySelection(res.limitGb, false);
           } else if (res.limitGb !== initialLimit) {
             pushLimitToBackend(initialLimit);
@@ -8734,7 +8734,7 @@ window.HomeCache = HomeCache;
       const nextLimit = normalizeLimit(btn.dataset.limitGb);
       applySelection(nextLimit, true);
       try {
-        localStorage.setItem('riff_cache_limit_gb', String(nextLimit));
+        localStorage.setItem('byazen_cache_limit_gb', String(nextLimit));
       } catch (_) {}
       pushLimitToBackend(nextLimit);
     });
@@ -8806,7 +8806,7 @@ window.HomeCache = HomeCache;
     return pinned;
   }
 
-  var SIDEBAR_LIBRARY_TRACKS_KEY = 'riff_sidebar_library_tracks';
+  var SIDEBAR_LIBRARY_TRACKS_KEY = 'byazen_sidebar_library_tracks';
   function getSidebarLibraryTracks() {
     const arr = safeJson(SIDEBAR_LIBRARY_TRACKS_KEY, []);
     return Array.isArray(arr) ? arr : [];
@@ -8978,7 +8978,7 @@ window.HomeCache = HomeCache;
       const primary = cs.getPropertyValue('--md-sys-color-primary').trim() || (state && state.themeAccent) || '#5247d1';
       const intensity = (typeof state !== 'undefined' && state && typeof state.themeIntensity === 'number')
         ? state.themeIntensity
-        : parseInt(localStorage.getItem('riff_theme_intensity') || '85', 10);
+        : parseInt(localStorage.getItem('byazen_theme_intensity') || '85', 10);
       const sig = `${primary}|${intensity}`;
       if (!force && sig === lastTintSig) return;
       lastTintSig = sig;
@@ -9012,11 +9012,11 @@ window.HomeCache = HomeCache;
     installPlaylistFolderContextMenuHook();
     ensureNewFolderButtons();
     const sbFolders = getPlaylistFolders();
-    const sbSortMode = localStorage.getItem('riff_sb_lib_sort') || 'Recents';
+    const sbSortMode = localStorage.getItem('byazen_sb_lib_sort') || 'Recents';
     const structureSig = [
       currentSidebarLibFilter,
       sbSortMode,
-      localStorage.getItem('riff_sidebar_custom_order') || '',
+      localStorage.getItem('byazen_sidebar_custom_order') || '',
       getFoldersStructureSig(sbFolders),
       getSidebarPinnedTracks().map(t => t.id || t.title).join(','),
       getSidebarLibraryTracks().map(t => t.id || t.title).join(','),
@@ -9152,7 +9152,7 @@ window.HomeCache = HomeCache;
 
       let customOrderMap = null;
       try {
-        const rawCustom = localStorage.getItem('riff_sidebar_custom_order');
+        const rawCustom = localStorage.getItem('byazen_sidebar_custom_order');
         if (rawCustom) {
           const parsed = JSON.parse(rawCustom);
           if (Array.isArray(parsed) && parsed.length > 0) {
@@ -9295,7 +9295,7 @@ window.HomeCache = HomeCache;
         frag.appendChild(row);
       });
     } else if (currentSidebarLibFilter === 'albums') {
-      if (localStorage.getItem('riff_show_local') !== 'false') {
+      if (localStorage.getItem('byazen_show_local') !== 'false') {
         const localRow = document.createElement('div');
         localRow.className = 'sb-lib-row' + (state.currentView === 'local' ? ' active' : '');
         localRow.title = t('My files');
@@ -9497,7 +9497,7 @@ window.HomeCache = HomeCache;
     frag.appendChild(likedCard);
 
     
-    if (localStorage.getItem('riff_show_local') !== 'false') {
+    if (localStorage.getItem('byazen_show_local') !== 'false') {
       const localCount = (state.localTracks && state.localTracks.length) || 0;
       const localCard = document.createElement('div');
       localCard.className = 'sp-card sp-card-local';

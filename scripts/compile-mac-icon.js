@@ -44,7 +44,7 @@ function cleanDir(dirPath) {
 
 function compileMacIcon() {
   const projectRoot = path.resolve(__dirname, "..");
-  const iconBundle = path.join(projectRoot, "build", "Riff.icon");
+  const iconBundle = path.join(projectRoot, "build", "ByAzen.icon");
   const outDir = path.join(projectRoot, "dist", "mac-icon");
   const assetsCar = path.join(outDir, "Assets.car");
   const plistOut = path.join(outDir, "assetcatalog_generated_info.plist");
@@ -79,7 +79,7 @@ function compileMacIcon() {
     "--output-partial-info-plist",
     plistOut,
     "--app-icon",
-    "Riff",
+    "ByAzen",
     "--include-all-app-icons",
     "--enable-on-demand-resources",
     "NO",
@@ -106,7 +106,7 @@ function compileMacIcon() {
         if (fs.existsSync(plistOut)) {
           fs.rmSync(plistOut, { force: true });
         }
-        console.log("[mac-icon] Compiled Assets.car from build/Riff.icon");
+        console.log("[mac-icon] Compiled Assets.car from build/ByAzen.icon");
         return true;
       }
     } catch (_) {}

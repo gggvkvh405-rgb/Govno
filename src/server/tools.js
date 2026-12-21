@@ -9,7 +9,7 @@ const logger = require('../shared/logger');
 
 const state = { status: 'idle', tool: '', percent: 0, downloadedBytes: 0, totalBytes: 0, error: '', ffmpegError: '' };
 const STAMP = path.join(BIN_DIR, '.ytdlp-update-stamp');
-let simulateMissingActive = process.env.RIFF_SIMULATE_MISSING_TOOLS === '1';
+let simulateMissingActive = process.env.BYAZEN_SIMULATE_MISSING_TOOLS === '1';
 let activeAbortController = null;
 const activeRequests = new Set();
 const activeTempFiles = new Set();
@@ -62,7 +62,7 @@ function get(url, redirects = 6, extraHeaders = {}, signal = null) {
     if (signal && signal.aborted) return reject(createAbortError());
     let settled = false;
     const req = https.get(url, {
-      headers: Object.assign({ 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Riff/43.1' }, extraHeaders),
+      headers: Object.assign({ 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) ByAzen/43.1' }, extraHeaders),
       timeout: 25000
     }, (res) => {
       activeRequests.delete(req);
@@ -365,7 +365,7 @@ async function installYtDlp(signal = null, opts = {}) {
   const want = expectedHash(sums, asset);
   if (!want) throw new Error(`No checksum published for ${asset}`);
   const target = path.join(BIN_DIR, IS_WIN ? 'yt-dlp.exe' : 'yt-dlp');
-  const tmp = opts.dryRun ? path.join(os.tmpdir(), `riff-sim-${Date.now()}-${asset}`) : `${target}.download`;
+  const tmp = opts.dryRun ? path.join(os.tmpdir(), `byazen-sim-${Date.now()}-${asset}`) : `${target}.download`;
   const got = await downloadToolFile(`${base}/${asset}`, tmp, 'ytdlp', signal);
   if (got !== want) {
     try { fs.rmSync(tmp, { force: true }); } catch (_) {}
@@ -393,7 +393,7 @@ async function installFfmpeg(signal = null, opts = {}) {
   const sums = await getText(`${base}/checksums.sha256`, signal);
   const want = expectedHash(sums, asset.name);
   if (!want) throw new Error(`No checksum published for ${asset.name}`);
-  const archive = path.join(os.tmpdir(), `riff-${opts.dryRun ? `sim-${Date.now()}-` : ''}${asset.name}`);
+  const archive = path.join(os.tmpdir(), `byazen-${opts.dryRun ? `sim-${Date.now()}-` : ''}${asset.name}`);
   const got = await downloadToolFile(`${base}/${asset.name}`, archive, 'ffmpeg', signal);
   if (got !== want) {
     try { fs.rmSync(archive, { force: true }); } catch (_) {}
@@ -405,7 +405,7 @@ async function installFfmpeg(signal = null, opts = {}) {
     activeTempFiles.delete(archive);
     return;
   }
-  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'riff-ffmpeg-'));
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'byazen-ffmpeg-'));
   activeTempFiles.add(work);
   try {
     if (IS_WIN) {
@@ -446,7 +446,7 @@ async function installFfmpegMac(signal = null, opts = {}) {
   const failures = [];
   for (const name of ['ffmpeg', 'ffprobe']) {
     if (signal && signal.aborted) throw createAbortError();
-    const archive = path.join(os.tmpdir(), `riff-${opts.dryRun ? `sim-${Date.now()}-` : ''}${name}-macos.zip`);
+    const archive = path.join(os.tmpdir(), `byazen-${opts.dryRun ? `sim-${Date.now()}-` : ''}${name}-macos.zip`);
     const dest = path.join(BIN_DIR, name);
     const offset = toolBytes.ffmpeg.downloaded || 0;
     try {

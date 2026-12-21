@@ -39,15 +39,15 @@ function resolveYtDlpBinary() {
     } catch (_) {}
   }
   const candidates = [
-    process.env.RIFF_YTDLP,
+    process.env.BYAZEN_YTDLP,
     path.join(DATA_DIR, 'bin', exe),
     path.join(DATA_DIR, exe),
     userDataDir ? path.join(userDataDir, 'bin', exe) : '',
     userDataDir ? path.join(userDataDir, exe) : '',
-    path.join(home, '.riff', 'bin', exe),
-    path.join(home, '.riff', exe),
-    isWin ? path.join('C:\\Riff', 'bin', exe) : '',
-    isWin ? path.join('C:\\Riff', exe) : '',
+    path.join(home, '.byazen', 'bin', exe),
+    path.join(home, '.byazen', exe),
+    isWin ? path.join('C:\\ByAzen', 'bin', exe) : '',
+    isWin ? path.join('C:\\ByAzen', exe) : '',
     process.resourcesPath ? path.join(process.resourcesPath, 'bin', exe) : '',
     process.resourcesPath ? path.join(process.resourcesPath, exe) : '',
     process.resourcesPath ? path.join(process.resourcesPath, 'app.asar.unpacked', 'bin', exe) : '',
@@ -213,8 +213,8 @@ async function exportSessionCookiesToYtFile(ses) {
 function attachGoogleAuthStealthToWindow(win) {
   if (!win || win.isDestroyed() || !win.webContents) return;
   const wc = win.webContents;
-  if (wc._riffGoogleAuthPatched) return;
-  wc._riffGoogleAuthPatched = true;
+  if (wc._byazenGoogleAuthPatched) return;
+  wc._byazenGoogleAuthPatched = true;
 
   try {
     patchSessionForGoogleAuth(wc.session);
@@ -417,14 +417,14 @@ function checkProxyAlive(proxyUrl, timeoutMs = 1200) {
 }
 
 const _nativeFetch = typeof globalThis.fetch === 'function' ? globalThis.fetch.bind(globalThis) : null;
-function riffFetch(...args) {
-  if (serverActiveProxy && typeof global.riffSessionFetch === 'function') {
-    return global.riffSessionFetch(...args);
+function byazenFetch(...args) {
+  if (serverActiveProxy && typeof global.byazenSessionFetch === 'function') {
+    return global.byazenSessionFetch(...args);
   }
   return _nativeFetch ? _nativeFetch(...args) : Promise.reject(new Error('fetch not available'));
 }
-globalThis.fetch = riffFetch;
-const fetch = riffFetch;
+globalThis.fetch = byazenFetch;
+const fetch = byazenFetch;
 
 function stripYoutubeTopic(artist) {
   if (!artist || typeof artist !== 'string') return artist || '';
@@ -1362,7 +1362,7 @@ function verifyStreamPlayable(streamUrl, userAgent, redirectsLeft = 3) {
       if (isGv && cParam === 'IOS') return done(false);
       const ua = userAgent || (isGv ? getUa(parsed) : GV_UA.WEB);
       if (serverActiveProxy) {
-        riffFetch(streamUrl, {
+        byazenFetch(streamUrl, {
           method: 'GET',
           headers: { 'Range': 'bytes=0-1023', 'User-Agent': ua, 'Accept': '*/*' },
           signal: AbortSignal.timeout(5000)
@@ -1550,7 +1550,7 @@ async function getVr(videoId, quality = 'medium') {
       if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
         fetchOpts.signal = AbortSignal.timeout(3500);
       }
-      const res = await riffFetch(targetUrl, fetchOpts);
+      const res = await byazenFetch(targetUrl, fetchOpts);
       if (!res.ok) throw new Error('status ' + res.status);
       const data = await res.json();
       const chosenUrl = extractAudio(data);
@@ -1904,7 +1904,7 @@ async function httpGetJson(url, timeoutMs = 6000, extraHeaders = {}) {
     try {
       const parsed = new URL(url);
       const mod = parsed.protocol === 'http:' ? http : https;
-      const headers = Object.assign({ 'User-Agent': 'Riff' }, extraHeaders);
+      const headers = Object.assign({ 'User-Agent': 'ByAzen' }, extraHeaders);
       const req = mod.get(url, { family: 4, headers, timeout: timeoutMs }, (res) => {
         if (res.statusCode < 200 || res.statusCode >= 300) {
           res.resume();
@@ -2050,9 +2050,9 @@ async function ytmNextRequest(reqBody, timeoutMs = 6000) {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
   };
 
-  if (typeof global.riffSessionFetch === 'function') {
+  if (typeof global.byazenSessionFetch === 'function') {
     try {
-      const res = await global.riffSessionFetch('https://music.youtube.com/youtubei/v1/next?prettyPrint=false', {
+      const res = await global.byazenSessionFetch('https://music.youtube.com/youtubei/v1/next?prettyPrint=false', {
         method: 'POST',
         headers,
         body,
@@ -3110,7 +3110,7 @@ async function fetchTrackCredits(artist, title) {
 async function imageContentType(buf) {
   if (buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8) return 'image/jpeg';
   if (buf.length > 8 && buf[0] === 0x89 && buf[1] === 0x50) return 'image/png';
-  if (buf.length > 12 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') return 'image/webp';
+  if (buf.length > 12 && buf.toString('ascii', 0, 4) === 'BYAZEN' && buf.toString('ascii', 8, 12) === 'WEBP') return 'image/webp';
   if (buf.length > 6 && buf.toString('ascii', 0, 3) === 'GIF') return 'image/gif';
   return 'image/jpeg';
 }
@@ -3385,8 +3385,8 @@ async function ytmSearchRequest(query, params = YTM_SONGS_PARAMS, attempt = 0, t
   if (params) reqBody.params = params;
   const body = JSON.stringify(reqBody);
 
-  if (typeof global.riffSessionFetch === 'function') {
-    return global.riffSessionFetch('https://music.youtube.com/youtubei/v1/search?prettyPrint=false', {
+  if (typeof global.byazenSessionFetch === 'function') {
+    return global.byazenSessionFetch('https://music.youtube.com/youtubei/v1/search?prettyPrint=false', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -3404,8 +3404,8 @@ async function ytmSearchRequest(query, params = YTM_SONGS_PARAMS, attempt = 0, t
 
   return new Promise((resolve, reject) => {
     const doSessionFallback = () => {
-      if (typeof global.riffSessionFetch === 'function') {
-        return global.riffSessionFetch('https://music.youtube.com/youtubei/v1/search?prettyPrint=false', {
+      if (typeof global.byazenSessionFetch === 'function') {
+        return global.byazenSessionFetch('https://music.youtube.com/youtubei/v1/search?prettyPrint=false', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -3438,7 +3438,7 @@ async function ytmSearchRequest(query, params = YTM_SONGS_PARAMS, attempt = 0, t
       if (res.statusCode < 200 || res.statusCode >= 300) {
         try { logger.log('warn', `ytmusic search status ${res.statusCode}`); } catch (_) {}
         res.resume();
-        if (typeof global.riffSessionFetch === 'function') {
+        if (typeof global.byazenSessionFetch === 'function') {
           return doSessionFallback();
         }
         return reject(new Error(`ytmusic status ${res.statusCode}`));
@@ -3451,7 +3451,7 @@ async function ytmSearchRequest(query, params = YTM_SONGS_PARAMS, attempt = 0, t
           resolve(JSON.parse(raw));
         } catch (err) {
           try { logger.log('warn', `ytmusic search parse error: ${err.message}`); } catch (_) {}
-          if (typeof global.riffSessionFetch === 'function') {
+          if (typeof global.byazenSessionFetch === 'function') {
             return doSessionFallback();
           }
           reject(err);
@@ -3465,7 +3465,7 @@ async function ytmSearchRequest(query, params = YTM_SONGS_PARAMS, attempt = 0, t
       if (attempt < maxRetries) {
         return resolve(ytmSearchRequest(query, params, attempt + 1, timeoutMs, maxRetries));
       }
-      if (typeof global.riffSessionFetch === 'function') {
+      if (typeof global.byazenSessionFetch === 'function') {
         return doSessionFallback();
       }
       try { logger.log('warn', `ytmusic search error: ${err.message}`); } catch (_) {}
@@ -3479,7 +3479,7 @@ async function ytmSearchRequest(query, params = YTM_SONGS_PARAMS, attempt = 0, t
       if (/ECONNRESET|socket hang up|EPIPE|ETIMEDOUT/i.test(err && err.message || '')) {
         return retryOrReject(err);
       }
-      if (typeof global.riffSessionFetch === 'function') {
+      if (typeof global.byazenSessionFetch === 'function') {
         return doSessionFallback();
       }
       try { logger.log('warn', `ytmusic search error: ${err.message}`); } catch (_) {}
@@ -4074,17 +4074,17 @@ function rankPool(tracks, qStr, canonArtist, isArtistQuery, sortMode, lfmPlaysMa
 
 function normalizeSearchPlatform(platform) {
   const p = String(platform || '').toLowerCase().trim();
-  if (!p || p === 'all' || p === 'riff' || p === 'rifflibrary') return 'rifflibrary';
+  if (!p || p === 'all' || p === 'byazen' || p === 'byazenlibrary') return 'byazenlibrary';
   if (p === 'soundcloud' || p === 'sc') return 'soundcloud';
   if (p === 'youtube' || p === 'yt') return 'youtube';
   if (p === 'ytmusic' || p === 'ytm') return 'ytmusic';
-  return 'rifflibrary';
+  return 'byazenlibrary';
 }
 
 async function buildRawPool(qStr, platform) {
   const normPlat = normalizeSearchPlatform(platform);
-  const wantSc = normPlat === 'rifflibrary' || normPlat === 'soundcloud';
-  const wantYtm = normPlat === 'rifflibrary' || normPlat === 'ytmusic';
+  const wantSc = normPlat === 'byazenlibrary' || normPlat === 'soundcloud';
+  const wantYtm = normPlat === 'byazenlibrary' || normPlat === 'ytmusic';
   const wantYt = normPlat === 'youtube';
 
   const [ytmSongs, ytmGenJson, ytDirect, scTracks, dzData] = await Promise.all([
@@ -4163,7 +4163,7 @@ async function buildRawPool(qStr, platform) {
   }
 
   let raw = [];
-  if (normPlat === 'rifflibrary') {
+  if (normPlat === 'byazenlibrary') {
     const ytmAll = [...(ytmSongs || []), ...genSongs, ...(extraYtm || [])].map(t => ({ ...t, platform: 'ytmusic' }));
     const scAll = [...(scTracks || [])].map(t => ({ ...t, platform: 'soundcloud' }));
     raw = [...ytmAll, ...scAll];
@@ -4176,7 +4176,7 @@ async function buildRawPool(qStr, platform) {
     raw = [...(ytmSongs || []), ...genSongs, ...(extraYtm || [])].map(t => ({ ...t, platform: 'ytmusic' }));
   }
 
-  if (normPlat === 'rifflibrary' && raw.length === 0) {
+  if (normPlat === 'byazenlibrary' && raw.length === 0) {
     raw = await fetchMetadataSearchFallback(qStr, 30);
   }
 
@@ -4189,8 +4189,8 @@ async function buildPool(qStr, platform, sortMode) {
   return rankPool(entry.raw, qStr, entry.canonArtist, entry.isArtistQuery, sortMode, entry.lfmPlaysMap, entry.dzMap);
 }
 
-async function fetchRiffLibraryPool(qStr, sortMode = 'relevance') {
-  return buildPool(qStr, 'rifflibrary', sortMode);
+async function fetchByAzenLibraryPool(qStr, sortMode = 'relevance') {
+  return buildPool(qStr, 'byazenlibrary', sortMode);
 }
 
 async function handleSearch(req, res, query, platform = 'ytmusic', limit = 12, offset = 0, sortMode = 'relevance') {
@@ -4214,7 +4214,7 @@ async function handleSearch(req, res, query, platform = 'ytmusic', limit = 12, o
   const lfmCached = rawEntry.canonArtist ? lfmArtistPlaysCache.get(foldText(rawEntry.canonArtist)) : null;
   const lfmMap = (lfmCached && Date.now() < lfmCached.exp) ? lfmCached.map : rawEntry.lfmPlaysMap;
   let pool = rankPool(rawEntry.raw, qStr, rawEntry.canonArtist, rawEntry.isArtistQuery, sort, lfmMap, rawEntry.dzMap);
-  if (normPlat !== 'rifflibrary') {
+  if (normPlat !== 'byazenlibrary') {
     pool = pool.filter(t => t && t.platform === normPlat);
   }
 
@@ -4386,7 +4386,7 @@ async function checkNetConnectivity() {
         method,
         timeout: 3500,
         family: 4,
-        headers: { 'User-Agent': 'Mozilla/5.0 (Riff)' }
+        headers: { 'User-Agent': 'Mozilla/5.0 (ByAzen)' }
       }, (res) => {
         res.resume();
         resolve(res.statusCode >= 200 && res.statusCode < 500);
@@ -4484,8 +4484,8 @@ function ytmBrowseRequest(reqBody, timeoutMs = 4500) {
     'Referer': 'https://music.youtube.com/',
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
   };
-  if (serverActiveProxy && typeof global.riffSessionFetch === 'function') {
-    return global.riffSessionFetch('https://music.youtube.com/youtubei/v1/browse?prettyPrint=false', {
+  if (serverActiveProxy && typeof global.byazenSessionFetch === 'function') {
+    return global.byazenSessionFetch('https://music.youtube.com/youtubei/v1/browse?prettyPrint=false', {
       method: 'POST',
       headers,
       body,
@@ -4786,7 +4786,7 @@ async function fetchYandexRussiaChart() {
   return dedupeTrendingTracks(tracks);
 }
 
-const RIFF_CHART_URL = 'https://raw.githubusercontent.com/rootscripts/riffchart/main/index.json';
+const BYAZEN_CHART_URL = 'https://raw.githubusercontent.com/gggvkvh405-rgb/Govnochart/main/index.json';
 const githubChartTrackCache = new Map();
 let githubChartCache = { ts: 0, updatedAt: '', tracks: [] };
 let githubChartInFlight = null;
@@ -4910,8 +4910,8 @@ function decorateTopChartTracks(tracks) {
   return list;
 }
 
-async function fetchGithubRiffChart() {
-  const payload = await httpGetJson(RIFF_CHART_URL, 6500, {
+async function fetchGithubByAzenChart() {
+  const payload = await httpGetJson(BYAZEN_CHART_URL, 6500, {
     'Accept': 'application/json',
     'Cache-Control': 'no-cache'
   }).catch(() => null);
@@ -4975,7 +4975,7 @@ async function fetchGithubRiffChart() {
 setTimeout(() => {
   if (!Array.isArray(githubChartCache.tracks) || githubChartCache.tracks.length < 15) {
     if (!githubChartInFlight) {
-      githubChartInFlight = fetchGithubRiffChart().finally(() => {
+      githubChartInFlight = fetchGithubByAzenChart().finally(() => {
         githubChartInFlight = null;
       });
     }
@@ -4991,7 +4991,7 @@ async function handleTopChart(req, res) {
   }
 
   if (!githubChartInFlight) {
-    githubChartInFlight = fetchGithubRiffChart().finally(() => {
+    githubChartInFlight = fetchGithubByAzenChart().finally(() => {
       githubChartInFlight = null;
     });
   }
@@ -5894,7 +5894,7 @@ async function handleTrending(req, res) {
   const cacheKey = 'curated_static_v1';
   const diskCachePath = (typeof DEFAULTS_FILE === 'string' && DEFAULTS_FILE)
     ? pathMod.join(pathMod.dirname(DEFAULTS_FILE), 'curated_trending_cache_v1.json')
-    : pathMod.join(osMod.tmpdir(), 'riff_curated_trending_cache_v1.json');
+    : pathMod.join(osMod.tmpdir(), 'byazen_curated_trending_cache_v1.json');
 
   const fisherYatesShuffle = (list) => {
     const copy = list.slice();
@@ -7141,7 +7141,7 @@ async function fetchArchivedAlbums(artistName) {
   try {
     const mbUrl = `https://musicbrainz.org/ws/2/release-group?query=artist:%22${encodeURIComponent(artistName)}%22+AND+(type:album+OR+type:ep)&fmt=json&limit=50`;
     const mbData = await httpGetJson(mbUrl, 5000, {
-      'User-Agent': 'RiffMusic/1.0.0 (contact@riffmusic.app)',
+      'User-Agent': 'ByAzenMusic/1.0.0 (contact@byazenmusic.app)',
       'Accept': 'application/json'
     });
 
@@ -7177,7 +7177,7 @@ async function fetchArchivedAlbums(artistName) {
   try {
     const iaUrl = `https://archive.org/advancedsearch.php?q=creator:(%22${encodeURIComponent(artistName)}%22)%20AND%20mediatype:(audio)&fl[]=identifier,title,year,publicdate,creator&rows=25&output=json`;
     const iaData = await httpGetJson(iaUrl, 4500, {
-      'User-Agent': 'RiffMusic/1.0.0 (contact@riffmusic.app)',
+      'User-Agent': 'ByAzenMusic/1.0.0 (contact@byazenmusic.app)',
       'Accept': 'application/json'
     });
 
@@ -13090,7 +13090,7 @@ async function getSpotifyAccessToken(forceRefresh = false) {
       spotifyAuthError = '';
       if (typeof result.data.refresh_token === 'string' && result.data.refresh_token) {
         spotifyAuth.refreshToken = result.data.refresh_token;
-        if (!saveSpotifyAuth()) spotifyAuthError = 'Spotify login could not be saved securely; reconnect after restarting Riff.';
+        if (!saveSpotifyAuth()) spotifyAuthError = 'Spotify login could not be saved securely; reconnect after restarting ByAzen.';
       }
       return spotifyAuth.token;
     })().finally(() => { spotifyRefreshPromise = null; });
@@ -13426,12 +13426,12 @@ function queryGoogleTranslateFallback(text, to) {
 
 async function callDeepLTranslate(text, toLang, apiKey = '') {
   if (!text || typeof text !== 'string') return null;
-  const safeText = text.replace(/\bRiff\b/g, '__RIFF_BRAND__');
+  const safeText = text.replace(/\bByAzen\b/g, '__BYAZEN_BRAND__');
   if (!DEEPL_LANG_MAP[toLang]) {
     const googleResult = await queryGoogleTranslateFallback(safeText, toLang);
     const gArr = Array.isArray(googleResult) ? googleResult : (typeof googleResult === 'string' ? googleResult.split('\n') : null);
     if (gArr) {
-      return gArr.map(str => { const s = String(str || '').replace(/__RIFF_BRAND__/g, 'Riff').replace(/__RIFF_APP__/g, 'Riff').trim(); return (!s || s.includes('linux.do') || /https?:\/\//i.test(s)) ? '' : s; });
+      return gArr.map(str => { const s = String(str || '').replace(/__BYAZEN_BRAND__/g, 'ByAzen').replace(/__BYAZEN_APP__/g, 'ByAzen').trim(); return (!s || s.includes('linux.do') || /https?:\/\//i.test(s)) ? '' : s; });
     }
     return null;
   }
@@ -13451,7 +13451,7 @@ async function callDeepLTranslate(text, toLang, apiKey = '') {
 
   const resArr = Array.isArray(results) ? results : (typeof results === 'string' ? results.split('\n') : null);
   if (resArr) {
-    return resArr.map(str => { const s = String(str || '').replace(/__RIFF_BRAND__/g, 'Riff').replace(/__RIFF_APP__/g, 'Riff').trim(); return (!s || s.includes('linux.do') || /https?:\/\//i.test(s)) ? '' : s; });
+    return resArr.map(str => { const s = String(str || '').replace(/__BYAZEN_BRAND__/g, 'ByAzen').replace(/__BYAZEN_APP__/g, 'ByAzen').trim(); return (!s || s.includes('linux.do') || /https?:\/\//i.test(s)) ? '' : s; });
   }
   return null;
 }
@@ -13826,7 +13826,7 @@ async function handleAlbumTracks(req, res, parsedUrl) {
         const rgId = id.slice(3);
         const rgUrl = `https://musicbrainz.org/ws/2/release-group/${encodeURIComponent(rgId)}?inc=releases&fmt=json`;
         const rgData = await httpGetJson(rgUrl, 5000, {
-          'User-Agent': 'RiffMusic/1.0.0 (contact@riffmusic.app)',
+          'User-Agent': 'ByAzenMusic/1.0.0 (contact@byazenmusic.app)',
           'Accept': 'application/json'
         });
         const releases = (rgData && Array.isArray(rgData.releases)) ? rgData.releases : [];
@@ -13834,7 +13834,7 @@ async function handleAlbumTracks(req, res, parsedUrl) {
           const relId = releases[0].id;
           const relUrl = `https://musicbrainz.org/ws/2/release/${encodeURIComponent(relId)}?inc=recordings&fmt=json`;
           const relData = await httpGetJson(relUrl, 5000, {
-            'User-Agent': 'RiffMusic/1.0.0 (contact@riffmusic.app)',
+            'User-Agent': 'ByAzenMusic/1.0.0 (contact@byazenmusic.app)',
             'Accept': 'application/json'
           });
           const media = (relData && Array.isArray(relData.media)) ? relData.media : [];
@@ -13877,7 +13877,7 @@ async function handleAlbumTracks(req, res, parsedUrl) {
         const iaId = id.slice(3);
         const iaMetaUrl = `https://archive.org/metadata/${encodeURIComponent(iaId)}/files`;
         const iaData = await httpGetJson(iaMetaUrl, 5000, {
-          'User-Agent': 'RiffMusic/1.0.0 (contact@riffmusic.app)',
+          'User-Agent': 'ByAzenMusic/1.0.0 (contact@byazenmusic.app)',
           'Accept': 'application/json'
         });
         const files = (iaData && Array.isArray(iaData.result)) ? iaData.result : [];
@@ -14194,8 +14194,8 @@ function callLastFmApi(params, secret, method = 'POST') {
       hostname: 'ws.audioscrobbler.com',
       path: reqPath,
       method,
-      headers: isGet ? { 'User-Agent': 'Riff-Desktop-Player/43.0' } : {
-        'User-Agent': 'Riff-Desktop-Player/43.0',
+      headers: isGet ? { 'User-Agent': 'ByAzen-Desktop-Player/43.0' } : {
+        'User-Agent': 'ByAzen-Desktop-Player/43.0',
         'Content-Type': 'application/x-www-form-urlencoded',
         'Content-Length': Buffer.byteLength(bodyData)
       },
@@ -14393,7 +14393,7 @@ async function requestHandler(req, res) {
 
   if (pathname.startsWith('/api/lastfm/')) { handleLastFmRoute(req, res, pathname); return; }
 
-  if (TOKEN_PROTECTED_ROUTES.has(parsedUrl.pathname) && !tokenMatches(req.headers['x-riff-token'])) {
+  if (TOKEN_PROTECTED_ROUTES.has(parsedUrl.pathname) && !tokenMatches(req.headers['x-byazen-token'])) {
     res.writeHead(403, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify({ success: false, error: 'forbidden' }));
   }
@@ -14429,31 +14429,31 @@ async function requestHandler(req, res) {
         const rawDefaults = payload && typeof payload.defaults === 'object' && payload.defaults !== null ? payload.defaults : {};
         const serverExcludedKeys = new Set([
           'devsize_favorites', 'devsize_history', 'devsize_playlists',
-          'riff_local_tracks', 'riff_local_files', 'devsize_local_tracks', 'devsize_local_files',
-          'riff_saved_albums', 'riff_search_history_v2', 'riff_favorite_artists',
-          'riff_unfollowed_artists', 'riff_artist_meta_cache', 'riff_daily_mixes',
-          'riff_my_wave_cache', 'riff_trending_cache', 'riff_wave_skips',
-          'riff_failed_tracks', 'riff_mix_feedback', 'riff_pinned_tracks',
-          'riff_sidebar_pinned_tracks', 'riff_pinned_playlists', 'riff_user_nickname',
-          'riff_user_avatar', 'riff_lastfm_sk', 'riff_lastfm_user',
-          'riff_spotify_client_id', 'riff_owner_profile_backup',
-          'devsize_custom_presets', 'riff_track_trims', 'riff_queue_state',
-          'riff_track_art', 'riff_welcome_bg', 'riff_track_renames',
-          'riff_last_playback_state', 'riff_sidebar_library_tracks',
-          'riff_blocked_tracks', 'riff_top_moments', 'riff_blocked_audio_sources',
-          'riff_lottie_lib_cache', 'riff_track_stats',
-          'riff_playlist_folders', 'riff_blocked_artists', 'riff_custom_css',
-          'riff_custom_css_backup', 'riff_removed_local_paths',
-          'riff_sidebar_custom_order', 'riff_rejected_lyrics', 'riff_lyrics_offsets',
-          'riff_mobile_themes', 'riff_solar_hud_pos', 'riff_defaults_hash',
-          'riff_artist_profile_cache_v1', 'riff_home_discovery_cache',
-          'riff_trending_region', 'undefined', 'null'
+          'byazen_local_tracks', 'byazen_local_files', 'devsize_local_tracks', 'devsize_local_files',
+          'byazen_saved_albums', 'byazen_search_history_v2', 'byazen_favorite_artists',
+          'byazen_unfollowed_artists', 'byazen_artist_meta_cache', 'byazen_daily_mixes',
+          'byazen_my_wave_cache', 'byazen_trending_cache', 'byazen_wave_skips',
+          'byazen_failed_tracks', 'byazen_mix_feedback', 'byazen_pinned_tracks',
+          'byazen_sidebar_pinned_tracks', 'byazen_pinned_playlists', 'byazen_user_nickname',
+          'byazen_user_avatar', 'byazen_lastfm_sk', 'byazen_lastfm_user',
+          'byazen_spotify_client_id', 'byazen_owner_profile_backup',
+          'devsize_custom_presets', 'byazen_track_trims', 'byazen_queue_state',
+          'byazen_track_art', 'byazen_welcome_bg', 'byazen_track_renames',
+          'byazen_last_playback_state', 'byazen_sidebar_library_tracks',
+          'byazen_blocked_tracks', 'byazen_top_moments', 'byazen_blocked_audio_sources',
+          'byazen_lottie_lib_cache', 'byazen_track_stats',
+          'byazen_playlist_folders', 'byazen_blocked_artists', 'byazen_custom_css',
+          'byazen_custom_css_backup', 'byazen_removed_local_paths',
+          'byazen_sidebar_custom_order', 'byazen_rejected_lyrics', 'byazen_lyrics_offsets',
+          'byazen_mobile_themes', 'byazen_solar_hud_pos', 'byazen_defaults_hash',
+          'byazen_artist_profile_cache_v1', 'byazen_home_discovery_cache',
+          'byazen_trending_region', 'undefined', 'null'
         ]);
         const cleanDefaults = {};
         for (const [k, v] of Object.entries(rawDefaults)) {
           if (!k || k === 'undefined' || k === 'null') continue;
           if (serverExcludedKeys.has(k)) continue;
-          if (k.startsWith('riff_i18n_') || k.startsWith('riff_audio_analysis_') || k.startsWith('riff_cache_') || k.startsWith('riff_artist_profile_cache_') || k.startsWith('riff_trending_') || k.startsWith('riff_search_history_') || k.startsWith('riff_wave_') || k.startsWith('riff_community_playlists_cache_')) continue;
+          if (k.startsWith('byazen_i18n_') || k.startsWith('byazen_audio_analysis_') || k.startsWith('byazen_cache_') || k.startsWith('byazen_artist_profile_cache_') || k.startsWith('byazen_trending_') || k.startsWith('byazen_search_history_') || k.startsWith('byazen_wave_') || k.startsWith('byazen_community_playlists_cache_')) continue;
           if (typeof v === 'string' && (v.includes('/home/') || v.includes('/Users/') || v.includes('C:\\Users\\') || v.includes('D:\\Users\\'))) continue;
           cleanDefaults[k] = v;
         }
@@ -14894,7 +14894,7 @@ async function requestHandler(req, res) {
       spotifyAuthError = errParam === 'access_denied' ? 'Spotify authorization was denied.' : 'Spotify login failed. Check the Client ID, allowed account and redirect URI.';
       spotifyAuth.state = '';
       res.writeHead(400, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end('<!DOCTYPE html><html><body><p>Spotify login failed. Return to Riff for details.</p></body></html>');
+      return res.end('<!DOCTYPE html><html><body><p>Spotify login failed. Return to ByAzen for details.</p></body></html>');
     }
     const redirectUri = getSpotifyRedirectUri();
     try {
@@ -14902,7 +14902,7 @@ async function requestHandler(req, res) {
       const tokenResult = await requestSpotifyToken({ grant_type: 'authorization_code', code, redirect_uri: redirectUri, client_id: spotifyAuth.clientId, code_verifier: spotifyAuth.verifier });
       if (spotifyAuth !== session) {
         res.writeHead(409, { 'Content-Type': 'text/html; charset=utf-8' });
-        return res.end('<!DOCTYPE html><html><body><p>Spotify login session changed. Return to Riff and try again.</p></body></html>');
+        return res.end('<!DOCTYPE html><html><body><p>Spotify login session changed. Return to ByAzen and try again.</p></body></html>');
       }
       spotifyAuth.state = '';
       if (tokenResult.status >= 200 && tokenResult.status < 300 && typeof tokenResult.data?.access_token === 'string' && tokenResult.data.access_token) {
@@ -14910,20 +14910,20 @@ async function requestHandler(req, res) {
         spotifyAuth.refreshToken = typeof tokenResult.data.refresh_token === 'string' ? tokenResult.data.refresh_token : '';
         spotifyAuth.expiresAt = Date.now() + (Number.isFinite(tokenResult.data.expires_in) && tokenResult.data.expires_in > 0 ? tokenResult.data.expires_in : 3600) * 1000;
         if (!spotifyAuth.refreshToken) spotifyAuthError = 'Spotify did not provide a refresh token; reconnect when this session expires.';
-        else if (!saveSpotifyAuth()) spotifyAuthError = 'Spotify login could not be saved securely; reconnect after restarting Riff.';
+        else if (!saveSpotifyAuth()) spotifyAuthError = 'Spotify login could not be saved securely; reconnect after restarting ByAzen.';
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        return res.end('<!DOCTYPE html><html><body><p>Riff is connected to Spotify. You can close this tab.</p></body></html>');
+        return res.end('<!DOCTYPE html><html><body><p>ByAzen is connected to Spotify. You can close this tab.</p></body></html>');
       } else {
         const reason = tokenResult.data?.error_description || tokenResult.data?.error || `HTTP ${tokenResult.status}`;
         spotifyAuthError = `Spotify token exchange failed: ${reason}`;
         res.writeHead(400, { 'Content-Type': 'text/html; charset=utf-8' });
-        return res.end('<!DOCTYPE html><html><body><p>Spotify login failed. Return to Riff for details.</p></body></html>');
+        return res.end('<!DOCTYPE html><html><body><p>Spotify login failed. Return to ByAzen for details.</p></body></html>');
       }
     } catch (err) {
       spotifyAuth.state = '';
       spotifyAuthError = `Could not reach Spotify: ${err.message}`;
       res.writeHead(500, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end('<!DOCTYPE html><html><body><p>Spotify login failed. Return to Riff for details.</p></body></html>');
+      return res.end('<!DOCTYPE html><html><body><p>Spotify login failed. Return to ByAzen for details.</p></body></html>');
     }
   }
 
@@ -15686,14 +15686,14 @@ async function requestHandler(req, res) {
       res.writeHead(400, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ success: false, error: 'Missing artist name' }));
     }
-    if (!global._riffInFlightArtistInfo) global._riffInFlightArtistInfo = new Map();
+    if (!global._byazenInFlightArtistInfo) global._byazenInFlightArtistInfo = new Map();
     const dedupKey = `${String(name).trim().toLowerCase()}::${String(hintTrack).trim().toLowerCase()}`;
-    let pending = global._riffInFlightArtistInfo.get(dedupKey);
+    let pending = global._byazenInFlightArtistInfo.get(dedupKey);
     if (!pending) {
       pending = Promise.resolve().then(() => fetchArtistInfo(name, hintTrack)).finally(() => {
-        global._riffInFlightArtistInfo.delete(dedupKey);
+        global._byazenInFlightArtistInfo.delete(dedupKey);
       });
-      global._riffInFlightArtistInfo.set(dedupKey, pending);
+      global._byazenInFlightArtistInfo.set(dedupKey, pending);
     }
     const info = await pending;
     res.writeHead(200, { 'Content-Type': 'application/json' });

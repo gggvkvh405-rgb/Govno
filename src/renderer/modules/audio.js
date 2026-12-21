@@ -3,7 +3,7 @@
 
 var streamPrefetchQueue = window.streamPrefetchQueue || [];
 window.streamPrefetchQueue = streamPrefetchQueue;
-var audioEngine = window.audioEngine || (window.RiffAudioEngine ? new window.RiffAudioEngine() : null);
+var audioEngine = window.audioEngine || (window.ByAzenAudioEngine ? new window.ByAzenAudioEngine() : null);
 window.audioEngine = audioEngine;
 var activeStreamRecovery = window.activeStreamRecovery || null;
 window.activeStreamRecovery = activeStreamRecovery;
@@ -197,12 +197,12 @@ async function recoverCurrentStreamOnce(resumePos, myToken) {
         updatePlayPauseButton(false, true);
         d = null;
         try {
-          const qQuality = encodeURIComponent(localStorage.getItem('riff_audio_quality') || 'medium');
+          const qQuality = encodeURIComponent(localStorage.getItem('byazen_audio_quality') || 'medium');
           const qSearch = encodeURIComponent(cur.searchQuery || ((cur.artist ? cur.artist + ' - ' : '') + (cur.title || '')));
-          const isRiffStream = localStorage.getItem('riff_library_streaming') === '1' ? '&riffStream=1' : '';
+          const isByAzenStream = localStorage.getItem('byazen_library_streaming') === '1' ? '&byazenStream=1' : '';
           const forceYtDlpParam = (cur._retryCount >= 2) ? '&forceYtDlp=1' : '';
           const retryTimeoutMs = (cur._retryCount >= 2) ? 25000 : 12000;
-          const retryUrl = `http://127.0.0.1:${state.serverPort}/api/stream-info?url=${encodeURIComponent(cur.url || '')}&id=${encodeURIComponent(cur.id || '')}&platform=${encodeURIComponent(cur.platform || state.platform)}&title=${encodeURIComponent(cur.title || '')}&artist=${encodeURIComponent(cur.artist || '')}&duration=${encodeURIComponent(cur.duration || 0)}&quality=${qQuality}&q=${qSearch}${forceYtDlpParam}${isRiffStream}&bust=${Date.now()}`;
+          const retryUrl = `http://127.0.0.1:${state.serverPort}/api/stream-info?url=${encodeURIComponent(cur.url || '')}&id=${encodeURIComponent(cur.id || '')}&platform=${encodeURIComponent(cur.platform || state.platform)}&title=${encodeURIComponent(cur.title || '')}&artist=${encodeURIComponent(cur.artist || '')}&duration=${encodeURIComponent(cur.duration || 0)}&quality=${qQuality}&q=${qSearch}${forceYtDlpParam}${isByAzenStream}&bust=${Date.now()}`;
           const r = await fetch(retryUrl, { signal: AbortSignal.timeout(retryTimeoutMs) });
           d = await r.json();
           if (myToken !== state.loadToken) return;
@@ -227,7 +227,7 @@ async function recoverCurrentStreamOnce(resumePos, myToken) {
       state.isPlaying = false;
       document.body.classList.remove('is-playing');
       setPlayPauseState(false, false);
-      window.__riffLogError?.('ERROR', `Stream failed [stage=${cur._retryCount}] id=${cur.id || ''} title="${cur.title || ''}" mediaErr=${el.nativeAudio?.error?.code || 'none'} src=${(el.nativeAudio?.getAttribute('src') || '').slice(0, 120)} apiErr=${d?.error || 'none'}`);
+      window.__byazenLogError?.('ERROR', `Stream failed [stage=${cur._retryCount}] id=${cur.id || ''} title="${cur.title || ''}" mediaErr=${el.nativeAudio?.error?.code || 'none'} src=${(el.nativeAudio?.getAttribute('src') || '').slice(0, 120)} apiErr=${d?.error || 'none'}`);
       resetAudioBufferUI();
       try {
         if (el.nativeAudio) {
@@ -353,9 +353,9 @@ function computeAudioBufferedRatio(audioEl) {
 function applyAudioBufferRatio(ratio, immediate = false) {
       const clamped = Number.isFinite(ratio) ? Math.max(0, Math.min(1, ratio)) : 0;
       state.bufferedRatio = clamped;
-      window.__riffBufferedRatio = clamped;
+      window.__byazenBufferedRatio = clamped;
       if (immediate) {
-        window.__riffBufferedImmediate = true;
+        window.__byazenBufferedImmediate = true;
       }
       if (!immediate && Math.abs(clamped - lastReportedBufferRatio) < 0.002) return;
       lastReportedBufferRatio = clamped;
@@ -409,7 +409,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
     if (customArt && isHttpUrl(customArt.cover)) rpcThumb = customArt.cover;
     else if (isHttpUrl(track.thumbnail)) rpcThumb = track.thumbnail;
     else if (isHttpUrl(track.cover)) rpcThumb = track.cover;
-    const shareUrl = buildRiffShareUrl(track, '', '', 500);
+    const shareUrl = buildByAzenShareUrl(track, '', '', 500);
     const curSec = (el.nativeAudio && Number.isFinite(el.nativeAudio.currentTime)) ? el.nativeAudio.currentTime : 0;
     const isLocalTrack = !!(track.isLocal || track.local || track.source === 'local' || track.platform === 'local' || track.filePath || (typeof track.id === 'string' && track.id.startsWith('local_')));
     const rawTrackUrl = String(track.url || track.webpage_url || '');
@@ -430,8 +430,8 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
     window.electronAPI.discordRpcUpdate({
       title: track.title || 'Unknown Track',
       artist: track.artist || 'Unknown Artist',
-      artistInStatus: localStorage.getItem('riff_discord_artist_status') !== '0',
-      showSourceIcon: localStorage.getItem('riff_discord_rpc_source_icon') !== '0',
+      artistInStatus: localStorage.getItem('byazen_discord_artist_status') !== '0',
+      showSourceIcon: localStorage.getItem('byazen_discord_rpc_source_icon') !== '0',
       duration: track.duration || 0,
       thumbnail: rpcThumb,
       url: shareUrl,
@@ -533,7 +533,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
       const rawArtist = (typeof current.artist === 'string' ? current.artist.trim() : '');
       const title = rawTitle || 'Unknown track';
       const artist = rawArtist || 'Unknown artist';
-      const album = current.album || 'Riff';
+      const album = current.album || 'ByAzen';
       const thumb = (typeof getTrackThumbUrl === 'function' ? getTrackThumbUrl(current) : '') || current.thumbnail || current.cover || '';
       const artwork = getMediaArtwork(thumb);
       navigator.mediaSession.metadata = new MediaMetadata({
@@ -644,7 +644,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
   }, true);
 
 
-  var audioEngine = new window.RiffAudioEngine();
+  var audioEngine = new window.ByAzenAudioEngine();
   window.audioEngine = audioEngine;
   var hlsInstance = null;
   animationFrameId = null;
@@ -673,7 +673,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
   }
 
   var levelAvgDb = -120;
-  function normalizeEnabled() { return localStorage.getItem('riff_audio_normalize') === '1'; }
+  function normalizeEnabled() { return localStorage.getItem('byazen_audio_normalize') === '1'; }
   function resetLevelWatcher() { levelAvgDb = -120; if (audioEngine && audioEngine.setNormalizeGainDb) audioEngine.setNormalizeGainDb(0); }
   setInterval(() => {
     const audio = el.nativeAudio;
@@ -692,11 +692,11 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
 
 
   var lastfmState = {
-    enabled: localStorage.getItem('riff_lastfm_enabled') !== 'false',
-    sessionKey: localStorage.getItem('riff_lastfm_sk') || '',
-    username: localStorage.getItem('riff_lastfm_user') || '',
-    apiKey: localStorage.getItem('riff_lastfm_apikey') || '',
-    apiSecret: localStorage.getItem('riff_lastfm_apisecret') || '',
+    enabled: localStorage.getItem('byazen_lastfm_enabled') !== 'false',
+    sessionKey: localStorage.getItem('byazen_lastfm_sk') || '',
+    username: localStorage.getItem('byazen_lastfm_user') || '',
+    apiKey: localStorage.getItem('byazen_lastfm_apikey') || '',
+    apiSecret: localStorage.getItem('byazen_lastfm_apisecret') || '',
     currentTrackKey: '',
     startedAtUnix: 0,
     playedSeconds: 0,
@@ -862,7 +862,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
   var preloadedTrack10sFired = false;
   var preloadAudioEl = null;
 
-  var TRACK_STATS_KEY = 'riff_track_stats';
+  var TRACK_STATS_KEY = 'byazen_track_stats';
   var _trackStatsMem = null;
 
   function getTrackStatsMap() {
@@ -911,7 +911,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
   window.getTrackStatsMap = getTrackStatsMap;
   window.getTrackPlayStats = getTrackPlayStats;
 
-  var RECAP_LOG_KEY = 'riff_recap_log';
+  var RECAP_LOG_KEY = 'byazen_recap_log';
   var RECAP_BUILT_IN_PRESET_NAMES = {
     p_default: 'Normal',
     p_slowed: 'Slowed + Reverb',
@@ -926,7 +926,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
   };
 
   function getActivePresetLabel() {
-    const pid = (typeof state !== 'undefined' && state && state.activePresetId) || localStorage.getItem('riff_active_preset') || 'p_default';
+    const pid = (typeof state !== 'undefined' && state && state.activePresetId) || localStorage.getItem('byazen_active_preset') || 'p_default';
     if (RECAP_BUILT_IN_PRESET_NAMES[pid]) return RECAP_BUILT_IN_PRESET_NAMES[pid];
     if (typeof state !== 'undefined' && state && Array.isArray(state.customPresets)) {
       const found = state.customPresets.find(p => p && String(p.id) === String(pid));
@@ -1527,7 +1527,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
     const nextIdx = getSmartPeekNextIndex(1);
     const nextTrack = (nextIdx >= 0 && nextIdx < state.queue.length) ? state.queue[nextIdx] : null;
     if (!nextTrack || nextTrack.isCached || nextTrack.platform === 'local' || isStaticTikTokTrack(nextTrack)) return;
-    const curQuality = localStorage.getItem('riff_audio_quality') || 'medium';
+    const curQuality = localStorage.getItem('byazen_audio_quality') || 'medium';
     const cachedRam = getRamPrefetchedEntry(nextTrack, curQuality);
     if (cachedRam && cachedRam.blobUrl) {
       nextTrack._preloadedStreamUrl = cachedRam.blobUrl;
@@ -1546,8 +1546,8 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
     const resolvedId = nextTrack.resolvedYtId || nextTrack.id;
     const qQuality = encodeURIComponent(curQuality);
     const qFallback = encodeURIComponent(nextTrack.searchQuery || ((nextTrack.artist ? nextTrack.artist + ' - ' : '') + (nextTrack.title || '')));
-    const isRiffStream = localStorage.getItem('riff_library_streaming') === '1' ? '&riffStream=1' : '';
-    const fetchUrl = `http://127.0.0.1:${state.serverPort}/api/stream-info?id=${encodeURIComponent(resolvedId || '')}&url=${encodeURIComponent(nextTrack.url || '')}&platform=${encodeURIComponent(nextTrack.platform || 'ytmusic')}&title=${encodeURIComponent(nextTrack.title || '')}&artist=${encodeURIComponent(nextTrack.artist || '')}&duration=${encodeURIComponent(nextTrack.duration || 0)}&q=${qFallback}&quality=${qQuality}${isRiffStream}&prefetch=1`;
+    const isByAzenStream = localStorage.getItem('byazen_library_streaming') === '1' ? '&byazenStream=1' : '';
+    const fetchUrl = `http://127.0.0.1:${state.serverPort}/api/stream-info?id=${encodeURIComponent(resolvedId || '')}&url=${encodeURIComponent(nextTrack.url || '')}&platform=${encodeURIComponent(nextTrack.platform || 'ytmusic')}&title=${encodeURIComponent(nextTrack.title || '')}&artist=${encodeURIComponent(nextTrack.artist || '')}&duration=${encodeURIComponent(nextTrack.duration || 0)}&q=${qFallback}&quality=${qQuality}${isByAzenStream}&prefetch=1`;
     const runPromise = (async () => {
       try {
         const res = await fetch(fetchUrl, { signal: ctrl.signal });
@@ -1670,7 +1670,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
   function saveLastPlaybackState() {
     if (!state.currentTrack) return;
     try {
-      localStorage.setItem('riff_last_playback_state', JSON.stringify({
+      localStorage.setItem('byazen_last_playback_state', JSON.stringify({
         track: state.currentTrack,
         currentTime: (el.nativeAudio && Number.isFinite(el.nativeAudio.currentTime)) ? el.nativeAudio.currentTime : 0,
         queue: (state.queue || []).slice(0, 40),
@@ -1702,7 +1702,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
     }
     flushTrackStatsSession(false);
     resetTrackStatsSession(track);
-    const ramQuality = localStorage.getItem('riff_audio_quality') || 'medium';
+    const ramQuality = localStorage.getItem('byazen_audio_quality') || 'medium';
     const ramHit = track ? getRamPrefetchedEntry(track, ramQuality) : null;
     if (track && ramHit) {
       if (ramHit.blobUrl) {
@@ -1747,7 +1747,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
     applyTrackRenames(track);
     if (typeof queueList === "number") { startIndex = queueList; queueList = state.queue; }
     if (!track || !el.nativeAudio) return;
-    const selectedQuality = localStorage.getItem('riff_audio_quality') || 'medium';
+    const selectedQuality = localStorage.getItem('byazen_audio_quality') || 'medium';
     if (track._preloadedStreamQuality && track._preloadedStreamQuality !== selectedQuality) {
       delete track._preloadedStreamUrl;
       delete track._preloadedStreamQuality;
@@ -1995,7 +1995,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
       clearTimeout(window._lyricsLoadDebounceTimer);
       window._lyricsLoadDebounceTimer = null;
     }
-    const lyricsSourcePref = localStorage.getItem('riff_lyrics_source') || 'auto';
+    const lyricsSourcePref = localStorage.getItem('byazen_lyrics_source') || 'auto';
     const lyricsTrackIdKey = `${(track && track.id) || `${track.artist || ''}:${track.title || ''}`}:${lyricsSourcePref}`;
     const hasSessionLyrics = typeof lyricsSessionCache !== 'undefined' && lyricsSessionCache && lyricsSessionCache.has(lyricsTrackIdKey);
     if (hasSessionLyrics) {
@@ -2060,8 +2060,8 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
 
       const qQuality = encodeURIComponent(selectedQuality);
       const qSearch = encodeURIComponent(track.searchQuery || ((track.artist ? track.artist + ' - ' : '') + track.title));
-      const isRiffStream = localStorage.getItem('riff_library_streaming') === '1' ? '&riffStream=1' : '';
-      const streamInfoUrl = `http://127.0.0.1:${state.serverPort}/api/stream-info?url=${encodeURIComponent(resolvedUrl || '')}&id=${encodeURIComponent(resolvedId || '')}&platform=${(state.platform === 'soundcloud' && (!track.url || !track.url.includes('youtube.com'))) ? 'soundcloud' : (track.platform || state.platform || 'ytmusic')}&title=${encodeURIComponent(track.title || '')}&artist=${encodeURIComponent(track.artist || '')}&duration=${encodeURIComponent(track.duration || 0)}&thumbnail=${encodeURIComponent(track.thumbnail || '')}&quality=${qQuality}&q=${qSearch}${isRiffStream}`;
+      const isByAzenStream = localStorage.getItem('byazen_library_streaming') === '1' ? '&byazenStream=1' : '';
+      const streamInfoUrl = `http://127.0.0.1:${state.serverPort}/api/stream-info?url=${encodeURIComponent(resolvedUrl || '')}&id=${encodeURIComponent(resolvedId || '')}&platform=${(state.platform === 'soundcloud' && (!track.url || !track.url.includes('youtube.com'))) ? 'soundcloud' : (track.platform || state.platform || 'ytmusic')}&title=${encodeURIComponent(track.title || '')}&artist=${encodeURIComponent(track.artist || '')}&duration=${encodeURIComponent(track.duration || 0)}&thumbnail=${encodeURIComponent(track.thumbnail || '')}&quality=${qQuality}&q=${qSearch}${isByAzenStream}`;
 
       let data = null;
       const inflightKey = getStreamInflightKey(track, selectedQuality);
@@ -2180,7 +2180,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
         track.id = data.resolvedId;
 
         try {
-          const pinnedList = safeJson('riff_sidebar_pinned_tracks', []);
+          const pinnedList = safeJson('byazen_sidebar_pinned_tracks', []);
           if (Array.isArray(pinnedList) && pinnedList.length > 0) {
             let updated = false;
             const isTarget = t => (prevTrackId && t.id === prevTrackId) ||
@@ -2195,7 +2195,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
                 }
               });
               if (updated) {
-                localStorage.setItem('riff_sidebar_pinned_tracks', JSON.stringify(pinnedList.slice(0, 50)));
+                localStorage.setItem('byazen_sidebar_pinned_tracks', JSON.stringify(pinnedList.slice(0, 50)));
               }
             }
           }
@@ -2434,7 +2434,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
       } catch (_) {}
     }
     resetAudioBufferUI();
-    try { localStorage.removeItem('riff_last_playback_state'); } catch (_) {}
+    try { localStorage.removeItem('byazen_last_playback_state'); } catch (_) {}
     document.body.classList.remove('is-playing');
     if (el.coverContainer) el.coverContainer.classList.remove('spinning');
     if (typeof stopVisualizers === 'function') stopVisualizers();
@@ -2595,7 +2595,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
 
   function autoplayEnabled() {
     if (typeof getAdv === 'function') return Boolean(getAdv('autoplay', true));
-    return localStorage.getItem('riff_autoplay') !== '0';
+    return localStorage.getItem('byazen_autoplay') !== '0';
   }
 
   function autoplayArtistList(track) {
@@ -3064,7 +3064,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
   function trackRadioLabel(en, ru) {
     const tr = typeof t === 'function' ? t(en) : en;
     if (tr && tr !== en) return tr;
-    const lang = String(localStorage.getItem('riff_ui_lang') || '').toLowerCase();
+    const lang = String(localStorage.getItem('byazen_ui_lang') || '').toLowerCase();
     return lang.startsWith('ru') ? ru : en;
   }
 
@@ -4135,7 +4135,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
       }
       if (crossfadeFadeInPending) {
         crossfadeFadeInPending = false;
-        const X = parseInt(localStorage.getItem('riff_crossfade') || '0', 10);
+        const X = parseInt(localStorage.getItem('byazen_crossfade') || '0', 10);
         if (X > 0 && audioEngine) audioEngine.fadeIn(X);
       }
       if (typeof m3cStart === 'function') m3cStart();
@@ -4296,7 +4296,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
       const cur = (el.nativeAudio && Number.isFinite(el.nativeAudio.currentTime)) ? el.nativeAudio.currentTime : 0;
       const dur = getReliableTrackDuration();
 
-      const X = parseInt(localStorage.getItem('riff_crossfade') || '0', 10);
+      const X = parseInt(localStorage.getItem('byazen_crossfade') || '0', 10);
       if (!state.isLoadingTrack && state.isPlaying && X > 0 && !crossfadeTriggered && !state.isRepeat && dur > Math.max(X * 2, 20) && cur >= dur - X && (!audioEngine || !audioEngine.isLiveStream(el.nativeAudio))) {
         crossfadeTriggered = true;
         crossfadeFadeInPending = true;
@@ -4385,7 +4385,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
     if (!key || prefetchedTrackKeys.has(key)) return;
     prefetchedTrackKeys.add(key);
     streamPrefetchQueue.push({ key, run: () => {
-      const quality = localStorage.getItem('riff_audio_quality') || 'medium';
+      const quality = localStorage.getItem('byazen_audio_quality') || 'medium';
       const inflightKey = getStreamInflightKey(track, quality);
       if (inflightKey && streamInfoClientInflight.has(inflightKey)) {
         return streamInfoClientInflight.get(inflightKey).promise.catch(() => null);
@@ -4393,8 +4393,8 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
       const ctrl = new AbortController();
       const qQuality = encodeURIComponent(quality);
       const qSearch = encodeURIComponent(track.searchQuery || ((track.artist ? track.artist + ' - ' : '') + (track.title || '')));
-      const isRiffStream = localStorage.getItem('riff_library_streaming') === '1' ? '&riffStream=1' : '';
-      const u = `http://127.0.0.1:${state.serverPort}/api/stream-info?url=${encodeURIComponent(track.url || '')}&id=${encodeURIComponent(track.id || '')}&platform=${track.platform || state.platform}&title=${encodeURIComponent(track.title || '')}&artist=${encodeURIComponent(track.artist || '')}&duration=${encodeURIComponent(track.duration || 0)}&thumbnail=${encodeURIComponent(track.thumbnail || '')}&quality=${qQuality}&q=${qSearch}${isRiffStream}&prefetch=1`;
+      const isByAzenStream = localStorage.getItem('byazen_library_streaming') === '1' ? '&byazenStream=1' : '';
+      const u = `http://127.0.0.1:${state.serverPort}/api/stream-info?url=${encodeURIComponent(track.url || '')}&id=${encodeURIComponent(track.id || '')}&platform=${track.platform || state.platform}&title=${encodeURIComponent(track.title || '')}&artist=${encodeURIComponent(track.artist || '')}&duration=${encodeURIComponent(track.duration || 0)}&thumbnail=${encodeURIComponent(track.thumbnail || '')}&quality=${qQuality}&q=${qSearch}${isByAzenStream}&prefetch=1`;
       const runPromise = fetch(u, { signal: ctrl.signal })
         .then((r) => r.json())
         .then((d) => {
@@ -4549,10 +4549,10 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
   async function resetTrackAudioSource(track) {
     if (!track) return;
     let blockedSources = [];
-    try { blockedSources = JSON.parse(localStorage.getItem('riff_blocked_audio_sources') || '[]'); } catch (_) {}
+    try { blockedSources = JSON.parse(localStorage.getItem('byazen_blocked_audio_sources') || '[]'); } catch (_) {}
     const addBlock = (val) => {
       const s = String(val || '').trim();
-      if (s && !/^(sp_|dz_|it_|ym_|vk_|alb_|gn_|lfm_|cand_|riff-)/i.test(s) && !blockedSources.includes(s)) {
+      if (s && !/^(sp_|dz_|it_|ym_|vk_|alb_|gn_|lfm_|cand_|byazen-)/i.test(s) && !blockedSources.includes(s)) {
         blockedSources.push(s);
       }
     };
@@ -4561,7 +4561,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
     addBlock(track._sourceMeta?.url);
     addBlock(track.id);
     addBlock(track.url);
-    try { localStorage.setItem('riff_blocked_audio_sources', JSON.stringify(blockedSources.slice(-300))); } catch (_) {}
+    try { localStorage.setItem('byazen_blocked_audio_sources', JSON.stringify(blockedSources.slice(-300))); } catch (_) {}
 
     const prevId = track.resolvedYtId || track._sourceMeta?.id || track.id || '';
     evictRamPrefetchEntry(getTrackStatId(track));
@@ -4615,7 +4615,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
         const cid = String(chosen.id || chosen.videoId || '').trim();
         addBlock(cid);
         addBlock(chosen.url);
-        try { localStorage.setItem('riff_blocked_audio_sources', JSON.stringify(blockedSources.slice(-300))); } catch (_) {}
+        try { localStorage.setItem('byazen_blocked_audio_sources', JSON.stringify(blockedSources.slice(-300))); } catch (_) {}
 
         track._sourceMeta = {
           id: cid,
@@ -4872,20 +4872,20 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
   var sliderCrossfade = document.getElementById('slider-crossfade');
   var valCrossfade = document.getElementById('val-crossfade');
   if (sliderCrossfade) {
-    const cf = parseInt(localStorage.getItem('riff_crossfade') || '0', 10);
+    const cf = parseInt(localStorage.getItem('byazen_crossfade') || '0', 10);
     sliderCrossfade.value = cf;
     if (valCrossfade) valCrossfade.textContent = cf > 0 ? `${cf}s` : 'Off';
     sliderCrossfade.addEventListener('input', (e) => {
       const v = parseInt(e.target.value, 10);
       if (valCrossfade) valCrossfade.textContent = v > 0 ? `${v}s` : 'Off';
-      localStorage.setItem('riff_crossfade', String(v));
+      localStorage.setItem('byazen_crossfade', String(v));
     });
   }
 
   if (el.btnTrEnabled) {
     el.btnTrEnabled.addEventListener('click', () => {
       state.trEnabled = !state.trEnabled;
-      localStorage.setItem('riff_tr_enabled', String(state.trEnabled));
+      localStorage.setItem('byazen_tr_enabled', String(state.trEnabled));
       updateLyricsTranslationUI();
       if (!state.trEnabled) {
         state.trActive = false;
@@ -4927,7 +4927,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
           e.stopPropagation();
           state.trLang = item.code;
           state.lyricsTranslationLang = item.code;
-          localStorage.setItem('riff_tr_lang', state.trLang);
+          localStorage.setItem('byazen_tr_lang', state.trLang);
           if (trLangLabel) trLangLabel.textContent = text;
           trLangMenu.querySelectorAll('.m3-dropdown-option').forEach(o => o.classList.remove('selected'));
           btn.classList.add('selected');
@@ -5001,7 +5001,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
   var uiLangSearch = document.getElementById('ui-lang-search');
 
   if (uiLangDropdown && uiLangTrigger && uiLangMenu) {
-    const curLang = getSupportedUiLanguage(localStorage.getItem('riff_ui_lang') || 'en');
+    const curLang = getSupportedUiLanguage(localStorage.getItem('byazen_ui_lang') || 'en');
     const foundCur = UI_TRANSLATION_LANGUAGES.find(l => l.code === curLang);
     if (foundCur && uiLangLabel) {
       uiLangLabel.setAttribute('data-i18n-fixed', 'true');
@@ -5024,7 +5024,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
         }
         btn.addEventListener('click', async (e) => {
           e.stopPropagation();
-          const prevLang = localStorage.getItem('riff_ui_lang') || 'en';
+          const prevLang = localStorage.getItem('byazen_ui_lang') || 'en';
           if (uiLangDropdown) uiLangDropdown.classList.remove('open');
           uiLangMenu.querySelectorAll('.m3-dropdown-option').forEach(o => o.classList.remove('selected'));
           btn.classList.add('selected');
@@ -5034,18 +5034,18 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
           }
           if (item.code === prevLang) return;
 
-          localStorage.setItem('riff_ui_lang', item.code);
-          if (window.electronAPI && window.electronAPI.storageSaveSync && window.__RIFF_STORAGE_MAP__) {
-            window.__RIFF_STORAGE_MAP__['riff_ui_lang'] = item.code;
-            window.electronAPI.storageSaveBatch(window.__RIFF_STORAGE_MAP__);
+          localStorage.setItem('byazen_ui_lang', item.code);
+          if (window.electronAPI && window.electronAPI.storageSaveSync && window.__BYAZEN_STORAGE_MAP__) {
+            window.__BYAZEN_STORAGE_MAP__['byazen_ui_lang'] = item.code;
+            window.electronAPI.storageSaveBatch(window.__BYAZEN_STORAGE_MAP__);
           }
           const result = await runWithI18nLoadingOverlay(() => applyI18n(item.code));
           if (item.code !== 'en' && (!result || result.ok === false)) {
-            localStorage.setItem('riff_ui_lang', prevLang);
-            if (window.__RIFF_STORAGE_MAP__) {
-              window.__RIFF_STORAGE_MAP__['riff_ui_lang'] = prevLang;
+            localStorage.setItem('byazen_ui_lang', prevLang);
+            if (window.__BYAZEN_STORAGE_MAP__) {
+              window.__BYAZEN_STORAGE_MAP__['byazen_ui_lang'] = prevLang;
               if (window.electronAPI && window.electronAPI.storageSaveBatch) {
-                window.electronAPI.storageSaveBatch(window.__RIFF_STORAGE_MAP__);
+                window.electronAPI.storageSaveBatch(window.__BYAZEN_STORAGE_MAP__);
               }
             }
             if (uiLangMenu) {
@@ -5113,13 +5113,13 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
 
   var inputDeeplApiKey = document.getElementById('input-deepl-api-key');
   if (inputDeeplApiKey) {
-    inputDeeplApiKey.value = localStorage.getItem('riff_deepl_api_key') || '';
+    inputDeeplApiKey.value = localStorage.getItem('byazen_deepl_api_key') || '';
     inputDeeplApiKey.addEventListener('input', (e) => {
       const val = e.target.value.trim();
       if (val) {
-        localStorage.setItem('riff_deepl_api_key', val);
+        localStorage.setItem('byazen_deepl_api_key', val);
       } else {
-        localStorage.removeItem('riff_deepl_api_key');
+        localStorage.removeItem('byazen_deepl_api_key');
       }
     });
   }
@@ -5127,7 +5127,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
   if (el.btnTrAuto) {
     el.btnTrAuto.addEventListener('click', () => {
       state.trAuto = !state.trAuto;
-      localStorage.setItem('riff_tr_auto', String(state.trAuto));
+      localStorage.setItem('byazen_tr_auto', String(state.trAuto));
       updateLyricsTranslationUI();
       if (state.trEnabled && state.trAuto && !state.trActive) {
         state.trActive = true;
@@ -5174,13 +5174,13 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
   }
   window.syncDiscordRpcUI = syncDiscordRpcUI;
 
-  if (btnDiscordRpc && !btnDiscordRpc._riffDiscordBound) {
-    btnDiscordRpc._riffDiscordBound = true;
+  if (btnDiscordRpc && !btnDiscordRpc._byazenDiscordBound) {
+    btnDiscordRpc._byazenDiscordBound = true;
     btnDiscordRpc.addEventListener('click', () => {
       const next = !state.discordRpcEnabled;
       state.discordRpcEnabled = next;
       syncDiscordRpcUI();
-      localStorage.setItem('riff_discord_rpc', JSON.stringify(next));
+      localStorage.setItem('byazen_discord_rpc', JSON.stringify(next));
       localStorage.setItem('devsize_discord_rpc', JSON.stringify(next));
       if (typeof window.flushSync === 'function') window.flushSync();
       if (window.electronAPI && window.electronAPI.discordRpcSetEnabled) {
@@ -5209,12 +5209,12 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
 
   var btnDiscordArtistStatus = document.getElementById('btn-discord-artist-status');
   if (btnDiscordArtistStatus) {
-    const on = localStorage.getItem('riff_discord_artist_status') !== '0';
+    const on = localStorage.getItem('byazen_discord_artist_status') !== '0';
     btnDiscordArtistStatus.classList.toggle('active', on);
     btnDiscordArtistStatus.addEventListener('click', () => {
       const next = !btnDiscordArtistStatus.classList.contains('active');
       btnDiscordArtistStatus.classList.toggle('active', next);
-      localStorage.setItem('riff_discord_artist_status', next ? '1' : '0');
+      localStorage.setItem('byazen_discord_artist_status', next ? '1' : '0');
       if (state.discordRpcEnabled && state.isPlaying && state.currentTrack) {
         sendDiscordRpcUpdate(state.currentTrack, true);
       }
@@ -5223,12 +5223,12 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
 
   var btnDiscordSourceIcon = document.getElementById('btn-discord-source-icon');
   if (btnDiscordSourceIcon) {
-    const on = localStorage.getItem('riff_discord_rpc_source_icon') !== '0';
+    const on = localStorage.getItem('byazen_discord_rpc_source_icon') !== '0';
     btnDiscordSourceIcon.classList.toggle('active', on);
     btnDiscordSourceIcon.addEventListener('click', () => {
       const next = !btnDiscordSourceIcon.classList.contains('active');
       btnDiscordSourceIcon.classList.toggle('active', next);
-      localStorage.setItem('riff_discord_rpc_source_icon', next ? '1' : '0');
+      localStorage.setItem('byazen_discord_rpc_source_icon', next ? '1' : '0');
       if (state.discordRpcEnabled && state.isPlaying && state.currentTrack) {
         sendDiscordRpcUpdate(state.currentTrack, true);
       }
@@ -5296,7 +5296,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
   if (btnLastFmToggle) {
     btnLastFmToggle.addEventListener('click', () => {
       lastfmState.enabled = !lastfmState.enabled;
-      localStorage.setItem('riff_lastfm_enabled', String(lastfmState.enabled));
+      localStorage.setItem('byazen_lastfm_enabled', String(lastfmState.enabled));
       syncLastFmUI();
     });
   }
@@ -5311,13 +5311,13 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
       if (customKey && customSecret) {
         lastfmState.apiKey = customKey;
         lastfmState.apiSecret = customSecret;
-        localStorage.setItem('riff_lastfm_apikey', customKey);
-        localStorage.setItem('riff_lastfm_apisecret', customSecret);
+        localStorage.setItem('byazen_lastfm_apikey', customKey);
+        localStorage.setItem('byazen_lastfm_apisecret', customSecret);
       } else {
         lastfmState.apiKey = '';
         lastfmState.apiSecret = '';
-        localStorage.removeItem('riff_lastfm_apikey');
-        localStorage.removeItem('riff_lastfm_apisecret');
+        localStorage.removeItem('byazen_lastfm_apikey');
+        localStorage.removeItem('byazen_lastfm_apisecret');
       }
       if (statusEl) {
         statusEl.textContent = 'Requesting Last.fm authorization...';
@@ -5365,8 +5365,8 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
               lastfmState.pollTimer = null;
               lastfmState.sessionKey = sData.sessionKey;
               lastfmState.username = sData.username;
-              localStorage.setItem('riff_lastfm_sk', sData.sessionKey);
-              localStorage.setItem('riff_lastfm_user', sData.username);
+              localStorage.setItem('byazen_lastfm_sk', sData.sessionKey);
+              localStorage.setItem('byazen_lastfm_user', sData.username);
               syncLastFmUI();
               if (typeof showToast === 'function') showToast('Connected to Last.fm as @' + sData.username, 'info');
               closeLastFmModal();
@@ -5404,11 +5404,11 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
 
       if (customKey) {
         lastfmState.apiKey = customKey;
-        localStorage.setItem('riff_lastfm_apikey', customKey);
+        localStorage.setItem('byazen_lastfm_apikey', customKey);
       }
       if (customSecret) {
         lastfmState.apiSecret = customSecret;
-        localStorage.setItem('riff_lastfm_apisecret', customSecret);
+        localStorage.setItem('byazen_lastfm_apisecret', customSecret);
       }
 
       if (statusEl) {
@@ -5432,8 +5432,8 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
         if (data.success && data.sessionKey) {
           lastfmState.sessionKey = data.sessionKey;
           lastfmState.username = data.username || username;
-          localStorage.setItem('riff_lastfm_sk', data.sessionKey);
-          localStorage.setItem('riff_lastfm_user', lastfmState.username);
+          localStorage.setItem('byazen_lastfm_sk', data.sessionKey);
+          localStorage.setItem('byazen_lastfm_user', lastfmState.username);
           if (passInp) passInp.value = '';
           if (statusEl) {
             statusEl.textContent = `Connected as @${lastfmState.username}!`;
@@ -5460,8 +5460,8 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
     btnLastFmDisconnect.addEventListener('click', () => {
       lastfmState.sessionKey = '';
       lastfmState.username = '';
-      localStorage.removeItem('riff_lastfm_sk');
-      localStorage.removeItem('riff_lastfm_user');
+      localStorage.removeItem('byazen_lastfm_sk');
+      localStorage.removeItem('byazen_lastfm_user');
       if (lastfmState.pollTimer) {
         clearInterval(lastfmState.pollTimer);
         lastfmState.pollTimer = null;
@@ -5551,7 +5551,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
     if (Array.isArray(state.vibeTracks)) {
       state.vibeTracks = state.vibeTracks.filter(t => !isMatch(t));
       try {
-        localStorage.setItem('riff_my_wave_cache', JSON.stringify({ ts: Date.now(), tracks: state.vibeTracks }));
+        localStorage.setItem('byazen_my_wave_cache', JSON.stringify({ ts: Date.now(), tracks: state.vibeTracks }));
       } catch (_) {}
       if (window.HomeCache) {
         window.HomeCache.set('home_vibe', state.vibeTracks);
@@ -5562,10 +5562,10 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
       myWaveCurrentTracks = myWaveCurrentTracks.filter(t => !isMatch(t));
     }
 
-    let cachedMixes = (window.HomeCache && window.HomeCache.get('daily_mixes', 24 * 3600 * 1000)) || safeJson('riff_daily_mixes', null);
+    let cachedMixes = (window.HomeCache && window.HomeCache.get('daily_mixes', 24 * 3600 * 1000)) || safeJson('byazen_daily_mixes', null);
     if (!cachedMixes) {
       try {
-        const raw = localStorage.getItem('riff_daily_mixes');
+        const raw = localStorage.getItem('byazen_daily_mixes');
         if (raw) cachedMixes = JSON.parse(raw);
       } catch (_) {}
     }
@@ -5576,7 +5576,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
         }
       });
       try {
-        localStorage.setItem('riff_daily_mixes', JSON.stringify(cachedMixes));
+        localStorage.setItem('byazen_daily_mixes', JSON.stringify(cachedMixes));
       } catch (_) {}
       if (window.HomeCache) {
         window.HomeCache.set('daily_mixes', cachedMixes);
@@ -5584,7 +5584,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
     }
 
     if (state.currentView === 'discover') {
-      const sp = (localStorage.getItem('riff_home_layout') || 'spotify') === 'spotify';
+      const sp = (localStorage.getItem('byazen_home_layout') || 'spotify') === 'spotify';
       if (sp) {
         if (typeof renderSpotifyHome === 'function') renderSpotifyHome();
       } else {
@@ -5844,7 +5844,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
       if (!spinner && wrapper) {
         spinner = document.createElement('div');
         spinner.className = 'my-wave-carousel-spinner';
-        spinner.innerHTML = '<div class="m3-spinner-container"><svg class="riff-g-spinner lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></div>';
+        spinner.innerHTML = '<div class="m3-spinner-container"><svg class="byazen-g-spinner lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></div>';
         wrapper.appendChild(spinner);
       }
       if (spinner) spinner.style.display = 'flex';
@@ -6123,7 +6123,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
     const setOpen = (open) => {
       panel.classList.toggle('open', open);
       btn.classList.toggle('active', open);
-      localStorage.setItem('riff_queue_panel_open', open ? '1' : '0');
+      localStorage.setItem('byazen_queue_panel_open', open ? '1' : '0');
       signature = '';
       syncAutoplaySwitch();
       refresh(false);
@@ -6144,7 +6144,7 @@ window.rememberWaveShown = window.rememberWaveShown || function(fresh) {};
     });
     window.addEventListener('resize', updateTabLine);
     setInterval(() => refresh(false), 700);
-    localStorage.removeItem('riff_queue_panel_open');
+    localStorage.removeItem('byazen_queue_panel_open');
   }
 
 

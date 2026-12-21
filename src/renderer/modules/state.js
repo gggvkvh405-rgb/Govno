@@ -1,10 +1,10 @@
 
 'use strict';
 
-function attachRiffStorageDaemon() {
-  if (window.__riffStorageDaemonAttached || window.__riffIdbShimActive) return;
+function attachByAzenStorageDaemon() {
+  if (window.__byazenStorageDaemonAttached || window.__byazenIdbShimActive) return;
   if (!window.electronAPI || typeof window.electronAPI.storageInitSync !== 'function') return;
-  window.__riffStorageDaemonAttached = true;
+  window.__byazenStorageDaemonAttached = true;
 
   const origGet = Storage.prototype.getItem;
   const origSet = Storage.prototype.setItem;
@@ -43,9 +43,9 @@ function attachRiffStorageDaemon() {
       const brokenData = JSON.parse(diskMap['undefined']);
       if (Array.isArray(brokenData) && brokenData.length > 0) {
         let existingSkips = [];
-        try { existingSkips = JSON.parse(diskMap['riff_wave_skips'] || '[]'); } catch (_) {}
+        try { existingSkips = JSON.parse(diskMap['byazen_wave_skips'] || '[]'); } catch (_) {}
         const merged = Array.from(new Set([...existingSkips, ...brokenData]));
-        diskMap['riff_wave_skips'] = JSON.stringify(merged);
+        diskMap['byazen_wave_skips'] = JSON.stringify(merged);
       }
     } catch (_) {}
     delete diskMap['undefined'];
@@ -57,7 +57,7 @@ function attachRiffStorageDaemon() {
   }
 
   try { origClear.call(window.localStorage); } catch (_) {}
-  window.__RIFF_STORAGE_MAP__ = diskMap;
+  window.__BYAZEN_STORAGE_MAP__ = diskMap;
 
   if (migrated) {
     window.electronAPI.storageSaveSync(diskMap);
@@ -130,7 +130,7 @@ function attachRiffStorageDaemon() {
   Storage.prototype.clear = function() {
     if (this === window.localStorage) {
       diskMap = {};
-      window.__RIFF_STORAGE_MAP__ = diskMap;
+      window.__BYAZEN_STORAGE_MAP__ = diskMap;
       flushAsync();
       return;
     }
@@ -156,15 +156,15 @@ function attachRiffStorageDaemon() {
   } catch (_) {}
 }
 
-window.__attachRiffStorageDaemon = attachRiffStorageDaemon;
-attachRiffStorageDaemon();
+window.__attachByAzenStorageDaemon = attachByAzenStorageDaemon;
+attachByAzenStorageDaemon();
 
   var currentSidebarLibFilter = 'playlists';
-  var SIDEBAR_PINNED_TRACKS_KEY = 'riff_sidebar_pinned_tracks';
-  var SIDEBAR_LIBRARY_TRACKS_KEY = 'riff_sidebar_library_tracks';
-  var PINNED_PLAYLISTS_KEY = 'riff_pinned_playlists';
-  var PLAYLIST_FOLDERS_KEY = 'riff_playlist_folders';
-  var HOME_DISCOVERY_CACHE_KEY = 'riff_home_discovery_cache';
+  var SIDEBAR_PINNED_TRACKS_KEY = 'byazen_sidebar_pinned_tracks';
+  var SIDEBAR_LIBRARY_TRACKS_KEY = 'byazen_sidebar_library_tracks';
+  var PINNED_PLAYLISTS_KEY = 'byazen_pinned_playlists';
+  var PLAYLIST_FOLDERS_KEY = 'byazen_playlist_folders';
+  var HOME_DISCOVERY_CACHE_KEY = 'byazen_home_discovery_cache';
   var HOME_DISCOVERY_TTL_MS = 12 * 60 * 60 * 1000;
   var playlistRecsCache = new Map();
   var manualLyricsOffset = 0, manualLyricsTargetOffset = 0, wheelRafId = 0, wheelReturnTimer = null;
@@ -199,22 +199,22 @@ attachRiffStorageDaemon();
   window.maybeShowYtAuthSheet = maybeShowYtAuthSheet;
   window.beginBusy = window.beginBusy || function() {};
   window.endBusy = window.endBusy || function() {};
-  try { localStorage.removeItem('riff_stats'); } catch (e) {}
+  try { localStorage.removeItem('byazen_stats'); } catch (e) {}
 
 
 (async () => {
   try {
     if (window.HomeCache && typeof window.HomeCache.init === 'function') {
       await window.HomeCache.init();
-      const cachedVibe = window.HomeCache.get('home_vibe') || safeJson('riff_my_wave_cache', []);
+      const cachedVibe = window.HomeCache.get('home_vibe') || safeJson('byazen_my_wave_cache', []);
       if (cachedVibe && cachedVibe.length > 0) {
         state.vibeTracks = cachedVibe;
         myWaveCurrentTracks = cachedVibe;
       }
-      const cachedMixes = window.HomeCache.get('daily_mixes', 24 * 3600 * 1000) || safeJson('riff_daily_mixes', null);
+      const cachedMixes = window.HomeCache.get('daily_mixes', 24 * 3600 * 1000) || safeJson('byazen_daily_mixes', null);
       if (cachedMixes && Array.isArray(cachedMixes.mixes) && cachedMixes.mixes.length > 0) {
         try {
-          localStorage.setItem('riff_daily_mixes', JSON.stringify(cachedMixes));
+          localStorage.setItem('byazen_daily_mixes', JSON.stringify(cachedMixes));
         } catch (_) {}
       }
     }
@@ -301,12 +301,12 @@ window.HOME_DISCOVERY_CACHE_KEY = HOME_DISCOVERY_CACHE_KEY;
 window.HOME_DISCOVERY_TTL_MS = HOME_DISCOVERY_TTL_MS;
 state.homeDiscovery = safeJson(HOME_DISCOVERY_CACHE_KEY, null);
 
-  var savedVolumeRaw = parseFloat(localStorage.getItem('riff_volume'));
+  var savedVolumeRaw = parseFloat(localStorage.getItem('byazen_volume'));
   var savedVolume = Number.isFinite(savedVolumeRaw) ? Math.max(0, Math.min(1, savedVolumeRaw)) : 0.85;
 
   var DEFAULT_AUDIO_SETTINGS = { speed: 1.0, speedPitch: 1.0, pitch: 0, reverb: 0, distortion: 0, volume: 1.0, echo: 0, eq: { low: 0, mid: 0, high: 0 }, eqBands: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] };
   var DEFAULT_HQ_SETTINGS = { engine: 'hqmusic-3', preset: 'studio', vocal: 0, air: 0, bass: 0 };
-  var soundPersistenceEnabled = localStorage.getItem('riff_persist_sound_settings') === '1';
+  var soundPersistenceEnabled = localStorage.getItem('byazen_persist_sound_settings') === '1';
 
   function loadSoundSettings() {
     if (!soundPersistenceEnabled) {
@@ -316,8 +316,8 @@ state.homeDiscovery = safeJson(HOME_DISCOVERY_CACHE_KEY, null);
         hqSettings: { ...DEFAULT_HQ_SETTINGS }
       };
     }
-    const savedAudio = safeJson('riff_audio_settings', null);
-    const savedHq = safeJson('riff_hq_settings', null);
+    const savedAudio = safeJson('byazen_audio_settings', null);
+    const savedHq = safeJson('byazen_hq_settings', null);
     const audioObj = savedAudio && typeof savedAudio === 'object' ? savedAudio : {};
     const hqObj = savedHq && typeof savedHq === 'object' ? savedHq : {};
     return {
@@ -327,7 +327,7 @@ state.homeDiscovery = safeJson(HOME_DISCOVERY_CACHE_KEY, null);
         eq: { ...DEFAULT_AUDIO_SETTINGS.eq, ...(audioObj.eq && typeof audioObj.eq === 'object' ? audioObj.eq : {}) },
         eqBands: Array.isArray(audioObj.eqBands) && audioObj.eqBands.length === 10 ? audioObj.eqBands.map(v => typeof v === 'number' ? v : 0) : [...DEFAULT_AUDIO_SETTINGS.eqBands]
       },
-      hqEnabled: localStorage.getItem('riff_hq_enabled') === '1',
+      hqEnabled: localStorage.getItem('byazen_hq_enabled') === '1',
       hqSettings: { ...DEFAULT_HQ_SETTINGS, ...hqObj }
     };
   }
@@ -668,11 +668,11 @@ window.pluginListeners = pluginListeners;
 var activeStreamRecovery = null;
 window.activeStreamRecovery = activeStreamRecovery;
 
-var audioEngine = window.audioEngine || (window.RiffAudioEngine ? new window.RiffAudioEngine() : null);
+var audioEngine = window.audioEngine || (window.ByAzenAudioEngine ? new window.ByAzenAudioEngine() : null);
 window.audioEngine = audioEngine;
 
 
-var selectedFormat = localStorage.getItem('riff_download_format') || 'mp3';
+var selectedFormat = localStorage.getItem('byazen_download_format') || 'mp3';
 window.selectedFormat = selectedFormat;
 var downloadBatch = null;
 window.downloadBatch = downloadBatch;
@@ -708,7 +708,7 @@ window.trackToDownload = trackToDownload;
 var trimDraft = null;
 window.trimDraft = trimDraft;
 
-var currentAudioOutputDeviceId = localStorage.getItem('riff_audio_output_device') || 'default';
+var currentAudioOutputDeviceId = localStorage.getItem('byazen_audio_output_device') || 'default';
 window.currentAudioOutputDeviceId = currentAudioOutputDeviceId;
 
 var currentWaveFocusedIndex = 0;
@@ -750,7 +750,7 @@ window.smoothFadeToken = smoothFadeToken;
 var isAppClosing = false;
 window.isAppClosing = isAppClosing;
 
-var isDisableAnimations = localStorage.getItem('riff_disable_animations') === '1';
+var isDisableAnimations = localStorage.getItem('byazen_disable_animations') === '1';
 window.isDisableAnimations = isDisableAnimations;
 
 var scrubProgress = 0;

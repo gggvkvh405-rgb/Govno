@@ -98,7 +98,7 @@
   }
 
   var activeImportToast = null;
-  var IMPORT_SPINNER_SVG = '<svg class="riff-g-spinner sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+  var IMPORT_SPINNER_SVG = '<svg class="byazen-g-spinner sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
   var IMPORT_CHECKMARK_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><polyline points="5 12.5 10 17.5 19 7.5"/></svg>';
 
   function setImportToastText(toastEl, nextMsg, extraFn) {
@@ -121,14 +121,14 @@
     if (activeImportToast && activeImportToast.parentNode === container) {
       setImportToastText(activeImportToast, msg, () => {
         const iconSpan = activeImportToast.querySelector('.toast-icon');
-        if (iconSpan && !iconSpan.querySelector('.riff-g-spinner')) {
+        if (iconSpan && !iconSpan.querySelector('.byazen-g-spinner')) {
           iconSpan.innerHTML = IMPORT_SPINNER_SVG;
         }
       });
       return activeImportToast;
     }
     const toast = document.createElement('div');
-    toast.className = 'riff-toast info wide';
+    toast.className = 'byazen-toast info wide';
     toast.innerHTML = `<div class="toast-row info"><span class="toast-icon">${IMPORT_SPINNER_SVG}</span><span class="toast-text">${escapeHtml(msg)}</span></div>`;
     container.appendChild(toast);
     activeImportToast = toast;
@@ -173,13 +173,13 @@
         toast = activeImportToast;
         iconSpan = toast.querySelector('.toast-icon');
         setImportToastText(toast, `Importing playlist... 0/${total}`, () => {
-          if (iconSpan && !iconSpan.querySelector('.riff-g-spinner')) {
+          if (iconSpan && !iconSpan.querySelector('.byazen-g-spinner')) {
             iconSpan.innerHTML = IMPORT_SPINNER_SVG;
           }
         });
       } else if (container) {
         toast = document.createElement('div');
-        toast.className = 'riff-toast info wide';
+        toast.className = 'byazen-toast info wide';
         toast.innerHTML = `<div class="toast-row info"><span class="toast-icon">${IMPORT_SPINNER_SVG}</span><span class="toast-text">Importing playlist... 0/${total}</span></div>`;
         container.appendChild(toast);
         iconSpan = toast.querySelector('.toast-icon');
@@ -291,7 +291,7 @@
 
     if (toast && !isSilent) {
       setImportToastText(toast, `Imported ${validTracks.length} tracks${failedCount > 0 ? ' (' + failedCount + ' not found)' : ''}`, () => {
-        toast.className = 'riff-toast success wide';
+        toast.className = 'byazen-toast success wide';
         const row = toast.querySelector('.toast-row');
         if (row) row.className = 'toast-row success';
         if (iconSpan) iconSpan.innerHTML = IMPORT_CHECKMARK_SVG;
@@ -340,7 +340,7 @@
   var parsedSpotifyExport = { likes: [], playlists: [] };
   var spLoginPollTimer = null;
   var spotifyConnected = false;
-  var spotifyHeaders = { 'X-Riff-Token': window.electronAPI?.serverToken || '' };
+  var spotifyHeaders = { 'X-ByAzen-Token': window.electronAPI?.serverToken || '' };
 
   async function checkSpotifyAuthStatus() {
     try {
@@ -473,14 +473,14 @@
   }
 
   if (spClientIdInput) {
-    const savedId = localStorage.getItem('riff_spotify_client_id') || '';
+    const savedId = localStorage.getItem('byazen_spotify_client_id') || '';
     spClientIdInput.value = savedId;
     if (btnSpLogin) {
       btnSpLogin.disabled = !/^[a-f0-9]{32}$/i.test(savedId.trim());
     }
     spClientIdInput.addEventListener('input', () => {
       const val = spClientIdInput.value.trim();
-      localStorage.setItem('riff_spotify_client_id', val);
+      localStorage.setItem('byazen_spotify_client_id', val);
       if (btnSpLogin) {
         btnSpLogin.disabled = !/^[a-f0-9]{32}$/i.test(val);
       }
@@ -785,7 +785,7 @@
     if (spChkLikes2) { spChkLikes2.checked = true; spChkLikes2.disabled = false; }
     if (spChkPlaylists2) { spChkPlaylists2.checked = true; spChkPlaylists2.disabled = false; }
     if (btnSpPickFiles) btnSpPickFiles.disabled = false;
-    const savedId = localStorage.getItem('riff_spotify_client_id') || '';
+    const savedId = localStorage.getItem('byazen_spotify_client_id') || '';
     if (spClientIdInput) spClientIdInput.value = savedId;
     if (btnSpLogin) btnSpLogin.disabled = !/^[a-f0-9]{32}$/i.test(savedId.trim());
     if (spRedirectUri) spRedirectUri.textContent = `http://127.0.0.1:${state.serverPort || 38472}/api/spotify-callback`;
@@ -2406,8 +2406,8 @@
     initCpmTabsSlider();
 
     const bindFadeEvents = (inputEl) => {
-      if (!inputEl || inputEl._riffFadeBound) return;
-      inputEl._riffFadeBound = true;
+      if (!inputEl || inputEl._byazenFadeBound) return;
+      inputEl._byazenFadeBound = true;
       const syncFade = () => updateUrlInputFadeMask(inputEl);
       inputEl.addEventListener('scroll', syncFade, { passive: true });
       inputEl.addEventListener('focus', syncFade);
@@ -2421,8 +2421,8 @@
     const btnConfirmCpm = document.getElementById('btn-confirm-cpm-import');
     const btnCancelCpm = document.getElementById('btn-cancel-cpm-import');
 
-    if (cpmUrlEl && !cpmUrlEl._riffUnifiedBound) {
-      cpmUrlEl._riffUnifiedBound = true;
+    if (cpmUrlEl && !cpmUrlEl._byazenUnifiedBound) {
+      cpmUrlEl._byazenUnifiedBound = true;
       bindFadeEvents(cpmUrlEl);
       cpmUrlEl.addEventListener('input', () => {
         clearImportError(cpmErrEl);
@@ -2438,12 +2438,12 @@
         }
       });
     }
-    if (btnConfirmCpm && !btnConfirmCpm._riffUnifiedBound) {
-      btnConfirmCpm._riffUnifiedBound = true;
+    if (btnConfirmCpm && !btnConfirmCpm._byazenUnifiedBound) {
+      btnConfirmCpm._byazenUnifiedBound = true;
       btnConfirmCpm.addEventListener('click', handleCpmImportAction);
     }
-    if (btnCancelCpm && !btnCancelCpm._riffUnifiedBound) {
-      btnCancelCpm._riffUnifiedBound = true;
+    if (btnCancelCpm && !btnCancelCpm._byazenUnifiedBound) {
+      btnCancelCpm._byazenUnifiedBound = true;
       btnCancelCpm.addEventListener('click', () => {
         const cpm = document.getElementById('create-playlist-modal');
         if (cpm) closeModal(cpm);
@@ -2452,8 +2452,8 @@
 
     const linkIconEl = document.getElementById('link-url-icon');
     const vkTextEl = document.getElementById('vk-import-text');
-    if (linkImportUrl && !linkImportUrl._riffUnifiedBadgeBound) {
-      linkImportUrl._riffUnifiedBadgeBound = true;
+    if (linkImportUrl && !linkImportUrl._byazenUnifiedBadgeBound) {
+      linkImportUrl._byazenUnifiedBadgeBound = true;
       bindFadeEvents(linkImportUrl);
       linkImportUrl.addEventListener('input', () => {
         clearImportError(linkImportError);
@@ -2466,33 +2466,33 @@
         }
       });
     }
-    if (btnConfirmLinkImport && !btnConfirmLinkImport._riffUnifiedBound) {
-      btnConfirmLinkImport._riffUnifiedBound = true;
+    if (btnConfirmLinkImport && !btnConfirmLinkImport._byazenUnifiedBound) {
+      btnConfirmLinkImport._byazenUnifiedBound = true;
       btnConfirmLinkImport.addEventListener('click', handleLinkImportAction);
     }
-    if (btnCancelLinkImport && !btnCancelLinkImport._riffUnifiedBound) {
-      btnCancelLinkImport._riffUnifiedBound = true;
+    if (btnCancelLinkImport && !btnCancelLinkImport._byazenUnifiedBound) {
+      btnCancelLinkImport._byazenUnifiedBound = true;
       btnCancelLinkImport.addEventListener('click', closeLinkImportModal);
     }
     document.querySelectorAll('.btn-open-link-import').forEach(btn => {
-      if (btn._riffUnifiedOpenBound) return;
-      btn._riffUnifiedOpenBound = true;
+      if (btn._byazenUnifiedOpenBound) return;
+      btn._byazenUnifiedOpenBound = true;
       btn.addEventListener('click', () => {
         openLinkImportModal(btn.dataset.platform || '');
       });
     });
 
     const spIconEl = document.getElementById('spotify-url-icon');
-    if (spotifyImportUrl && !spotifyImportUrl._riffUnifiedBadgeBound) {
-      spotifyImportUrl._riffUnifiedBadgeBound = true;
+    if (spotifyImportUrl && !spotifyImportUrl._byazenUnifiedBadgeBound) {
+      spotifyImportUrl._byazenUnifiedBadgeBound = true;
       bindFadeEvents(spotifyImportUrl);
       spotifyImportUrl.addEventListener('input', () => {
         updateDetectedPlatformBadge(spotifyImportUrl, spIconEl, null);
       });
     }
     const apIconEl = document.getElementById('apple-url-icon');
-    if (appleImportUrl && !appleImportUrl._riffUnifiedBadgeBound) {
-      appleImportUrl._riffUnifiedBadgeBound = true;
+    if (appleImportUrl && !appleImportUrl._byazenUnifiedBadgeBound) {
+      appleImportUrl._byazenUnifiedBadgeBound = true;
       bindFadeEvents(appleImportUrl);
       appleImportUrl.addEventListener('input', () => {
         updateDetectedPlatformBadge(appleImportUrl, apIconEl, null);
@@ -2619,7 +2619,7 @@
         const iconSpan = toast.querySelector('.toast-icon');
         const textSpan = toast.querySelector('.toast-text');
         const checkmarkSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><polyline points="5 12.5 10 17.5 19 7.5"/></svg>';
-        toast.className = 'riff-toast success wide';
+        toast.className = 'byazen-toast success wide';
         const row = toast.querySelector('.toast-row');
         if (row) row.className = 'toast-row success';
         if (iconSpan) iconSpan.innerHTML = checkmarkSvg;
@@ -2690,7 +2690,7 @@
     } catch (e) {}
 
     const payload = {
-      app: 'Riff',
+      app: 'ByAzen',
       appVersion: appVer,
       exportedAt: new Date().toISOString(),
       playlists: valid.map(pl => ({
@@ -2722,7 +2722,7 @@
   }
 
   async function exportAllPlaylists() {
-    await exportPlaylistsAsJson(state.playlists, 'riff-playlists.json');
+    await exportPlaylistsAsJson(state.playlists, 'byazen-playlists.json');
   }
 
   var btnExportPl = document.getElementById('btn-export-playlist');
@@ -3168,7 +3168,7 @@
     btnImportJsonPlaylists.addEventListener('click', triggerJsonPlaylistImport);
   }
 
-  function confirmChain({ title = 'Import Riff account', message = 'Importing an account will replace your existing playlists, favorites, custom styles, and settings. Riff will restart immediately.', confirmLabel = 'Import & Restart', seconds = 3 } = {}) {
+  function confirmChain({ title = 'Import ByAzen account', message = 'Importing an account will replace your existing playlists, favorites, custom styles, and settings. ByAzen will restart immediately.', confirmLabel = 'Import & Restart', seconds = 3 } = {}) {
     return new Promise((resolve) => {
       let modal = document.getElementById('confirm-chain-modal');
       if (!modal) {
@@ -3239,7 +3239,7 @@
         }
       } catch (_) {}
       const payload = {
-        app: 'Riff',
+        app: 'ByAzen',
         version: '1.0',
         exportedAt: Date.now(),
         localStorage: dump
@@ -3259,8 +3259,8 @@
   if (btnImportAccount) {
     btnImportAccount.onclick = async () => {
       const confirmed = await confirmChain({
-        title: 'Import Riff account',
-        message: 'Importing an account will replace your existing playlists, favorites, custom styles, and settings. Riff will restart immediately.',
+        title: 'Import ByAzen account',
+        message: 'Importing an account will replace your existing playlists, favorites, custom styles, and settings. ByAzen will restart immediately.',
         confirmLabel: 'Import & Restart',
         seconds: 3
       });
@@ -3284,10 +3284,10 @@
             } catch (_) {}
           }
         }
-        if (typeof window.__riffFlushIdbStorage === 'function') {
-          try { await window.__riffFlushIdbStorage(); } catch (_) {}
-        } else if (window.electronAPI.storageSaveSync && window.__RIFF_STORAGE_MAP__) {
-          try { window.electronAPI.storageSaveSync(window.__RIFF_STORAGE_MAP__); } catch (_) {}
+        if (typeof window.__byazenFlushIdbStorage === 'function') {
+          try { await window.__byazenFlushIdbStorage(); } catch (_) {}
+        } else if (window.electronAPI.storageSaveSync && window.__BYAZEN_STORAGE_MAP__) {
+          try { window.electronAPI.storageSaveSync(window.__BYAZEN_STORAGE_MAP__); } catch (_) {}
         }
       }
       showToast('Account imported! Restarting...', 'success');

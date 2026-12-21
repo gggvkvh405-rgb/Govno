@@ -1,10 +1,10 @@
-# Riff on Nix
+# ByAzen on Nix
 
 The `flake.nix` exposes three things:
 
-- `packages.riff` (also `packages.default`) — the installable app
+- `packages.byazen` (also `packages.default`) — the installable app
 - `overlays.default` — an overlay for nixpkgs
-- `devShells.default` — a shell for hacking on Riff
+- `devShells.default` — a shell for hacking on ByAzen
 
 ## Install into your system config (Flakes)
 
@@ -14,15 +14,15 @@ Add the input:
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    riff.url = "github:rootscripts/riff";
+    byazen.url = "github:gggvkvh405-rgb/Govno";
   };
 
-  outputs = { self, nixpkgs, riff, ... }: {
+  outputs = { self, nixpkgs, byazen, ... }: {
     nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
         ({ pkgs, ... }: {
-          environment.systemPackages = [ riff.packages.x86_64-linux.default ];
+          environment.systemPackages = [ byazen.packages.x86_64-linux.default ];
         })
       ];
     };
@@ -34,14 +34,14 @@ For home-manager, inside your home config:
 
 ```nix
 {
-  inputs.riff.url = "github:rootscripts/riff";
+  inputs.byazen.url = "github:gggvkvh405-rgb/Govno";
 
-  outputs = { nixpkgs, home-manager, riff, ... }: {
+  outputs = { nixpkgs, home-manager, byazen, ... }: {
     homeConfigurations.you = home-manager.lib.homeManagerConfiguration {
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
       modules = [
         ({ pkgs, ... }: {
-          home.packages = [ riff.packages.x86_64-linux.default ];
+          home.packages = [ byazen.packages.x86_64-linux.default ];
         })
       ];
     };
@@ -51,23 +51,23 @@ For home-manager, inside your home config:
 
 ## Install via an overlay
 
-Useful when you want `pkgs.riff` available everywhere rather than referencing `riff.packages...` directly:
+Useful when you want `pkgs.byazen` available everywhere rather than referencing `byazen.packages...` directly:
 
 ```nix
 {
-  inputs.riff.url = "github:rootscripts/riff";
+  inputs.byazen.url = "github:gggvkvh405-rgb/Govno";
 
-  outputs = { nixpkgs, riff, ... }:
+  outputs = { nixpkgs, byazen, ... }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
         inherit system;
-        overlays = [ riff.overlays.default ];
+        overlays = [ byazen.overlays.default ];
       };
     in {
       nixosConfigurations.myhost = pkgs.lib.nixosSystem {
         inherit system;
-        modules = [{ environment.systemPackages = [ pkgs.riff ]; }];
+        modules = [{ environment.systemPackages = [ pkgs.byazen ]; }];
       };
     };
 }
@@ -77,23 +77,23 @@ Useful when you want `pkgs.riff` available everywhere rather than referencing `r
 
 ```bash
 # install into your profile
-nix profile install github:rootscripts/riff
+nix profile install github:gggvkvh405-rgb/Govno
 
 # or just run it once
-nix run github:rootscripts/riff
+nix run github:gggvkvh405-rgb/Govno
 
 # from a local checkout
 nix profile install .
 nix run .
 ```
 
-After installing, `riff` is on your `PATH` and a `Riff` desktop entry + icon are registered.
+After installing, `byazen` is on your `PATH` and a `ByAzen` desktop entry + icon are registered.
 
 ## Development shell
 
 ```bash
-git clone https://github.com/rootscripts/riff
-cd riff
+git clone https://github.com/gggvkvh405-rgb/Govno
+cd Govno
 nix develop          # nodejs, python3, yt-dlp, ffmpeg
 npm install
 npm start
@@ -101,5 +101,5 @@ npm start
 
 ## Notes
 
-- The package wraps the nixpkgs `electron` with the app directory and puts `yt-dlp` and `ffmpeg` on `PATH`, so Riff finds them instead of self-downloading.
+- The package wraps the nixpkgs `electron` with the app directory and puts `yt-dlp` and `ffmpeg` on `PATH`, so ByAzen finds them instead of self-downloading.
 - `npmDepsHash` in `flake.nix` must be updated whenever `package.json`/`package-lock.json` change. Rebuild with a wrong/placeholder hash and copy the reported `got:` value, or regenerate it with `nix-prefetch-npm-deps` / `prefetch-npm-deps`.

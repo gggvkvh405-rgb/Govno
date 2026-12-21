@@ -54,8 +54,8 @@ function hasNativeId(id, url, plat) {
   return /^[a-zA-Z0-9_-]{11}$/.test(s) || /(?:v=|youtu\.be\/|\/embed\/|\/v\/)([a-zA-Z0-9_-]{11})/.test(u);
 }
 
-if (!window._riffExactFetch && typeof window.fetch === 'function') {
-  window._riffExactFetch = true;
+if (!window._byazenExactFetch && typeof window.fetch === 'function') {
+  window._byazenExactFetch = true;
   const origFetch = window.fetch.bind(window);
   window.fetch = function(input, init) {
     try {
@@ -234,9 +234,9 @@ if (!window._riffExactFetch && typeof window.fetch === 'function') {
   }
 
   function applyFont(font) {
-    const f = (typeof font === 'string' && font) ? font : (localStorage.getItem('riff_font') || 'google');
+    const f = (typeof font === 'string' && font) ? font : (localStorage.getItem('byazen_font') || 'google');
     if (typeof state !== 'undefined' && state) {
-      state.riffFont = f;
+      state.byazenFont = f;
     }
     if (f === 'inter') {
       ensureInterFontLoaded();
@@ -262,7 +262,7 @@ if (!window._riffExactFetch && typeof window.fetch === 'function') {
   Object.assign(state, {
     selectedTracks: new Map(),
     lastClickedTrackRow: null,
-    platform: localStorage.getItem('riff_platform') || 'ytmusic',
+    platform: localStorage.getItem('byazen_platform') || 'ytmusic',
     currentView: 'discover',
     previousView: 'discover',
     currentPlaylistId: null,
@@ -281,10 +281,10 @@ if (!window._riffExactFetch && typeof window.fetch === 'function') {
     currentTrackIndexInContext: -1,
     isPlaying: false,
     toolsReady: false,
-    isMuted: localStorage.getItem('riff_muted') === '1',
+    isMuted: localStorage.getItem('byazen_muted') === '1',
     volume: savedVolume,
-    isRepeat: localStorage.getItem('riff_repeat') === '1',
-    isShuffle: localStorage.getItem('riff_shuffle') === '1',
+    isRepeat: localStorage.getItem('byazen_repeat') === '1',
+    isShuffle: localStorage.getItem('byazen_shuffle') === '1',
     isAutoRemix: false,
     myWaveActive: false,
     isRadioQueue: false,
@@ -292,21 +292,21 @@ if (!window._riffExactFetch && typeof window.fetch === 'function') {
     vibeTracks: (Array.isArray(state.vibeTracks) && state.vibeTracks.length > 0) ? state.vibeTracks : [],
     _isNaturalEnding: false,
     _skipRecordedFor: null,
-    isRightPanelOpen: localStorage.getItem('riff_right_panel_hidden') !== '1',
+    isRightPanelOpen: localStorage.getItem('byazen_right_panel_hidden') !== '1',
     lyricsMode: 'word',
     uiScale: savedScale,
-    activePresetId: soundPersistenceEnabled ? (localStorage.getItem('riff_active_preset') || 'p_default') : 'p_default',
-    themeMode: ['light', 'dark', 'auto'].includes(localStorage.getItem('riff_theme_mode')) ? localStorage.getItem('riff_theme_mode') : 'dark',
-    paletteStyle: localStorage.getItem('riff_palette_style') || 'classic',
-    meshBrightness: parseInt(localStorage.getItem('riff_mesh_brightness') || '100', 10),
-    themeAccent: localStorage.getItem('riff_theme_accent') || '#5247d1',
-    themeIntensity: parseInt(localStorage.getItem('riff_theme_intensity') || '85', 10),
-    themeBrightness: parseInt(localStorage.getItem('riff_theme_brightness') || '20', 10),
-    monoBrightness: parseInt(localStorage.getItem('riff_theme_mono_brightness') || '100', 10),
-    trEnabled: localStorage.getItem('riff_tr_enabled') === 'true',
-    trLang: localStorage.getItem('riff_tr_lang') || 'en',
-    lyricsTranslationLang: localStorage.getItem('riff_tr_lang') || 'en',
-    trAuto: localStorage.getItem('riff_tr_auto') === 'true',
+    activePresetId: soundPersistenceEnabled ? (localStorage.getItem('byazen_active_preset') || 'p_default') : 'p_default',
+    themeMode: ['light', 'dark', 'auto'].includes(localStorage.getItem('byazen_theme_mode')) ? localStorage.getItem('byazen_theme_mode') : 'dark',
+    paletteStyle: localStorage.getItem('byazen_palette_style') || 'classic',
+    meshBrightness: parseInt(localStorage.getItem('byazen_mesh_brightness') || '100', 10),
+    themeAccent: localStorage.getItem('byazen_theme_accent') || '#5247d1',
+    themeIntensity: parseInt(localStorage.getItem('byazen_theme_intensity') || '85', 10),
+    themeBrightness: parseInt(localStorage.getItem('byazen_theme_brightness') || '20', 10),
+    monoBrightness: parseInt(localStorage.getItem('byazen_theme_mono_brightness') || '100', 10),
+    trEnabled: localStorage.getItem('byazen_tr_enabled') === 'true',
+    trLang: localStorage.getItem('byazen_tr_lang') || 'en',
+    lyricsTranslationLang: localStorage.getItem('byazen_tr_lang') || 'en',
+    trAuto: localStorage.getItem('byazen_tr_auto') === 'true',
     trActive: false,
     currentTranslations: null,
     isTvKaraokeOpen: false,
@@ -319,14 +319,14 @@ if (!window._riffExactFetch && typeof window.fetch === 'function') {
                           history: safeArray('devsize_history'),
                           playlists: safeArray('devsize_playlists'),
                           customPresets: normalizedCustomPresets,
-                          localTracks: (safeArray('riff_local_tracks').length > 0 ? safeArray('riff_local_tracks') : safeArray('devsize_local_tracks')).filter(t => {
-                            const b = safeJson('riff_removed_local_paths', []);
+                          localTracks: (safeArray('byazen_local_tracks').length > 0 ? safeArray('byazen_local_tracks') : safeArray('devsize_local_tracks')).filter(t => {
+                            const b = safeJson('byazen_removed_local_paths', []);
                             const p = String(t?.path || t?.filePath || t?.url || '');
                             const id = String(t?.id || '');
                             return (!p || !b.includes(p)) && (!id || !b.includes(id));
                           }),
-                          localFiles: (safeArray('riff_local_files').length > 0 ? safeArray('riff_local_files') : safeArray('devsize_local_files')).filter(t => {
-                            const b = safeJson('riff_removed_local_paths', []);
+                          localFiles: (safeArray('byazen_local_files').length > 0 ? safeArray('byazen_local_files') : safeArray('devsize_local_files')).filter(t => {
+                            const b = safeJson('byazen_removed_local_paths', []);
                             const p = String(t?.path || t?.filePath || t?.url || '');
                             const id = String(t?.id || '');
                             return (!p || !b.includes(p)) && (!id || !b.includes(id));
@@ -343,11 +343,11 @@ if (!window._riffExactFetch && typeof window.fetch === 'function') {
                           currentAbortController: null,
                           presetToRenameId: null,
                           serverPort: 38472,
-                          discordRpcEnabled: (typeof state !== 'undefined' && state.discordRpcEnabled !== undefined) ? state.discordRpcEnabled : safeJson('riff_discord_rpc', safeJson('devsize_discord_rpc', true)),
+                          discordRpcEnabled: (typeof state !== 'undefined' && state.discordRpcEnabled !== undefined) ? state.discordRpcEnabled : safeJson('byazen_discord_rpc', safeJson('devsize_discord_rpc', true)),
                           lastBroadcastStateKey: null,
                           syncTimeout: null,
                           scrubberDragTargetTime: undefined,
-                          riffFont: localStorage.getItem('riff_font') || 'google'
+                          byazenFont: localStorage.getItem('byazen_font') || 'google'
   });
 
 
@@ -373,13 +373,13 @@ if (!window._riffExactFetch && typeof window.fetch === 'function') {
 
 
 
-  var savedFontScale = localStorage.getItem('riff_font_scale') || '100';
+  var savedFontScale = localStorage.getItem('byazen_font_scale') || '100';
   var fontVal = parseInt(savedFontScale, 10) || 100;
   if (el.sliderFontScale) el.sliderFontScale.value = fontVal.toString();
   if (el.valFontScale) el.valFontScale.textContent = `${fontVal}%`;
   document.documentElement.style.setProperty('--font-scale', ((fontVal / 100) * 0.95 * 1.25).toString());
 
-  var savedRadius = localStorage.getItem('riff_corner_radius') || '16';
+  var savedRadius = localStorage.getItem('byazen_corner_radius') || '16';
   if (el.sliderCornerRadius) el.sliderCornerRadius.value = savedRadius;
   if (el.valCornerRadius) el.valCornerRadius.textContent = savedRadius === '16' ? 'Default' : `${savedRadius}px`;
   document.documentElement.style.setProperty('--md-shape-corner-l', `${savedRadius}px`);
@@ -938,7 +938,7 @@ if (!window._riffExactFetch && typeof window.fetch === 'function') {
   }
 
   function isLyricsFullscreenOnly() {
-    return localStorage.getItem('riff_lyrics_fullscreen_only') !== '0';
+    return localStorage.getItem('byazen_lyrics_fullscreen_only') !== '0';
   }
   window.isLyricsFullscreenOnly = isLyricsFullscreenOnly;
   document.body.classList.toggle('lyrics-fullscreen-only', isLyricsFullscreenOnly());
@@ -957,14 +957,14 @@ if (!window._riffExactFetch && typeof window.fetch === 'function') {
   }
   document.body.classList.toggle('keep-bar-timestamps', !getAdv('autohide_timestamps', true));
   document.body.classList.toggle('classic-sidebar', !!getAdv('classic_sidebar', false));
-  document.body.classList.toggle('classic-track-rows', localStorage.getItem('riff_classic_track_rows') === '1');
-  document.body.classList.toggle('hide-sp-table-cols', localStorage.getItem('riff_sp_table_cols') === '0');
-  document.body.classList.toggle('show-source-logo', localStorage.getItem('riff_show_source_logo') === '1');
-  document.body.classList.toggle('art-font-on', localStorage.getItem('riff_art_font') !== '0');
-  var npAlignInit = localStorage.getItem('riff_np_align') || 'left';
+  document.body.classList.toggle('classic-track-rows', localStorage.getItem('byazen_classic_track_rows') === '1');
+  document.body.classList.toggle('hide-sp-table-cols', localStorage.getItem('byazen_sp_table_cols') === '0');
+  document.body.classList.toggle('show-source-logo', localStorage.getItem('byazen_show_source_logo') === '1');
+  document.body.classList.toggle('art-font-on', localStorage.getItem('byazen_art_font') !== '0');
+  var npAlignInit = localStorage.getItem('byazen_np_align') || 'left';
   document.body.classList.toggle('np-align-left', npAlignInit === 'left');
   document.body.classList.toggle('np-align-center', npAlignInit === 'center');
-  document.body.classList.toggle('track-rows-compact', localStorage.getItem('riff_track_row_style') === 'compact');
+  document.body.classList.toggle('track-rows-compact', localStorage.getItem('byazen_track_row_style') === 'compact');
 
   const applyShowScrollbarsState = (enabled) => {
     const isOn = Boolean(enabled);
@@ -988,17 +988,17 @@ if (!window._riffExactFetch && typeof window.fetch === 'function') {
     }
   };
   window.applyShowScrollbarsState = applyShowScrollbarsState;
-  applyShowScrollbarsState(localStorage.getItem('riff_show_scrollbars') === '1');
+  applyShowScrollbarsState(localStorage.getItem('byazen_show_scrollbars') === '1');
 
   (function initShowScrollbarsToggle() {
-    const isOn = localStorage.getItem('riff_show_scrollbars') === '1';
+    const isOn = localStorage.getItem('byazen_show_scrollbars') === '1';
     applyShowScrollbarsState(isOn);
     const btnShowScrollbars = document.getElementById('btn-show-scrollbars');
     if (btnShowScrollbars && !btnShowScrollbars._scrollbarsBound) {
       btnShowScrollbars._scrollbarsBound = true;
       btnShowScrollbars.addEventListener('click', () => {
         const next = !document.documentElement.classList.contains('show-scrollbars');
-        localStorage.setItem('riff_show_scrollbars', next ? '1' : '0');
+        localStorage.setItem('byazen_show_scrollbars', next ? '1' : '0');
         applyShowScrollbarsState(next);
       });
     }
@@ -1008,13 +1008,13 @@ if (!window._riffExactFetch && typeof window.fetch === 'function') {
       if (toggle.type === 'checkbox') {
         toggle.addEventListener('change', () => {
           const enabled = Boolean(toggle.checked);
-          localStorage.setItem('riff_show_scrollbars', enabled ? '1' : '0');
+          localStorage.setItem('byazen_show_scrollbars', enabled ? '1' : '0');
           applyShowScrollbarsState(enabled);
         });
       } else {
         toggle.addEventListener('click', () => {
           const enabled = !document.documentElement.classList.contains('show-scrollbars');
-          localStorage.setItem('riff_show_scrollbars', enabled ? '1' : '0');
+          localStorage.setItem('byazen_show_scrollbars', enabled ? '1' : '0');
           applyShowScrollbarsState(enabled);
         });
       }
@@ -1475,7 +1475,7 @@ if (!window._riffExactFetch && typeof window.fetch === 'function') {
     }
     banner.style.display = '';
     const bannerImg = banner.querySelector('.banner-image') || banner;
-    const globalMedia = localStorage.getItem('riff_banner_media');
+    const globalMedia = localStorage.getItem('byazen_banner_media');
     const mediaToUse = trackBanner || globalMedia || thumbUrl;
 
     const hasCustomFx = !!(trackArt.bannerCustomFx || (trackArt.bannerFx && trackArt.bannerFx.enabled));
@@ -2012,7 +2012,7 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
             if (addBtn.classList.contains('saved') || addBtn.disabled) return;
             addBtn.disabled = true;
             addBtn.style.opacity = '1';
-            addBtn.innerHTML = `<svg class="riff-g-spinner sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+            addBtn.innerHTML = `<svg class="byazen-g-spinner sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
             try {
               showToast(typeof t === 'function' ? t('Adding playlist to library...') : 'Adding playlist to library...');
               const pRes = await fetch(`http://127.0.0.1:${state.serverPort}/api/playlist-import?url=${encodeURIComponent(pl.url)}`);
@@ -2079,9 +2079,9 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
     const subWidths = [34, 42, 30, 38, 36, 28, 40, 32];
     let rows = '';
     for (let i = 0; i < count; i++) {
-      rows += `<div class="riff-skel-track-row"><div class="riff-skel riff-skel-track-cover"></div><div class="riff-skel-track-meta"><div class="riff-skel riff-skel-line" style="width:${widths[i % widths.length]}%;"></div><div class="riff-skel riff-skel-line sm" style="width:${subWidths[i % subWidths.length]}%;"></div></div><div class="riff-skel riff-skel-dur"></div></div>`;
+      rows += `<div class="byazen-skel-track-row"><div class="byazen-skel byazen-skel-track-cover"></div><div class="byazen-skel-track-meta"><div class="byazen-skel byazen-skel-line" style="width:${widths[i % widths.length]}%;"></div><div class="byazen-skel byazen-skel-line sm" style="width:${subWidths[i % subWidths.length]}%;"></div></div><div class="byazen-skel byazen-skel-dur"></div></div>`;
     }
-    return `<div class="riff-skel-track-list" aria-hidden="true">${rows}</div>`;
+    return `<div class="byazen-skel-track-list" aria-hidden="true">${rows}</div>`;
   }
   window.buildTrackListSkeletonHtml = buildTrackListSkeletonHtml;
 
@@ -2098,7 +2098,7 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
     const subWidths = [38, 44, 34, 40, 36, 42, 32, 46, 38, 35];
     let html = '';
     for (let i = 0; i < count; i++) {
-      html += `<div class="riff-skel-compact-row" aria-hidden="true"><div class="riff-skel riff-skel-compact-cover"></div><div class="riff-skel-compact-meta"><div class="riff-skel riff-skel-line" style="width:${widths[i % widths.length]}%;"></div><div class="riff-skel riff-skel-line sm" style="width:${subWidths[i % subWidths.length]}%;"></div></div><div class="riff-skel riff-skel-dur"></div></div>`;
+      html += `<div class="byazen-skel-compact-row" aria-hidden="true"><div class="byazen-skel byazen-skel-compact-cover"></div><div class="byazen-skel-compact-meta"><div class="byazen-skel byazen-skel-line" style="width:${widths[i % widths.length]}%;"></div><div class="byazen-skel byazen-skel-line sm" style="width:${subWidths[i % subWidths.length]}%;"></div></div><div class="byazen-skel byazen-skel-dur"></div></div>`;
     }
     container.innerHTML = html;
   }
@@ -2109,7 +2109,7 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
     const widths = [74, 62, 80, 68, 72, 60];
     let html = '';
     for (let i = 0; i < count; i++) {
-      html += `<div class="riff-skel-album-card" aria-hidden="true"><div class="riff-skel riff-skel-album-cover"></div><div class="riff-skel riff-skel-line" style="width:${widths[i % widths.length]}%;margin-top:10px;"></div><div class="riff-skel riff-skel-line sm" style="width:48%;margin-top:6px;"></div></div>`;
+      html += `<div class="byazen-skel-album-card" aria-hidden="true"><div class="byazen-skel byazen-skel-album-cover"></div><div class="byazen-skel byazen-skel-line" style="width:${widths[i % widths.length]}%;margin-top:10px;"></div><div class="byazen-skel byazen-skel-line sm" style="width:48%;margin-top:6px;"></div></div>`;
     }
     container.innerHTML = html;
   }
@@ -2120,14 +2120,14 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
     const widths = [68, 56, 74, 62, 64, 58];
     let html = '';
     for (let i = 0; i < count; i++) {
-      html += `<div class="riff-skel-artist-card" aria-hidden="true"><div class="riff-skel riff-skel-artist-avatar"></div><div class="riff-skel riff-skel-line" style="width:${widths[i % widths.length]}%;margin-top:10px;"></div><div class="riff-skel riff-skel-line sm" style="width:46%;margin-top:6px;"></div></div>`;
+      html += `<div class="byazen-skel-artist-card" aria-hidden="true"><div class="byazen-skel byazen-skel-artist-avatar"></div><div class="byazen-skel byazen-skel-line" style="width:${widths[i % widths.length]}%;margin-top:10px;"></div><div class="byazen-skel byazen-skel-line sm" style="width:46%;margin-top:6px;"></div></div>`;
     }
     container.innerHTML = html;
   }
   window.renderArtistShelfSkeleton = renderArtistShelfSkeleton;
 
   function getGoogleSpinnerHtml(sizeClass = 'lg') {
-    return `<svg class="riff-g-spinner ${sizeClass}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+    return `<svg class="byazen-g-spinner ${sizeClass}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
   }
   window.getGoogleSpinnerHtml = getGoogleSpinnerHtml;
 
@@ -2167,7 +2167,7 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
     const nodes = document.querySelectorAll('.m3-btn-shape-spinner');
     cachedSpinners = [];
     const defaultD = (function() {
-      const S = window.RiffShapes;
+      const S = window.ByAzenShapes;
       if (S && typeof S.ready === 'function' && S.ready()) {
         const a = S.spinnerProfile ? S.spinnerProfile(0) : S.profile(0);
         const K = S.K || 360;
@@ -2265,11 +2265,11 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
     }
 
     const topResultCol = spotifyTop.querySelector('#search-top-result-col');
-    if (topResultCol && !topResultCol._riffTopPlayObserver) {
+    if (topResultCol && !topResultCol._byazenTopPlayObserver) {
       const syncPlayBtn = () => {
         const playBtn = topResultCol.querySelector('.search-top-result-play-btn');
-        if (playBtn && playBtn.dataset.riffPlayUpgraded !== '1') {
-          playBtn.dataset.riffPlayUpgraded = '1';
+        if (playBtn && playBtn.dataset.byazenPlayUpgraded !== '1') {
+          playBtn.dataset.byazenPlayUpgraded = '1';
           playBtn.innerHTML = getSearchTopResultPlayMarkup();
         }
       };
@@ -2277,7 +2277,7 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
         syncPlayBtn();
       });
       obs.observe(topResultCol, { childList: true, subtree: true });
-      topResultCol._riffTopPlayObserver = obs;
+      topResultCol._byazenTopPlayObserver = obs;
     }
 
     const chips = document.getElementById('search-filter-chips');
@@ -2331,7 +2331,7 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
           <div class="search-top-result-meta">
             <span>Song \u2022 ${escapeHtml(topTrack.artist || 'Unknown Artist')}</span>
           </div>
-          <button type="button" class="search-top-result-play-btn" data-riff-play-upgraded="1" aria-label="Play">${getSearchTopResultPlayMarkup()}</button>
+          <button type="button" class="search-top-result-play-btn" data-byazen-play-upgraded="1" aria-label="Play">${getSearchTopResultPlayMarkup()}</button>
         </div>
       `;
       const card = document.getElementById('search-top-result-card');
@@ -2435,18 +2435,18 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
 
 
   function getCtxTipCount() {
-    const raw = parseInt(localStorage.getItem('riff_ctx_tip_v2') || '0', 10);
+    const raw = parseInt(localStorage.getItem('byazen_ctx_tip_v2') || '0', 10);
     return Number.isFinite(raw) ? raw : 0;
   }
 
   function setCtxTipCount(val) {
-    try { localStorage.setItem('riff_ctx_tip_v2', String(val)); } catch (_) {}
+    try { localStorage.setItem('byazen_ctx_tip_v2', String(val)); } catch (_) {}
   }
 
   function ensureTrackHoverTipEl() {
     if (!tgTipEl) {
       tgTipEl = document.createElement('div');
-      tgTipEl.className = 'riff-tg-tip';
+      tgTipEl.className = 'byazen-tg-tip';
       document.body.appendChild(tgTipEl);
     }
     tgTipEl.textContent = typeof t === 'function' ? t('Tip: press right mouse button to see more features') : 'Tip: press right mouse button to see more features';
@@ -2532,14 +2532,14 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
 
   function resetContextMenuScrollHost() {
     ensureContextMenu();
-    let scrollEl = ctxMenuEl.querySelector(':scope > .riff-ctx-scroll');
-    let chevronEl = ctxMenuEl.querySelector(':scope > .riff-ctx-scroll-chevron');
+    let scrollEl = ctxMenuEl.querySelector(':scope > .byazen-ctx-scroll');
+    let chevronEl = ctxMenuEl.querySelector(':scope > .byazen-ctx-scroll-chevron');
     if (!scrollEl || !chevronEl) {
       ctxMenuEl.innerHTML = '';
       scrollEl = document.createElement('div');
-      scrollEl.className = 'riff-ctx-scroll';
+      scrollEl.className = 'byazen-ctx-scroll';
       chevronEl = document.createElement('div');
-      chevronEl.className = 'riff-ctx-scroll-chevron';
+      chevronEl.className = 'byazen-ctx-scroll-chevron';
       chevronEl.innerHTML = CTX_SCROLL_CHEVRON_SVG;
       scrollEl.addEventListener('scroll', () => {
         updateContextMenuScrollUI(scrollEl, chevronEl, true);
@@ -2727,7 +2727,7 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
   function ensureContextMenu() {
     if (!ctxMenuEl) {
       ctxMenuEl = document.createElement('div');
-      ctxMenuEl.className = 'riff-ctx-menu';
+      ctxMenuEl.className = 'byazen-ctx-menu';
       document.body.appendChild(ctxMenuEl);
       document.addEventListener('pointerdown', (ev) => {
         if (!ctxMenuEl || !ctxMenuEl.classList.contains('open')) return;
@@ -2760,13 +2760,13 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
     items.forEach((it) => {
       if (it.divider) {
         const div = document.createElement('div');
-        div.className = 'riff-ctx-divider';
+        div.className = 'byazen-ctx-divider';
         scrollEl.appendChild(div);
         return;
       }
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'riff-ctx-item' + (it.active ? ' is-active' : '') + (it.danger ? ' danger' : '');
+      btn.className = 'byazen-ctx-item' + (it.active ? ' is-active' : '') + (it.danger ? ' danger' : '');
       const lbl = typeof t === 'function' ? t(it.label) : it.label;
       btn.innerHTML = `${it.icon || ''}<span>${lbl}</span>`;
       btn.addEventListener('click', (ev) => {
@@ -2922,7 +2922,7 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
         id: 'fav',
         active: isFav,
         label: isFav ? 'Remove from Favorites' : 'Favorite',
-        icon: `<svg class="riff-heart-icon${isFav ? ' is-liked' : ''}" width="20" height="20" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}"><path d="M12 20.6C11.15 20.6 10.22 19.9 9.15 19.04C6.15 16.66 2.25 14.08 2.25 9.25C2.25 5.95 4.85 3.5 7.95 3.5C9.78 3.5 11.22 4.38 12 5.65C12.78 4.38 14.22 3.5 16.05 3.5C19.15 3.5 21.75 5.95 21.75 9.25C21.75 14.08 17.85 16.66 14.85 19.04C13.78 19.9 12.85 20.6 12 20.6Z"/></svg>`,
+        icon: `<svg class="byazen-heart-icon${isFav ? ' is-liked' : ''}" width="20" height="20" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}"><path d="M12 20.6C11.15 20.6 10.22 19.9 9.15 19.04C6.15 16.66 2.25 14.08 2.25 9.25C2.25 5.95 4.85 3.5 7.95 3.5C9.78 3.5 11.22 4.38 12 5.65C12.78 4.38 14.22 3.5 16.05 3.5C19.15 3.5 21.75 5.95 21.75 9.25C21.75 14.08 17.85 16.66 14.85 19.04C13.78 19.9 12.85 20.6 12 20.6Z"/></svg>`,
         action: () => {
           const favBtn = options.row ? options.row.querySelector('.btn-fav, .btn-fav-track, .btn-row-fav') : null;
           if (favBtn) favBtn.click();
@@ -2961,7 +2961,7 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
           ? (getVid(track) || (state.currentTrack && isSameTrack(state.currentTrack, track) ? getVid(state.currentTrack) : ''))
           : '';
         if (!track || track.platform === 'local' || track.isLocal || track.filePath || track.path || !vid) return [];
-        const isRu = String(localStorage.getItem('riff_ui_lang') || '').toLowerCase().startsWith('ru');
+        const isRu = String(localStorage.getItem('byazen_ui_lang') || '').toLowerCase().startsWith('ru');
         const trLbl = typeof t === 'function' ? t('Start Radio') : 'Start Radio';
         const radioLabel = (trLbl && trLbl !== 'Start Radio') ? trLbl : (isRu ? 'Радио по треку' : 'Start Radio');
         return [{
@@ -3137,7 +3137,7 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
       items.push({
         id: 'remove-local',
         danger: true,
-        label: 'Remove from Riff',
+        label: 'Remove from ByAzen',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
         action: () => {
           removeTracksFromLocalLibrary([track]);
@@ -3173,22 +3173,22 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
     items.forEach((it) => {
       if (it.divider) {
         const div = document.createElement('div');
-        div.className = 'riff-ctx-divider';
+        div.className = 'byazen-ctx-divider';
         scrollEl.appendChild(div);
         return;
       }
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'riff-ctx-item' + (it.active ? ' is-active' : '') + (it.danger ? ' danger' : '');
+      btn.className = 'byazen-ctx-item' + (it.active ? ' is-active' : '') + (it.danger ? ' danger' : '');
       const lbl = typeof t === 'function' ? t(it.label) : it.label;
       if (it.id === 'reset-audio-source' && it.isNonSearchTrack) {
         btn.innerHTML = `
-          ${it.origThumb ? `<img class="riff-ctx-thumb" src="${escapeHtml(it.origThumb)}" alt="" style="width: 32px !important; height: 32px !important; min-width: 32px !important; min-height: 32px !important; border-radius: 4px !important; object-fit: cover !important; flex-shrink: 0 !important; display: block !important; margin-right: 6px;" onerror="this.style.display='none'">` : it.icon}
+          ${it.origThumb ? `<img class="byazen-ctx-thumb" src="${escapeHtml(it.origThumb)}" alt="" style="width: 32px !important; height: 32px !important; min-width: 32px !important; min-height: 32px !important; border-radius: 4px !important; object-fit: cover !important; flex-shrink: 0 !important; display: block !important; margin-right: 6px;" onerror="this.style.display='none'">` : it.icon}
           <div style="display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;text-align:left;line-height:1.2;flex:1;min-width:0;">
             <span>${lbl}</span>
             <small style="display:inline-flex;align-items:center;gap:4px;font-size:10px;opacity:0.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px;">
-              <span class="riff-ctx-source-icon" title="${escapeHtml(it.sourcePlatformName || '')}" style="display:inline-flex;align-items:center;width:13px;height:13px;flex-shrink:0;">${it.sourcePlatformSvg || ''}</span>
-              <span class="riff-ctx-subtitle" style="overflow:hidden;text-overflow:ellipsis;">${escapeHtml(it.origTitle || '')}</span>
+              <span class="byazen-ctx-source-icon" title="${escapeHtml(it.sourcePlatformName || '')}" style="display:inline-flex;align-items:center;width:13px;height:13px;flex-shrink:0;">${it.sourcePlatformSvg || ''}</span>
+              <span class="byazen-ctx-subtitle" style="overflow:hidden;text-overflow:ellipsis;">${escapeHtml(it.origTitle || '')}</span>
             </small>
           </div>
         `;
@@ -3206,9 +3206,9 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
                   platform: res.platform || track.platform || 'ytmusic',
                   url: res.url || ''
                 };
-                const thumbImg = btn.querySelector('.riff-ctx-thumb');
-                const subTxt = btn.querySelector('.riff-ctx-subtitle');
-                const srcIconEl = btn.querySelector('.riff-ctx-source-icon');
+                const thumbImg = btn.querySelector('.byazen-ctx-thumb');
+                const subTxt = btn.querySelector('.byazen-ctx-subtitle');
+                const srcIconEl = btn.querySelector('.byazen-ctx-source-icon');
                 if (thumbImg && track._sourceMeta.thumbnail) {
                   thumbImg.src = track._sourceMeta.thumbnail;
                   thumbImg.style.display = 'block';
@@ -3590,7 +3590,7 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
       const rawDate = Number.isFinite(Number(ts)) ? Number(ts) : ts;
       const d = new Date(rawDate);
       if (isNaN(d.getTime())) return '';
-      const lang = (localStorage.getItem('riff_ui_lang') || localStorage.getItem('riff_lang') || 'en').toLowerCase();
+      const lang = (localStorage.getItem('byazen_ui_lang') || localStorage.getItem('byazen_lang') || 'en').toLowerCase();
       const isRu = lang.startsWith('ru');
       const isUk = lang.startsWith('uk');
       const diffSec = Math.max(0, Math.floor((Date.now() - d.getTime()) / 1000));
@@ -3781,7 +3781,7 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
       ${tableColsHtml}
       <div class="track-row-actions">
         <button class="btn-icon-pill btn-row-fav btn-fav btn-fav-track" title="Favorite">
-          <svg class="riff-heart-icon${isFav ? ' is-liked' : ''}" width="16" height="16" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}"><path d="M12 20.6C11.15 20.6 10.22 19.9 9.15 19.04C6.15 16.66 2.25 14.08 2.25 9.25C2.25 5.95 4.85 3.5 7.95 3.5C9.78 3.5 11.22 4.38 12 5.65C12.78 4.38 14.22 3.5 16.05 3.5C19.15 3.5 21.75 5.95 21.75 9.25C21.75 14.08 17.85 16.66 14.85 19.04C13.78 19.9 12.85 20.6 12 20.6Z"/></svg>
+          <svg class="byazen-heart-icon${isFav ? ' is-liked' : ''}" width="16" height="16" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}"><path d="M12 20.6C11.15 20.6 10.22 19.9 9.15 19.04C6.15 16.66 2.25 14.08 2.25 9.25C2.25 5.95 4.85 3.5 7.95 3.5C9.78 3.5 11.22 4.38 12 5.65C12.78 4.38 14.22 3.5 16.05 3.5C19.15 3.5 21.75 5.95 21.75 9.25C21.75 14.08 17.85 16.66 14.85 19.04C13.78 19.9 12.85 20.6 12 20.6Z"/></svg>
         </button>
         <button class="btn-icon-pill btn-row-add-playlist" title="Add to playlist">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
@@ -4420,7 +4420,7 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
       el.discoverHome.style.display = 'contents';
     }
 
-    const isSpotify = (localStorage.getItem('riff_home_layout') || 'spotify') === 'spotify';
+    const isSpotify = (localStorage.getItem('byazen_home_layout') || 'spotify') === 'spotify';
     document.body.classList.toggle('home-spotify', isSpotify);
     const spHome = document.getElementById('sp-home');
     const homeHero = document.getElementById('home-hero');
@@ -4448,7 +4448,7 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
     if (!el.viewSettings) return;
     if (typeof resetSettingsSearch === 'function') resetSettingsSearch();
     if (settingsCloseTimer) { clearTimeout(settingsCloseTimer); settingsCloseTimer = null; }
-    const savedCat = cat || localStorage.getItem('riff_settings_cat');
+    const savedCat = cat || localStorage.getItem('byazen_settings_cat');
     el.viewSettings.classList.add('active', 'modal-open');
     el.viewSettings._activeCat = null;
     showSettingsCategory((savedCat === 'overview' || !savedCat) ? 'interface' : savedCat);
@@ -4559,7 +4559,7 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
       const list = state.favorites || [];
       const q = el.favoritesSearchInput ? el.favoritesSearchInput.value.trim() : '';
       const sort = el.favoritesSort ? el.favoritesSort.value : '';
-      let sig = `${list.length}|${q}|${sort}|${localStorage.getItem('riff_user_nickname') || ''}`;
+      let sig = `${list.length}|${q}|${sort}|${localStorage.getItem('byazen_user_nickname') || ''}`;
       for (let i = 0; i < list.length; i++) {
         const tr = list[i];
         sig += `|${tr && (tr.id || '')}:${tr && (tr.title || '')}:${tr && (tr.artist || '')}`;
@@ -5334,7 +5334,7 @@ function updateNavIndicator(animate) {
 
   function formatPlaylistDuration(sec) {
     if (!sec || isNaN(sec) || sec <= 0) return '';
-    const lang = (localStorage.getItem('riff_ui_lang') || localStorage.getItem('riff_lang') || (typeof state !== 'undefined' && state.lang) || 'en').toLowerCase();
+    const lang = (localStorage.getItem('byazen_ui_lang') || localStorage.getItem('byazen_lang') || (typeof state !== 'undefined' && state.lang) || 'en').toLowerCase();
     const isRu = lang === 'ru';
     const isUk = lang === 'uk';
 
@@ -5681,7 +5681,7 @@ function updateNavIndicator(animate) {
       state.queueHistory = [];
       if (state.isShuffle) {
         state.isShuffle = false;
-        localStorage.setItem('riff_shuffle', '0');
+        localStorage.setItem('byazen_shuffle', '0');
         if (el.btnShuffle) el.btnShuffle.classList.remove('active');
         const btnTvkShuffle = document.getElementById('btn-tvk-shuffle');
         if (btnTvkShuffle) btnTvkShuffle.classList.remove('active');
@@ -5700,7 +5700,7 @@ function updateNavIndicator(animate) {
       state.queueHistory = [];
       if (!state.isShuffle) {
         state.isShuffle = true;
-        localStorage.setItem('riff_shuffle', '1');
+        localStorage.setItem('byazen_shuffle', '1');
         if (el.btnShuffle) el.btnShuffle.classList.add('active');
         const btnTvkShuffle = document.getElementById('btn-tvk-shuffle');
         if (btnTvkShuffle) btnTvkShuffle.classList.add('active');
@@ -5797,7 +5797,7 @@ function updateNavIndicator(animate) {
       state.isRightPanelOpen = !state.isRightPanelOpen;
       if (el.rightPanel) el.rightPanel.classList.toggle('hidden', !state.isRightPanelOpen);
       el.btnToggleLyricsPanel.classList.toggle('active', state.isRightPanelOpen);
-      try { localStorage.setItem('riff_right_panel_hidden', state.isRightPanelOpen ? '0' : '1'); } catch (_) {}
+      try { localStorage.setItem('byazen_right_panel_hidden', state.isRightPanelOpen ? '0' : '1'); } catch (_) {}
       if (state.isRightPanelOpen) {
         if (typeof showRpControls === 'function') showRpControls();
         updateLyricsPadding();
@@ -5842,7 +5842,7 @@ function updateNavIndicator(animate) {
       state.isRightPanelOpen = false;
       if (el.rightPanel) el.rightPanel.classList.add('hidden');
       if (el.btnToggleLyricsPanel) el.btnToggleLyricsPanel.classList.remove('active');
-      try { localStorage.setItem('riff_right_panel_hidden', '1'); } catch (_) {}
+      try { localStorage.setItem('byazen_right_panel_hidden', '1'); } catch (_) {}
       setTimeout(resizeCanvases, 150);
     });
   }
@@ -5929,7 +5929,7 @@ function bindCoverHoldZoom(wrapEl) {
     const panel = el.rightPanel || document.getElementById('right-panel');
     if (!edge || !panel) return;
 
-    const savedWidth = localStorage.getItem('riff_right_panel_width');
+    const savedWidth = localStorage.getItem('byazen_right_panel_width');
     if (savedWidth) {
       const w = parseInt(savedWidth, 10);
       if (w >= 260 && w <= 720) {
@@ -5980,7 +5980,7 @@ function bindCoverHoldZoom(wrapEl) {
         raf = 0;
       }
       if (pendingW >= 260 && pendingW <= 720) {
-        localStorage.setItem('riff_right_panel_width', pendingW.toString());
+        localStorage.setItem('byazen_right_panel_width', pendingW.toString());
       }
       if (typeof resizeCanvases === 'function') resizeCanvases();
       updateRightPanelTitleMarquee();
@@ -5992,7 +5992,7 @@ function bindCoverHoldZoom(wrapEl) {
     edge.addEventListener('dblclick', () => {
       panel.style.width = '340px';
       panel.style.setProperty('--right-panel-width', '340px');
-      localStorage.setItem('riff_right_panel_width', '340px');
+      localStorage.setItem('byazen_right_panel_width', '340px');
       if (typeof resizeCanvases === 'function') resizeCanvases();
       updateRightPanelTitleMarquee();
     });
@@ -6039,16 +6039,16 @@ function bindCoverHoldZoom(wrapEl) {
   }
 
 
-  var showYtPlatform = localStorage.getItem('riff_show_yt_platform') === '1';
+  var showYtPlatform = localStorage.getItem('byazen_show_yt_platform') === '1';
   document.body.classList.toggle('show-yt-platform', showYtPlatform);
 
   function setPlatform(platform, triggerSearch = true) {
-    if (platform === 'youtube' && localStorage.getItem('riff_show_yt_platform') !== '1') {
+    if (platform === 'youtube' && localStorage.getItem('byazen_show_yt_platform') !== '1') {
       platform = 'ytmusic';
     }
     if (!['youtube', 'ytmusic', 'soundcloud'].includes(platform)) platform = 'ytmusic';
     state.platform = platform;
-    localStorage.setItem('riff_platform', platform);
+    localStorage.setItem('byazen_platform', platform);
 
     if (el.platformYt) el.platformYt.classList.toggle('active', platform === 'youtube');
     if (el.platformYtm) el.platformYtm.classList.toggle('active', platform === 'ytmusic');
@@ -6086,7 +6086,7 @@ function bindCoverHoldZoom(wrapEl) {
     }
   }
 
-  var savedPlatform = localStorage.getItem('riff_platform') || 'ytmusic';
+  var savedPlatform = localStorage.getItem('byazen_platform') || 'ytmusic';
   setPlatform(savedPlatform, false);
 
   if (el.platformYt) el.platformYt.addEventListener('click', () => setPlatform('youtube'));
@@ -6119,7 +6119,7 @@ function bindCoverHoldZoom(wrapEl) {
   function updateEngineWidthVar() {
     const container = document.querySelector('.platform-switch-container');
     if (!container) return;
-    const isHidden = document.body.classList.contains('hide-engine-btns') || document.body.classList.contains('riff-library-on');
+    const isHidden = document.body.classList.contains('hide-engine-btns') || document.body.classList.contains('byazen-library-on');
     if (isHidden) {
       document.documentElement.style.setProperty('--engine-w', '0px');
       document.documentElement.style.setProperty('--engine-gap', '0px');
@@ -6139,7 +6139,7 @@ function bindCoverHoldZoom(wrapEl) {
     btnShowYtPlatform.addEventListener('click', () => {
       const next = !btnShowYtPlatform.classList.contains('active');
       btnShowYtPlatform.classList.toggle('active', next);
-      localStorage.setItem('riff_show_yt_platform', next ? '1' : '0');
+      localStorage.setItem('byazen_show_yt_platform', next ? '1' : '0');
       document.body.classList.toggle('show-yt-platform', next);
       if (next) {
         showToast('Warning: YouTube may return non-music videos and load slower than YouTube Music', 'warning', 5000);
@@ -6152,7 +6152,7 @@ function bindCoverHoldZoom(wrapEl) {
   }
 
   var btnCompactEngineBtns = document.getElementById('btn-compact-engine-btns');
-  var isCompactEngine = localStorage.getItem('riff_compact_engine_btns') === '1';
+  var isCompactEngine = localStorage.getItem('byazen_compact_engine_btns') === '1';
   document.body.classList.toggle('compact-engine-btns', isCompactEngine);
   if (btnCompactEngineBtns) {
     btnCompactEngineBtns.classList.toggle('active', isCompactEngine);
@@ -6160,14 +6160,14 @@ function bindCoverHoldZoom(wrapEl) {
       const next = !btnCompactEngineBtns.classList.contains('active');
       btnCompactEngineBtns.classList.toggle('active', next);
       document.body.classList.toggle('compact-engine-btns', next);
-      localStorage.setItem('riff_compact_engine_btns', next ? '1' : '0');
+      localStorage.setItem('byazen_compact_engine_btns', next ? '1' : '0');
       updateEngineWidthVar();
       setTimeout(updateEngineWidthVar, 350);
     });
   }
 
   var btnHideEngineBtns = document.getElementById('btn-hide-engine-btns');
-  var isHideEngine = localStorage.getItem('riff_hide_engine_btns') === '1';
+  var isHideEngine = localStorage.getItem('byazen_hide_engine_btns') === '1';
   document.body.classList.toggle('hide-engine-btns', isHideEngine);
   if (btnHideEngineBtns) {
     btnHideEngineBtns.classList.toggle('active', isHideEngine);
@@ -6175,25 +6175,25 @@ function bindCoverHoldZoom(wrapEl) {
       const next = !btnHideEngineBtns.classList.contains('active');
       btnHideEngineBtns.classList.toggle('active', next);
       document.body.classList.toggle('hide-engine-btns', next);
-      localStorage.setItem('riff_hide_engine_btns', next ? '1' : '0');
+      localStorage.setItem('byazen_hide_engine_btns', next ? '1' : '0');
       updateEngineWidthVar();
       setTimeout(updateEngineWidthVar, 350);
     });
   }
 
-  var isRiffLibOn = localStorage.getItem('riff_library_enabled') !== '0';
-  var isRiffStreamOn = localStorage.getItem('riff_library_streaming') === '1';
-  document.body.classList.toggle('riff-library-on', isRiffLibOn);
+  var isByAzenLibOn = localStorage.getItem('byazen_library_enabled') !== '0';
+  var isByAzenStreamOn = localStorage.getItem('byazen_library_streaming') === '1';
+  document.body.classList.toggle('byazen-library-on', isByAzenLibOn);
   updateEngineWidthVar();
 
-  var btnRiffLibrary = document.getElementById('btn-riff-library');
-  if (btnRiffLibrary) {
-    btnRiffLibrary.classList.toggle('active', isRiffLibOn);
-    btnRiffLibrary.addEventListener('click', () => {
-      const next = !btnRiffLibrary.classList.contains('active');
-      btnRiffLibrary.classList.toggle('active', next);
-      localStorage.setItem('riff_library_enabled', next ? '1' : '0');
-      document.body.classList.toggle('riff-library-on', next);
+  var btnByAzenLibrary = document.getElementById('btn-byazen-library');
+  if (btnByAzenLibrary) {
+    btnByAzenLibrary.classList.toggle('active', isByAzenLibOn);
+    btnByAzenLibrary.addEventListener('click', () => {
+      const next = !btnByAzenLibrary.classList.contains('active');
+      btnByAzenLibrary.classList.toggle('active', next);
+      localStorage.setItem('byazen_library_enabled', next ? '1' : '0');
+      document.body.classList.toggle('byazen-library-on', next);
       updateEngineWidthVar();
       setTimeout(updateEngineWidthVar, 350);
       const q = (el.searchInput && el.searchInput.value.trim()) || state.searchQuery || '';
@@ -6201,13 +6201,13 @@ function bindCoverHoldZoom(wrapEl) {
     });
   }
 
-  var btnRiffLibraryStreaming = document.getElementById('btn-riff-library-streaming');
-  if (btnRiffLibraryStreaming) {
-    btnRiffLibraryStreaming.classList.toggle('active', isRiffStreamOn);
-    btnRiffLibraryStreaming.addEventListener('click', () => {
-      const next = !btnRiffLibraryStreaming.classList.contains('active');
-      btnRiffLibraryStreaming.classList.toggle('active', next);
-      localStorage.setItem('riff_library_streaming', next ? '1' : '0');
+  var btnByAzenLibraryStreaming = document.getElementById('btn-byazen-library-streaming');
+  if (btnByAzenLibraryStreaming) {
+    btnByAzenLibraryStreaming.classList.toggle('active', isByAzenStreamOn);
+    btnByAzenLibraryStreaming.addEventListener('click', () => {
+      const next = !btnByAzenLibraryStreaming.classList.contains('active');
+      btnByAzenLibraryStreaming.classList.toggle('active', next);
+      localStorage.setItem('byazen_library_streaming', next ? '1' : '0');
     });
   }
 
@@ -6218,7 +6218,7 @@ function bindCoverHoldZoom(wrapEl) {
       const next = !btnPersistSound.classList.contains('active');
       btnPersistSound.classList.toggle('active', next);
       soundPersistenceEnabled = next;
-      localStorage.setItem('riff_persist_sound_settings', next ? '1' : '0');
+      localStorage.setItem('byazen_persist_sound_settings', next ? '1' : '0');
       if (next) persistSoundSettings();
     });
   }
@@ -6233,7 +6233,7 @@ function bindCoverHoldZoom(wrapEl) {
     if (btnTvkShuffleInit) btnTvkShuffleInit.classList.toggle('active', !!state.isShuffle);
     el.btnShuffle.addEventListener('click', () => {
       state.isShuffle = !state.isShuffle;
-      localStorage.setItem('riff_shuffle', state.isShuffle ? '1' : '0');
+      localStorage.setItem('byazen_shuffle', state.isShuffle ? '1' : '0');
       el.btnShuffle.classList.toggle('active', state.isShuffle);
       const btnTvkShuffle = document.getElementById('btn-tvk-shuffle');
       if (btnTvkShuffle) btnTvkShuffle.classList.toggle('active', state.isShuffle);
@@ -6247,7 +6247,7 @@ function bindCoverHoldZoom(wrapEl) {
     el.btnRepeat.classList.toggle('active', state.isRepeat);
     el.btnRepeat.addEventListener('click', () => {
       state.isRepeat = !state.isRepeat;
-      localStorage.setItem('riff_repeat', state.isRepeat ? '1' : '0');
+      localStorage.setItem('byazen_repeat', state.isRepeat ? '1' : '0');
       el.btnRepeat.classList.toggle('active', state.isRepeat);
       if (typeof window.refreshQueuePanel === 'function') {
         try { window.refreshQueuePanel(); } catch (_) {}
@@ -6346,8 +6346,8 @@ function bindCoverHoldZoom(wrapEl) {
 
   function persistVolumeState() {
     try {
-      localStorage.setItem('riff_volume', String(state.volume));
-      localStorage.setItem('riff_muted', state.isMuted ? '1' : '0');
+      localStorage.setItem('byazen_volume', String(state.volume));
+      localStorage.setItem('byazen_muted', state.isMuted ? '1' : '0');
     } catch (e) {}
     updateVolumeSliderFill();
   }
@@ -6951,7 +6951,7 @@ function bindCoverHoldZoom(wrapEl) {
     el.themeModeBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         state.themeMode = btn.dataset.themeMode;
-        localStorage.setItem('riff_theme_mode', state.themeMode);
+        localStorage.setItem('byazen_theme_mode', state.themeMode);
         updateThemeFromState();
       });
     });
@@ -6961,11 +6961,11 @@ function bindCoverHoldZoom(wrapEl) {
     el.themeSwatches.forEach(sw => {
       sw.addEventListener('click', () => {
         state.themeAccent = sw.dataset.color;
-        localStorage.setItem('riff_theme_accent', state.themeAccent);
+        localStorage.setItem('byazen_theme_accent', state.themeAccent);
         if (state.themeMode === 'auto') {
           const targetMode = currentEffectiveMode || 'dark';
           state.themeMode = targetMode;
-          localStorage.setItem('riff_theme_mode', targetMode);
+          localStorage.setItem('byazen_theme_mode', targetMode);
         }
         updateThemeFromState();
       });
@@ -6976,11 +6976,11 @@ function bindCoverHoldZoom(wrapEl) {
     const applyCustomAccent = (value) => {
       if (!/^#[0-9a-f]{6}$/i.test(value)) return;
       state.themeAccent = value.toLowerCase();
-      localStorage.setItem('riff_theme_accent', state.themeAccent);
+      localStorage.setItem('byazen_theme_accent', state.themeAccent);
       if (state.themeMode === 'auto') {
         const targetMode = currentEffectiveMode || 'dark';
         state.themeMode = targetMode;
-        localStorage.setItem('riff_theme_mode', targetMode);
+        localStorage.setItem('byazen_theme_mode', targetMode);
       }
       updateThemeFromState();
       if (el.themeSwatches) el.themeSwatches.forEach(sw => sw.classList.remove('active'));
@@ -6998,11 +6998,11 @@ function bindCoverHoldZoom(wrapEl) {
       const h = parseInt(e.target.value, 10);
       if (el.valHue) el.valHue.textContent = h + '°';
       state.themeAccent = hslToHex(h, 65, 55);
-      localStorage.setItem('riff_theme_accent', state.themeAccent);
+      localStorage.setItem('byazen_theme_accent', state.themeAccent);
       if (state.themeMode === 'auto') {
         const targetMode = currentEffectiveMode || 'dark';
         state.themeMode = targetMode;
-        localStorage.setItem('riff_theme_mode', targetMode);
+        localStorage.setItem('byazen_theme_mode', targetMode);
       }
       updateThemeFromState();
       if (el.themeSwatches) el.themeSwatches.forEach(sw => sw.classList.remove('active'));
@@ -7019,11 +7019,11 @@ function bindCoverHoldZoom(wrapEl) {
       state.themeIntensity = val;
       document.body.classList.toggle('intensity-zero', state.themeIntensity < 5);
       if (el.valIntensity) el.valIntensity.textContent = val + '%';
-      localStorage.setItem('riff_theme_intensity', val.toString());
+      localStorage.setItem('byazen_theme_intensity', val.toString());
       if (state.themeMode === 'auto') {
         const targetMode = currentEffectiveMode || 'dark';
         state.themeMode = targetMode;
-        localStorage.setItem('riff_theme_mode', targetMode);
+        localStorage.setItem('byazen_theme_mode', targetMode);
       }
       updateThemeFromState();
     });
@@ -7038,11 +7038,11 @@ function bindCoverHoldZoom(wrapEl) {
       const val = parseInt(e.target.value, 10);
       state.themeBrightness = val;
       if (el.valBrightness) el.valBrightness.textContent = val + '%';
-      localStorage.setItem('riff_theme_brightness', val.toString());
+      localStorage.setItem('byazen_theme_brightness', val.toString());
       if (state.themeMode === 'auto') {
         const targetMode = currentEffectiveMode || 'dark';
         state.themeMode = targetMode;
-        localStorage.setItem('riff_theme_mode', targetMode);
+        localStorage.setItem('byazen_theme_mode', targetMode);
       }
       updateThemeFromState();
     });
@@ -7050,10 +7050,10 @@ function bindCoverHoldZoom(wrapEl) {
 
 
   function applyTrackRowHeight(val) {
-    const v = parseInt(val || localStorage.getItem('riff_track_row_height') || '64', 10);
+    const v = parseInt(val || localStorage.getItem('byazen_track_row_height') || '64', 10);
     const coverSize = Math.max(34, Math.round(v * 0.72));
-    document.documentElement.style.setProperty('--riff-track-row-height', `${v}px`);
-    document.documentElement.style.setProperty('--riff-track-cover-size', `${coverSize}px`);
+    document.documentElement.style.setProperty('--byazen-track-row-height', `${v}px`);
+    document.documentElement.style.setProperty('--byazen-track-cover-size', `${coverSize}px`);
   }
   applyTrackRowHeight();
 
@@ -7063,7 +7063,7 @@ function bindCoverHoldZoom(wrapEl) {
     const targetParent = fontRow ? fontRow.parentNode : document.querySelector('#view-settings .settings-section[data-cat="interface"] .m3-group');
     if (!targetParent) return;
 
-    const curH = parseInt(localStorage.getItem('riff_track_row_height') || '64', 10);
+    const curH = parseInt(localStorage.getItem('byazen_track_row_height') || '64', 10);
     const item = document.createElement('div');
     item.className = 'setting-item';
     item.id = 'setting-track-row-height';
@@ -7090,7 +7090,7 @@ function bindCoverHoldZoom(wrapEl) {
         const v = parseInt(e.target.value, 10);
         if (valEl) valEl.textContent = `${v}px`;
         if (typeof updateRangeProg === 'function') updateRangeProg(e.target);
-        localStorage.setItem('riff_track_row_height', v.toString());
+        localStorage.setItem('byazen_track_row_height', v.toString());
         applyTrackRowHeight(v);
       };
       slider.addEventListener('input', onRowHeightInput);
@@ -7104,24 +7104,24 @@ function bindCoverHoldZoom(wrapEl) {
   function applyHomeButtonIcon() {
     const btn = document.getElementById('btn-top-search-home');
     if (!btn) return;
-    const isRiffIcon = localStorage.getItem('riff_home_icon_riff') === 'true';
-    btn.innerHTML = isRiffIcon ? RIFF_FLAME_SVG : DEFAULT_HOME_SVG;
+    const isByAzenIcon = localStorage.getItem('byazen_home_icon_byazen') === 'true';
+    btn.innerHTML = isByAzenIcon ? BYAZEN_FLAME_SVG : DEFAULT_HOME_SVG;
   }
   window.applyHomeButtonIcon = applyHomeButtonIcon;
 
-  function ensureRiffHomeIconSettingDOM() {
-    if (document.getElementById('setting-riff-home-icon')) return;
+  function ensureByAzenHomeIconSettingDOM() {
+    if (document.getElementById('setting-byazen-home-icon')) return;
     const refItem = document.getElementById('setting-top-moment-icon') || document.getElementById('setting-track-row-height') || document.getElementById('setting-interface-font');
     if (!refItem || !refItem.parentNode) return;
 
-    const isRiff = localStorage.getItem('riff_home_icon_riff') === 'true';
+    const isByAzen = localStorage.getItem('byazen_home_icon_byazen') === 'true';
     const item = document.createElement('div');
     item.className = 'setting-item';
-    item.id = 'setting-riff-home-icon';
+    item.id = 'setting-byazen-home-icon';
     item.innerHTML = `
       <div class="setting-item-top" style="align-items: center;">
-        <span class="setting-name" data-i18n>Riff logo on Home button</span>
-        <button type="button" class="effect-switch-btn ${isRiff ? 'active' : ''}" id="btn-setting-riff-home-icon">
+        <span class="setting-name" data-i18n>ByAzen logo on Home button</span>
+        <button type="button" class="effect-switch-btn ${isByAzen ? 'active' : ''}" id="btn-setting-byazen-home-icon">
           <span class="thumb"></span>
         </button>
       </div>
@@ -7129,18 +7129,18 @@ function bindCoverHoldZoom(wrapEl) {
 
     refItem.parentNode.insertBefore(item, refItem.nextSibling);
 
-    const btnSwitch = item.querySelector('#btn-setting-riff-home-icon');
+    const btnSwitch = item.querySelector('#btn-setting-byazen-home-icon');
     if (btnSwitch) {
       btnSwitch.onclick = () => {
         const next = !btnSwitch.classList.contains('active');
         btnSwitch.classList.toggle('active', next);
-        localStorage.setItem('riff_home_icon_riff', String(next));
+        localStorage.setItem('byazen_home_icon_byazen', String(next));
         applyHomeButtonIcon();
       };
     }
   }
-  window.ensureRiffHomeIconSettingDOM = ensureRiffHomeIconSettingDOM;
-  ensureRiffHomeIconSettingDOM();
+  window.ensureByAzenHomeIconSettingDOM = ensureByAzenHomeIconSettingDOM;
+  ensureByAzenHomeIconSettingDOM();
   applyHomeButtonIcon();
 
   var cachedDuckData = null;
@@ -7158,7 +7158,7 @@ function bindCoverHoldZoom(wrapEl) {
 
     lottieLibPromise = new Promise(async (resolve) => {
       try {
-        const cached = localStorage.getItem('riff_lottie_lib_cache');
+        const cached = localStorage.getItem('byazen_lottie_lib_cache');
         if (cached && cached.length > 1000) {
           const s = document.createElement('script');
           s.textContent = cached;
@@ -7201,7 +7201,7 @@ function bindCoverHoldZoom(wrapEl) {
               const s = document.createElement('script');
               s.textContent = code;
               document.head.appendChild(s);
-              try { localStorage.setItem('riff_lottie_lib_cache', code); } catch (_) {}
+              try { localStorage.setItem('byazen_lottie_lib_cache', code); } catch (_) {}
               if (window.lottie || window.bodymovin) {
                 resolve(window.lottie || window.bodymovin);
                 return;
@@ -7387,7 +7387,7 @@ function bindCoverHoldZoom(wrapEl) {
 
       updateAboutSupportLottieState(isAboutTabActive());
     } catch (err) {
-      console.warn('[Riff] Failed to load duck lottie animation:', err);
+      console.warn('[ByAzen] Failed to load duck lottie animation:', err);
     }
   }
 
@@ -7413,7 +7413,7 @@ function bindCoverHoldZoom(wrapEl) {
         </div>
         <div class="support-me-content">
           <span class="support-me-title setting-name">Support me!</span>
-          <span class="support-me-desc setting-hint">Riff is created and maintained by one person. If you enjoy using it, any small tip like $1 helps keep the project going!</span>
+          <span class="support-me-desc setting-hint">ByAzen is created and maintained by one person. If you enjoy using it, any small tip like $1 helps keep the project going!</span>
           <div class="support-me-actions">
             <a href="https://ko-fi.com/rootlesszen/" target="_blank" rel="noopener noreferrer" class="btn-pill-primary support-me-btn" id="btn-support-buy-coffee" style="text-decoration: none !important; border: none !important; outline: none !important;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;">
@@ -7496,16 +7496,16 @@ function bindCoverHoldZoom(wrapEl) {
   ].forEach(({ btn, key }) => {
     if (btn) {
       btn.addEventListener('click', () => {
-        localStorage.setItem('riff_font', key);
+        localStorage.setItem('byazen_font', key);
         applyFont(key);
         requestAnimationFrame(syncAllThemeToggleIndicators);
       });
     }
   });
-  applyFont(state.riffFont);
+  applyFont(state.byazenFont);
   requestAnimationFrame(syncAllThemeToggleIndicators);
 
-  var isArtFont = localStorage.getItem('riff_art_font') !== '0';
+  var isArtFont = localStorage.getItem('byazen_art_font') !== '0';
   document.body.classList.toggle('art-font-on', isArtFont);
   var btnArtFont = document.getElementById('btn-art-font');
   if (btnArtFont) {
@@ -7514,11 +7514,11 @@ function bindCoverHoldZoom(wrapEl) {
       const next = !document.body.classList.contains('art-font-on');
       document.body.classList.toggle('art-font-on', next);
       btnArtFont.classList.toggle('active', next);
-      localStorage.setItem('riff_art_font', next ? '1' : '0');
+      localStorage.setItem('byazen_art_font', next ? '1' : '0');
     });
   }
 
-  var npAlign = localStorage.getItem('riff_np_align') || 'left';
+  var npAlign = localStorage.getItem('byazen_np_align') || 'left';
   var npAlignLeft = document.getElementById('np-align-left');
   var npAlignCenter = document.getElementById('np-align-center');
   var updateNpAlignUI = (val) => {
@@ -7526,7 +7526,7 @@ function bindCoverHoldZoom(wrapEl) {
     document.body.classList.toggle('np-align-center', val === 'center');
     if (npAlignLeft) npAlignLeft.classList.toggle('active', val === 'left');
     if (npAlignCenter) npAlignCenter.classList.toggle('active', val === 'center');
-    localStorage.setItem('riff_np_align', val);
+    localStorage.setItem('byazen_np_align', val);
   };
   if (npAlignLeft) {
     npAlignLeft.addEventListener('click', () => updateNpAlignUI('left'));
@@ -7542,15 +7542,15 @@ function bindCoverHoldZoom(wrapEl) {
     const p = valid.includes(pos) ? pos : 'top-center';
     if (el.rightPanel) el.rightPanel.setAttribute('data-np-toolbar-pos', p);
     if (npToolbarPosSelect) npToolbarPosSelect.value = p;
-    localStorage.setItem('riff_np_toolbar_pos', p);
+    localStorage.setItem('byazen_np_toolbar_pos', p);
   };
-  applyNpToolbarPos(localStorage.getItem('riff_np_toolbar_pos') || 'top-center');
+  applyNpToolbarPos(localStorage.getItem('byazen_np_toolbar_pos') || 'top-center');
   if (npToolbarPosSelect) {
     npToolbarPosSelect.addEventListener('change', (e) => applyNpToolbarPos(e.target.value));
     setupSortDropdown('np-toolbar-pos-dropdown', 'np-toolbar-pos-trigger', 'np-toolbar-pos-menu', 'np-toolbar-pos-label', document.getElementById('np-toolbar-pos-select'));
   }
 
-  var trackRowStyle = localStorage.getItem('riff_track_row_style') || 'default';
+  var trackRowStyle = localStorage.getItem('byazen_track_row_style') || 'default';
   var trackStyleDefault = document.getElementById('track-style-default');
   var trackStyleCompact = document.getElementById('track-style-compact');
   var updateTrackRowStyleUI = (val) => {
@@ -7558,7 +7558,7 @@ function bindCoverHoldZoom(wrapEl) {
     document.body.classList.toggle('track-rows-compact', isCompact);
     if (trackStyleDefault) trackStyleDefault.classList.toggle('active', !isCompact);
     if (trackStyleCompact) trackStyleCompact.classList.toggle('active', isCompact);
-    localStorage.setItem('riff_track_row_style', val);
+    localStorage.setItem('byazen_track_row_style', val);
     if (state.currentView === 'playlist-detail' && state.currentPlaylistId) {
       openPlaylistDetail(state.currentPlaylistId);
     } else if (state.currentView === 'favorites' && typeof renderFavoritesView === 'function') {
@@ -7794,9 +7794,9 @@ function bindCoverHoldZoom(wrapEl) {
     }
 
     const msFont = pack === 'material-sharp' ? "'Material Symbols Sharp'" : (pack === 'material' ? "'Material Symbols Outlined'" : "'Material Symbols Rounded'");
-    const msFill = (pack === 'material-filled' || localStorage.getItem('riff_icon_fill') === '1') ? '1' : '0';
+    const msFill = (pack === 'material-filled' || localStorage.getItem('byazen_icon_fill') === '1') ? '1' : '0';
     document.body.setAttribute('data-icon-fill', msFill);
-    const msWght = localStorage.getItem('riff_icon_wght') || '400';
+    const msWght = localStorage.getItem('byazen_icon_wght') || '400';
     const svgStrokeW = ((parseInt(msWght, 10) / 400) * 2).toFixed(2) + 'px';
     const svgLinejoin = pack === 'material-sharp' ? 'miter' : 'round';
     const svgLinecap = pack === 'material-sharp' ? 'butt' : 'round';
@@ -7935,12 +7935,12 @@ function bindCoverHoldZoom(wrapEl) {
   }
 
   try {
-    const rawSolarCustom = localStorage.getItem('riff_solar_customizations');
+    const rawSolarCustom = localStorage.getItem('byazen_solar_customizations');
     if (rawSolarCustom) {
       const parsedSolarCustom = JSON.parse(rawSolarCustom);
       if (parsedSolarCustom && typeof parsedSolarCustom === 'object' && parsedSolarCustom['#btn-open-settings svg'] && parsedSolarCustom['#btn-open-settings svg'].iconName === 'tuning-2-bold') {
         delete parsedSolarCustom['#btn-open-settings svg'];
-        localStorage.setItem('riff_solar_customizations', JSON.stringify(parsedSolarCustom));
+        localStorage.setItem('byazen_solar_customizations', JSON.stringify(parsedSolarCustom));
         const audioBtnSvg = document.querySelector('#btn-open-settings svg');
         if (audioBtnSvg && ICON_PACKS.solar && ICON_PACKS.solar['#btn-open-settings svg']) {
           audioBtnSvg.innerHTML = ICON_PACKS.solar['#btn-open-settings svg'];
@@ -7949,7 +7949,7 @@ function bindCoverHoldZoom(wrapEl) {
     }
   } catch (_) {}
 
-  localStorage.setItem('riff_icon_pack', 'solar');
+  localStorage.setItem('byazen_icon_pack', 'solar');
   applyIconPack('solar');
   applyPlaybarHardcodedIcons();
 
@@ -7972,7 +7972,7 @@ function bindCoverHoldZoom(wrapEl) {
     }
   }
 
-  var savedSearchPos = localStorage.getItem('riff_search_pos') || 'middle';
+  var savedSearchPos = localStorage.getItem('byazen_search_pos') || 'middle';
   applySearchPos(savedSearchPos);
 
   var searchPosDropdown = document.getElementById('search-pos-dropdown');
@@ -7988,7 +7988,7 @@ function bindCoverHoldZoom(wrapEl) {
       opt.addEventListener('click', (e) => {
         e.stopPropagation();
         const val = opt.dataset.value;
-        localStorage.setItem('riff_search_pos', val);
+        localStorage.setItem('byazen_search_pos', val);
         applySearchPos(val);
         searchPosDropdown.classList.remove('open');
       });
@@ -8000,15 +8000,15 @@ function bindCoverHoldZoom(wrapEl) {
   }
 
   function getLocalViewMode() {
-    return localStorage.getItem('riff_local_view_mode') === 'aimp' ? 'aimp' : 'riff';
+    return localStorage.getItem('byazen_local_view_mode') === 'aimp' ? 'aimp' : 'byazen';
   }
   window.getLocalViewMode = getLocalViewMode;
 
   function applyLocalViewMode(mode, rerenderLocal = true) {
-    const normalized = mode === 'aimp' ? 'aimp' : 'riff';
-    localStorage.setItem('riff_local_view_mode', normalized);
+    const normalized = mode === 'aimp' ? 'aimp' : 'byazen';
+    localStorage.setItem('byazen_local_view_mode', normalized);
     const labelEl = document.getElementById('local-view-mode-label');
-    if (labelEl) labelEl.textContent = normalized === 'aimp' ? 'AIMP' : 'Riff';
+    if (labelEl) labelEl.textContent = normalized === 'aimp' ? 'AIMP' : 'ByAzen';
     const menuEl = document.getElementById('local-view-mode-menu');
     if (menuEl) {
       menuEl.querySelectorAll('.m3-dropdown-option').forEach(opt => {
@@ -8039,7 +8039,7 @@ function bindCoverHoldZoom(wrapEl) {
     localViewModeMenu.querySelectorAll('.m3-dropdown-option').forEach(opt => {
       opt.addEventListener('click', (e) => {
         e.stopPropagation();
-        const val = opt.dataset.value === 'aimp' ? 'aimp' : 'riff';
+        const val = opt.dataset.value === 'aimp' ? 'aimp' : 'byazen';
         applyLocalViewMode(val, true);
         localViewModeDropdown.classList.remove('open');
       });
@@ -8071,7 +8071,7 @@ function bindCoverHoldZoom(wrapEl) {
       if (el.valCornerRadius) el.valCornerRadius.textContent = val === 16 ? 'Default' : `${val}px`;
       document.documentElement.style.setProperty('--md-shape-corner-l', `${val}px`);
       document.documentElement.style.setProperty('--md-shape-corner-m', `${Math.max(0, val - 4)}px`);
-      localStorage.setItem('riff_corner_radius', val.toString());
+      localStorage.setItem('byazen_corner_radius', val.toString());
     });
   }
 
@@ -8081,7 +8081,7 @@ function bindCoverHoldZoom(wrapEl) {
       if (el.valUiAlpha) el.valUiAlpha.textContent = `${val}%`;
       document.documentElement.style.setProperty('--ui-alpha', `${val}%`);
       document.body.classList.toggle('ui-translucent', val < 100);
-      localStorage.setItem('riff_ui_alpha', val.toString());
+      localStorage.setItem('byazen_ui_alpha', val.toString());
       refreshCachedThemeColors();
     });
   }
@@ -8093,7 +8093,7 @@ function bindCoverHoldZoom(wrapEl) {
       if (el.valUiAlpha) el.valUiAlpha.textContent = `${val}%`;
       document.documentElement.style.setProperty('--ui-alpha', `${val}%`);
       document.body.classList.remove('ui-translucent');
-      localStorage.setItem('riff_ui_alpha', val.toString());
+      localStorage.setItem('byazen_ui_alpha', val.toString());
       refreshCachedThemeColors();
     });
   }
@@ -8105,7 +8105,7 @@ function bindCoverHoldZoom(wrapEl) {
       document.body.style.setProperty('--panel-blur', `${val}px`);
       document.body.classList.toggle('no-panel-blur', val <= 0);
       if (el.valPanelBlur) el.valPanelBlur.textContent = `${val}px`;
-      localStorage.setItem('riff_panel_blur', String(val));
+      localStorage.setItem('byazen_panel_blur', String(val));
     });
   }
 
@@ -8117,7 +8117,7 @@ function bindCoverHoldZoom(wrapEl) {
       document.documentElement.style.setProperty('--panel-blur', `${val}px`);
       document.body.style.setProperty('--panel-blur', `${val}px`);
       document.body.classList.toggle('no-panel-blur', false);
-      localStorage.setItem('riff_panel_blur', '24');
+      localStorage.setItem('byazen_panel_blur', '24');
     });
   }
 
@@ -8126,7 +8126,7 @@ function bindCoverHoldZoom(wrapEl) {
       const isNowActive = !el.btnPlayBtnBg.classList.contains('active');
       el.btnPlayBtnBg.classList.toggle('active', isNowActive);
       document.body.classList.toggle('play-btn-nobg', !isNowActive);
-      localStorage.setItem('riff_play_btn_bg', isNowActive ? 'true' : 'false');
+      localStorage.setItem('byazen_play_btn_bg', isNowActive ? 'true' : 'false');
     });
   }
 
@@ -8140,7 +8140,7 @@ function bindCoverHoldZoom(wrapEl) {
       if (window.electronAPI && window.electronAPI.pickMedia) {
         const url = await window.electronAPI.pickMedia();
         if (url) {
-          localStorage.setItem('riff_banner_media', url);
+          localStorage.setItem('byazen_banner_media', url);
           const thumb = getTrackThumbUrl(state.currentTrack);
           updateRightPanelBanner(thumb);
           updatePlaylistDetailBanner(thumb);
@@ -8151,7 +8151,7 @@ function bindCoverHoldZoom(wrapEl) {
 
   if (btnResetBannerMedia) {
     btnResetBannerMedia.addEventListener('click', () => {
-      localStorage.removeItem('riff_banner_media');
+      localStorage.removeItem('byazen_banner_media');
       const thumb = getTrackThumbUrl(state.currentTrack);
       updateRightPanelBanner(thumb);
       updatePlaylistDetailBanner(thumb);
@@ -8167,7 +8167,7 @@ function bindCoverHoldZoom(wrapEl) {
       const v = parseInt(e.target.value, 10);
       document.documentElement.style.setProperty('--banner-blur', `${v}px`);
       if (valBannerBlur) valBannerBlur.textContent = `${v}px`;
-      localStorage.setItem('riff_banner_blur', v.toString());
+      localStorage.setItem('byazen_banner_blur', v.toString());
     };
     sliderBannerBlur.addEventListener('input', onBannerBlur);
     sliderBannerBlur.addEventListener('change', onBannerBlur);
@@ -8182,7 +8182,7 @@ function bindCoverHoldZoom(wrapEl) {
       const v = parseInt(e.target.value, 10);
       document.documentElement.style.setProperty('--banner-opacity', `${v / 100}`);
       if (valBannerOpacity) valBannerOpacity.textContent = `${v}%`;
-      localStorage.setItem('riff_banner_opacity', v.toString());
+      localStorage.setItem('byazen_banner_opacity', v.toString());
     };
     sliderBannerOpacity.addEventListener('input', onBannerOpacity);
     sliderBannerOpacity.addEventListener('change', onBannerOpacity);
@@ -8203,7 +8203,7 @@ function bindCoverHoldZoom(wrapEl) {
         rightBanner.style.setProperty('--banner-fade-end', `${v}%`);
       }
       if (valBannerFade) valBannerFade.textContent = `${v}%`;
-      localStorage.setItem('riff_banner_fade', v.toString());
+      localStorage.setItem('byazen_banner_fade', v.toString());
     };
     sliderBannerFade.addEventListener('input', onBannerFade);
     sliderBannerFade.addEventListener('change', onBannerFade);
@@ -8255,7 +8255,7 @@ function bindCoverHoldZoom(wrapEl) {
       opt.addEventListener('click', (e) => {
         e.stopPropagation();
         const val = opt.dataset.value;
-        localStorage.setItem('riff_banner_fit', val);
+        localStorage.setItem('byazen_banner_fit', val);
         applyBannerFit(val);
         if (bannerFitLabel) bannerFitLabel.textContent = opt.textContent;
         bannerFitMenu.querySelectorAll('.m3-dropdown-option').forEach(o => o.classList.remove('selected'));
@@ -8279,7 +8279,7 @@ function bindCoverHoldZoom(wrapEl) {
 
 
   function updateShowLocalUI(animate = false) {
-    const show = localStorage.getItem('riff_show_local') !== 'false';
+    const show = localStorage.getItem('byazen_show_local') !== 'false';
     if (el.navLocal) el.navLocal.classList.toggle('nav-collapsed', !show);
     if (btnShowLocal) btnShowLocal.classList.toggle('active', show);
     if (!show && state.currentView === 'local') {
@@ -8299,15 +8299,15 @@ function bindCoverHoldZoom(wrapEl) {
   }
   if (btnShowLocal) {
     btnShowLocal.addEventListener('click', () => {
-      const show = localStorage.getItem('riff_show_local') !== 'false';
-      localStorage.setItem('riff_show_local', (!show) ? 'true' : 'false');
+      const show = localStorage.getItem('byazen_show_local') !== 'false';
+      localStorage.setItem('byazen_show_local', (!show) ? 'true' : 'false');
       updateShowLocalUI(true);
       refreshStacks();
     });
   }
   updateShowLocalUI(false);
 
-  var showAlbumsSaved = localStorage.getItem('riff_show_albums') === '1';
+  var showAlbumsSaved = localStorage.getItem('byazen_show_albums') === '1';
   document.body.classList.toggle('hide-albums-tab', !showAlbumsSaved);
   var btnShowAlbums = document.getElementById('btn-show-albums');
   if (btnShowAlbums) {
@@ -8315,7 +8315,7 @@ function bindCoverHoldZoom(wrapEl) {
     btnShowAlbums.addEventListener('click', () => {
       const next = !btnShowAlbums.classList.contains('active');
       btnShowAlbums.classList.toggle('active', next);
-      localStorage.setItem('riff_show_albums', next ? '1' : '0');
+      localStorage.setItem('byazen_show_albums', next ? '1' : '0');
       document.body.classList.toggle('hide-albums-tab', !next);
       if (!next && state.currentView === 'albums') {
         switchView('discover');
@@ -8326,13 +8326,13 @@ function bindCoverHoldZoom(wrapEl) {
   }
 
   var btnShowPlaylistRecs = document.getElementById('btn-show-playlist-recs');
-  var showPlaylistRecs = localStorage.getItem('riff_show_playlist_recs') !== '0';
+  var showPlaylistRecs = localStorage.getItem('byazen_show_playlist_recs') !== '0';
   if (btnShowPlaylistRecs) {
     btnShowPlaylistRecs.classList.toggle('active', showPlaylistRecs);
     btnShowPlaylistRecs.addEventListener('click', () => {
       const next = !btnShowPlaylistRecs.classList.contains('active');
       btnShowPlaylistRecs.classList.toggle('active', next);
-      localStorage.setItem('riff_show_playlist_recs', next ? '1' : '0');
+      localStorage.setItem('byazen_show_playlist_recs', next ? '1' : '0');
       const recsSec = document.getElementById('playlist-recs-section');
       if (next) {
         if (state.currentView === 'playlist-detail' && state.currentPlaylist) {
@@ -8348,26 +8348,26 @@ function bindCoverHoldZoom(wrapEl) {
     document.body.classList.toggle('hide-favorites-header', !show);
   }
   var btnFavHeaderSetting = document.getElementById('btn-fav-header-setting');
-  var favHeaderPref = localStorage.getItem('riff_fav_header') !== '0';
+  var favHeaderPref = localStorage.getItem('byazen_fav_header') !== '0';
   applyFavHeader(favHeaderPref);
   if (btnFavHeaderSetting) {
     btnFavHeaderSetting.classList.toggle('active', favHeaderPref);
     btnFavHeaderSetting.addEventListener('click', () => {
       const next = !btnFavHeaderSetting.classList.contains('active');
       btnFavHeaderSetting.classList.toggle('active', next);
-      localStorage.setItem('riff_fav_header', next ? '1' : '0');
+      localStorage.setItem('byazen_fav_header', next ? '1' : '0');
       applyFavHeader(next);
     });
   }
 
   var btnShowFavRecs = document.getElementById('btn-show-fav-recs');
-  var showFavRecs = localStorage.getItem('riff_show_fav_recs') !== '0';
+  var showFavRecs = localStorage.getItem('byazen_show_fav_recs') !== '0';
   if (btnShowFavRecs) {
     btnShowFavRecs.classList.toggle('active', showFavRecs);
     btnShowFavRecs.addEventListener('click', () => {
       const next = !btnShowFavRecs.classList.contains('active');
       btnShowFavRecs.classList.toggle('active', next);
-      localStorage.setItem('riff_show_fav_recs', next ? '1' : '0');
+      localStorage.setItem('byazen_show_fav_recs', next ? '1' : '0');
       const recsSec = document.getElementById('favorites-recs-section');
       if (next) {
         if (state.currentView === 'favorites') {
@@ -8383,7 +8383,7 @@ function bindCoverHoldZoom(wrapEl) {
     document.body.classList.toggle('hide-track-numbers', !!hide);
   }
   var btnShowTrackNumbers = document.getElementById('btn-show-track-numbers') || document.getElementById('btn-hide-track-numbers');
-  var hideTrackNumbersPref = localStorage.getItem('riff_hide_track_numbers') === '1';
+  var hideTrackNumbersPref = localStorage.getItem('byazen_hide_track_numbers') === '1';
   applyHideTrackNumbers(hideTrackNumbersPref);
   if (btnShowTrackNumbers) {
     btnShowTrackNumbers.classList.toggle('active', !hideTrackNumbersPref);
@@ -8391,7 +8391,7 @@ function bindCoverHoldZoom(wrapEl) {
       const nextShow = !btnShowTrackNumbers.classList.contains('active');
       btnShowTrackNumbers.classList.toggle('active', nextShow);
       const hide = !nextShow;
-      localStorage.setItem('riff_hide_track_numbers', hide ? '1' : '0');
+      localStorage.setItem('byazen_hide_track_numbers', hide ? '1' : '0');
       applyHideTrackNumbers(hide);
     });
   }
@@ -8400,14 +8400,14 @@ function bindCoverHoldZoom(wrapEl) {
     document.body.classList.toggle('no-hand-cursor', !!on);
   }
   var btnNoHandCursor = document.getElementById('btn-no-hand-cursor');
-  var noHand = localStorage.getItem('riff_no_hand_cursor') !== '0';
+  var noHand = localStorage.getItem('byazen_no_hand_cursor') !== '0';
   applyNoHandCursor(noHand);
   if (btnNoHandCursor) {
     btnNoHandCursor.classList.toggle('active', noHand);
     btnNoHandCursor.addEventListener('click', () => {
       const next = !btnNoHandCursor.classList.contains('active');
       btnNoHandCursor.classList.toggle('active', next);
-      localStorage.setItem('riff_no_hand_cursor', next ? '1' : '0');
+      localStorage.setItem('byazen_no_hand_cursor', next ? '1' : '0');
       applyNoHandCursor(next);
     });
   }
@@ -8416,19 +8416,19 @@ function bindCoverHoldZoom(wrapEl) {
     document.body.classList.toggle('highlight-buttons', !!on);
   }
   var btnHighlightButtons = document.getElementById('btn-highlight-buttons');
-  var initialHighlightButtons = localStorage.getItem('riff_highlight_buttons') !== '0';
+  var initialHighlightButtons = localStorage.getItem('byazen_highlight_buttons') !== '0';
   applyHighlightButtons(initialHighlightButtons);
   if (btnHighlightButtons) {
     btnHighlightButtons.classList.toggle('active', initialHighlightButtons);
     btnHighlightButtons.addEventListener('click', () => {
       const next = !btnHighlightButtons.classList.contains('active');
       btnHighlightButtons.classList.toggle('active', next);
-      localStorage.setItem('riff_highlight_buttons', next ? '1' : '0');
+      localStorage.setItem('byazen_highlight_buttons', next ? '1' : '0');
       applyHighlightButtons(next);
     });
   }
 
-  var RIFF_APP_ICONS = [
+  var BYAZEN_APP_ICONS = [
     { id: '01-default.svg', label: 'Default' },
     { id: '02-editor.svg', label: 'Editor' },
     { id: '03-orbit.svg', label: 'Orbit' },
@@ -8450,7 +8450,7 @@ function bindCoverHoldZoom(wrapEl) {
     { id: '20-halloween.svg', label: 'Halloween 2026' },
     { id: '/assets/icon-gta.svg', path: '/assets/icon-gta.svg', src: '/assets/icon-gta.svg', label: 'GTA 6', name: 'GTA 6' }
   ];
-  window.RIFF_APP_ICONS = RIFF_APP_ICONS;
+  window.BYAZEN_APP_ICONS = BYAZEN_APP_ICONS;
 
   function resolveAppIconSrc(val) {
     if (!val) return '../../assets/02-editor.svg';
@@ -8508,8 +8508,8 @@ function bindCoverHoldZoom(wrapEl) {
     img.src = imgSrc;
   }
   function applyHomeAppIcon(val) {
-    const chosen = val || localStorage.getItem('riff_app_icon') || '02-editor.svg';
-    localStorage.setItem('riff_app_icon', chosen);
+    const chosen = val || localStorage.getItem('byazen_app_icon') || '02-editor.svg';
+    localStorage.setItem('byazen_app_icon', chosen);
     const resolved = resolveAppIconSrc(chosen);
     const homeImg = document.getElementById('nav-home-app-icon');
     if (homeImg) homeImg.src = resolved;
@@ -8541,7 +8541,7 @@ function bindCoverHoldZoom(wrapEl) {
     updateHomeBannerColorsFromIcon(resolved);
   }
   function initAppIconPicker() {
-    const saved = localStorage.getItem('riff_app_icon') || '02-editor.svg';
+    const saved = localStorage.getItem('byazen_app_icon') || '02-editor.svg';
     applyHomeAppIcon(saved);
   }
   initAppIconPicker();
@@ -8581,7 +8581,7 @@ function bindCoverHoldZoom(wrapEl) {
 
   function showSettingsCategory(cat) {
     if (cat === 'appearance' || cat === 'overview' || !cat || cat === 'home') cat = 'interface';
-    try { localStorage.setItem('riff_settings_cat', cat); } catch (e) {}
+    try { localStorage.setItem('byazen_settings_cat', cat); } catch (e) {}
     reorderSettingsNav();
     const viewSettings = el.viewSettings || document.getElementById('view-settings');
     if (!viewSettings) return;
@@ -8596,7 +8596,7 @@ function bindCoverHoldZoom(wrapEl) {
     if (typeof ensureDisableAnimationsDOM === 'function') ensureDisableAnimationsDOM();
     if (typeof ensureTrackRowHeightSliderDOM === 'function') ensureTrackRowHeightSliderDOM();
     if (typeof ensureTopMomentIconSettingsDOM === 'function') ensureTopMomentIconSettingsDOM();
-    if (typeof ensureRiffHomeIconSettingDOM === 'function') ensureRiffHomeIconSettingDOM();
+    if (typeof ensureByAzenHomeIconSettingDOM === 'function') ensureByAzenHomeIconSettingDOM();
     if (typeof ensureCoverBgSettingsDOM === 'function') ensureCoverBgSettingsDOM();
     if (typeof ensureAboutSupportDOM === 'function') ensureAboutSupportDOM();
     if (typeof updateAboutSupportLottieState === 'function') updateAboutSupportLottieState(cat === 'about');
@@ -8755,7 +8755,7 @@ function bindCoverHoldZoom(wrapEl) {
     showToast(`Plugin ${file} failed: ${e && e.message ? e.message : e}`, 'error');
   }
   function createPluginApi(p) {
-    const prefix = `riff_plugin_${p.file}_`;
+    const prefix = `byazen_plugin_${p.file}_`;
     return {
       plugin: { file: p.file, name: p.name, author: p.author, version: p.version },
       on(event, cb) {
@@ -8766,7 +8766,7 @@ function bindCoverHoldZoom(wrapEl) {
       toast: (message, type) => showToast(String(message), type || 'info'),
       addStyle(css) {
         const s = document.createElement('style');
-        s.dataset.riffCustom = 'plugin';
+        s.dataset.byazenCustom = 'plugin';
         s.dataset.plugin = p.file;
         s.textContent = css;
         document.head.appendChild(s);
@@ -8844,7 +8844,7 @@ function bindCoverHoldZoom(wrapEl) {
     if (loadedPlugins.has(p.file)) return;
     try {
       const api = createPluginApi(p);
-      const fn = new Function('Riff', 'plugin', `${p.code}\n//# sourceURL=riff-plugin-${p.file}`);
+      const fn = new Function('ByAzen', 'plugin', `${p.code}\n//# sourceURL=byazen-plugin-${p.file}`);
       const result = fn(api, api.plugin);
       loadedPlugins.set(p.file, { stop: result && typeof result.stop === 'function' ? result.stop : null });
     } catch (e) { reportPluginError(p.file, e); }
@@ -8857,7 +8857,7 @@ function bindCoverHoldZoom(wrapEl) {
     document.querySelectorAll(`style[data-plugin="${p.file}"]`).forEach((n) => n.remove());
     const hadStop = !!(entry && entry.stop);
     loadedPlugins.delete(p.file);
-    if (!silent && !hadStop) showToast(`Restart Riff to fully unload "${p.name}"`, 'info');
+    if (!silent && !hadStop) showToast(`Restart ByAzen to fully unload "${p.name}"`, 'info');
   }
   var pluginsCache = [];
   function renderPluginCards() {
@@ -8955,7 +8955,7 @@ function bindCoverHoldZoom(wrapEl) {
     return cssEditorLoading;
   }
 
-  function defineRiffMonacoTheme(monaco) {
+  function defineByAzenMonacoTheme(monaco) {
     const cs = getComputedStyle(document.documentElement);
     const hex = (name, fallback) => { const v = cs.getPropertyValue(name).trim(); return /^#[0-9a-f]{6}$/i.test(v) ? v : fallback; };
     const bg = hex('--md-sys-color-surface-container-lowest-solid', '#141218');
@@ -8964,7 +8964,7 @@ function bindCoverHoldZoom(wrapEl) {
     const lum = (h) => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
     const isDark = lum(bg) < 0.5;
     const fg = isDark ? '#e6e1e5' : '#1c1b1f';
-    monaco.editor.defineTheme('riff', {
+    monaco.editor.defineTheme('byazen', {
       base: isDark ? 'vs-dark' : 'vs',
       inherit: true,
       rules: [
@@ -8988,7 +8988,7 @@ function bindCoverHoldZoom(wrapEl) {
         'editor.selectionBackground': primary + '55'
       }
     });
-    monaco.editor.setTheme('riff');
+    monaco.editor.setTheme('byazen');
   }
 
   async function openCssEditor() {
@@ -8999,16 +8999,16 @@ function bindCoverHoldZoom(wrapEl) {
     overlay.classList.remove('hidden');
     let monaco;
     try { monaco = await loadMonaco(); } catch (e) { overlay.classList.add('hidden'); showToast('Could not load the CSS editor', 'error'); return; }
-    defineRiffMonacoTheme(monaco);
+    defineByAzenMonacoTheme(monaco);
     if (cssEditorInstance) {
       cssEditorInstance.layout();
       cssEditorInstance.focus();
       return;
     }
     cssEditorInstance = monaco.editor.create(document.getElementById('css-editor-host'), {
-      value: localStorage.getItem('riff_custom_css') || '/* Your CSS goes here. Example:\n.btn-pill-primary { border-radius: 8px; }\n*/\n',
+      value: localStorage.getItem('byazen_custom_css') || '/* Your CSS goes here. Example:\n.btn-pill-primary { border-radius: 8px; }\n*/\n',
       language: 'css',
-      theme: 'riff',
+      theme: 'byazen',
       automaticLayout: true,
       minimap: { enabled: true },
       fontSize: 14,
@@ -9028,7 +9028,7 @@ function bindCoverHoldZoom(wrapEl) {
     cssEditorInstance.onDidChangeModelContent(() => {
       clearTimeout(saveTimer);
       saveTimer = setTimeout(() => {
-        localStorage.setItem('riff_custom_css', cssEditorInstance.getValue());
+        localStorage.setItem('byazen_custom_css', cssEditorInstance.getValue());
         applyCustomStyles();
       }, 350);
     });
@@ -9046,17 +9046,17 @@ function bindCoverHoldZoom(wrapEl) {
   if (btnCssClose) btnCssClose.addEventListener('click', () => document.getElementById('css-editor').classList.add('hidden'));
   var btnCssClear = document.getElementById('btn-css-clear');
   if (btnCssClear) btnCssClear.addEventListener('click', () => {
-    const current = localStorage.getItem('riff_custom_css') || '';
-    if (current.trim()) localStorage.setItem('riff_custom_css_backup', current);
+    const current = localStorage.getItem('byazen_custom_css') || '';
+    if (current.trim()) localStorage.setItem('byazen_custom_css_backup', current);
     if (cssEditorInstance) cssEditorInstance.setValue('');
-    else { localStorage.removeItem('riff_custom_css'); applyCustomStyles(); }
+    else { localStorage.removeItem('byazen_custom_css'); applyCustomStyles(); }
   });
   var btnCssRestore = document.getElementById('btn-css-restore');
   if (btnCssRestore) btnCssRestore.addEventListener('click', () => {
-    const backup = localStorage.getItem('riff_custom_css_backup');
+    const backup = localStorage.getItem('byazen_custom_css_backup');
     if (!backup) { showToast('Nothing to restore', 'info'); return; }
     if (cssEditorInstance) cssEditorInstance.setValue(backup);
-    else { localStorage.setItem('riff_custom_css', backup); applyCustomStyles(); }
+    else { localStorage.setItem('byazen_custom_css', backup); applyCustomStyles(); }
   });
 
 
@@ -9118,12 +9118,12 @@ function bindCoverHoldZoom(wrapEl) {
       }
     }
     if (d.toggles) {
-      setSwitch(document.getElementById('btn-show-local'), d.toggles.riff_show_local);
-      setSwitch(document.getElementById('btn-search-artists'), d.toggles.riff_search_artists);
-      setSwitch(document.getElementById('btn-no-hand-cursor'), d.toggles.riff_no_hand_cursor);
-      setSwitch(document.getElementById('btn-perf-mode'), d.toggles.riff_perf_mode);
-      if (d.toggles.riff_custom_bg_enabled && d.background) {
-        localStorage.setItem('riff_bg_url', d.background);
+      setSwitch(document.getElementById('btn-show-local'), d.toggles.byazen_show_local);
+      setSwitch(document.getElementById('btn-search-artists'), d.toggles.byazen_search_artists);
+      setSwitch(document.getElementById('btn-no-hand-cursor'), d.toggles.byazen_no_hand_cursor);
+      setSwitch(document.getElementById('btn-perf-mode'), d.toggles.byazen_perf_mode);
+      if (d.toggles.byazen_custom_bg_enabled && d.background) {
+        localStorage.setItem('byazen_bg_url', d.background);
         if (typeof updateCustomBg === 'function') updateCustomBg();
         if (typeof onBackgroundChanged === 'function') onBackgroundChanged('custom', true);
       }
@@ -9139,7 +9139,7 @@ function bindCoverHoldZoom(wrapEl) {
       const btnConfirm = document.getElementById('btn-confirm-spotify-import');
       if (btnConfirm) btnConfirm.click();
     }
-    showToast('Welcome to Riff!', 'info');
+    showToast('Welcome to ByAzen!', 'info');
   }
   if (window.electronAPI && window.electronAPI.onWelcomeResult) window.electronAPI.onWelcomeResult((d) => applyWelcomeResult(d));
 
@@ -9332,7 +9332,7 @@ function bindCoverHoldZoom(wrapEl) {
 
   var btnAutoMiniMinimize = document.getElementById('btn-auto-mini-minimize');
   if (btnAutoMiniMinimize) {
-    const savedAutoMini = localStorage.getItem('riff_auto_mini_minimize');
+    const savedAutoMini = localStorage.getItem('byazen_auto_mini_minimize');
     const initialAutoMini = savedAutoMini === null ? true : (savedAutoMini === '1' || savedAutoMini === 'true');
     btnAutoMiniMinimize.classList.toggle('active', initialAutoMini);
     if (window.electronAPI && window.electronAPI.setAutoMiniOnMinimize) {
@@ -9342,13 +9342,13 @@ function bindCoverHoldZoom(wrapEl) {
       window.electronAPI.getAutoMiniOnMinimize().then((val) => {
         const on = val !== false;
         btnAutoMiniMinimize.classList.toggle('active', on);
-        localStorage.setItem('riff_auto_mini_minimize', on ? '1' : '0');
+        localStorage.setItem('byazen_auto_mini_minimize', on ? '1' : '0');
       }).catch(() => {});
     }
     btnAutoMiniMinimize.addEventListener('click', () => {
       const nextOn = !btnAutoMiniMinimize.classList.contains('active');
       btnAutoMiniMinimize.classList.toggle('active', nextOn);
-      localStorage.setItem('riff_auto_mini_minimize', nextOn ? '1' : '0');
+      localStorage.setItem('byazen_auto_mini_minimize', nextOn ? '1' : '0');
       if (window.electronAPI && window.electronAPI.setAutoMiniOnMinimize) {
         window.electronAPI.setAutoMiniOnMinimize(nextOn);
       }
@@ -9356,12 +9356,12 @@ function bindCoverHoldZoom(wrapEl) {
   }
 
   var knownAudioOutputIds = new Set();
-  var currentAudioOutputDeviceId = localStorage.getItem('riff_audio_output_device') || 'default';
+  var currentAudioOutputDeviceId = localStorage.getItem('byazen_audio_output_device') || 'default';
 
   async function applyAudioOutputDevice(deviceId) {
     currentAudioOutputDeviceId = deviceId || 'default';
     try {
-      localStorage.setItem('riff_audio_output_device', currentAudioOutputDeviceId);
+      localStorage.setItem('byazen_audio_output_device', currentAudioOutputDeviceId);
     } catch (_) {}
 
     const targetId = (deviceId === 'default' || !deviceId) ? '' : deviceId;
@@ -9554,7 +9554,7 @@ function bindCoverHoldZoom(wrapEl) {
 
   var activeShortcuts = { ...defaultShortcuts };
   try {
-    const rawShortcuts = localStorage.getItem('riff_keyboard_shortcuts');
+    const rawShortcuts = localStorage.getItem('byazen_keyboard_shortcuts');
     if (rawShortcuts) {
       const parsed = JSON.parse(rawShortcuts);
       if (parsed && typeof parsed === 'object') {
@@ -9573,19 +9573,19 @@ function bindCoverHoldZoom(wrapEl) {
   } catch (_) {}
 
   function areShortcutsDisabled() {
-    return localStorage.getItem('riff_shortcuts_disabled') === '1';
+    return localStorage.getItem('byazen_shortcuts_disabled') === '1';
   }
 
   function setShortcutsDisabled(disabled) {
     try {
-      localStorage.setItem('riff_shortcuts_disabled', disabled ? '1' : '0');
+      localStorage.setItem('byazen_shortcuts_disabled', disabled ? '1' : '0');
     } catch (_) {}
     if (typeof window.flushSync === 'function') window.flushSync();
   }
 
   function saveCustomShortcuts() {
     try {
-      localStorage.setItem('riff_keyboard_shortcuts', JSON.stringify(activeShortcuts));
+      localStorage.setItem('byazen_keyboard_shortcuts', JSON.stringify(activeShortcuts));
     } catch (_) {}
   }
 
@@ -9890,7 +9890,7 @@ function bindCoverHoldZoom(wrapEl) {
 
   var trackToDownload = null;
   var downloadBatch = null;
-  var selectedFormat = localStorage.getItem('riff_download_format') || 'mp3';
+  var selectedFormat = localStorage.getItem('byazen_download_format') || 'mp3';
   var selectedQuality = '0';
 
 
@@ -10240,10 +10240,10 @@ function bindCoverHoldZoom(wrapEl) {
 
   function getWaveSpinnerHtml() {
     return `
-      <div class="riff-skel-wave-wrap" aria-hidden="true">
-        <div class="riff-skel riff-skel-album-cover"></div>
-        <div class="riff-skel riff-skel-line" style="width:66%;margin-top:10px;"></div>
-        <div class="riff-skel riff-skel-line sm" style="width:44%;margin-top:6px;"></div>
+      <div class="byazen-skel-wave-wrap" aria-hidden="true">
+        <div class="byazen-skel byazen-skel-album-cover"></div>
+        <div class="byazen-skel byazen-skel-line" style="width:66%;margin-top:10px;"></div>
+        <div class="byazen-skel byazen-skel-line sm" style="width:44%;margin-top:6px;"></div>
       </div>
     `;
   }
@@ -10302,7 +10302,7 @@ function bindCoverHoldZoom(wrapEl) {
       } else if (mode === 'artists') {
         vibeGrid.innerHTML = `<div class="vibe-empty-hint">Follow some artists to see them here</div>`;
       } else {
-        const cachedVibe = (window.HomeCache && window.HomeCache.get('home_vibe')) || safeJson('riff_my_wave_cache', null)?.tracks;
+        const cachedVibe = (window.HomeCache && window.HomeCache.get('home_vibe')) || safeJson('byazen_my_wave_cache', null)?.tracks;
         if (!cachedVibe || cachedVibe.length === 0) {
           vibeGrid.innerHTML = getWaveSpinnerHtml();
         }
@@ -10408,7 +10408,7 @@ function bindCoverHoldZoom(wrapEl) {
     if (newMode === homeMode) return;
 
     homeMode = newMode;
-    localStorage.setItem('riff_home_pane', newMode);
+    localStorage.setItem('byazen_home_pane', newMode);
     updateHomeDots();
 
     const isPerf = document.body.classList.contains('perf') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10463,7 +10463,7 @@ function bindCoverHoldZoom(wrapEl) {
 
     if (!avail.includes(homeMode)) {
       homeMode = avail[0];
-      localStorage.setItem('riff_home_pane', homeMode);
+      localStorage.setItem('byazen_home_pane', homeMode);
     }
 
     updateHomeDots();
@@ -10565,14 +10565,14 @@ function bindCoverHoldZoom(wrapEl) {
   }
 
   async function fetchPersonalVibe(forceRefresh = false) {
-    const cachedVibe = !forceRefresh && ((window.HomeCache && window.HomeCache.get('home_vibe')) || safeJson('riff_my_wave_cache', null)?.tracks);
+    const cachedVibe = !forceRefresh && ((window.HomeCache && window.HomeCache.get('home_vibe')) || safeJson('byazen_my_wave_cache', null)?.tracks);
     if (cachedVibe && Array.isArray(cachedVibe) && cachedVibe.length > 0) {
       state.vibeTracks = cachedVibe.filter(t => !isTrackBlocked(t) && !isArtistBlocked(t.artist) && !isTrackFailedOrUnavailable(t) && Boolean(getTrackThumbUrl(t)));
       myWaveCurrentTracks = state.vibeTracks;
       renderVibeCards(state.vibeTracks);
       if (typeof renderSpotifyHome === 'function') renderSpotifyHome();
       const item = window.HomeCache && window.HomeCache.store && window.HomeCache.store['home_vibe'];
-      const ts = (item && item.ts) ? item.ts : (safeJson('riff_my_wave_cache', null)?.ts || 0);
+      const ts = (item && item.ts) ? item.ts : (safeJson('byazen_my_wave_cache', null)?.ts || 0);
       if (Date.now() - ts < 4 * 3600 * 1000) return true;
     }
     return await loadHomePage(forceRefresh);
@@ -10606,7 +10606,7 @@ function bindCoverHoldZoom(wrapEl) {
 
     const vibeGrid = document.getElementById('home-vibe-grid');
     const focusedMeta = document.getElementById('my-wave-focused-meta');
-    const cachedVibe = (window.HomeCache && window.HomeCache.get('home_vibe')) || safeJson('riff_my_wave_cache', null)?.tracks;
+    const cachedVibe = (window.HomeCache && window.HomeCache.get('home_vibe')) || safeJson('byazen_my_wave_cache', null)?.tracks;
 
     if (!isRefresh && focusedMeta && homeMode === 'wave' && myWaveCurrentTracks.length === 0 && (!cachedVibe || cachedVibe.length === 0)) {
       focusedMeta.innerHTML = `
@@ -10658,7 +10658,7 @@ function bindCoverHoldZoom(wrapEl) {
           }
           if (uniqueTracks.length > 0) {
             state.vibeTracks = uniqueTracks;
-            try { localStorage.setItem('riff_my_wave_cache', JSON.stringify({ ts: Date.now(), tracks: state.vibeTracks })); } catch (_) {}
+            try { localStorage.setItem('byazen_my_wave_cache', JSON.stringify({ ts: Date.now(), tracks: state.vibeTracks })); } catch (_) {}
             if (window.HomeCache) {
               window.HomeCache.set('home_vibe', uniqueTracks);
             }
@@ -10713,7 +10713,7 @@ function bindCoverHoldZoom(wrapEl) {
       uniqueTracks = uniqueTracks.filter(t => !isTrackBlocked(t) && !isArtistBlocked(t.artist) && !isTrackFailedOrUnavailable(t) && Boolean(getTrackThumbUrl(t)));
       myWaveCurrentTracks = uniqueTracks;
       state.vibeTracks = uniqueTracks;
-      try { localStorage.setItem('riff_my_wave_cache', JSON.stringify({ ts: Date.now(), tracks: state.vibeTracks })); } catch (_) {}
+      try { localStorage.setItem('byazen_my_wave_cache', JSON.stringify({ ts: Date.now(), tracks: state.vibeTracks })); } catch (_) {}
       if (window.HomeCache) {
         window.HomeCache.set('home_vibe', uniqueTracks);
       }
@@ -11311,7 +11311,7 @@ function bindCoverHoldZoom(wrapEl) {
       if (/[а-яёіїєґ]/i.test(str)) cyrCount++;
       if (/[іїєґ]/i.test(str)) uaCount++;
     }
-    const uiLang = (localStorage.getItem('riff_ui_lang') || '').toLowerCase();
+    const uiLang = (localStorage.getItem('byazen_ui_lang') || '').toLowerCase();
     if (uiLang === 'uk' || (sample.length > 0 && uaCount / sample.length >= 0.15)) return 'ua';
     if (uiLang === 'ru' || (sample.length > 0 && cyrCount / sample.length >= 0.18) || (navigator.languages || []).some(l => /^ru/i.test(l))) return 'ru';
     if (uiLang === 'kz') return 'kz';
@@ -11341,7 +11341,7 @@ function bindCoverHoldZoom(wrapEl) {
       return;
     }
 
-    const rawLocal = safeJson('riff_trending_curated_v1', null);
+    const rawLocal = safeJson('byazen_trending_curated_v1', null);
     const localTracks = (rawLocal && rawLocal.sig === CURATED_TRENDING_SIG && Array.isArray(rawLocal.tracks)) ? rawLocal.tracks : null;
     const memTracks = (window.HomeCache && window.HomeCache.get('home_trending_curated_v1')) || null;
     const cachedPool = (Array.isArray(memTracks) && memTracks.length > 0) ? memTracks : localTracks;
@@ -11370,7 +11370,7 @@ function bindCoverHoldZoom(wrapEl) {
           window.HomeCache.set('home_trending_curated_v1', data.tracks);
         }
         try {
-          localStorage.setItem('riff_trending_curated_v1', JSON.stringify({ sig: CURATED_TRENDING_SIG, tracks: data.tracks }));
+          localStorage.setItem('byazen_trending_curated_v1', JSON.stringify({ sig: CURATED_TRENDING_SIG, tracks: data.tracks }));
         } catch (_) {}
         const shuffled = shuffleCuratedTrending(data.tracks);
         row._lastHomeSig = '';
@@ -11435,22 +11435,22 @@ function bindCoverHoldZoom(wrapEl) {
     refreshOverflowFades(row);
   }
 
-  var MIX_KEY = 'riff_daily_mixes';
+  var MIX_KEY = 'byazen_daily_mixes';
 
 
   function applyHomeLayout() {
-    const isRiff = (localStorage.getItem('riff_home_layout') || 'spotify') === 'riff';
-    const sp = !isRiff;
+    const isByAzen = (localStorage.getItem('byazen_home_layout') || 'spotify') === 'byazen';
+    const sp = !isByAzen;
     document.body.classList.toggle('home-spotify', sp);
-    const btnToggle = document.getElementById('btn-toggle-riff-home');
-    if (btnToggle) btnToggle.classList.toggle('active', isRiff);
+    const btnToggle = document.getElementById('btn-toggle-byazen-home');
+    if (btnToggle) btnToggle.classList.toggle('active', isByAzen);
     const btnSp = document.getElementById('home-layout-spotify');
-    const btnRiff = document.getElementById('home-layout-riff');
+    const btnByAzen = document.getElementById('home-layout-byazen');
     if (btnSp) btnSp.classList.toggle('active', sp);
-    if (btnRiff) btnRiff.classList.toggle('active', !sp);
+    if (btnByAzen) btnByAzen.classList.toggle('active', !sp);
     const settingHomeImg = document.getElementById('setting-home-app-icon');
     if (settingHomeImg && typeof resolveAppIconSrc === 'function') {
-      settingHomeImg.src = resolveAppIconSrc(localStorage.getItem('riff_app_icon'));
+      settingHomeImg.src = resolveAppIconSrc(localStorage.getItem('byazen_app_icon'));
     }
     const descEl = document.querySelector('#setting-home-layout div[style*="margin-top"]');
     if (descEl) descEl.style.display = 'none';
@@ -11471,26 +11471,26 @@ function bindCoverHoldZoom(wrapEl) {
     }
   }
 
-  var btnToggleRiffHome = document.getElementById('btn-toggle-riff-home');
-  if (btnToggleRiffHome) {
-    btnToggleRiffHome.addEventListener('click', () => {
-      const cur = localStorage.getItem('riff_home_layout') || 'spotify';
-      const next = cur === 'riff' ? 'spotify' : 'riff';
-      localStorage.setItem('riff_home_layout', next);
+  var btnToggleByAzenHome = document.getElementById('btn-toggle-byazen-home');
+  if (btnToggleByAzenHome) {
+    btnToggleByAzenHome.addEventListener('click', () => {
+      const cur = localStorage.getItem('byazen_home_layout') || 'spotify';
+      const next = cur === 'byazen' ? 'spotify' : 'byazen';
+      localStorage.setItem('byazen_home_layout', next);
       applyHomeLayout();
     });
   }
   var btnHomeSpotify = document.getElementById('home-layout-spotify');
-  var btnHomeRiff = document.getElementById('home-layout-riff');
+  var btnHomeByAzen = document.getElementById('home-layout-byazen');
   if (btnHomeSpotify) {
     btnHomeSpotify.addEventListener('click', () => {
-      localStorage.setItem('riff_home_layout', 'spotify');
+      localStorage.setItem('byazen_home_layout', 'spotify');
       applyHomeLayout();
     });
   }
-  if (btnHomeRiff) {
-    btnHomeRiff.addEventListener('click', () => {
-      localStorage.setItem('riff_home_layout', 'riff');
+  if (btnHomeByAzen) {
+    btnHomeByAzen.addEventListener('click', () => {
+      localStorage.setItem('byazen_home_layout', 'byazen');
       applyHomeLayout();
     });
   }
@@ -11714,7 +11714,7 @@ function bindCoverHoldZoom(wrapEl) {
       }
       const move = window.confirm(
         'Move your existing music to the new folder?\n\n' +
-        'OK: move all downloaded and imported files, then restart Riff.\n' +
+        'OK: move all downloaded and imported files, then restart ByAzen.\n' +
         'Cancel: switch to the new folder without moving (files stay in the old one).'
       );
       btnChangeMusicFolder.disabled = true;
@@ -11734,7 +11734,7 @@ function bindCoverHoldZoom(wrapEl) {
         return;
       }
       btnChangeMusicFolder.textContent = 'Restarting...';
-      showToast('Restarting Riff...');
+      showToast('Restarting ByAzen...');
       setTimeout(() => { if (window.electronAPI.restartApp) window.electronAPI.restartApp(); }, 400);
     });
   }
@@ -11870,7 +11870,7 @@ function bindCoverHoldZoom(wrapEl) {
     hide: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.43057 8.51192C4.70014 8.19743 5.17361 8.161 5.48811 8.43057L12 14.0122L18.5119 8.43057C18.8264 8.16101 19.2999 8.19743 19.5695 8.51192C19.839 8.82642 19.8026 9.29989 19.4881 9.56946L12.4881 15.5695C12.2072 15.8102 11.7928 15.8102 11.5119 15.5695L4.51192 9.56946C4.19743 9.29989 4.161 8.82641 4.43057 8.51192Z"/></svg>',
     cancel: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM8.96963 8.96965C9.26252 8.67676 9.73739 8.67676 10.0303 8.96965L12 10.9393L13.9696 8.96967C14.2625 8.67678 14.7374 8.67678 15.0303 8.96967C15.3232 9.26256 15.3232 9.73744 15.0303 10.0303L13.0606 12L15.0303 13.9696C15.3232 14.2625 15.3232 14.7374 15.0303 15.0303C14.7374 15.3232 14.2625 15.3232 13.9696 15.0303L12 13.0607L10.0303 15.0303C9.73742 15.3232 9.26254 15.3232 8.96965 15.0303C8.67676 14.7374 8.67676 14.2625 8.96965 13.9697L10.9393 12L8.96963 10.0303C8.67673 9.73742 8.67673 9.26254 8.96963 8.96965Z"/></svg>',
     retry: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 3.25C7.16751 3.25 3.25 7.16751 3.25 12C3.25 16.8325 7.16751 20.75 12 20.75C15.9781 20.75 19.336 18.0953 20.3991 14.4622C20.5156 14.0645 20.9324 13.8367 21.3301 13.9532C21.7278 14.0698 21.9556 14.4865 21.8391 14.8842C20.5944 19.1337 16.6633 22.25 12 22.25C6.33908 22.25 1.75 17.6609 1.75 12C1.75 6.33908 6.33908 1.75 12 1.75C14.7995 1.75 17.3385 2.87266 19.1904 4.69156L19.25 3C19.2647 2.58605 19.6122 2.26237 20.0262 2.27707C20.4401 2.29176 20.7638 2.63928 20.7491 3.05324L20.6164 6.79458C20.6018 7.20357 20.2624 7.52509 19.8533 7.51774L16.1112 7.45053C15.697 7.44309 15.3673 7.10134 15.3747 6.6872C15.3822 6.27305 15.7239 5.94335 16.1381 5.95079L18.3081 5.98977C16.7099 4.29972 14.4744 3.25 12 3.25Z"/></svg>',
-    spinner: '<svg class="riff-g-spinner sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+    spinner: '<svg class="byazen-g-spinner sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
     done: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM16.0303 8.96967C16.3232 9.26256 16.3232 9.73744 16.0303 10.0303L11.0303 15.0303C10.7374 15.3232 10.2626 15.3232 9.96967 15.0303L7.96967 13.0303C7.67678 12.7374 7.67678 12.2626 7.96967 11.9697C8.26256 11.6768 8.73744 11.6768 9.03033 11.9697L10.5 13.4393L12.7348 11.2045L14.9697 8.96967C15.2626 8.67678 15.7374 8.67678 16.0303 8.96967Z"/></svg>',
     error: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12ZM12 6.25C12.4142 6.25 12.75 6.58579 12.75 7V13C12.75 13.4142 12.4142 13.75 12 13.75C11.5858 13.75 11.25 13.4142 11.25 13V7C11.25 6.58579 11.5858 6.25 12 6.25ZM12 17C12.5523 17 13 16.5523 13 16C13 15.4477 12.5523 15 12 15C11.4477 15 11 15.4477 11 16C11 16.5523 11.4477 17 12 17Z"/></svg>'
   };
@@ -11921,8 +11921,8 @@ function bindCoverHoldZoom(wrapEl) {
       return toolsToastEl;
     }
     const toast = document.createElement('div');
-    toast.className = 'riff-toast riff-tools-toast';
-    toast.id = 'riff-tools-toast';
+    toast.className = 'byazen-toast byazen-tools-toast';
+    toast.id = 'byazen-tools-toast';
     container.insertBefore(toast, container.firstChild);
     toolsToastEl = toast;
     return toast;
@@ -12394,7 +12394,7 @@ function bindCoverHoldZoom(wrapEl) {
         ev.stopPropagation();
         stopShortcutRecording();
         activeShortcuts = { ...defaultShortcuts };
-        try { localStorage.removeItem('riff_keyboard_shortcuts'); } catch (_) {}
+        try { localStorage.removeItem('byazen_keyboard_shortcuts'); } catch (_) {}
         renderShortcutsModalBody();
         if (typeof showToast === 'function') {
           showToast(trLabel('Shortcuts reset to defaults'), 'info');
@@ -12446,7 +12446,7 @@ function bindCoverHoldZoom(wrapEl) {
 
   function getSidebarOrder() {
     try {
-      const raw = localStorage.getItem('riff_sidebar_order');
+      const raw = localStorage.getItem('byazen_sidebar_order');
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length > 0) {
@@ -12488,7 +12488,7 @@ function bindCoverHoldZoom(wrapEl) {
 
   function getHomeSectionsOrder() {
     try {
-      const raw = localStorage.getItem('riff_home_order');
+      const raw = localStorage.getItem('byazen_home_order');
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length > 0) {
@@ -12644,7 +12644,7 @@ function bindCoverHoldZoom(wrapEl) {
       renderSidebar = makeCustomizerList(
         sidebarContainer,
         getSidebarOrder,
-        'riff_sidebar_order',
+        'byazen_sidebar_order',
         SIDEBAR_ITEM_DEFS,
         applySidebarOrder
       );
@@ -12653,7 +12653,7 @@ function bindCoverHoldZoom(wrapEl) {
       renderHome = makeCustomizerList(
         homeContainer,
         getHomeSectionsOrder,
-        'riff_home_order',
+        'byazen_home_order',
         HOME_SECTION_DEFS,
         applyHomeSectionsOrder
       );
@@ -12661,8 +12661,8 @@ function bindCoverHoldZoom(wrapEl) {
 
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
-        localStorage.removeItem('riff_sidebar_order');
-        localStorage.removeItem('riff_home_order');
+        localStorage.removeItem('byazen_sidebar_order');
+        localStorage.removeItem('byazen_home_order');
         applySidebarOrder(DEFAULT_SIDEBAR_ORDER);
         applyHomeSectionsOrder(DEFAULT_HOME_ORDER);
         if (renderSidebar) renderSidebar();
@@ -12734,15 +12734,15 @@ function bindCoverHoldZoom(wrapEl) {
     const btnImport = document.getElementById('btn-spotify-promo-import');
     const btnClose = document.getElementById('btn-spotify-promo-close');
     if (!card || !btnImport || !btnClose) return;
-    const isDismissed = localStorage.getItem('riff_spotify_promo_dismissed') === '1' || (Array.isArray(state.playlists) && state.playlists.length > 0);
+    const isDismissed = localStorage.getItem('byazen_spotify_promo_dismissed') === '1' || (Array.isArray(state.playlists) && state.playlists.length > 0);
     const dismissForever = () => {
       card.hidden = true;
       card.classList.add('hidden');
-      localStorage.setItem('riff_spotify_promo_dismissed', '1');
+      localStorage.setItem('byazen_spotify_promo_dismissed', '1');
       try {
-        if (window.electronAPI?.storageSaveSync && window.__RIFF_STORAGE_MAP__) {
-          window.__RIFF_STORAGE_MAP__['riff_spotify_promo_dismissed'] = '1';
-          window.electronAPI.storageSaveSync(window.__RIFF_STORAGE_MAP__);
+        if (window.electronAPI?.storageSaveSync && window.__BYAZEN_STORAGE_MAP__) {
+          window.__BYAZEN_STORAGE_MAP__['byazen_spotify_promo_dismissed'] = '1';
+          window.electronAPI.storageSaveSync(window.__BYAZEN_STORAGE_MAP__);
         }
       } catch (_) {}
     };
@@ -12753,19 +12753,19 @@ function bindCoverHoldZoom(wrapEl) {
     card.hidden = false;
     card.classList.remove('hidden');
     const syncOrbitPaused = () => {
-      const stage = card.querySelector('.riff-orbit-stage');
+      const stage = card.querySelector('.byazen-orbit-stage');
       if (stage) stage.classList.toggle('orbit-paused', document.hidden);
     };
     document.addEventListener('visibilitychange', syncOrbitPaused);
     if (window.electronAPI && window.electronAPI.onWindowVisibility) {
       window.electronAPI.onWindowVisibility(visible => {
-        const stage = card.querySelector('.riff-orbit-stage');
+        const stage = card.querySelector('.byazen-orbit-stage');
         if (stage) stage.classList.toggle('orbit-paused', !visible || document.hidden);
       });
     }
     btnImport.addEventListener('click', () => {
       dismissForever();
-      localStorage.setItem('riff_settings_cat', 'integrations');
+      localStorage.setItem('byazen_settings_cat', 'integrations');
       switchView('settings');
       if (typeof showSettingsCategory === 'function') showSettingsCategory('integrations');
     });
@@ -12775,7 +12775,7 @@ function bindCoverHoldZoom(wrapEl) {
 
   function getActiveSearchPlatform() {
     try {
-      const saved = localStorage.getItem('riff_search_platform') || 'all';
+      const saved = localStorage.getItem('byazen_search_platform') || 'all';
       return ['all', 'soundcloud', 'youtube', 'ytmusic'].includes(saved) ? saved : 'all';
     } catch (_) {
       return 'all';
@@ -12784,15 +12784,15 @@ function bindCoverHoldZoom(wrapEl) {
 
   function getSearchApiPlatform() {
     const plat = getActiveSearchPlatform();
-    return plat === 'all' ? 'rifflibrary' : plat;
+    return plat === 'all' ? 'byazenlibrary' : plat;
   }
 
   function getSearchPlatformDefs() {
     return [
       {
         key: 'all',
-        label: 'Riff Library',
-        iconHtml: '<span class="search-plat-icon search-plat-icon-riff" aria-hidden="true"></span>'
+        label: 'ByAzen Library',
+        iconHtml: '<span class="search-plat-icon search-plat-icon-byazen" aria-hidden="true"></span>'
       },
       {
         key: 'soundcloud',
@@ -12848,7 +12848,7 @@ function bindCoverHoldZoom(wrapEl) {
         btn.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
-          try { localStorage.setItem('riff_search_platform', p.key); } catch (_) {}
+          try { localStorage.setItem('byazen_search_platform', p.key); } catch (_) {}
           syncSearchPlatformChipsUI(p.key);
           if (state.searchQuery && state.searchQuery.trim()) {
             performSearch(state.searchQuery);
@@ -12936,7 +12936,7 @@ function bindCoverHoldZoom(wrapEl) {
     const btnRestore = document.getElementById('btn-restore-owner-profile');
 
     if (btnRestore) {
-      if (localStorage.getItem('riff_owner_profile_backup')) {
+      if (localStorage.getItem('byazen_owner_profile_backup')) {
         btnRestore.classList.remove('hidden');
         btnRestore.style.display = '';
       } else {
@@ -12946,20 +12946,20 @@ function bindCoverHoldZoom(wrapEl) {
 
       btnRestore.addEventListener('click', async () => {
         try {
-          const backupRaw = localStorage.getItem('riff_owner_profile_backup');
+          const backupRaw = localStorage.getItem('byazen_owner_profile_backup');
           if (!backupRaw) return;
           const backupObj = JSON.parse(backupRaw);
           localStorage.clear();
           for (const [k, v] of Object.entries(backupObj)) {
-            if (k !== 'riff_owner_profile_backup') {
+            if (k !== 'byazen_owner_profile_backup') {
               localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
             }
           }
-          localStorage.removeItem('riff_owner_profile_backup');
-          if (typeof window.__riffFlushIdbStorage === 'function') {
-            try { await window.__riffFlushIdbStorage(); } catch (_) {}
+          localStorage.removeItem('byazen_owner_profile_backup');
+          if (typeof window.__byazenFlushIdbStorage === 'function') {
+            try { await window.__byazenFlushIdbStorage(); } catch (_) {}
           } else if (window.electronAPI && typeof window.electronAPI.storageSaveSync === 'function') {
-            const diskMap = window.__RIFF_STORAGE_MAP__ || {};
+            const diskMap = window.__BYAZEN_STORAGE_MAP__ || {};
             window.electronAPI.storageSaveSync(diskMap);
           }
           window.location.reload();
@@ -12977,7 +12977,7 @@ function bindCoverHoldZoom(wrapEl) {
             const k = localStorage.key(i);
             if (!k || k === 'undefined' || k === 'null') continue;
             if (typeof isExcludedPersonalKey === 'function' ? isExcludedPersonalKey(k) : (typeof EXCLUDED_PERSONAL_KEYS !== 'undefined' && EXCLUDED_PERSONAL_KEYS.has(k))) continue;
-            if (k.startsWith('riff_i18n_') || k.startsWith('riff_audio_analysis_') || k.startsWith('riff_cache_') || k.startsWith('riff_artist_profile_cache_') || k.startsWith('riff_trending_') || k.startsWith('riff_wave_') || k.startsWith('riff_community_playlists_cache_')) continue;
+            if (k.startsWith('byazen_i18n_') || k.startsWith('byazen_audio_analysis_') || k.startsWith('byazen_cache_') || k.startsWith('byazen_artist_profile_cache_') || k.startsWith('byazen_trending_') || k.startsWith('byazen_wave_') || k.startsWith('byazen_community_playlists_cache_')) continue;
             const val = localStorage.getItem(k);
             if (typeof val === 'string' && (val.includes('/home/') || val.includes('/Users/') || val.includes('C:\\Users\\') || val.includes('D:\\Users\\'))) continue;
             defs[k] = val;
@@ -12989,7 +12989,7 @@ function bindCoverHoldZoom(wrapEl) {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              ...(token ? { 'X-Riff-Token': token } : {})
+              ...(token ? { 'X-ByAzen-Token': token } : {})
             },
             body: JSON.stringify({ defaults: defs })
           });
@@ -13015,20 +13015,20 @@ function bindCoverHoldZoom(wrapEl) {
           }
           const backup = JSON.stringify(allLocalStorage);
           localStorage.clear();
-          localStorage.setItem('riff_owner_profile_backup', backup);
-          localStorage.setItem('riff_user_initialized_v1', '1');
+          localStorage.setItem('byazen_owner_profile_backup', backup);
+          localStorage.setItem('byazen_user_initialized_v1', '1');
 
           const defs = getDefaultsJsonSync() || {};
           for (const [k, v] of Object.entries(defs)) {
-            if (k !== 'riff_owner_profile_backup' && !(typeof isExcludedPersonalKey === 'function' && isExcludedPersonalKey(k))) {
+            if (k !== 'byazen_owner_profile_backup' && !(typeof isExcludedPersonalKey === 'function' && isExcludedPersonalKey(k))) {
               localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
             }
           }
 
-          if (typeof window.__riffFlushIdbStorage === 'function') {
-            try { await window.__riffFlushIdbStorage(); } catch (_) {}
+          if (typeof window.__byazenFlushIdbStorage === 'function') {
+            try { await window.__byazenFlushIdbStorage(); } catch (_) {}
           } else if (window.electronAPI && typeof window.electronAPI.storageSaveSync === 'function') {
-            const diskMap = window.__RIFF_STORAGE_MAP__ || {};
+            const diskMap = window.__BYAZEN_STORAGE_MAP__ || {};
             window.electronAPI.storageSaveSync(diskMap);
           }
           window.location.reload();
@@ -13042,16 +13042,16 @@ function bindCoverHoldZoom(wrapEl) {
   function initLikeAlbumTracksSetting() {
     const btn = document.getElementById('btn-like-album-tracks');
     if (!btn) return;
-    const isEnabled = localStorage.getItem('riff_like_album_tracks') === '1';
+    const isEnabled = localStorage.getItem('byazen_like_album_tracks') === '1';
     btn.classList.toggle('active', isEnabled);
     btn.addEventListener('click', () => {
       const nextState = !btn.classList.contains('active');
       btn.classList.toggle('active', nextState);
-      localStorage.setItem('riff_like_album_tracks', nextState ? '1' : '0');
+      localStorage.setItem('byazen_like_album_tracks', nextState ? '1' : '0');
     });
   }
 
-  var SIDEBAR_PINNED_TRACKS_KEY = 'riff_sidebar_pinned_tracks';
+  var SIDEBAR_PINNED_TRACKS_KEY = 'byazen_sidebar_pinned_tracks';
 
   function initSidebarResizeAndLibrary() {
     const edge = document.getElementById('sidebar-resize-edge');
@@ -13103,7 +13103,7 @@ function bindCoverHoldZoom(wrapEl) {
               }
             });
             trackMap.forEach(t => reorderedPinned.push(t));
-            localStorage.setItem('riff_sidebar_pinned_tracks', JSON.stringify(reorderedPinned.slice(0, 50)));
+            localStorage.setItem('byazen_sidebar_pinned_tracks', JSON.stringify(reorderedPinned.slice(0, 50)));
           }
 
           const currentLibTracks = getSidebarLibraryTracks();
@@ -13126,7 +13126,7 @@ function bindCoverHoldZoom(wrapEl) {
             });
             libMap.forEach(t => reorderedLib.push(t));
             try { localStorage.setItem(SIDEBAR_LIBRARY_TRACKS_KEY, JSON.stringify(reorderedLib.slice(0, 200))); } catch (_) {}
-            localStorage.setItem('riff_sb_lib_sort', 'Custom');
+            localStorage.setItem('byazen_sb_lib_sort', 'Custom');
             const sortLbl = document.getElementById('sb-lib-sort-label');
             if (sortLbl) sortLbl.textContent = typeof t === 'function' ? t('Custom') : 'Custom';
           }
@@ -13135,7 +13135,7 @@ function bindCoverHoldZoom(wrapEl) {
             .filter(r => r.dataset.sbGroup === 'pinned-pl')
             .map(r => r.dataset.playlistId)
             .filter(Boolean);
-          localStorage.setItem('riff_pinned_playlists', JSON.stringify(orderedPinnedPlIds));
+          localStorage.setItem('byazen_pinned_playlists', JSON.stringify(orderedPinnedPlIds));
 
           const orderedUnpinnedPlIds = rows
             .filter(r => r.dataset.sbGroup === 'unpinned-pl')
@@ -13143,8 +13143,8 @@ function bindCoverHoldZoom(wrapEl) {
             .filter(Boolean);
           const orderedAllPlIds = [...orderedPinnedPlIds, ...orderedUnpinnedPlIds];
           if (orderedAllPlIds.length > 0) {
-            localStorage.setItem('riff_sidebar_custom_order', JSON.stringify(orderedAllPlIds));
-            localStorage.setItem('riff_sb_lib_sort', 'Custom');
+            localStorage.setItem('byazen_sidebar_custom_order', JSON.stringify(orderedAllPlIds));
+            localStorage.setItem('byazen_sb_lib_sort', 'Custom');
             const sortLbl = document.getElementById('sb-lib-sort-label');
             if (sortLbl) sortLbl.textContent = typeof t === 'function' ? t('Custom') : 'Custom';
           }
@@ -13263,13 +13263,13 @@ function bindCoverHoldZoom(wrapEl) {
         if (typeof window.syncSidebarLibTabs === 'function') {
           requestAnimationFrame(window.syncSidebarLibTabs);
         }
-        if (save) localStorage.setItem('riff_sidebar_width', String(clamped));
+        if (save) localStorage.setItem('byazen_sidebar_width', String(clamped));
       } else {
         document.documentElement.style.setProperty('--sidebar-w', '84px');
         document.body.classList.remove('sidebar-expanded');
         const sheet = document.getElementById('sb-inline-presets-sheet');
         if (sheet) sheet.classList.remove('open');
-        if (save) localStorage.setItem('riff_sidebar_width', '84');
+        if (save) localStorage.setItem('byazen_sidebar_width', '84');
         requestAnimationFrame(() => {
           updateNavIndicator(false);
           if (typeof resizeCanvases === 'function') resizeCanvases();
@@ -13281,11 +13281,11 @@ function bindCoverHoldZoom(wrapEl) {
       if (typeof resizeCanvases === 'function') requestAnimationFrame(resizeCanvases);
     };
 
-    if (localStorage.getItem('riff_sidebar_default_wide_v2') !== '1') {
-      localStorage.setItem('riff_sidebar_default_wide_v2', '1');
-      localStorage.setItem('riff_sidebar_width', '288');
+    if (localStorage.getItem('byazen_sidebar_default_wide_v2') !== '1') {
+      localStorage.setItem('byazen_sidebar_default_wide_v2', '1');
+      localStorage.setItem('byazen_sidebar_width', '288');
     }
-    const savedW = parseInt(localStorage.getItem('riff_sidebar_width') || '288', 10);
+    const savedW = parseInt(localStorage.getItem('byazen_sidebar_width') || '288', 10);
     applySidebarWidth(savedW, false);
 
     let startX = 0, startW = 84, dragging = false;
@@ -13432,7 +13432,7 @@ function bindCoverHoldZoom(wrapEl) {
         if (!document.body.classList.contains('sidebar-expanded')) {
           e.stopPropagation();
           e.preventDefault();
-          const prevW = parseInt(localStorage.getItem('riff_sidebar_width') || '288', 10);
+          const prevW = parseInt(localStorage.getItem('byazen_sidebar_width') || '288', 10);
           applySidebarWidth(prevW > 84 ? prevW : 288, true);
         }
       }, true);
@@ -13480,14 +13480,14 @@ function bindCoverHoldZoom(wrapEl) {
 
     const promoCard = document.getElementById('sb-import-promo-card');
     if (promoCard) {
-      if (localStorage.getItem('riff_sb_promo_dismissed_v1') === '1') {
+      if (localStorage.getItem('byazen_sb_promo_dismissed_v1') === '1') {
         promoCard.classList.add('hidden');
       }
       const btnClosePromo = document.getElementById('btn-close-sb-import-promo');
       if (btnClosePromo) {
         btnClosePromo.addEventListener('click', (e) => {
           e.stopPropagation();
-          localStorage.setItem('riff_sb_promo_dismissed_v1', '1');
+          localStorage.setItem('byazen_sb_promo_dismissed_v1', '1');
           promoCard.classList.add('hidden');
         });
       }
@@ -13577,7 +13577,7 @@ function bindCoverHoldZoom(wrapEl) {
     }
 
     const updateSortLabel = () => {
-      const mode = localStorage.getItem('riff_sb_lib_sort') || 'Recents';
+      const mode = localStorage.getItem('byazen_sb_lib_sort') || 'Recents';
       if (sortLabel) sortLabel.textContent = typeof t === 'function' ? t(mode) : mode;
       updateSidebarSortWidth();
     };
@@ -13587,7 +13587,7 @@ function bindCoverHoldZoom(wrapEl) {
     const emptySpacer = '<span style="display:inline-block;width:15px;margin-right:8px;flex-shrink:0;"></span>';
 
     const setSortMode = (mode) => {
-      localStorage.setItem('riff_sb_lib_sort', mode);
+      localStorage.setItem('byazen_sb_lib_sort', mode);
       updateSortLabel();
       const f = document.getElementById('sidebar-library-feed');
       if (f) f._lastSig = '';
@@ -13597,7 +13597,7 @@ function bindCoverHoldZoom(wrapEl) {
     if (btnSbSort) {
       btnSbSort.addEventListener('click', (e) => {
         e.stopPropagation();
-        const curMode = localStorage.getItem('riff_sb_lib_sort') || 'Recents';
+        const curMode = localStorage.getItem('byazen_sb_lib_sort') || 'Recents';
         const sortOptions = [
           {
             label: 'Recents',
@@ -13755,7 +13755,7 @@ function bindCoverHoldZoom(wrapEl) {
 
 
   function deduplicateSidebarNavIcons() {
-    const curPack = localStorage.getItem('riff_icon_pack') || 'solar';
+    const curPack = localStorage.getItem('byazen_icon_pack') || 'solar';
     const isMaterial = curPack.startsWith('material');
     document.querySelectorAll('.sidebar-nav .nav-item .nav-indicator').forEach(indicator => {
       const msIcons = Array.from(indicator.querySelectorAll('.ms-injected-icon, [class*="material-symbols-"]'));
@@ -13803,7 +13803,7 @@ function bindCoverHoldZoom(wrapEl) {
   syncOnboardingCallouts();
   initLyricsWarningsSetting();
   if (!state.currentTrack) {
-    const saved = safeJson('riff_last_playback_state', null);
+    const saved = safeJson('byazen_last_playback_state', null);
     const restoreTrack = (saved && saved.track && saved.track.title) ? saved.track : ((state.history && state.history[0]) || null);
     if (restoreTrack) {
       state.currentTrack = restoreTrack;
@@ -13843,9 +13843,9 @@ function bindCoverHoldZoom(wrapEl) {
   applyCustomStyles();
   initProxyManager();
   initSongQualitySetting();
-  var initCat = localStorage.getItem('riff_settings_cat');
+  var initCat = localStorage.getItem('byazen_settings_cat');
   if (initCat && initCat !== 'overview') {
-    try { localStorage.setItem('riff_settings_cat', initCat); } catch (_) {}
+    try { localStorage.setItem('byazen_settings_cat', initCat); } catch (_) {}
   }
   refreshStacks();
   requestAnimationFrame(() => requestAnimationFrame(refreshStacks));
@@ -13853,7 +13853,7 @@ function bindCoverHoldZoom(wrapEl) {
   if (typeof m3cInit === 'function') m3cInit();
   requestAnimationFrame(() => requestAnimationFrame(() => updateNavIndicator(false)));
 
-  var heroBanner = document.querySelector('.riff-hero-banner');
+  var heroBanner = document.querySelector('.byazen-hero-banner');
   if (heroBanner) {
     let heroMoveRaf = 0;
     let heroClientX = 0;
@@ -14028,7 +14028,7 @@ function bindCoverHoldZoom(wrapEl) {
       } else {
         ['opacity', 'visibility', 'transform', 'color'].forEach(p => svg.style.removeProperty(p));
       }
-      const pack = document.body.getAttribute('data-icon-pack') || localStorage.getItem('riff_icon_pack') || 'solar';
+      const pack = document.body.getAttribute('data-icon-pack') || localStorage.getItem('byazen_icon_pack') || 'solar';
       if (pack.startsWith('material')) {
         let ms = ind.querySelector('.ms-injected-icon');
         if (!ms) {
@@ -14100,7 +14100,7 @@ function bindCoverHoldZoom(wrapEl) {
         }
       } else if (autoCollapsed) {
         autoCollapsed = false;
-        const w = parseInt(localStorage.getItem('riff_sidebar_width') || '288', 10);
+        const w = parseInt(localStorage.getItem('byazen_sidebar_width') || '288', 10);
         if (w >= 180) window.applySidebarWidth(w, false);
       }
     };
@@ -14108,7 +14108,7 @@ function bindCoverHoldZoom(wrapEl) {
     checkAutoCompactSidebar();
 
      
-    localStorage.removeItem('riff_tvk_viscosity');
+    localStorage.removeItem('byazen_tvk_viscosity');
     var oldViscSlider = document.getElementById('tvk-viscosity');
     if (oldViscSlider) {
       const row = oldViscSlider.closest('.tvk-row');
@@ -14163,11 +14163,11 @@ function bindCoverHoldZoom(wrapEl) {
     var prefetchedYtmLikedTracks = null;
     var maybePromptYtmLikedSongsImport = async () => {
       if (ytmLikedPromptOpen || ytmLikedPrechecking) return;
-      if (localStorage.getItem('riff_ytm_liked_prompt_handled') === '1') return;
+      if (localStorage.getItem('byazen_ytm_liked_prompt_handled') === '1') return;
       if (document.getElementById('ytm-liked-top-popup')) return;
       const alreadyImported = Array.isArray(state.playlists) && state.playlists.some(p => p && (p.isYtmLikedSongs || p.cover === '/assets/likedytm.png' || p.cover === '../../assets/likedytm.png'));
       if (alreadyImported) {
-        localStorage.setItem('riff_ytm_liked_prompt_handled', '1');
+        localStorage.setItem('byazen_ytm_liked_prompt_handled', '1');
         return;
       }
       if (!state.serverPort) return;
@@ -14184,7 +14184,7 @@ function bindCoverHoldZoom(wrapEl) {
         return;
       }
       ytmLikedPrechecking = false;
-      if (ytmLikedPromptOpen || localStorage.getItem('riff_ytm_liked_prompt_handled') === '1' || document.getElementById('ytm-liked-top-popup')) {
+      if (ytmLikedPromptOpen || localStorage.getItem('byazen_ytm_liked_prompt_handled') === '1' || document.getElementById('ytm-liked-top-popup')) {
         return;
       }
       ytmLikedPromptOpen = true;
@@ -14239,7 +14239,7 @@ function bindCoverHoldZoom(wrapEl) {
         btnNo.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
-          localStorage.setItem('riff_ytm_liked_prompt_handled', '1');
+          localStorage.setItem('byazen_ytm_liked_prompt_handled', '1');
           closePopup();
         });
       }
@@ -14259,7 +14259,7 @@ function bindCoverHoldZoom(wrapEl) {
       const initialTotal = rawTracks ? rawTracks.length : 0;
       morphPopupContent(`
         <div class="ytm-liked-top-popup-inner is-importing">
-          <svg class="riff-g-spinner sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <svg class="byazen-g-spinner sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
           <span class="ytm-liked-top-popup-text" id="ytm-liked-progress-text">${escapeHtml(importingPrefix)} (0/${initialTotal})</span>
         </div>
       `);
@@ -14287,7 +14287,7 @@ function bindCoverHoldZoom(wrapEl) {
         const total = rawTracks.length;
         setProgress(0, total);
         if (total === 0) {
-          localStorage.setItem('riff_ytm_liked_prompt_handled', '1');
+          localStorage.setItem('byazen_ytm_liked_prompt_handled', '1');
           const emptyMsg = typeof t === 'function' ? t('No liked songs found on YouTube Music') : 'No liked songs found on YouTube Music';
           morphPopupContent(`
             <div class="ytm-liked-top-popup-inner is-done">
@@ -14333,7 +14333,7 @@ function bindCoverHoldZoom(wrapEl) {
             skipOpen: true
           });
         }
-        localStorage.setItem('riff_ytm_liked_prompt_handled', '1');
+        localStorage.setItem('byazen_ytm_liked_prompt_handled', '1');
         if (typeof renderPlaylistsList === 'function') renderPlaylistsList();
         if (typeof renderSidebarLibraryFeed === 'function') renderSidebarLibraryFeed();
         if (typeof renderUnifiedLibraryView === 'function') renderUnifiedLibraryView();
@@ -14437,7 +14437,7 @@ function bindCoverHoldZoom(wrapEl) {
     setTimeout(syncYtAccountBadge, 600);
     var lastYtFocusSyncAt = 0;
     window.addEventListener('focus', () => {
-      if (localStorage.getItem('riff_ytm_liked_prompt_handled') === '1') return;
+      if (localStorage.getItem('byazen_ytm_liked_prompt_handled') === '1') return;
       const now = Date.now();
       if (now - lastYtFocusSyncAt < 3000) return;
       lastYtFocusSyncAt = now;
@@ -14537,7 +14537,7 @@ function bindCoverHoldZoom(wrapEl) {
         }
       } else if (secId === 'sp-trend-sec') {
         if (titleEl) titleEl.textContent = t('Trending now') || 'Trending now';
-        const rawCurated = safeJson('riff_trending_curated_v1', null);
+        const rawCurated = safeJson('byazen_trending_curated_v1', null);
         const cached = (window.HomeCache && window.HomeCache.get('home_trending_curated_v1')) || (rawCurated && rawCurated.sig === CURATED_TRENDING_SIG ? rawCurated.tracks : null) || [];
         if (subEl) subEl.textContent = `${cached.length} tracks`;
         if (gridEl) gridEl.classList.add('hidden');
@@ -14611,7 +14611,7 @@ function bindCoverHoldZoom(wrapEl) {
       const row = document.getElementById('sp-chart');
       if (!row) return;
       const port = state.serverPort || 38472;
-      const cacheKey = 'home_chart_riff_v1';
+      const cacheKey = 'home_chart_byazen_v1';
       const cached = !force && window.HomeCache && window.HomeCache.get(cacheKey, 6 * 3600 * 1000);
       if (cached && Array.isArray(cached) && cached.length > 0) {
         currentTopChartTracks = cached;
@@ -14778,7 +14778,7 @@ function bindCoverHoldZoom(wrapEl) {
       return { artists: topArtists, vibes, region, tasteKey };
     };
 
-    var HD_CACHE_KEY = window.HOME_DISCOVERY_CACHE_KEY || 'riff_home_discovery_cache';
+    var HD_CACHE_KEY = window.HOME_DISCOVERY_CACHE_KEY || 'byazen_home_discovery_cache';
     var HD_TTL_MS = window.HOME_DISCOVERY_TTL_MS || 43200000;
     var HD_PLAY_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.5" class="solar solar-play-bold"><path d="M20.4086 9.35258C22.5305 10.5065 22.5305 13.4935 20.4086 14.6474L7.59662 21.6145C5.53435 22.736 3 21.2763 3 18.9671L3 5.0329C3 2.72368 5.53435 1.26402 7.59661 2.38548L20.4086 9.35258Z" fill="currentColor"/></svg>';
     var HD_PAUSE_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.5" class="solar solar-pause-bold"><path d="M2 6C2 4.11438 2 3.17157 2.58579 2.58579C3.17157 2 4.11438 2 6 2C7.88562 2 8.82843 2 9.41421 2.58579C10 3.17157 10 4.11438 10 6V18C10 19.8856 10 20.8284 9.41421 21.4142C8.82843 22 7.88562 22 6 22C4.11438 22 3.17157 22 2.58579 21.4142C2 20.8284 2 19.8856 2 18V6Z" fill="currentColor"/><path d="M14 6C14 4.11438 14 3.17157 14.5858 2.58579C15.1716 2 16.1144 2 18 2C19.8856 2 20.8284 2 21.4142 2.58579C22 3.17157 22 4.11438 22 6V18C22 19.8856 22 20.8284 21.4142 21.4142C20.8284 22 19.8856 22 18 22C16.1144 22 15.1716 22 14.5858 21.4142C14 20.8284 14 19.8856 14 18V6Z" fill="currentColor"/></svg>';
@@ -15417,8 +15417,8 @@ function bindCoverHoldZoom(wrapEl) {
       const port = state.serverPort || 38472;
       let pageRot = 0;
       try {
-        pageRot = (parseInt(localStorage.getItem('riff_comm_page_rot') || '0', 10) + 1) % 6;
-        localStorage.setItem('riff_comm_page_rot', String(pageRot));
+        pageRot = (parseInt(localStorage.getItem('byazen_comm_page_rot') || '0', 10) + 1) % 6;
+        localStorage.setItem('byazen_comm_page_rot', String(pageRot));
       } catch (_) {}
       const rotSlice = (arr, step) => {
         if (!Array.isArray(arr) || arr.length <= 1) return Array.isArray(arr) ? arr.slice() : [];
@@ -15503,7 +15503,7 @@ function bindCoverHoldZoom(wrapEl) {
         if (!seedDisplay.has(low)) seedDisplay.set(low, name);
       });
 
-      const followedRaw = safeArray('riff_favorite_artists');
+      const followedRaw = safeArray('byazen_favorite_artists');
       const followedSet = new Set();
       followedRaw.forEach(item => {
         const n = hdCleanPrimaryArtist(typeof item === 'string' ? item : (item && item.name) || '');
@@ -15617,7 +15617,7 @@ function bindCoverHoldZoom(wrapEl) {
         }
       }
 
-      const metaCache = safeJson('riff_artist_meta_cache', {});
+      const metaCache = safeJson('byazen_artist_meta_cache', {});
       let metaDirty = false;
       const toFetch = [];
       candidates.forEach(c => {
@@ -15648,7 +15648,7 @@ function bindCoverHoldZoom(wrapEl) {
         }));
       }
       if (metaDirty) {
-        try { localStorage.setItem('riff_artist_meta_cache', JSON.stringify(metaCache)); } catch (_) {}
+        try { localStorage.setItem('byazen_artist_meta_cache', JSON.stringify(metaCache)); } catch (_) {}
       }
 
       return {
@@ -16361,7 +16361,7 @@ function bindCoverHoldZoom(wrapEl) {
     if (mktState.loading) {
       let skelCards = '';
       for (let i = 0; i < 6; i++) {
-        skelCards += '<div class="riff-skel-mkt-card" aria-hidden="true"><div class="riff-skel riff-skel-mkt-cover"></div><div class="riff-skel-mkt-body"><div class="riff-skel riff-skel-line" style="width:68%;"></div><div class="riff-skel riff-skel-line sm" style="width:42%;margin-top:8px;"></div><div class="riff-skel riff-skel-line sm" style="width:88%;margin-top:10px;"></div></div></div>';
+        skelCards += '<div class="byazen-skel-mkt-card" aria-hidden="true"><div class="byazen-skel byazen-skel-mkt-cover"></div><div class="byazen-skel-mkt-body"><div class="byazen-skel byazen-skel-line" style="width:68%;"></div><div class="byazen-skel byazen-skel-line sm" style="width:42%;margin-top:8px;"></div><div class="byazen-skel byazen-skel-line sm" style="width:88%;margin-top:10px;"></div></div></div>';
       }
       grid.innerHTML = skelCards;
       return;
@@ -16402,7 +16402,7 @@ function bindCoverHoldZoom(wrapEl) {
           (item.author ? '<span class="mkt-card-author">by ' + escapeHtml(item.author) + '</span>' : '') +
           '<div class="mkt-card-desc">' + escapeHtml(item.description || '') + '</div>' +
           '<div class="mkt-card-foot">' +
-            '<button type="button" class="mkt-apply-btn' + (isApplied ? ' is-applied' : '') + '">' + (isBusy ? '<svg class="riff-g-spinner sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>' : (isApplied ? 'Applied' : 'Apply')) + '</button>' +
+            '<button type="button" class="mkt-apply-btn' + (isApplied ? ' is-applied' : '') + '">' + (isBusy ? '<svg class="byazen-g-spinner sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>' : (isApplied ? 'Applied' : 'Apply')) + '</button>' +
           '</div>' +
         '</div>';
 
@@ -16463,46 +16463,46 @@ function bindCoverHoldZoom(wrapEl) {
     const now = new Date();
     const isYearly = period === 'yearly' || now.getMonth() === 11;
     if (isYearly) {
-      return 'riff_recap_seen_yearly_2026';
+      return 'byazen_recap_seen_yearly_2026';
     }
-    return `riff_recap_seen_monthly_${now.getFullYear()}_${now.getMonth()}`;
+    return `byazen_recap_seen_monthly_${now.getFullYear()}_${now.getMonth()}`;
   }
 
   function markRecapPeriodSeen(period) {
     try {
       localStorage.setItem(getRecapSeenStorageKey(period), '1');
-      if (window.electronAPI && window.electronAPI.storageSaveBatch && window.__RIFF_STORAGE_MAP__) {
-        window.__RIFF_STORAGE_MAP__[getRecapSeenStorageKey(period)] = '1';
-        window.electronAPI.storageSaveBatch(window.__RIFF_STORAGE_MAP__);
+      if (window.electronAPI && window.electronAPI.storageSaveBatch && window.__BYAZEN_STORAGE_MAP__) {
+        window.__BYAZEN_STORAGE_MAP__[getRecapSeenStorageKey(period)] = '1';
+        window.electronAPI.storageSaveBatch(window.__BYAZEN_STORAGE_MAP__);
       }
     } catch (_) {}
   }
 
   function ensureRecapInviteBannerPC() {
-    let banner = document.getElementById('riff-recap-pc-banner');
+    let banner = document.getElementById('byazen-recap-pc-banner');
     if (banner) return banner;
     banner = document.createElement('div');
-    banner.id = 'riff-recap-pc-banner';
-    banner.className = 'riff-recap-pc-banner hidden';
+    banner.id = 'byazen-recap-pc-banner';
+    banner.className = 'byazen-recap-pc-banner hidden';
     banner.innerHTML = `
-      <div class="riff-recap-halftone-bg" aria-hidden="true">
-        <span class="riff-recap-dot dot-1"></span>
-        <span class="riff-recap-dot dot-2"></span>
-        <span class="riff-recap-dot dot-3"></span>
-        <span class="riff-recap-halftone-pattern"></span>
+      <div class="byazen-recap-halftone-bg" aria-hidden="true">
+        <span class="byazen-recap-dot dot-1"></span>
+        <span class="byazen-recap-dot dot-2"></span>
+        <span class="byazen-recap-dot dot-3"></span>
+        <span class="byazen-recap-halftone-pattern"></span>
       </div>
-      <div class="riff-recap-pc-content">
-        <div class="riff-recap-pc-left">
-          <img class="riff-recap-bare-logo" src="../../assets/riff.svg" alt="Riff" draggable="false">
-          <div class="riff-recap-text-col">
-            <span class="riff-recap-badge" id="riff-recap-pc-period">2026 YEARLY RECAP</span>
-            <h3 class="riff-recap-title" data-i18n>Your Riff Recap is here</h3>
-            <p class="riff-recap-sub" id="riff-recap-pc-sub" data-i18n>See your top tracks, artists, and presets.</p>
+      <div class="byazen-recap-pc-content">
+        <div class="byazen-recap-pc-left">
+          <img class="byazen-recap-bare-logo" src="../../assets/byazen.svg" alt="ByAzen" draggable="false">
+          <div class="byazen-recap-text-col">
+            <span class="byazen-recap-badge" id="byazen-recap-pc-period">2026 YEARLY RECAP</span>
+            <h3 class="byazen-recap-title" data-i18n>Your ByAzen Recap is here</h3>
+            <p class="byazen-recap-sub" id="byazen-recap-pc-sub" data-i18n>See your top tracks, artists, and presets.</p>
           </div>
         </div>
-        <div class="riff-recap-pc-actions">
-          <button type="button" class="riff-recap-btn-later" id="btn-recap-pc-later" data-i18n>Later</button>
-          <button type="button" class="riff-recap-btn-watch" id="btn-recap-pc-watch" data-i18n>Watch</button>
+        <div class="byazen-recap-pc-actions">
+          <button type="button" class="byazen-recap-btn-later" id="btn-recap-pc-later" data-i18n>Later</button>
+          <button type="button" class="byazen-recap-btn-watch" id="btn-recap-pc-watch" data-i18n>Watch</button>
         </div>
       </div>
     `;
@@ -16512,7 +16512,7 @@ function bindCoverHoldZoom(wrapEl) {
     });
     banner.querySelector('#btn-recap-pc-watch').addEventListener('click', () => {
       dismissRecapInvite(true);
-      openRiffRecapStory(recapActivePeriod);
+      openByAzenRecapStory(recapActivePeriod);
     });
     return banner;
   }
@@ -16523,8 +16523,8 @@ function bindCoverHoldZoom(wrapEl) {
     recapActivePeriod = isYearly ? 'yearly' : 'monthly';
     markRecapPeriodSeen(recapActivePeriod);
     const banner = ensureRecapInviteBannerPC();
-    const periodEl = banner.querySelector('#riff-recap-pc-period');
-    const subEl = banner.querySelector('#riff-recap-pc-sub');
+    const periodEl = banner.querySelector('#byazen-recap-pc-period');
+    const subEl = banner.querySelector('#byazen-recap-pc-sub');
     if (periodEl) {
       periodEl.textContent = isYearly ? '2026 Yearly Recap' : 'Monthly Recap';
     }
@@ -16540,15 +16540,15 @@ function bindCoverHoldZoom(wrapEl) {
     if (markSeen) {
       markRecapPeriodSeen(recapActivePeriod);
     }
-    const banner = document.getElementById('riff-recap-pc-banner');
+    const banner = document.getElementById('byazen-recap-pc-banner');
     if (banner) {
       banner.classList.remove('visible');
       setTimeout(() => banner.classList.add('hidden'), 220);
     }
   }
 
-  function closeRiffRecapStory() {
-    const overlay = document.getElementById('riff-recap-story-overlay');
+  function closeByAzenRecapStory() {
+    const overlay = document.getElementById('byazen-recap-story-overlay');
     const wasOpen = Boolean(overlay);
     if (overlay) overlay.remove();
     if (!wasOpen) return;
@@ -16572,10 +16572,10 @@ function bindCoverHoldZoom(wrapEl) {
       if (typeof updatePlayPauseButton === 'function') updatePlayPauseButton(false, false);
     }
   }
-  window.closeRiffRecapStory = closeRiffRecapStory;
+  window.closeByAzenRecapStory = closeByAzenRecapStory;
 
-  async function openRiffRecapStory(period = 'monthly') {
-    const existing = document.getElementById('riff-recap-story-overlay');
+  async function openByAzenRecapStory(period = 'monthly') {
+    const existing = document.getElementById('byazen-recap-story-overlay');
     if (existing) existing.remove();
     markRecapPeriodSeen(period);
     const stats = typeof window.computeRecapStats === 'function'
@@ -16583,8 +16583,8 @@ function bindCoverHoldZoom(wrapEl) {
       : { periodLabel: period === 'yearly' ? '2026 Yearly Recap' : 'Monthly Recap', minutes: 0, hours: 0, timeOfDay: [25, 25, 25, 25], topPreset: { name: 'Normal', count: 1, pct: 100 }, topArtists: [], topTracks: [] };
 
     const overlay = document.createElement('div');
-    overlay.id = 'riff-recap-story-overlay';
-    overlay.className = 'riff-recap-story-overlay';
+    overlay.id = 'byazen-recap-story-overlay';
+    overlay.className = 'byazen-recap-story-overlay';
 
     let htmlDoc = '';
     try {
@@ -16600,21 +16600,21 @@ function bindCoverHoldZoom(wrapEl) {
 
     if (!htmlDoc) {
       overlay.innerHTML = `
-        <div class="riff-recap-error-screen">
-          <button type="button" class="riff-recap-error-close" id="btn-recap-error-close" aria-label="Close">
+        <div class="byazen-recap-error-screen">
+          <button type="button" class="byazen-recap-error-close" id="btn-recap-error-close" aria-label="Close">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.4765 4.46967C18.7694 4.17683 19.2442 4.1768 19.5371 4.46967C19.8299 4.76255 19.8299 5.23734 19.5371 5.53022L13.0634 12.0029L19.5302 18.4697C19.823 18.7626 19.8231 19.2374 19.5302 19.5302C19.2374 19.8231 18.7626 19.823 18.4697 19.5302L12.0029 13.0634L5.53705 19.5302C5.24417 19.823 4.76938 19.823 4.47651 19.5302C4.18363 19.2373 4.18367 18.7626 4.47651 18.4697L10.9423 12.0029L4.46967 5.53022C4.17678 5.23732 4.17678 4.76256 4.46967 4.46967C4.76256 4.17678 5.23732 4.17678 5.53022 4.46967L12.0029 10.9423L18.4765 4.46967Z"/></svg>
           </button>
-          <span class="riff-recap-error-text">Couldn't load Riff Recap.</span>
+          <span class="byazen-recap-error-text">Couldn't load ByAzen Recap.</span>
         </div>
       `;
       document.body.appendChild(overlay);
-      overlay.querySelector('#btn-recap-error-close').addEventListener('click', () => closeRiffRecapStory());
+      overlay.querySelector('#btn-recap-error-close').addEventListener('click', () => closeByAzenRecapStory());
       return;
     }
 
     const iframe = document.createElement('iframe');
-    iframe.id = 'riff-recap-iframe';
-    iframe.className = 'riff-recap-iframe';
+    iframe.id = 'byazen-recap-iframe';
+    iframe.className = 'byazen-recap-iframe';
     iframe.setAttribute('allow', 'autoplay');
     iframe.srcdoc = htmlDoc;
     overlay.appendChild(iframe);
@@ -16623,7 +16623,7 @@ function bindCoverHoldZoom(wrapEl) {
     const sendPayload = () => {
       try {
         if (iframe.contentWindow) {
-          iframe.contentWindow.postMessage({ type: 'riff-recap-data', payload: stats }, '*');
+          iframe.contentWindow.postMessage({ type: 'byazen-recap-data', payload: stats }, '*');
         }
       } catch (_) {}
     };
@@ -16632,24 +16632,24 @@ function bindCoverHoldZoom(wrapEl) {
       setTimeout(sendPayload, 250);
     });
   }
-  window.openRiffRecapStory = openRiffRecapStory;
+  window.openByAzenRecapStory = openByAzenRecapStory;
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.getElementById('riff-recap-story-overlay')) {
-      closeRiffRecapStory();
+    if (e.key === 'Escape' && document.getElementById('byazen-recap-story-overlay')) {
+      closeByAzenRecapStory();
     }
   });
 
   window.addEventListener('message', (e) => {
     const data = e && e.data;
     if (!data || typeof data !== 'object' || typeof data.type !== 'string') return;
-    if (data.type === 'riff-recap-ready') {
-      const iframe = document.getElementById('riff-recap-iframe');
+    if (data.type === 'byazen-recap-ready') {
+      const iframe = document.getElementById('byazen-recap-iframe');
       const stats = typeof window.computeRecapStats === 'function' ? window.computeRecapStats(recapActivePeriod) : null;
       if (iframe && iframe.contentWindow && stats) {
-        iframe.contentWindow.postMessage({ type: 'riff-recap-data', payload: stats }, '*');
+        iframe.contentWindow.postMessage({ type: 'byazen-recap-data', payload: stats }, '*');
       }
-    } else if (data.type === 'riff-recap-play') {
+    } else if (data.type === 'byazen-recap-play') {
       const tr = data.track;
       if (tr && typeof window.playTrack === 'function') {
         const matchFromHist = (state.history || []).find(h => h && ((tr.id && h.id === tr.id) || (h.title === tr.title && h.artist === tr.artist)));
@@ -16702,12 +16702,12 @@ function bindCoverHoldZoom(wrapEl) {
           }
         }
       }
-    } else if (data.type === 'riff-recap-mute') {
+    } else if (data.type === 'byazen-recap-mute') {
       if (el.nativeAudio) {
         el.nativeAudio.muted = Boolean(data.muted);
       }
-    } else if (data.type === 'riff-recap-close') {
-      closeRiffRecapStory();
+    } else if (data.type === 'byazen-recap-close') {
+      closeByAzenRecapStory();
     }
   });
 
@@ -16736,22 +16736,22 @@ function bindCoverHoldZoom(wrapEl) {
       });
     };
     ['about-version', 'about-banner-version'].forEach(id => bindVersionEl(document.getElementById(id)));
-    document.querySelectorAll('.settings-version-tag, .riff-hero-banner-version').forEach(bindVersionEl);
+    document.querySelectorAll('.settings-version-tag, .byazen-hero-banner-version').forEach(bindVersionEl);
 
     setTimeout(() => {
       const now = new Date();
-      const hasData = (Array.isArray(state.history) && state.history.length >= 3) || Boolean(localStorage.getItem('riff_recap_log'));
+      const hasData = (Array.isArray(state.history) && state.history.length >= 3) || Boolean(localStorage.getItem('byazen_recap_log'));
       if (!hasData) return;
       if (now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 10)) {
         const yKey = getRecapSeenStorageKey('yearly');
-        if (!localStorage.getItem(yKey) && !localStorage.getItem(`riff_recap_seen_year_${now.getFullYear()}`)) {
+        if (!localStorage.getItem(yKey) && !localStorage.getItem(`byazen_recap_seen_year_${now.getFullYear()}`)) {
           showRecapInvite('yearly');
         }
         return;
       }
       if (now.getDate() <= 5) {
         const mKey = getRecapSeenStorageKey('monthly');
-        if (!localStorage.getItem(mKey) && !localStorage.getItem(`riff_recap_seen_month_${now.getFullYear()}_${now.getMonth()}`)) {
+        if (!localStorage.getItem(mKey) && !localStorage.getItem(`byazen_recap_seen_month_${now.getFullYear()}_${now.getMonth()}`)) {
           showRecapInvite('monthly');
         }
       }
@@ -16764,7 +16764,7 @@ function bindCoverHoldZoom(wrapEl) {
     mktState.busy.add(item.id);
     if (btn) {
       btn.disabled = true;
-      btn.innerHTML = '<svg class="riff-g-spinner sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+      btn.innerHTML = '<svg class="byazen-g-spinner sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
     }
     try {
       const content = await mktFetch(item.download_url);
@@ -17073,7 +17073,7 @@ function bindCoverHoldZoom(wrapEl) {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        try { localStorage.setItem('riff_search_platform', p.key); } catch (_) {}
+        try { localStorage.setItem('byazen_search_platform', p.key); } catch (_) {}
         syncSearchPlatformChipsUI(p.key);
         if (quickSearchState.query && quickSearchState.query.trim()) {
           executeQuickSearch(quickSearchState.query);
@@ -17547,8 +17547,8 @@ function bindCoverHoldZoom(wrapEl) {
   }
 
   function initCompactRailTooltips() {
-    if (window.__riffCompactRailTooltipsInit) return;
-    window.__riffCompactRailTooltipsInit = true;
+    if (window.__byazenCompactRailTooltipsInit) return;
+    window.__byazenCompactRailTooltipsInit = true;
     const nav = document.querySelector('#sidebar .sidebar-nav');
     if (!nav) return;
 

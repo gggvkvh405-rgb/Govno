@@ -18,9 +18,9 @@ window.addEventListener('error', (e) => {
   img.removeAttribute('src');
   img.style.display = 'none';
   const parent = img.parentElement;
-  if (parent && (parent.classList.contains('sp-card-cover') || parent.classList.contains('sb-lib-cover') || parent.classList.contains('search-album-cover-box') || parent.classList.contains('np-queue-art')) && !parent.querySelector('.riff-img-fallback')) {
+  if (parent && (parent.classList.contains('sp-card-cover') || parent.classList.contains('sb-lib-cover') || parent.classList.contains('search-album-cover-box') || parent.classList.contains('np-queue-art')) && !parent.querySelector('.byazen-img-fallback')) {
     const fb = document.createElement('span');
-    fb.className = 'riff-img-fallback';
+    fb.className = 'byazen-img-fallback';
     fb.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path fill="currentColor" fill-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 2 12ZM12 17.75C12.4142 17.75 12.75 17.4142 12.75 17V11C12.75 10.5858 12.4142 10.25 12 10.25C11.5858 10.25 11.25 10.5858 11.25 11V17C11.25 17.4142 11.5858 17.75 12 17.75ZM12 7C12.5523 7 13 7.44772 13 8C13 8.55228 12.5523 9 12 9C11.4477 9 11 8.55228 11 8C11 7.44772 11.4477 7 12 7Z" clip-rule="evenodd"/></svg>';
     parent.appendChild(fb);
   }
@@ -36,7 +36,7 @@ try {
         if (val && val !== 'null' && val !== 'undefined') {
           this.classList.remove('img-broken');
           if (this.style.display === 'none') this.style.display = '';
-          const fb = this.parentElement?.querySelector?.('.riff-img-fallback');
+          const fb = this.parentElement?.querySelector?.('.byazen-img-fallback');
           if (fb) fb.remove();
         }
         return origImgSrc.set.call(this, val);
@@ -55,20 +55,20 @@ var flushSync = window.flushSync || function() {};
 
 (() => {
   try {
-    if (typeof window === 'undefined' || window.__riffFetchPatched) return;
+    if (typeof window === 'undefined' || window.__byazenFetchPatched) return;
     const api = window.electronAPI;
     const token = api && api.serverToken;
     if (!token) return;
     const origFetch = window.fetch ? window.fetch.bind(window) : null;
     if (!origFetch) return;
-    window.__riffFetchPatched = true;
+    window.__byazenFetchPatched = true;
     window.fetch = function (input, init) {
       try {
         const raw = typeof input === 'string' ? input : (input && input.url) || '';
         if (raw.indexOf('/api/') !== -1) {
           const opts = Object.assign({}, init || {});
           const headers = new Headers(opts.headers || (input && input.headers) || undefined);
-          headers.set('X-Riff-Token', token);
+          headers.set('X-ByAzen-Token', token);
           opts.headers = headers;
           return origFetch(input, opts);
         }
@@ -81,25 +81,25 @@ var flushSync = window.flushSync || function() {};
 
 var EXCLUDED_PERSONAL_KEYS = new Set([
   'devsize_favorites', 'devsize_history', 'devsize_playlists',
-  'riff_local_tracks', 'riff_local_files', 'devsize_local_tracks', 'devsize_local_files',
-  'riff_saved_albums', 'riff_search_history_v2', 'riff_favorite_artists',
-  'riff_unfollowed_artists', 'riff_artist_meta_cache', 'riff_daily_mixes',
-  'riff_my_wave_cache', 'riff_trending_cache', 'riff_wave_skips',
-  'riff_failed_tracks', 'riff_mix_feedback', 'riff_pinned_tracks',
-  'riff_sidebar_pinned_tracks', 'riff_pinned_playlists', 'riff_user_nickname',
-  'riff_user_avatar', 'riff_lastfm_sk', 'riff_lastfm_user',
-  'riff_spotify_client_id', 'riff_owner_profile_backup',
-  'devsize_custom_presets', 'riff_track_trims', 'riff_queue_state',
-  'riff_track_art', 'riff_welcome_bg', 'riff_track_renames',
-  'riff_last_playback_state', 'riff_sidebar_library_tracks',
-  'riff_blocked_tracks', 'riff_top_moments', 'riff_blocked_audio_sources',
-  'riff_lottie_lib_cache', 'riff_track_stats',
-  'riff_playlist_folders', 'riff_blocked_artists', 'riff_custom_css',
-  'riff_custom_css_backup', 'riff_removed_local_paths',
-  'riff_sidebar_custom_order', 'riff_rejected_lyrics', 'riff_lyrics_offsets',
-  'riff_mobile_themes', 'riff_solar_hud_pos', 'riff_defaults_hash',
-  'riff_artist_profile_cache_v1', 'riff_home_discovery_cache',
-  'riff_trending_region', 'undefined', 'null'
+  'byazen_local_tracks', 'byazen_local_files', 'devsize_local_tracks', 'devsize_local_files',
+  'byazen_saved_albums', 'byazen_search_history_v2', 'byazen_favorite_artists',
+  'byazen_unfollowed_artists', 'byazen_artist_meta_cache', 'byazen_daily_mixes',
+  'byazen_my_wave_cache', 'byazen_trending_cache', 'byazen_wave_skips',
+  'byazen_failed_tracks', 'byazen_mix_feedback', 'byazen_pinned_tracks',
+  'byazen_sidebar_pinned_tracks', 'byazen_pinned_playlists', 'byazen_user_nickname',
+  'byazen_user_avatar', 'byazen_lastfm_sk', 'byazen_lastfm_user',
+  'byazen_spotify_client_id', 'byazen_owner_profile_backup',
+  'devsize_custom_presets', 'byazen_track_trims', 'byazen_queue_state',
+  'byazen_track_art', 'byazen_welcome_bg', 'byazen_track_renames',
+  'byazen_last_playback_state', 'byazen_sidebar_library_tracks',
+  'byazen_blocked_tracks', 'byazen_top_moments', 'byazen_blocked_audio_sources',
+  'byazen_lottie_lib_cache', 'byazen_track_stats',
+  'byazen_playlist_folders', 'byazen_blocked_artists', 'byazen_custom_css',
+  'byazen_custom_css_backup', 'byazen_removed_local_paths',
+  'byazen_sidebar_custom_order', 'byazen_rejected_lyrics', 'byazen_lyrics_offsets',
+  'byazen_mobile_themes', 'byazen_solar_hud_pos', 'byazen_defaults_hash',
+  'byazen_artist_profile_cache_v1', 'byazen_home_discovery_cache',
+  'byazen_trending_region', 'undefined', 'null'
 ]);
 
 function isExcludedPersonalKey(key) {
@@ -107,7 +107,7 @@ function isExcludedPersonalKey(key) {
   const k = key.trim();
   if (!k || k === 'undefined' || k === 'null') return true;
   if (EXCLUDED_PERSONAL_KEYS.has(k)) return true;
-  if (k.startsWith('riff_cache_') || k.startsWith('riff_artist_profile_cache_') || k.startsWith('riff_trending_') || k.startsWith('riff_search_history_') || k.startsWith('riff_wave_') || k.startsWith('riff_community_playlists_cache_')) return true;
+  if (k.startsWith('byazen_cache_') || k.startsWith('byazen_artist_profile_cache_') || k.startsWith('byazen_trending_') || k.startsWith('byazen_search_history_') || k.startsWith('byazen_wave_') || k.startsWith('byazen_community_playlists_cache_')) return true;
   return false;
 }
 window.EXCLUDED_PERSONAL_KEYS = EXCLUDED_PERSONAL_KEYS;
@@ -129,7 +129,7 @@ function getDefaultsJsonSync() {
 }
 
 try {
-  if (localStorage.getItem('riff_user_initialized_v1') !== '1') {
+  if (localStorage.getItem('byazen_user_initialized_v1') !== '1') {
     const defs = getDefaultsJsonSync();
     if (defs && typeof defs === 'object') {
       for (const [k, v] of Object.entries(defs)) {
@@ -139,13 +139,13 @@ try {
         }
       }
     }
-    localStorage.setItem('riff_user_initialized_v1', '1');
+    localStorage.setItem('byazen_user_initialized_v1', '1');
   }
 } catch (_) {}
 
 
-localStorage.setItem('riff_wavy_progress', 'false');
-localStorage.setItem('riff_progress_knob', 'false');
+localStorage.setItem('byazen_wavy_progress', 'false');
+localStorage.setItem('byazen_progress_knob', 'false');
 document.body.classList.add('no-wavy');
 document.body.classList.add('no-knob');
 
@@ -164,7 +164,7 @@ document.body.classList.add('no-knob');
       window.electronAPI.logError(level, message, stack);
     }
   }
-  window.__riffLogError = reportError;
+  window.__byazenLogError = reportError;
   window.addEventListener('error', (e) => {
     const msg = e.message || '';
     if (!msg || /ResizeObserver loop|\[object ErrorEvent\]/i.test(msg)) return;
@@ -179,12 +179,12 @@ document.body.classList.add('no-knob');
 })();
 
 
-function runRiffSplash() {
-  window.__riffSplashDone = true;
+function runByAzenSplash() {
+  window.__byazenSplashDone = true;
   const splash = document.getElementById('splash');
   if (splash) splash.remove();
 }
-runRiffSplash();
+runByAzenSplash();
 
 
 function stripYoutubeTopic(artist) {
@@ -267,17 +267,17 @@ function computePromoSha256(input) {
 
 (function resetLegacyAccountBadgesOnce() {
   try {
-    if (localStorage.getItem('riff_badges_hard_reset_v1') !== '1') {
+    if (localStorage.getItem('byazen_badges_hard_reset_v1') !== '1') {
       localStorage.removeItem('isOwner');
       localStorage.removeItem('isDonator');
-      localStorage.setItem('riff_account_badges', JSON.stringify({ isOwner: false, isDonator: false }));
-      localStorage.setItem('riff_badges_hard_reset_v1', '1');
+      localStorage.setItem('byazen_account_badges', JSON.stringify({ isOwner: false, isDonator: false }));
+      localStorage.setItem('byazen_badges_hard_reset_v1', '1');
     }
   } catch (_) {}
 })();
 
 function getAccountBadges() {
-  const stored = safeJson('riff_account_badges', { isOwner: false, isDonator: false });
+  const stored = safeJson('byazen_account_badges', { isOwner: false, isDonator: false });
   return {
     isOwner: Boolean(stored && stored.isOwner === true),
     isDonator: Boolean(stored && stored.isDonator === true)
@@ -293,7 +293,7 @@ function setAccountBadge(type, value = true) {
     cur.isDonator = Boolean(value);
     localStorage.setItem('isDonator', cur.isDonator ? 'true' : 'false');
   }
-  localStorage.setItem('riff_account_badges', JSON.stringify(cur));
+  localStorage.setItem('byazen_account_badges', JSON.stringify(cur));
 }
 
 function verifyAndApplyPromocode(rawCode) {
@@ -411,7 +411,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
   function t(str) {
     if (!str || typeof str !== 'string') return str;
     if (str === 'Plays') return '▶';
-    const lang = localStorage.getItem('riff_ui_lang') || 'en';
+    const lang = localStorage.getItem('byazen_ui_lang') || 'en';
     if (!lang || lang === 'en') return str;
     const dictSrc = (typeof window !== 'undefined' && window.BUILTIN_UI_DICT && typeof window.BUILTIN_UI_DICT === 'object')
       ? window.BUILTIN_UI_DICT
@@ -430,7 +430,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
   function tSet(el, str) {
     if (!el) return;
     el.textContent = t(str);
-    const lang = localStorage.getItem('riff_ui_lang') || 'en';
+    const lang = localStorage.getItem('byazen_ui_lang') || 'en';
     if (lang === 'en') return;
     const dict = i18nSessionMap.get(lang);
     if (dict && dict.has(str)) return;
@@ -540,7 +540,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
     let isNewGroup = false;
     if (!activeToastGroup || !activeToastGroup.isConnected || activeToastGroup.classList.contains('leaving')) {
       activeToastGroup = document.createElement('div');
-      activeToastGroup.className = 'riff-toast';
+      activeToastGroup.className = 'byazen-toast';
       container.appendChild(activeToastGroup);
       isNewGroup = true;
     }
@@ -649,40 +649,40 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
     }
   }
 
-  if (localStorage.getItem('riff_scale_rebased_v2') !== '1') {
-    localStorage.setItem('riff_scale_rebased_v2', '1');
+  if (localStorage.getItem('byazen_scale_rebased_v2') !== '1') {
+    localStorage.setItem('byazen_scale_rebased_v2', '1');
     if (localStorage.getItem('devsize_ui_scale') === '90') {
       localStorage.removeItem('devsize_ui_scale');
     }
-    if (localStorage.getItem('riff_font_scale') === '95') {
-      localStorage.removeItem('riff_font_scale');
+    if (localStorage.getItem('byazen_font_scale') === '95') {
+      localStorage.removeItem('byazen_font_scale');
     }
   }
 
-  if (localStorage.getItem('riff_defaults_v44_applied') !== '1') {
-    localStorage.setItem('riff_defaults_v44_applied', '1');
-    if (!localStorage.getItem('riff_platform') || localStorage.getItem('riff_platform') === 'youtube') {
-      localStorage.setItem('riff_platform', 'ytmusic');
+  if (localStorage.getItem('byazen_defaults_v44_applied') !== '1') {
+    localStorage.setItem('byazen_defaults_v44_applied', '1');
+    if (!localStorage.getItem('byazen_platform') || localStorage.getItem('byazen_platform') === 'youtube') {
+      localStorage.setItem('byazen_platform', 'ytmusic');
     }
-    if (!localStorage.getItem('riff_ui_alpha') || localStorage.getItem('riff_ui_alpha') === '20') {
-      localStorage.setItem('riff_ui_alpha', '100');
+    if (!localStorage.getItem('byazen_ui_alpha') || localStorage.getItem('byazen_ui_alpha') === '20') {
+      localStorage.setItem('byazen_ui_alpha', '100');
     }
-    if (localStorage.getItem('riff_adv_cover_bg') === null) {
-      localStorage.setItem('riff_adv_cover_bg', 'false');
+    if (localStorage.getItem('byazen_adv_cover_bg') === null) {
+      localStorage.setItem('byazen_adv_cover_bg', 'false');
     }
-    if (localStorage.getItem('riff_adv_track_banners') === null) {
-      localStorage.setItem('riff_adv_track_banners', 'false');
+    if (localStorage.getItem('byazen_adv_track_banners') === null) {
+      localStorage.setItem('byazen_adv_track_banners', 'false');
     }
-    if (localStorage.getItem('riff_bar_wave') === null) {
-      localStorage.setItem('riff_bar_wave', '0');
+    if (localStorage.getItem('byazen_bar_wave') === null) {
+      localStorage.setItem('byazen_bar_wave', '0');
     }
-    if (!localStorage.getItem('riff_theme_accent') || localStorage.getItem('riff_theme_accent') === '#6750A4') {
-      localStorage.setItem('riff_theme_accent', '#1DB954');
-      if (!localStorage.getItem('riff_theme_intensity') || localStorage.getItem('riff_theme_intensity') === '0') {
-        localStorage.setItem('riff_theme_intensity', '85');
+    if (!localStorage.getItem('byazen_theme_accent') || localStorage.getItem('byazen_theme_accent') === '#6750A4') {
+      localStorage.setItem('byazen_theme_accent', '#1DB954');
+      if (!localStorage.getItem('byazen_theme_intensity') || localStorage.getItem('byazen_theme_intensity') === '0') {
+        localStorage.setItem('byazen_theme_intensity', '85');
       }
-      if (!localStorage.getItem('riff_theme_brightness') || localStorage.getItem('riff_theme_brightness') === '0') {
-        localStorage.setItem('riff_theme_brightness', '50');
+      if (!localStorage.getItem('byazen_theme_brightness') || localStorage.getItem('byazen_theme_brightness') === '0') {
+        localStorage.setItem('byazen_theme_brightness', '50');
       }
     }
     if (!localStorage.getItem('devsize_ui_scale') || localStorage.getItem('devsize_ui_scale') === '100') {
@@ -690,16 +690,16 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
     }
   }
 
-  if (localStorage.getItem('riff_defaults_v44_hue246') !== '1') {
-    localStorage.setItem('riff_defaults_v44_hue246', '1');
-    localStorage.setItem('riff_theme_accent', '#5247d1');
-    localStorage.setItem('riff_theme_brightness', '20');
-    localStorage.setItem('riff_theme_intensity', '85');
+  if (localStorage.getItem('byazen_defaults_v44_hue246') !== '1') {
+    localStorage.setItem('byazen_defaults_v44_hue246', '1');
+    localStorage.setItem('byazen_theme_accent', '#5247d1');
+    localStorage.setItem('byazen_theme_brightness', '20');
+    localStorage.setItem('byazen_theme_intensity', '85');
   }
 
-  if (localStorage.getItem('riff_np_banners_off_v2') !== '1') {
-    localStorage.setItem('riff_np_banners_off_v2', '1');
-    localStorage.setItem('riff_adv_track_banners', 'false');
+  if (localStorage.getItem('byazen_np_banners_off_v2') !== '1') {
+    localStorage.setItem('byazen_np_banners_off_v2', '1');
+    localStorage.setItem('byazen_adv_track_banners', 'false');
   }
 
 
@@ -974,9 +974,9 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
   var i18nApplyVersion = 0;
   async function applyI18n(lang) {
     const applyVersion = ++i18nApplyVersion;
-    lang = String(lang || localStorage.getItem('riff_ui_lang') || 'en').trim() || 'en';
+    lang = String(lang || localStorage.getItem('byazen_ui_lang') || 'en').trim() || 'en';
     if (typeof syncDocumentDirection === 'function') syncDocumentDirection(lang);
-    localStorage.setItem('riff_ui_lang', lang);
+    localStorage.setItem('byazen_ui_lang', lang);
 
     const found = (typeof TRANSLATION_LANGUAGES !== 'undefined' && Array.isArray(TRANSLATION_LANGUAGES))
       ? TRANSLATION_LANGUAGES.find(l => l.code === lang)
@@ -1033,7 +1033,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
     }
 
     try {
-      const stored = JSON.parse(localStorage.getItem('riff_i18n_' + lang) || '{}');
+      const stored = JSON.parse(localStorage.getItem('byazen_i18n_' + lang) || '{}');
       for (const [k, v] of Object.entries(stored)) {
         if (v && typeof v === 'string' && (lang === 'en' || v !== k) && !/https?:\/\/|linux\.do/i.test(v) && !dict.has(k)) {
           dict.set(k, v);
@@ -1083,7 +1083,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
     if (missing.length > 0) {
       try {
         const port = state.serverPort || 38472;
-        const deeplKey = localStorage.getItem('riff_deepl_api_key') || '';
+        const deeplKey = localStorage.getItem('byazen_deepl_api_key') || '';
         const res = await fetch(`http://127.0.0.1:${port}/api/i18n-batch`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1103,7 +1103,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
         Object.entries(staticDict).forEach(([k, v]) => dict.set(k, v));
         const toPersist = {};
         for (const [k, v] of dict.entries()) toPersist[k] = v;
-        try { localStorage.setItem('riff_i18n_' + lang, JSON.stringify(toPersist)); } catch (_) {}
+        try { localStorage.setItem('byazen_i18n_' + lang, JSON.stringify(toPersist)); } catch (_) {}
         renderDictToDom();
       } catch (err) {
         if (dict.size === 0) {
@@ -1119,7 +1119,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
   function scheduleI18nApply() {}
 
   collectI18n();
-  applyI18n(localStorage.getItem('riff_ui_lang') || 'en');
+  applyI18n(localStorage.getItem('byazen_ui_lang') || 'en');
 
   var lyricsTranslationCache = new Map();
 
@@ -1154,12 +1154,12 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
   var isShareInProgress = false;
 
   function showShareSpinnerToast() {
-    document.querySelectorAll('.riff-share-spinner-toast').forEach(t => t.remove());
+    document.querySelectorAll('.byazen-share-spinner-toast').forEach(t => t.remove());
     const container = document.getElementById('toast-container');
     if (!container) return () => {};
     const toast = document.createElement('div');
-    toast.className = 'riff-toast info riff-share-spinner-toast';
-    toast.innerHTML = '<svg class="riff-g-spinner md" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+    toast.className = 'byazen-toast info byazen-share-spinner-toast';
+    toast.innerHTML = '<svg class="byazen-g-spinner md" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
     container.appendChild(toast);
     return () => {
       toast.classList.add('leaving');
@@ -1195,7 +1195,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
       if ((track.url || track.id) && track.platform !== 'local') {
         directStream = await resolveFullTrackStreamForShare(track);
       }
-      const shareUrl = buildRiffShareUrl(track, directStream, '', 0);
+      const shareUrl = buildByAzenShareUrl(track, directStream, '', 0);
       await navigator.clipboard.writeText(shareUrl);
       showToast('Share link copied to clipboard!', 'success');
     } catch (e) {
@@ -1239,7 +1239,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
 
     function getProxyList() {
       try {
-        const raw = localStorage.getItem('riff_proxy_list');
+        const raw = localStorage.getItem('byazen_proxy_list');
         const parsed = JSON.parse(raw);
         return Array.isArray(parsed) ? parsed : [];
       } catch (_) {
@@ -1248,17 +1248,17 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
     }
 
     function saveProxyList(list) {
-      localStorage.setItem('riff_proxy_list', JSON.stringify(list));
+      localStorage.setItem('byazen_proxy_list', JSON.stringify(list));
     }
 
     function isProxyEnabled() {
-      return localStorage.getItem('riff_proxy_enabled') === 'true';
+      return localStorage.getItem('byazen_proxy_enabled') === 'true';
     }
 
     function getActiveProxy() {
       const list = getProxyList();
       if (!list.length) return null;
-      const activeId = localStorage.getItem('riff_proxy_active_id');
+      const activeId = localStorage.getItem('byazen_proxy_active_id');
       return list.find(p => p.id === activeId) || list[0];
     }
 
@@ -1350,12 +1350,12 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
           let currentList = getProxyList();
           currentList = currentList.filter(p => p.id !== item.id);
           saveProxyList(currentList);
-          if (localStorage.getItem('riff_proxy_active_id') === item.id) {
+          if (localStorage.getItem('byazen_proxy_active_id') === item.id) {
             const nextActive = currentList[0];
             if (nextActive) {
-              localStorage.setItem('riff_proxy_active_id', nextActive.id);
+              localStorage.setItem('byazen_proxy_active_id', nextActive.id);
             } else {
-              localStorage.removeItem('riff_proxy_active_id');
+              localStorage.removeItem('byazen_proxy_active_id');
             }
           }
           renderProxyList();
@@ -1368,7 +1368,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
         row.appendChild(right);
 
         row.addEventListener('click', () => {
-          localStorage.setItem('riff_proxy_active_id', item.id);
+          localStorage.setItem('byazen_proxy_active_id', item.id);
           renderProxyList();
           syncActiveProxyToBackend();
         });
@@ -1381,7 +1381,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
       btnProxyEnable.classList.toggle('active', isProxyEnabled());
       btnProxyEnable.addEventListener('click', () => {
         const next = !isProxyEnabled();
-        localStorage.setItem('riff_proxy_enabled', next ? 'true' : 'false');
+        localStorage.setItem('byazen_proxy_enabled', next ? 'true' : 'false');
         btnProxyEnable.classList.toggle('active', next);
         syncActiveProxyToBackend();
       });
@@ -1403,8 +1403,8 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
       };
       list.push(newProxy);
       saveProxyList(list);
-      localStorage.setItem('riff_proxy_active_id', newProxy.id);
-      localStorage.setItem('riff_proxy_enabled', 'true');
+      localStorage.setItem('byazen_proxy_active_id', newProxy.id);
+      localStorage.setItem('byazen_proxy_enabled', 'true');
       if (btnProxyEnable) btnProxyEnable.classList.add('active');
       proxyInputUrl.value = '';
       renderProxyList();
@@ -1474,7 +1474,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
     if (!drop || !trigger || !menu) return;
 
     const qualityNames = { low: 'Low', medium: 'Medium', high: 'High', max: 'Max' };
-    const saved = localStorage.getItem('riff_audio_quality') || 'medium';
+    const saved = localStorage.getItem('byazen_audio_quality') || 'medium';
     const active = qualityNames[saved] ? saved : 'medium';
 
     const applySelection = (val) => {
@@ -1496,7 +1496,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
         e.stopPropagation();
         const val = opt.dataset.val;
         if (val) {
-          localStorage.setItem('riff_audio_quality', val);
+          localStorage.setItem('byazen_audio_quality', val);
           applySelection(val);
         }
         drop.classList.remove('open');
@@ -1518,7 +1518,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
     overlay.classList.remove('hidden');
     requestAnimationFrame(() => overlay.classList.add('visible'));
 
-    const S = window.RiffShapes;
+    const S = window.ByAzenShapes;
     let animActive = true;
     if (S && S.ready()) {
       let fromIdx = 0, toIdx = S.next(0), stepStart = performance.now();
@@ -1586,12 +1586,12 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
 
   if (btnConfirmLangRestart) {
     btnConfirmLangRestart.addEventListener('click', async () => {
-      if (typeof window.__riffFlushIdbStorage === 'function') {
-        try { await window.__riffFlushIdbStorage(); } catch (_) {}
+      if (typeof window.__byazenFlushIdbStorage === 'function') {
+        try { await window.__byazenFlushIdbStorage(); } catch (_) {}
       }
       if (window.electronAPI && window.electronAPI.restartApp) {
-        if (!window.__riffIdbShimActive && window.electronAPI.storageSaveSync && window.__RIFF_STORAGE_MAP__) {
-          window.electronAPI.storageSaveSync(window.__RIFF_STORAGE_MAP__);
+        if (!window.__byazenIdbShimActive && window.electronAPI.storageSaveSync && window.__BYAZEN_STORAGE_MAP__) {
+          window.electronAPI.storageSaveSync(window.__BYAZEN_STORAGE_MAP__);
         }
         window.electronAPI.restartApp();
       } else {
@@ -1622,7 +1622,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
       opt.addEventListener('click', (e) => {
         e.stopPropagation();
         const val = opt.dataset.value;
-        localStorage.setItem('riff_lyrics_ease', val);
+        localStorage.setItem('byazen_lyrics_ease', val);
         if (lyricsEaseLabel) lyricsEaseLabel.textContent = opt.textContent;
         lyricsEaseMenu.querySelectorAll('.m3-dropdown-option').forEach(o => o.classList.toggle('selected', o === opt));
         applyLyricsEase();
@@ -1645,7 +1645,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
     sliderLyricsSpeed.addEventListener('input', () => {
       const val = parseInt(sliderLyricsSpeed.value, 10) / 10;
       valLyricsSpeed.textContent = `${val.toFixed(1)}x`;
-      localStorage.setItem('riff_lyrics_speed', val.toString());
+      localStorage.setItem('byazen_lyrics_speed', val.toString());
       applyLyricsEase();
     });
   }
@@ -1656,7 +1656,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
   var lyricsSourceMenu = document.getElementById('lyrics-source-menu');
 
   if (lyricsSourceDropdown && lyricsSourceTrigger && lyricsSourceMenu) {
-    const curSource = localStorage.getItem('riff_lyrics_source') || 'auto';
+    const curSource = localStorage.getItem('byazen_lyrics_source') || 'auto';
     lyricsSourceMenu.querySelectorAll('.m3-dropdown-option').forEach(opt => {
       const isSel = opt.dataset.value === curSource;
       opt.classList.toggle('selected', isSel);
@@ -1672,7 +1672,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
       opt.addEventListener('click', (e) => {
         e.stopPropagation();
         const val = opt.dataset.value;
-        localStorage.setItem('riff_lyrics_source', val);
+        localStorage.setItem('byazen_lyrics_source', val);
         if (lyricsSourceLabel) lyricsSourceLabel.textContent = opt.textContent;
         lyricsSourceMenu.querySelectorAll('.m3-dropdown-option').forEach(o => o.classList.toggle('selected', o === opt));
         lyricsSourceDropdown.classList.remove('open');
@@ -1694,7 +1694,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
   var wordSourceMenu = document.getElementById('word-source-menu');
 
   if (wordSourceDropdown && wordSourceTrigger && wordSourceMenu) {
-    const curWordSource = localStorage.getItem('riff_word_source') || 'auto';
+    const curWordSource = localStorage.getItem('byazen_word_source') || 'auto';
     wordSourceMenu.querySelectorAll('.m3-dropdown-option').forEach(opt => {
       const isSel = opt.dataset.value === curWordSource;
       opt.classList.toggle('selected', isSel);
@@ -1710,7 +1710,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
       opt.addEventListener('click', (e) => {
         e.stopPropagation();
         const val = opt.dataset.value;
-        localStorage.setItem('riff_word_source', val);
+        localStorage.setItem('byazen_word_source', val);
         if (wordSourceLabel) wordSourceLabel.textContent = opt.textContent;
         wordSourceMenu.querySelectorAll('.m3-dropdown-option').forEach(o => o.classList.toggle('selected', o === opt));
         wordSourceDropdown.classList.remove('open');
@@ -1748,7 +1748,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
       opt.addEventListener('click', (e) => {
         e.stopPropagation();
         const val = opt.dataset.value;
-        localStorage.setItem('riff_lyrics_word_style', val);
+        localStorage.setItem('byazen_lyrics_word_style', val);
         if (lyricsWordStyleLabel) lyricsWordStyleLabel.textContent = opt.textContent;
         lyricsWordStyleMenu.querySelectorAll('.m3-dropdown-option').forEach(o => o.classList.toggle('selected', o === opt));
         lyricsWordStyleDropdown.classList.remove('open');
@@ -1772,8 +1772,8 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
     sliderLyricsTightness.addEventListener('input', () => {
       const val = parseInt(sliderLyricsTightness.value, 10);
       valLyricsTightness.textContent = `${val}%`;
-      localStorage.setItem('riff_lyrics_gradient_tightness', val.toString());
-      localStorage.setItem('riff_gradient_tight', val.toString());
+      localStorage.setItem('byazen_lyrics_gradient_tightness', val.toString());
+      localStorage.setItem('byazen_gradient_tight', val.toString());
       applyLyricsGradientTightness();
       updateActiveGradient();
     });
@@ -1785,9 +1785,9 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
     state.hqSettings = { engine: 'hqmusic-3', preset: 'studio', vocal: 0, air: 0, bass: 0 };
     state.hqEnabled = false;
 
-    localStorage.setItem('riff_hq_enabled', '0');
+    localStorage.setItem('byazen_hq_enabled', '0');
     updateHqRouting();
-    localStorage.setItem('riff_audio_normalize', '0');
+    localStorage.setItem('byazen_audio_normalize', '0');
     const toggleNorm = document.getElementById('toggle-normalize');
     if (toggleNorm) toggleNorm.classList.remove('active');
     if (typeof resetLevelWatcher === 'function') resetLevelWatcher();
@@ -1828,12 +1828,12 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
 
   var toggleNormalize = document.getElementById('toggle-normalize');
   if (toggleNormalize) {
-    const isNorm = localStorage.getItem('riff_audio_normalize') === '1';
+    const isNorm = localStorage.getItem('byazen_audio_normalize') === '1';
     toggleNormalize.classList.toggle('active', isNorm);
     toggleNormalize.addEventListener('click', () => {
       const active = !toggleNormalize.classList.contains('active');
       toggleNormalize.classList.toggle('active', active);
-      localStorage.setItem('riff_audio_normalize', active ? '1' : '0');
+      localStorage.setItem('byazen_audio_normalize', active ? '1' : '0');
       if (!active) resetLevelWatcher();
     });
   }
@@ -1868,7 +1868,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
     const originalBtnHtml = btn ? btn.innerHTML : 'Check for updates';
     let manualUpdateCheck = false;
     let checkTimeoutId = null;
-    let fallbackReleaseUrl = 'https://github.com/rootscripts/riff/releases/latest';
+    let fallbackReleaseUrl = 'https://github.com/gggvkvh405-rgb/Govno/releases/latest';
     let canNativeInstall = false;
 
     let latestUpdateInfo = null;
@@ -1925,14 +1925,14 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
       if (!modal || !sheet || !notesEl) return;
 
       const rawVer = String(info?.version || '').replace(/^v/i, '');
-      const ignoredVer = localStorage.getItem('riff_ignored_update_ver') || '';
+      const ignoredVer = localStorage.getItem('byazen_ignored_update_ver') || '';
       if (!manualUpdateCheck && rawVer && ignoredVer === rawVer) return;
 
       const displayVer = rawVer.endsWith('.0.0') ? ('v' + rawVer.slice(0, -4)) : (rawVer.endsWith('.0') ? ('v' + rawVer.slice(0, -2)) : ('v' + rawVer));
       if (verEl) verEl.textContent = displayVer || 'v0.8.2';
       if (timeEl) timeEl.textContent = formatRelativeReleaseTime(info?.publishedAt || info?.releaseDate || '');
       const changelogLink = document.getElementById('update-changelog-link');
-      const releaseUrl = info?.htmlUrl || info?.url || (rawVer ? `https://github.com/rootscripts/riff/releases/tag/v${rawVer}` : 'https://github.com/rootscripts/riff/releases');
+      const releaseUrl = info?.htmlUrl || info?.url || (rawVer ? `https://github.com/gggvkvh405-rgb/Govno/releases/tag/v${rawVer}` : 'https://github.com/gggvkvh405-rgb/Govno/releases');
       if (changelogLink) {
         changelogLink.href = releaseUrl;
         changelogLink.onclick = (ev) => {
@@ -2051,9 +2051,9 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
           } catch (_) {}
         }
         const cacheBuster = Date.now();
-        const res = await fetch(`https://api.github.com/repos/rootscripts/riff/releases/latest?_=${cacheBuster}`, {
+        const res = await fetch(`https://api.github.com/repos/gggvkvh405-rgb/Govno/releases/latest?_=${cacheBuster}`, {
           headers: {
-            'User-Agent': 'Riff-Player',
+            'User-Agent': 'ByAzen-Player',
             'Accept': 'application/vnd.github.v3+json',
             'Cache-Control': 'no-cache, no-store, must-revalidate',
             'Pragma': 'no-cache',
@@ -2063,7 +2063,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
         const latestVersion = (json.tag_name || '').replace(/^v/i, '').trim();
-        fallbackReleaseUrl = json.html_url || 'https://github.com/rootscripts/riff/releases/latest';
+        fallbackReleaseUrl = json.html_url || 'https://github.com/gggvkvh405-rgb/Govno/releases/latest';
         if (isNewerVersion(latestVersion, currentAppVersion)) {
           latestUpdateInfo = {
             version: latestVersion,
@@ -2077,7 +2077,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
           showToast(`Update available: v${latestVersion}`, 'info');
         } else {
           restoreButton();
-          showToast('You are using the latest version of Riff!', 'success');
+          showToast('You are using the latest version of ByAzen!', 'success');
         }
       } catch (err) {
         restoreButton();
@@ -2090,7 +2090,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
         if (manualUpdateCheck) return;
         manualUpdateCheck = true;
         btn.disabled = true;
-        btn.innerHTML = `<svg class="riff-g-spinner sm" style="margin-right:8px;" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Checking...</span>`;
+        btn.innerHTML = `<svg class="byazen-g-spinner sm" style="margin-right:8px;" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Checking...</span>`;
 
         if (api && api.checkForUpdates) {
           try { api.checkForUpdates().catch(() => {}); } catch (_) {}
@@ -2110,9 +2110,9 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
 
         if (!hasImg || !hasPublishedAt) {
           try {
-            const res = await fetch(`https://api.github.com/repos/rootscripts/riff/releases/latest?_=${Date.now()}`, {
+            const res = await fetch(`https://api.github.com/repos/gggvkvh405-rgb/Govno/releases/latest?_=${Date.now()}`, {
               headers: {
-                'User-Agent': 'Riff-Player',
+                'User-Agent': 'ByAzen-Player',
                 'Accept': 'application/vnd.github.v3+json',
                 'Cache-Control': 'no-cache, no-store, must-revalidate',
                 'Pragma': 'no-cache',
@@ -2258,7 +2258,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
     if (btnUpdateLater) {
       btnUpdateLater.addEventListener('click', () => {
         if (latestUpdateInfo?.version) {
-          localStorage.setItem('riff_ignored_update_ver', String(latestUpdateInfo.version).replace(/^v/i, ''));
+          localStorage.setItem('byazen_ignored_update_ver', String(latestUpdateInfo.version).replace(/^v/i, ''));
         }
         if (api && api.updateAction) {
           api.updateAction('ignore');
@@ -2353,7 +2353,7 @@ var AUTO_I18N_SELECTORS = [
   '[data-i18n]',
   '.setting-name',
   '.setting-hint',
-  '.setting-item-top div > span:not(.setting-name):not(.riff-beta-badge)',
+  '.setting-item-top div > span:not(.setting-name):not(.byazen-beta-badge)',
   '.setting-item > div:not([class]):not(:has(*))',
   '.setting-hints > span',
   '.customizer-box > div:first-child',
@@ -2404,7 +2404,7 @@ var DYNAMIC_EXCLUDE_SEL = [
 window.DYNAMIC_EXCLUDE_SEL = DYNAMIC_EXCLUDE_SEL;
 
 var PROTECTED_BRAND_TEXTS = new Set([
-  'Riff', 'devsize', 'Spotify', 'YouTube', 'Apple Music', 'Discord', 'Last.fm', 'HQMusic',
+  'ByAzen', 'devsize', 'Spotify', 'YouTube', 'Apple Music', 'Discord', 'Last.fm', 'HQMusic',
   'Lossless', 'FLAC', 'MP3', 'WAV', 'OPUS', 'AAC', 'WebM', 'GitHub', 'Telegram'
 ]);
 window.PROTECTED_BRAND_TEXTS = PROTECTED_BRAND_TEXTS;
@@ -2435,32 +2435,32 @@ window.isI18nFixed = isI18nFixed;
 
 
 function getLyricsEase() {
-  const v = localStorage.getItem('riff_lyrics_ease') || 'spring';
+  const v = localStorage.getItem('byazen_lyrics_ease') || 'spring';
   return (typeof LYRIC_EASINGS !== 'undefined' && LYRIC_EASINGS && LYRIC_EASINGS[v]) ? v : 'spring';
 }
 window.getLyricsEase = getLyricsEase;
 
 function isLyricsFullscreenOnly() {
-  return localStorage.getItem('riff_lyrics_fullscreen_only') === '1';
+  return localStorage.getItem('byazen_lyrics_fullscreen_only') === '1';
 }
 window.isLyricsFullscreenOnly = isLyricsFullscreenOnly;
 
 
 function getLyricsSpeed() {
-  const v = parseFloat(localStorage.getItem('riff_lyrics_speed'));
+  const v = parseFloat(localStorage.getItem('byazen_lyrics_speed'));
   return Number.isFinite(v) && v >= 0.5 && v <= 2.0 ? v : 1.0;
 }
 window.getLyricsSpeed = getLyricsSpeed;
 
 
 function getLyricsWordStyle() {
-  return localStorage.getItem('riff_lyrics_word_style') || 'glow';
+  return localStorage.getItem('byazen_lyrics_word_style') || 'glow';
 }
 window.getLyricsWordStyle = getLyricsWordStyle;
 
 
 function getLyricsGradientTightness() {
-  const v = parseFloat(localStorage.getItem('riff_lyrics_tightness'));
+  const v = parseFloat(localStorage.getItem('byazen_lyrics_tightness'));
   return Number.isFinite(v) && v >= 0.05 && v <= 0.6 ? v : 0.22;
 }
 window.getLyricsGradientTightness = getLyricsGradientTightness;

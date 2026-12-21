@@ -1,10 +1,10 @@
 <div align="center">
 
-# Riff
+# ByAzen
 
 **Desktop music player for YouTube Music, SoundCloud, and local audio.**
 
-[![Release](https://img.shields.io/github/v/release/rootscripts/riff?style=flat-square&label=release&labelColor=0d0d10&color=6750A4)](https://github.com/rootscripts/riff/releases) [![Downloads](https://img.shields.io/github/downloads/rootscripts/riff/total?style=flat-square&label=downloads&labelColor=0d0d10&color=4d71ff)](https://github.com/rootscripts/riff/releases) [![Platforms](https://img.shields.io/badge/platforms-Windows%20·%20Linux%20·%20macOS-2ec4b6?style=flat-square&labelColor=0d0d10)](https://github.com/rootscripts/riff/releases) [![License](https://img.shields.io/badge/license-MIT-534dff?style=flat-square&labelColor=0d0d10)](./LICENSE)
+[![Release](https://img.shields.io/github/v/release/gggvkvh405-rgb/Govno?style=flat-square&label=release&labelColor=0d0d10&color=6750A4)](https://github.com/gggvkvh405-rgb/Govno/releases) [![Downloads](https://img.shields.io/github/downloads/gggvkvh405-rgb/Govno/total?style=flat-square&label=downloads&labelColor=0d0d10&color=4d71ff)](https://github.com/gggvkvh405-rgb/Govno/releases) [![Platforms](https://img.shields.io/badge/platforms-Windows%20·%20Linux%20·%20macOS-2ec4b6?style=flat-square&labelColor=0d0d10)](https://github.com/gggvkvh405-rgb/Govno/releases) [![License](https://img.shields.io/badge/license-MIT-534dff?style=flat-square&labelColor=0d0d10)](./LICENSE)
 
 [Overview](#overview) • [Features](#features) • [Architecture](#architecture) • [Getting Started](#getting-started) • [Building](#building) • [macOS Notes](#macos-notes) • [Contributing](#contributing) • [License](#license)
 
@@ -19,7 +19,7 @@
 
 ## Overview
 
-Riff is the best open-source desktop music player for Windows, Linux, and macOS. It streams from YouTube Music, YouTube, and SoundCloud without ads, and plays local audio files (FLAC, WAV, MP3, OGG).
+ByAzen is the best open-source desktop music player for Windows, Linux, and macOS. It streams from YouTube Music, YouTube, and SoundCloud without ads, and plays local audio files (FLAC, WAV, MP3, OGG).
 
 No account or subscription required. No tracking or telemetry. Never.
 
@@ -42,10 +42,10 @@ No account or subscription required. No tracking or telemetry. Never.
 
 ## Architecture
 
-Riff is built with Electron and runs an internal proxy server alongside a Vanilla JS and WebGL renderer.
+ByAzen is built with Electron and runs an internal proxy server alongside a Vanilla JS and WebGL renderer.
 
 ```
-riff/
+byazen/
 ├── assets/              # Icons and UI presets
 ├── scripts/             # Build and packaging scripts
 ├── src/
@@ -90,8 +90,8 @@ riff/
 ### Setup
 
 ```bash
-git clone https://github.com/rootscripts/riff.git
-cd riff
+git clone https://github.com/gggvkvh405-rgb/Govno.git
+cd Govno
 npm install
 ```
 
@@ -112,7 +112,7 @@ npm start
 npm run dist
 ```
 
-Pre-built binaries for Windows (`.exe`), Linux (`.AppImage`), and macOS (`.dmg`) are also available on [Releases](https://github.com/rootscripts/riff/releases).
+Pre-built binaries for Windows (`.exe`), Linux (`.AppImage`), and macOS (`.dmg`) are also available on [Releases](https://github.com/gggvkvh405-rgb/Govno/releases).
 
 ---
 
@@ -120,10 +120,10 @@ Pre-built binaries for Windows (`.exe`), Linux (`.AppImage`), and macOS (`.dmg`)
 
 macOS releases are ad-hoc signed. If Gatekeeper blocks the app on first launch:
 
-1. Right-click `Riff.app` in `/Applications`, click **Open**, and confirm. On macOS 15+, open **System Settings → Privacy & Security** and select **Open Anyway**.
+1. Right-click `ByAzen.app` in `/Applications`, click **Open**, and confirm. On macOS 15+, open **System Settings → Privacy & Security** and select **Open Anyway**.
 2. If macOS reports the bundle as damaged, run:
    ```bash
-   xattr -cr /Applications/Riff.app
+   xattr -cr /Applications/ByAzen.app
    ```
 3. On Apple Silicon, installing dependencies via Homebrew is recommended:
    ```bash

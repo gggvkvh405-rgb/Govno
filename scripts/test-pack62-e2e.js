@@ -47,8 +47,8 @@ function attach(win) {
           res.t1.ringZIndex = sBefore.zIndex;
           res.t1.glowZIndex = sAfter.zIndex;
 
-          if (sBefore.animationName !== 'riff-ring') res.pass = false;
-          if (sAfter.animationName !== 'riff-glow') res.pass = false;
+          if (sBefore.animationName !== 'byazen-ring') res.pass = false;
+          if (sAfter.animationName !== 'byazen-glow') res.pass = false;
           if (sBefore.animationDuration !== '1.6s' || sAfter.animationDuration !== '1.6s') res.pass = false;
           if (sSvg.zIndex !== '2' || sBefore.zIndex !== '1' || sAfter.zIndex !== '1') res.pass = false;
 

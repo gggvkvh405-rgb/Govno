@@ -8,8 +8,8 @@ storage.json
 **/storage.json
 src/storage.json
 src/renderer/storage.json
-riff_storage.json
-**/riff_storage.json
+byazen_storage.json
+**/byazen_storage.json
 *.rfacc
 *.enc
 *.tmp

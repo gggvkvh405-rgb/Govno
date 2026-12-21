@@ -9,7 +9,7 @@ function dismissBootSkeleton() {
   s.remove();
 }
 
-var homeNextToSearch = localStorage.getItem('riff_home_next_to_search') !== '0';
+var homeNextToSearch = localStorage.getItem('byazen_home_next_to_search') !== '0';
 document.body.classList.toggle('home-next-to-search', homeNextToSearch);
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -29,8 +29,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   document.body.classList.remove('app-skeleton-boot');
   dismissBootSkeleton();
-  window.__riffSplashDone = true;
-  window.dispatchEvent(new CustomEvent('riff-splash-done'));
+  window.__byazenSplashDone = true;
+  window.dispatchEvent(new CustomEvent('byazen-splash-done'));
   runDeferredStartup();
 });
 
