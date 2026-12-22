@@ -11,6 +11,8 @@ permissions:
   contents: read
 jobs:
   windows-x64:
+    # коммит с [skip winbuild] только доставляет готовые exe, без пересборки
+    if: ${{ !contains(github.event.head_commit.message, '[skip winbuild]') }}
     runs-on: windows-latest
     env:
       REL: src-tauri/target/x86_64-pc-windows-msvc/release

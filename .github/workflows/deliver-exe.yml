@@ -1,0 +1,34 @@
+name: deliver-exe
+# забирает артефакт windows-exe внутри Actions (снаружи blob.core.windows.net недоступен)
+# и кладёт exe в ветку; push этим токеном новых ранов не порождает (защита от рекурсии)
+on:
+  push:
+    branches: [arena/b9a8051c-govno]
+permissions:
+  contents: write
+jobs:
+  deliver:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: arena/b9a8051c-govno }
+      - name: download latest windows-exe artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RID=$(gh run list --workflow windows-exe --branch arena/b9a8051c-govno --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          echo "run id: $RID"
+          test -n "$RID"
+          gh run download "$RID" -n byazen-windows-x64 -p out
+          find out -type f | sort
+      - name: commit exe files
+        run: |
+          mkdir -p dist-exe
+          find out -type f -name '*.exe' -exec cp {} dist-exe/ \;
+          ls -la dist-exe
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist-exe
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Add built ByAzen Windows exe artifacts [skip winbuild]"
+          git push
