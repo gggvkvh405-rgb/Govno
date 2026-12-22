@@ -12,26 +12,28 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: { ref: arena/b9a8051c-govno }
-      - name: download latest windows-exe artifact
+      - name: download artifact and commit exe
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           RID=$(gh run list --workflow windows-exe --branch arena/b9a8051c-govno --status success --limit 1 --json databaseId --jq '.[0].databaseId')
-          echo "run id: $RID"
+          echo "::notice::run id=$RID"
           test -n "$RID"
           gh run download "$RID" -n byazen-windows-x64 -p out
-          find out -type f | sort
-      - name: commit exe files
-        run: |
-          echo "::notice::diag: branch=$(git branch --show-current) sha=$(git rev-parse HEAD) remote=$(git remote get-url origin)"
+          echo "::notice::cwd=$(pwd); out listing: $(ls -la out 2>&1 | head -8 | tr '\n' '|')"
+          FILES=$(find out -type f 2>&1); RC=$?
+          echo "::notice::find rc=$RC; files: $(echo "$FILES" | head -10 | tr '\n' '|')"
+          if [ "$RC" -ne 0 ]; then echo "::error::find out failed rc=$RC: $FILES"; exit 1; fi
           mkdir -p dist-exe
-          find out -type f -name '*.exe' -exec cp {} dist-exe/ \;
-          ls -la dist-exe
+          echo "$FILES" | while IFS= read -r f; do
+            case "$f" in *.exe) cp "$f" dist-exe/ || echo "::error::cp failed: $f" ;; esac
+          done
+          echo "::notice::dist-exe: $(ls -la dist-exe 2>&1 | tr '\n' '|')"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist-exe 2>add.err || { echo "::error::git add failed: $(cat add.err)"; exit 1; }
+          git add dist-exe 2>&1 | head -5
           git status --porcelain | head -10
           if git diff --cached --quiet; then echo "::notice::nothing to commit"; exit 0; fi
-          git commit -m "Add built ByAzen Windows exe artifacts [skip winbuild]" 2>commit.err || { echo "::error::git commit failed: $(tr '\n' ' ' < commit.err)"; exit 1; }
-          git push 2>push.err || { echo "::error::git push failed: $(tr '\n' ' ' < push.err) remote=$(git remote get-url origin)"; exit 1; }
+          if ! git commit -m "Add built ByAzen Windows exe artifacts [skip winbuild]"; then echo "::error::git commit failed"; exit 1; fi
+          if ! git push; then echo "::error::git push failed"; exit 1; fi
           echo "::notice::delivered OK"
