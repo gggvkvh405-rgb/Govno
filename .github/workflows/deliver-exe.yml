@@ -19,9 +19,10 @@ jobs:
           RID=$(gh run list --workflow windows-exe --branch arena/b9a8051c-govno --status success --limit 1 --json databaseId --jq '.[0].databaseId')
           echo "::notice::run id=$RID"
           test -n "$RID"
-          gh run download "$RID" -n byazen-windows-x64 -p out
+          gh run download "$RID" --name byazen-windows-x64 --dir out
           echo "::notice::cwd=$(pwd); out listing: $(ls -la out 2>&1 | head -8 | tr '\n' '|')"
-          FILES=$(find out -type f 2>&1); RC=$?
+          RC=0
+          FILES=$(find out -type f 2>&1) || RC=$?
           echo "::notice::find rc=$RC; files: $(echo "$FILES" | head -10 | tr '\n' '|')"
           if [ "$RC" -ne 0 ]; then echo "::error::find out failed rc=$RC: $FILES"; exit 1; fi
           mkdir -p dist-exe
