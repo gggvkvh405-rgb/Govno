@@ -126,3 +126,13 @@ opt-level = 3
 
 [profile.dev.package.blake2]
 opt-level = 3
+
+# Use the vendored copies of these Core crates (core/crates) everywhere in the
+# graph, including from the remaining git dependencies on SoundCloud-Core.
+# Without this patch the git copies and the path copies would be two different
+# crates with incompatible types (e.g. sc_i18n::Lang, sc_scrobble::Scrobbler).
+[patch."https://github.com/zxcloli666/SoundCloud-Core"]
+sc-app-icon = { path = "core/crates/sc-app-icon" }
+sc-diag-app = { path = "core/crates/sc-diag-app" }
+sc-i18n = { path = "core/crates/sc-i18n" }
+sc-scrobble = { path = "core/crates/sc-scrobble" }
