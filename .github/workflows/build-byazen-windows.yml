@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: build-byazen-windows-${{ github.ref }}
@@ -82,6 +83,25 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           exit $code
+
+      - name: Report build errors
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          grep -E '^error(\[|:)' -A8 "$RUNNER_TEMP/build.log" | head -600 > "$RUNNER_TEMP/errors.txt" || true
+          grep -E '^error(\[|:)' "$RUNNER_TEMP/build.log" | head -40 | while IFS= read -r line; do echo "::error::$(printf '%s' "$line" | cut -c1-400)"; done || true
+          {
+            echo "Cargo build failed in run $RUN_ID: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$RUN_ID"
+            echo "Commit: $GITHUB_SHA"
+            echo ''
+            echo '```'
+            head -c 60000 "$RUNNER_TEMP/errors.txt"
+            echo ''
+            echo '```'
+          } > "$RUNNER_TEMP/issue-body.md"
+          gh issue create --title "Windows build errors (run $RUN_ID)" --body-file "$RUNNER_TEMP/issue-body.md" || true
 
       - name: Publish release
         env:
