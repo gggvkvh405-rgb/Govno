@@ -71,7 +71,17 @@ jobs:
           fi
 
       - name: Build app
-        run: cargo build --release -p scd-shell-native --bin byazen
+        run: |
+          set +e
+          cargo build --release -p scd-shell-native --bin byazen --message-format=json-render-diagnostics 2>&1 | tee "$RUNNER_TEMP/build.log"
+          code=${PIPESTATUS[0]}
+          {
+            echo "### Build errors (cargo exit $code)"
+            echo '```'
+            grep -E '^error(\[|:)' -A8 "$RUNNER_TEMP/build.log" | head -400
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $code
 
       - name: Publish release
         env:
