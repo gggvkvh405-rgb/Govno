@@ -1,0 +1,78 @@
+import { memo } from 'react';
+import { rpc, useSlice } from '../core';
+import { useT } from '../i18n';
+import { ChevronLeftIcon, PaletteIcon, SparklesIcon, StarIcon } from '../ui';
+import type { StarTab } from './openStar';
+
+export const StarHeader = memo(function StarHeader({
+  tab,
+  onTabChange,
+}: {
+  tab: StarTab;
+  onTabChange: (tab: StarTab) => void;
+}) {
+  const t = useT();
+  const backStep = useSlice('pay.chooser', (c) => c?.back_step ?? null);
+
+  const title = tab === 'style' ? t('styleTitle') : tab === 'tags' ? t('shopOpenStore') : 'STAR';
+
+  return (
+    <header data-ui="star-header" className="sp-header">
+      <div className="sp-header__left">
+        {tab === 'star' && backStep ? (
+          <button
+            type="button"
+            aria-label={t('spBack')}
+            className="sp-back-btn star-in"
+            onClick={() => void rpc('pay.back').catch(() => {})}
+          >
+            <ChevronLeftIcon size={20} />
+          </button>
+        ) : (
+          <span className="sp-header__star">
+            {tab === 'style' ? (
+              <PaletteIcon size={20} />
+            ) : tab === 'tags' ? (
+              <SparklesIcon size={20} />
+            ) : (
+              <StarIcon size={20} filled />
+            )}
+          </span>
+        )}
+        <h1 className="sp-header__title">{title}</h1>
+      </div>
+
+      <nav className="sp-header__tabs" aria-label="STAR sections">
+        <button
+          type="button"
+          className={tab === 'star' ? 'sp-header__tab is-active' : 'sp-header__tab'}
+          aria-pressed={tab === 'star'}
+          onClick={() => onTabChange('star')}
+        >
+          <StarIcon size={13} filled={tab === 'star'} />
+          <span>STAR</span>
+        </button>
+        <button
+          type="button"
+          data-ui="star-tab-style"
+          className={tab === 'style' ? 'sp-header__tab is-active' : 'sp-header__tab'}
+          aria-pressed={tab === 'style'}
+          onClick={() => onTabChange('style')}
+        >
+          <PaletteIcon size={13} />
+          <span>{t('styleTab')}</span>
+        </button>
+        <button
+          type="button"
+          data-ui="star-tab-tags"
+          className={tab === 'tags' ? 'sp-header__tab is-active' : 'sp-header__tab'}
+          aria-pressed={tab === 'tags'}
+          onClick={() => onTabChange('tags')}
+        >
+          <SparklesIcon size={13} />
+          <span>{t('shopTagsTab')}</span>
+        </button>
+      </nav>
+    </header>
+  );
+});
