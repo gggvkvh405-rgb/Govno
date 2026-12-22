@@ -1,0 +1,105 @@
+/* «Горизонт» — по макету автора: закатное небо с холмами на «Сейчас играет»,
+   крупное тонкое название слева, обложка справа, кнопки внизу во всю ширину */
+body.on-now .main {
+  /* Свои цвета — только на этом экране: остальной ByAzen остаётся в цветах выбранной темы.
+     Производные от --fg-rgb переменные объявляем заново — иначе они остались бы цвета темы */
+  --fg-rgb: 239 230 238;
+  --text: rgb(var(--fg-rgb)); --muted: rgb(var(--fg-rgb) / 0.62); --faint: rgb(var(--fg-rgb) / 0.38);
+  --line: rgb(var(--fg-rgb) / 0.1); --hover: rgb(var(--fg-rgb) / 0.08);
+  /* Небо — по обложке, даже если тема свои цвета от обложки не берёт; без трека — закат */
+  --tint: var(--cover-tint, #1a1224);
+  --accent: var(--cover-accent, #e8a393);
+  --shade-rgb: 0 0 0;
+  --panel: rgba(30, 22, 38, 0.96);
+  --search-bg: rgba(18, 12, 30, 0.55);
+  --search-bg-hover: rgba(30, 20, 44, 0.7);
+  color: var(--text); color-scheme: dark;
+}
+/* Свой фон вместо подсветки и живого фона «Сейчас играет» */
+body.on-now .now-bg, .np-glow { display: none !important; }
+body.on-now .viz { display: none; }
+
+body.on-now .main {
+  /* Небо и холмы — цветом обложки: небо из --tint (тёмный оттенок обложки) и --accent (светлый),
+     холмы — полупрозрачные тёмные слои поверх неба, поэтому берут его оттенок сами.
+     Без трека — цвета темы (закат) */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1340 380' preserveAspectRatio='none'%3E%3Cpath d='M0,110 C200,55 380,135 620,90 C860,45 1080,125 1340,80 L1340,380 L0,380Z' fill='%2306040a' fill-opacity='0.38'/%3E%3Cpath d='M0,190 C240,140 420,215 700,170 C960,125 1100,240 1340,190 L1340,380 L0,380Z' fill='%2306040a' fill-opacity='0.5'/%3E%3Cpath d='M0,240 C260,205 520,275 800,240 C1040,210 1080,275 1340,240 L1340,380 L0,380Z' fill='%2306040a' fill-opacity='0.6'/%3E%3C/svg%3E") bottom / 100% max(42%, 330px) no-repeat,
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--tint) 55%, #000) 0%,
+      var(--tint) 30%,
+      color-mix(in oklab, var(--tint) 55%, var(--accent)) 50%,
+      color-mix(in oklab, var(--tint) 22%, var(--accent)) 63%,
+      color-mix(in oklab, var(--accent) 82%, #fff) 72%,
+      color-mix(in oklab, var(--accent) 82%, #fff) 100%);
+  /* фон до самого края, без повтора: иначе в 1 px рамки панели вылезал повтор градиента — светлые линии по краям */
+  background-origin: border-box; background-repeat: no-repeat;
+}
+
+/* Раскладка (на телефоне — как обычно) */
+body:not(.mobile) .view-now { align-items: stretch; padding: 28px 56px 26px; }
+body:not(.mobile) .np-stage { align-items: stretch; width: 100%; }
+body:not(.mobile) .deck,
+body:not(.mobile) .deck.has-clip {
+  flex: 1 1 auto; width: auto; min-width: 0;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(var(--deck), 38%);
+  grid-template-rows: 1fr auto auto auto auto;
+  grid-template-areas: "info cover" "acts cover" "prog prog" "ctrl ctrl" "stat stat";
+  column-gap: clamp(28px, 6vw, 120px);
+}
+body:not(.mobile) .deck.has-clip { grid-template-columns: minmax(0, 1fr) min(calc(var(--deck) * 1.5), 52%); }
+body:not(.mobile) .np-row { display: contents; }
+body:not(.mobile) .cover-stage { grid-area: cover; align-self: center; }
+body:not(.mobile) .np-row .info { grid-area: info; align-self: end; }
+body:not(.mobile) .np-actions { grid-area: acts; justify-self: start; margin: 18px 0 0 -8px; }
+body:not(.mobile) .deck .progress { grid-area: prog; margin-top: 30px; }
+body:not(.mobile) .deck .controls { grid-area: ctrl; }
+body:not(.mobile) .deck .status { grid-area: stat; }
+
+body:not(.mobile) .info h1 {
+  font-size: clamp(34px, 7cqi, 78px); font-weight: 300; line-height: 1.15;
+  letter-spacing: -0.02em; padding-bottom: 0.1em; -webkit-line-clamp: 3; color: #fff;
+}
+body:not(.mobile) .info p { margin-top: 12px; font-size: clamp(16px, 2.2cqi, 22px); color: #e0d3e2; }
+.cover-wrap { border-radius: 28px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35); }
+body.playing .cover-wrap { box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4); }
+
+/* Кнопки — светлые, «играть» — кремовая */
+.view-now .play { background: #f3e9ee; color: #1b1020; }
+.view-now .times, .view-now .source-badge { color: #d3c6d6; }
+
+/* ===== Плывущие холмы (7 ноября, по просьбе автора) =====
+   Средние и ближние холмы — отдельные слои, которые медленно плывут влево с разной скоростью
+   (дальние стоят на месте — так видна глубина) и чуть покачиваются. Сдвигает их видеокарта (transform),
+   фон панели не перерисовывается. «Без анимаций» — стоят.
+   Не понравится — удалить весь этот блок до конца файла: вернутся прежние неподвижные холмы. */
+body.on-now .main {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1340 380' preserveAspectRatio='none'%3E%3Cpath d='M0,110 C200,55 380,135 620,90 C860,45 1080,125 1340,80 L1340,380 L0,380Z' fill='%2306040a' fill-opacity='0.38'/%3E%3C/svg%3E") bottom / 100% max(42%, 330px) no-repeat,
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--tint) 55%, #000) 0%,
+      var(--tint) 30%,
+      color-mix(in oklab, var(--tint) 55%, var(--accent)) 50%,
+      color-mix(in oklab, var(--tint) 22%, var(--accent)) 63%,
+      color-mix(in oklab, var(--accent) 82%, #fff) 72%,
+      color-mix(in oklab, var(--accent) 82%, #fff) 100%);
+  background-origin: border-box;
+}
+body.on-now .main::before,
+body.on-now .main::after {
+  content: ""; position: absolute; left: 0; bottom: -8px; z-index: 0;   /* запас снизу: при покачивании вверх не видно щели */
+  width: 200%; height: calc(max(42%, 330px) + 8px);
+  background-repeat: repeat-x; background-size: 50% 100%; background-position: left bottom;
+  pointer-events: none; will-change: transform;
+}
+body.on-now .main::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1340 380' preserveAspectRatio='none'%3E%3Cpath d='M0,190 C240,140 420,215 700,170 C960,125 1100,240 1340,190 L1340,380 L0,380Z' fill='%2306040a' fill-opacity='0.5'/%3E%3C/svg%3E"); animation: horizon-drift 150s linear infinite; }
+body.on-now .main::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1340 380' preserveAspectRatio='none'%3E%3Cpath d='M0,240 C260,205 520,275 800,240 C1040,210 1080,275 1340,240 L1340,380 L0,380Z' fill='%2306040a' fill-opacity='0.6'/%3E%3C/svg%3E"); animation: horizon-drift 90s linear infinite -20s; }
+@keyframes horizon-drift {
+  0%   { transform: translate3d(0, 0, 0); }
+  25%  { transform: translate3d(-12.5%, 5px, 0); }
+  50%  { transform: translate3d(-25%, 0, 0); }
+  75%  { transform: translate3d(-37.5%, -4px, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}

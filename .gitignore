@@ -1,118 +1,54 @@
-*.iml
-.kotlin
-.gradle
-**/build/
-xcuserdata
-!src/**/build/
-local.properties
-.idea
-.DS_Store
-captures
-.externalNativeBuild
-.cxx
-*.xcodeproj/*
-!*.xcodeproj/project.pbxproj
-!*.xcodeproj/xcshareddata/
-!*.xcodeproj/project.xcworkspace/
-!*.xcworkspace/contents.xcworkspacedata
-**/xcshareddata/WorkspaceSettings.xcsettings
-iosApp/Pods/
-node_modules/
-composeApp/release/
+# Скачанная музыка и обложки — чужие авторские материалы, в репозиторий НЕЛЬЗЯ
+cache/
 
-**/*.log
+# Сборка .exe (python build.py) — пересоздаётся каждый раз.
+# Готовый установщик ByAzenSetup.exe выкладывается в GitHub Releases, а не в код.
+build/
+dist/
+*.spec
 
-/composeApp/vlc-natives/
+# Данные запущенного приложения (личные плейлисты, избранное, история)
+library.json
+instance.json
+library.tmp
+network.json
+# Свои файлы с компьютера: какие папки добавил человек (localfiles.py)
+local.json
+libcheck.json
+local.tmp
+library.broken-*.json
+library.backup.json
+library.backup.tmp
+byazen.log
+sono.log
+player.log
+webview/
+# Автонастройка zapret: скрипт, параметры и ход подбора
+zapret/
 
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
 
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
-.atom/
-.buildlog/
-.history
-.svn/
-
-
-# IntelliJ related
-*.ipr
-*.iws
+# Редакторы и система
+.vscode/
 .idea/
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
+.DS_Store
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
-
-# Flutter/Dart/Pub related
-**/doc/api/
-**/ios/Flutter/.last_build_id
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-.packages
-.pub-cache/
-.pub/
-/build/
-
-# Web related
-
-# Symbolication related
-app.*.symbols
-
-# Obfuscation related
-app.*.map.json
-
-# Android Studio will place build artifacts here
-/android/app/debug
-/android/app/profile
-/android/app/release
-
-*.pkg.tar.zst
-/aur-struct/*.tar
-/aur-struct/src
-/aur-struct/pkg
-
-/deb-struct/usr
-/linux/packaging/deb/usr
-
-/AppDir
-/appimage-builder-cache
-*.AppImage
-
-/.flatpak
-/.flatpak-builder
-
-/iscc
-installer.exe
-
-/choco-struct/tools/*.exe
-
-# secrets
-*.env
-lib/collections/env.g.dart
-help.txt
-
-dist
-appimage-build
-
-android/key.properties
-
-**/pb_data
-
-tm.json
-
-# FVM Version Cache
-.fvm/
-
-android/build
-android/app/.cxx
-
-/node_modules
-/package.json
-/package-lock.json
-/bun.lock
-
-**/target/
+# Android (папка android/): путь к SDK на этом компьютере и служебные файлы Gradle
+android/local.properties
+android/.gradle/
+android/.kotlin/
+# Свои темы оформления при запуске из исходников (встроенные — в static/themes, их не трогаем)
+/themes/
+/themes-deleted/
+# Свои фоны панели «Вид» при запуске из исходников (примеры — в static/backgrounds)
+/backgrounds/
+android/
+# Граф проекта (/graphify) — создаётся на месте, в репозиторий не нужен
+graphify-out/
