@@ -1,0 +1,25 @@
+pkgbase = byazen-player-bin
+	pkgdesc = Desktop music player with synced lyrics, crossfade and plugins (not affiliated with Google or YouTube)
+	pkgver = 4.7.0
+	pkgrel = 1
+	url = https://github.com/byazen/byazen-player
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	depends = alsa-lib
+	depends = gst-libav
+	depends = gst-plugins-base
+	depends = gst-plugins-good
+	depends = gtk3
+	depends = libayatana-appindicator
+	depends = webkit2gtk-4.1
+	optdepends = xdg-utils: open links in the browser
+	provides = byazen-player
+	conflicts = byazen-player
+	options = !debug
+	source_x86_64 = byazen-player-bin-4.7.0.deb::https://github.com/byazen/byazen-player/releases/download/v4.7.0/ByAzen_4.7.0_amd64.deb
+	sha256sums_x86_64 = 0000000000000000000000000000000000000000000000000000000000000000
+	source_aarch64 = byazen-player-bin-4.7.0-aarch64.deb::https://github.com/byazen/byazen-player/releases/download/v4.7.0/ByAzen_4.7.0_arm64.deb
+	sha256sums_aarch64 = 0000000000000000000000000000000000000000000000000000000000000000
+
+pkgname = byazen-player-bin

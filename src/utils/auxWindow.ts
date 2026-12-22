@@ -1,0 +1,191 @@
+import { invoke } from '@tauri-apps/api/core';
+import { getCurrentWindow } from '@tauri-apps/api/window';
+import { useEffect, useState } from 'react';
+import type { MouseEvent as ReactMouseEvent } from 'react';
+
+export const AUX_STRINGS = {
+  en: {
+    lyricsIdle: 'Lyrics will appear here',
+    lyricsIdleHint: 'Play something in ByAzen',
+    lyricsNone: 'No lyrics for this track',
+    lyricsUnsynced: 'Only unsynced lyrics',
+    lyricsLoading: 'Loading lyrics',
+    miniIdle: 'Nothing playing',
+    close: 'Close',
+    drag: 'Drag to move',
+    prev: 'Previous',
+    next: 'Next',
+    play: 'Play',
+    pause: 'Pause',
+    like: 'Like',
+    seek: 'Seek',
+    lyricsShow: 'Show lyrics',
+    lyricsHide: 'Hide lyrics',
+  },
+  pl: {
+    lyricsIdle: 'Tu pojawi się tekst',
+    lyricsIdleHint: 'Włącz coś w ByAzen',
+    lyricsNone: 'Brak tekstu dla tego utworu',
+    lyricsUnsynced: 'Tylko tekst bez synchronizacji',
+    lyricsLoading: 'Wczytuję tekst',
+    miniIdle: 'Nic nie gra',
+    close: 'Zamknij',
+    drag: 'Przeciągnij, aby przesunąć',
+    prev: 'Poprzedni',
+    next: 'Następny',
+    play: 'Odtwórz',
+    pause: 'Pauza',
+    like: 'Lubię to',
+    seek: 'Przewiń',
+    lyricsShow: 'Pokaż tekst',
+    lyricsHide: 'Ukryj tekst',
+  },
+  de: {
+    lyricsIdle: 'Hier erscheint der Songtext',
+    lyricsIdleHint: 'Spiel etwas in ByAzen ab',
+    lyricsNone: 'Kein Songtext für diesen Titel',
+    lyricsUnsynced: 'Nur unsynchronisierter Songtext',
+    lyricsLoading: 'Songtext wird geladen',
+    miniIdle: 'Es läuft nichts',
+    close: 'Schließen',
+    drag: 'Zum Verschieben ziehen',
+    prev: 'Zurück',
+    next: 'Weiter',
+    play: 'Abspielen',
+    pause: 'Pause',
+    like: 'Mag ich',
+    seek: 'Spulen',
+    lyricsShow: 'Songtext anzeigen',
+    lyricsHide: 'Songtext ausblenden',
+  },
+  es: {
+    lyricsIdle: 'Aquí aparecerá la letra',
+    lyricsIdleHint: 'Reproduce algo en ByAzen',
+    lyricsNone: 'No hay letra para esta canción',
+    lyricsUnsynced: 'Solo letra sin sincronizar',
+    lyricsLoading: 'Cargando la letra',
+    miniIdle: 'No suena nada',
+    close: 'Cerrar',
+    drag: 'Arrastra para mover',
+    prev: 'Anterior',
+    next: 'Siguiente',
+    play: 'Reproducir',
+    pause: 'Pausa',
+    like: 'Me gusta',
+    seek: 'Avanzar',
+    lyricsShow: 'Mostrar letra',
+    lyricsHide: 'Ocultar letra',
+  },
+  fr: {
+    lyricsIdle: 'Les paroles apparaîtront ici',
+    lyricsIdleHint: 'Lancez quelque chose dans ByAzen',
+    lyricsNone: 'Pas de paroles pour ce titre',
+    lyricsUnsynced: 'Paroles non synchronisées uniquement',
+    lyricsLoading: 'Chargement des paroles',
+    miniIdle: 'Rien en cours de lecture',
+    close: 'Fermer',
+    drag: 'Faire glisser pour déplacer',
+    prev: 'Précédent',
+    next: 'Suivant',
+    play: 'Lire',
+    pause: 'Pause',
+    like: "J'aime",
+    seek: 'Avancer',
+    lyricsShow: 'Afficher les paroles',
+    lyricsHide: 'Masquer les paroles',
+  },
+  'pt-BR': {
+    lyricsIdle: 'A letra vai aparecer aqui',
+    lyricsIdleHint: 'Toque algo no ByAzen',
+    lyricsNone: 'Sem letra para esta música',
+    lyricsUnsynced: 'Só letra sem sincronia',
+    lyricsLoading: 'Carregando a letra',
+    miniIdle: 'Nada tocando',
+    close: 'Fechar',
+    drag: 'Arraste para mover',
+    prev: 'Anterior',
+    next: 'Próxima',
+    play: 'Tocar',
+    pause: 'Pausar',
+    like: 'Curtir',
+    seek: 'Avançar',
+    lyricsShow: 'Mostrar letra',
+    lyricsHide: 'Ocultar letra',
+  },
+  it: {
+    lyricsIdle: 'Il testo comparirà qui',
+    lyricsIdleHint: 'Riproduci qualcosa in ByAzen',
+    lyricsNone: 'Nessun testo per questo brano',
+    lyricsUnsynced: 'Solo testo non sincronizzato',
+    lyricsLoading: 'Caricamento del testo',
+    miniIdle: 'Niente in riproduzione',
+    close: 'Chiudi',
+    drag: 'Trascina per spostare',
+    prev: 'Precedente',
+    next: 'Successivo',
+    play: 'Riproduci',
+    pause: 'Pausa',
+    like: 'Mi piace',
+    seek: 'Vai a',
+    lyricsShow: 'Mostra testo',
+    lyricsHide: 'Nascondi testo',
+  },
+} as const;
+
+export type AuxLang = keyof typeof AUX_STRINGS;
+
+// okna mini i nakładki nie ładują całych plików tłumaczeń; język bez tych napisów dostaje angielskie
+function readLang(): AuxLang {
+  const v = localStorage.getItem('byazen_lang') ?? '';
+  return Object.hasOwn(AUX_STRINGS, v) ? (v as AuxLang) : 'en';
+}
+
+export function useAuxLang(): AuxLang {
+  const [lang, setLang] = useState<AuxLang>(readLang);
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === null || e.key === 'byazen_lang') setLang(readLang());
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+  return lang;
+}
+
+export function startWindowDrag(e: ReactMouseEvent) {
+  if (e.button !== 0) return;
+  const target = e.target as HTMLElement | null;
+  if (target?.closest('button, a, input, select, textarea, [data-no-drag]')) return;
+  e.preventDefault();
+  void getCurrentWindow().startDragging();
+}
+
+export async function closeThisWindow() {
+  const win = getCurrentWindow();
+  try {
+    await invoke('close_window', { label: win.label });
+  } catch {
+    await win.destroy();
+  }
+}
+
+export function currentWindowLabel(): string {
+  try {
+    return getCurrentWindow().label;
+  } catch {
+    return '';
+  }
+}
+
+export function isLinuxDesktop(ua = navigator.userAgent || ''): boolean {
+  return /\bLinux\b/.test(ua) && !/Android/.test(ua);
+}
+
+export function markOpaqueAuxWindow() {
+  if (!isLinuxDesktop()) return;
+  document.documentElement.classList.add('opaque-window');
+  document.documentElement.style.background = '#0a0b10';
+  if (document.body) document.body.style.background = '#0a0b10';
+  const root = document.getElementById('root');
+  if (root) root.style.background = '#0a0b10';
+}

@@ -1,0 +1,106 @@
+[package]
+name = "byazen-player"
+version = "4.10.2"
+description = "Independent desktop music player. Not affiliated with Google or YouTube."
+authors = ["tonieninja"]
+edition = "2021"
+license = "AGPL-3.0-only"
+repository = "https://github.com/byazen/byazen-player"
+
+[lib]
+name = "byazen_player_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+default = []
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "macos-private-api", "image-png", "unstable"] }
+tauri-plugin-opener = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-single-instance = "2"
+lazy_static = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+url = "2"
+tauri-plugin-http = { version = "2.9", features = ["unsafe-headers"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "time"] }
+axum = { version = "0.8", features = ["ws"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "rustls-tls-native-roots", "system-proxy", "http2", "charset", "stream", "blocking", "json", "gzip", "brotli"] }
+getrandom = "0.2"
+sha1 = "0.10"
+sha2 = "0.10"
+futures-util = "0.3"
+discord-rich-presence = "0.2.5"
+# na macOS hidapi domyślnie zabiera pada innym aplikacjom
+hidapi = { version = "2", features = ["macos-shared-device"] }
+tauri-plugin-updater = "~2.14"
+tauri-plugin-process = "~2.4"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+md-5 = "0.10"
+mdns-sd = { version = "0.21", default-features = false }
+plist = "1.10"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rquickjs = { version = "0.14", default-features = false }
+symphonia = { version = "0.5.5", default-features = false, features = ["aac", "isomp4", "mkv", "mp3", "flac", "ogg", "vorbis", "wav", "pcm"] }
+opusic-sys = "0.7.7"
+mp4ameta = "0.13"
+base64 = "0.22"
+cpal = "0.15.3"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+ring = "0.17"
+aes = "0.8"
+cbc = { version = "0.1", features = ["alloc"] }
+rfd = { version = "0.17", default-features = false, features = ["gtk3"] }
+flacenc = { version = "0.5", default-features = false, features = ["par"] }
+mp3lame-encoder = "0.3"
+regex = "1"
+# ONNX Runtime ładowany z pliku dopiero przy karaoke; rc.10 odpowiada wersji 1.22, którą pobiera karaoke.rs
+ort = { version = "=2.0.0-rc.10", default-features = false, features = ["load-dynamic"] }
+realfft = "3.5"
+flate2 = "1"
+libloading = "0.8"
+unicode-normalization = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+webkit2gtk = "=2.0.2"
+gtk = "0.18"
+x11-dl = "2"
+libc = "0.2"
+zbus = "5"
+
+[target.'cfg(all(windows, target_arch = "x86"))'.dependencies]
+rquickjs = { version = "0.14", default-features = false, features = ["bindgen"] }
+
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+souvlaki = { version = "0.8.3", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
+wasapi = "0.28"
+windows-core = "0.62"
+windows = { version = "0.62", features = ["Win32_Media_Audio", "Win32_UI_Shell", "Win32_System_Com", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_UI_Accessibility"] }
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Security_Cryptography", "Win32_System_Registry", "Win32_UI_WindowsAndMessaging", "Win32_Networking_WinHttp", "Win32_System_LibraryLoader", "Win32_Security_WinTrust", "Win32_UI_Shell", "Win32_System_Threading"] }
+
+[profile.release]
+# catch_unwind wokół symphonii działa tylko przy unwind; z abort uszkodzony plik zamyka aplikację
+panic = "unwind"
+codegen-units = 1
+lto = true
+opt-level = 3
+strip = true
+
+[patch.crates-io]
+wry = { path = "vendor/wry" }
+tauri-plugin-http = { path = "vendor/tauri-plugin-http" }
+
+[profile.dev.package.rquickjs-sys]
+opt-level = 3

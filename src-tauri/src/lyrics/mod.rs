@@ -1,0 +1,640 @@
+use std::sync::{Arc, Mutex, OnceLock};
+
+use futures_util::FutureExt;
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use tauri::Manager;
+
+macro_rules! re {
+    ($s:expr) => {{
+        static R: std::sync::LazyLock<regex::Regex> =
+            std::sync::LazyLock::new(|| regex::Regex::new($s).unwrap());
+        &*R
+    }};
+}
+
+mod auto;
+pub(crate) mod http;
+mod matching;
+mod musixmatch;
+mod parse;
+mod sources;
+mod youtube;
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct Line {
+    pub time: f64,
+    pub text: String,
+}
+
+pub(crate) fn line(time: f64, text: &str) -> Line {
+    Line {
+        time,
+        text: text.to_string(),
+    }
+}
+
+#[derive(Serialize, Clone, Debug, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct LyricsResult {
+    pub provider: String,
+    pub text: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub synced: Option<Vec<Line>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub match_score: Option<i32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub failures: Option<Vec<Failure>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub via: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub upgraded_from: Option<String>,
+}
+
+impl LyricsResult {
+    pub(crate) fn synced(provider: &str, lines: Vec<Line>, score: Option<i32>) -> Self {
+        Self {
+            provider: provider.into(),
+            synced: Some(lines),
+            match_score: score,
+            ..Default::default()
+        }
+    }
+
+    pub(crate) fn plain(provider: &str, text: String, score: Option<i32>) -> Self {
+        Self {
+            provider: provider.into(),
+            text: Some(text),
+            match_score: score,
+            ..Default::default()
+        }
+    }
+
+    pub(crate) fn has_synced(&self) -> bool {
+        self.synced.as_ref().is_some_and(|s| !s.is_empty())
+    }
+
+    pub(crate) fn has_text(&self) -> bool {
+        self.text.as_ref().is_some_and(|t| !t.is_empty())
+    }
+}
+
+#[derive(Serialize, Clone, Debug, PartialEq)]
+pub struct Failure {
+    pub provider: String,
+    pub reason: String,
+}
+
+#[derive(Deserialize, Clone, Debug, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct TrackIn {
+    pub id: String,
+    #[serde(default)]
+    pub title: String,
+    #[serde(default)]
+    pub artist: String,
+    #[serde(default)]
+    pub duration_sec: Option<f64>,
+}
+
+impl TrackIn {
+    pub(crate) fn duration(&self) -> Option<f64> {
+        self.duration_sec.filter(|d| d.is_finite() && *d > 0.0)
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum Provider {
+    Musixmatch,
+    Lrclib,
+    LyricsPlus,
+    Boidu,
+    YouTubeMusic,
+    Unison,
+    Netease,
+    QqMusic,
+    Kugou,
+    Genius,
+    LyricsOvh,
+}
+
+impl Provider {
+    pub(crate) const ALL: [Provider; 11] = [
+        Provider::Musixmatch,
+        Provider::Lrclib,
+        Provider::LyricsPlus,
+        Provider::Boidu,
+        Provider::YouTubeMusic,
+        Provider::Unison,
+        Provider::Netease,
+        Provider::QqMusic,
+        Provider::Kugou,
+        Provider::Genius,
+        Provider::LyricsOvh,
+    ];
+
+    pub(crate) fn name(self) -> &'static str {
+        match self {
+            Provider::Musixmatch => "Musixmatch",
+            Provider::Lrclib => "LRCLib",
+            Provider::LyricsPlus => "LyricsPlus",
+            Provider::Boidu => "Boidu",
+            Provider::YouTubeMusic => "YouTube Music",
+            Provider::Unison => "Unison",
+            Provider::Netease => "Netease",
+            Provider::QqMusic => "QQ Music",
+            Provider::Kugou => "Kugou",
+            Provider::Genius => "LyricsGenius",
+            Provider::LyricsOvh => "Lyrics.ovh",
+        }
+    }
+
+    pub(crate) fn parse(name: &str) -> Option<Provider> {
+        Provider::ALL.into_iter().find(|p| p.name() == name)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) struct Lang {
+    pub code: &'static str,
+    locale: &'static str,
+    pub hl: &'static str,
+    pub gl: &'static str,
+}
+
+const LANGS: [Lang; 7] = [
+    Lang {
+        code: "en",
+        locale: "en-GB",
+        hl: "en",
+        gl: "US",
+    },
+    Lang {
+        code: "pl",
+        locale: "pl-PL",
+        hl: "pl",
+        gl: "PL",
+    },
+    Lang {
+        code: "de",
+        locale: "de-DE",
+        hl: "de",
+        gl: "DE",
+    },
+    Lang {
+        code: "es",
+        locale: "es-ES",
+        hl: "es",
+        gl: "ES",
+    },
+    Lang {
+        code: "fr",
+        locale: "fr-FR",
+        hl: "fr",
+        gl: "FR",
+    },
+    Lang {
+        code: "pt-BR",
+        locale: "pt-BR",
+        hl: "pt",
+        gl: "BR",
+    },
+    Lang {
+        code: "it",
+        locale: "it-IT",
+        hl: "it",
+        gl: "IT",
+    },
+];
+
+impl Lang {
+    pub(crate) fn of(code: &str) -> Lang {
+        LANGS
+            .into_iter()
+            .find(|l| l.code == code)
+            .unwrap_or(LANGS[0])
+    }
+
+    pub(crate) fn accept_language(&self) -> String {
+        if self.hl == "en" {
+            "en-US,en;q=0.9".into()
+        } else {
+            format!("{},{};q=0.9,en-US;q=0.8,en;q=0.7", self.locale, self.hl)
+        }
+    }
+}
+
+// długości liczymy jak String.length w JS, bo na nich stoją progi przeniesione z frontendu
+pub(crate) fn js_len(s: &str) -> usize {
+    s.encode_utf16().count()
+}
+
+pub(crate) fn squash(s: &str) -> String {
+    s.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+pub(crate) fn truthy(v: Option<&Value>) -> bool {
+    match v {
+        None | Some(Value::Null) => false,
+        Some(Value::Bool(b)) => *b,
+        Some(Value::Number(n)) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
+        Some(Value::String(s)) => !s.is_empty(),
+        Some(_) => true,
+    }
+}
+
+/// `Number(x)` z JS: brak pola to NaN, a null to zero.
+pub(crate) fn js_num(v: Option<&Value>) -> f64 {
+    match v {
+        None => f64::NAN,
+        Some(Value::Null) => 0.0,
+        Some(Value::Bool(b)) => f64::from(u8::from(*b)),
+        Some(Value::Number(n)) => n.as_f64().unwrap_or(f64::NAN),
+        Some(Value::String(s)) => js_num_str(s),
+        Some(_) => f64::NAN,
+    }
+}
+
+pub(crate) fn js_num_str(s: &str) -> f64 {
+    let t = s.trim();
+    if t.is_empty() {
+        return 0.0;
+    }
+    t.parse::<f64>().unwrap_or(f64::NAN)
+}
+
+/// `String(x)` z JS dla wartości z JSON-a.
+pub(crate) fn js_string(v: Option<&Value>) -> String {
+    match v {
+        None => "undefined".into(),
+        Some(Value::Null) => "null".into(),
+        Some(Value::String(s)) => s.clone(),
+        Some(Value::Bool(b)) => b.to_string(),
+        Some(Value::Number(n)) => match (n.as_i64(), n.as_u64(), n.as_f64()) {
+            (Some(i), _, _) => i.to_string(),
+            (_, Some(u), _) => u.to_string(),
+            (_, _, Some(f)) => f.to_string(),
+            _ => n.to_string(),
+        },
+        Some(Value::Array(a)) => a
+            .iter()
+            .map(|x| match x {
+                Value::Null => String::new(),
+                x => js_string(Some(x)),
+            })
+            .collect::<Vec<_>>()
+            .join(","),
+        Some(Value::Object(_)) => "[object Object]".into(),
+    }
+}
+
+/// `String(x ?? '')`: brak pola i null dają pusty tekst.
+pub(crate) fn js_text(v: Option<&Value>) -> String {
+    match v {
+        None | Some(Value::Null) => String::new(),
+        v => js_string(v),
+    }
+}
+
+/// `String(a || b || '')`: pierwsza prawdziwa wartość jako tekst.
+pub(crate) fn js_or_str(vals: &[Option<&Value>]) -> String {
+    vals.iter()
+        .find(|v| truthy(**v))
+        .map(|v| js_string(*v))
+        .unwrap_or_default()
+}
+
+pub(crate) fn str_of(v: Option<&Value>) -> Option<&str> {
+    v.and_then(Value::as_str)
+}
+
+/// `encodeURIComponent` z JS.
+pub(crate) fn enc(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for b in s.bytes() {
+        if b.is_ascii_alphanumeric() || b"-_.!~*'()".contains(&b) {
+            out.push(b as char);
+        } else {
+            out.push_str(&format!("%{b:02X}"));
+        }
+    }
+    out
+}
+
+pub(crate) fn round_str(x: f64) -> String {
+    format!("{}", x.round() as i64)
+}
+
+pub(crate) fn now_ms() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_millis() as u64)
+        .unwrap_or(0)
+}
+
+/// Wszystko, czego dostawcy potrzebują poza samym utworem.
+pub(crate) struct Ctx {
+    pub http: http::Http,
+    pub lang: Lang,
+    pub smart: bool,
+    pub cookie: String,
+    pub client_version: String,
+    pub api_key: String,
+    pub mxm: Arc<musixmatch::Mxm>,
+}
+
+#[cfg(test)]
+impl Ctx {
+    pub(crate) fn test(http: http::Http) -> Ctx {
+        Ctx {
+            http,
+            lang: Lang::of("en"),
+            smart: true,
+            cookie: String::new(),
+            client_version: "1.20260101.01.00".into(),
+            api_key: "test-key".into(),
+            mxm: Arc::new(musixmatch::Mxm::new(None)),
+        }
+    }
+}
+
+fn source_query(ctx: &Ctx, track: &TrackIn) -> sources::Query {
+    sources::Query {
+        title: matching::search_title(&track.title, &track.artist, ctx.smart),
+        artist: matching::search_artist(&track.artist, ctx.smart),
+        duration: track.duration(),
+        video_id: re!(r"^[A-Za-z0-9_-]{11}$")
+            .is_match(&track.id)
+            .then(|| track.id.clone()),
+    }
+}
+
+pub(crate) async fn provider_lyrics(
+    ctx: &Ctx,
+    track: &TrackIn,
+    p: Provider,
+) -> Result<Option<LyricsResult>, String> {
+    let q = source_query(ctx, track);
+    let http = &ctx.http;
+    let hit = match p {
+        // plik z dysku nie ma filmu, a jego id przeszłoby sprawdzenie 11 znaków
+        Provider::YouTubeMusic if crate::local_files::is_local_id(&track.id) => return Ok(None),
+        Provider::YouTubeMusic => return youtube::ytm_lyrics(ctx, &track.id).await,
+        Provider::Lrclib => return sources::lrclib(http, &q).await,
+        Provider::LyricsOvh => return sources::lyrics_ovh(http, &q).await,
+        Provider::Genius => return sources::genius(http, &q).await,
+        Provider::Musixmatch => return musixmatch_lyrics(ctx, track).await,
+        Provider::LyricsPlus => sources::lyrics_plus(http, &q).await?,
+        Provider::Boidu => sources::boidu(http, &q).await?,
+        Provider::Unison => sources::unison(http, &q).await?,
+        Provider::Netease => sources::netease(http, &q).await?,
+        Provider::QqMusic => sources::qq_music(http, &q).await?,
+        Provider::Kugou => sources::kugou(http, &q).await?,
+    };
+    Ok(sources::source_result(p.name(), hit))
+}
+
+async fn musixmatch_lyrics(ctx: &Ctx, track: &TrackIn) -> Result<Option<LyricsResult>, String> {
+    let q = musixmatch::MxmQuery {
+        title: matching::search_title(&track.title, &track.artist, ctx.smart),
+        artist: matching::credit_artist(&track.artist),
+        duration: track.duration(),
+    };
+    let res = ctx
+        .mxm
+        .lyrics(ctx.http.clone(), q)
+        .await
+        .map_err(|e| e.message().to_string())?;
+    let mut out = LyricsResult {
+        provider: "Musixmatch".into(),
+        match_score: Some(res.score),
+        via: Some(res.source),
+        ..Default::default()
+    };
+    match res.synced.filter(|s| !s.is_empty()) {
+        Some(lines) => out.synced = Some(lines),
+        None => out.text = res.text,
+    }
+    Ok(Some(out))
+}
+
+#[derive(Deserialize, Default)]
+pub struct Prefs {
+    #[serde(default)]
+    order: Vec<String>,
+    #[serde(default)]
+    off: Vec<String>,
+}
+
+fn providers(names: &[String]) -> Vec<Provider> {
+    let mut out = Vec::new();
+    for p in names.iter().filter_map(|n| Provider::parse(n)) {
+        if !out.contains(&p) {
+            out.push(p);
+        }
+    }
+    out
+}
+
+struct Cached {
+    key: String,
+    data: LyricsResult,
+    at: u64,
+    ok: bool,
+}
+
+static CACHE: Mutex<Vec<Cached>> = Mutex::new(Vec::new());
+const CACHE_LIMIT: usize = 20;
+const OK_TTL_MS: u64 = 20 * 60 * 1000;
+const FAIL_TTL_MS: u64 = 2 * 60 * 1000;
+
+fn cache() -> std::sync::MutexGuard<'static, Vec<Cached>> {
+    CACHE.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+fn cache_get(key: &str) -> Option<LyricsResult> {
+    let now = now_ms();
+    cache()
+        .iter()
+        .find(|c| c.key == key)
+        .filter(|c| now.saturating_sub(c.at) < if c.ok { OK_TTL_MS } else { FAIL_TTL_MS })
+        .map(|c| c.data.clone())
+}
+
+fn cache_put(key: String, data: LyricsResult) {
+    let entry = Cached {
+        ok: data.has_synced() || data.has_text(),
+        key,
+        data,
+        at: now_ms(),
+    };
+    let mut c = cache();
+    match c.iter_mut().find(|c| c.key == entry.key) {
+        Some(old) => *old = entry,
+        None => c.push(entry),
+    }
+    let extra = c.len().saturating_sub(CACHE_LIMIT);
+    c.drain(..extra);
+}
+
+static MXM: OnceLock<Arc<musixmatch::Mxm>> = OnceLock::new();
+
+/// Tekst piosenki z kolejnych źródeł; lepszy wynik, który dotrze później, idzie przez `on_update`.
+#[tauri::command]
+#[allow(clippy::too_many_arguments)]
+pub async fn lyrics_get(
+    app: tauri::AppHandle,
+    webview: tauri::Webview,
+    track: TrackIn,
+    lang: String,
+    preferred: Option<String>,
+    prefs: Prefs,
+    smart: bool,
+    upgrade: bool,
+    listen: bool,
+    on_update: tauri::ipc::Channel<LyricsResult>,
+) -> Result<LyricsResult, String> {
+    let cookie = if crate::innertube::signs_for(webview.label()) {
+        crate::ytm_api::resolve_cookies_public(&app)
+    } else {
+        String::new()
+    };
+    let notify = listen.then(|| -> auto::Notify {
+        Arc::new(move |r| {
+            let _ = on_update.send(r);
+        })
+    });
+    let opts = Opts {
+        lang,
+        preferred,
+        prefs,
+        smart,
+        upgrade,
+    };
+    fetch(&app, track, opts, cookie, notify).await
+}
+
+pub(crate) struct Opts {
+    lang: String,
+    preferred: Option<String>,
+    prefs: Prefs,
+    smart: bool,
+    upgrade: bool,
+}
+
+/// Bez okna tekst dla telefonu pobiera Rust jako gość, z ustawieniami źródeł, które okno zostawiło w planie.
+pub(crate) async fn for_remote(
+    app: &tauri::AppHandle,
+    track: TrackIn,
+    cfg: &serde_json::Value,
+) -> Option<LyricsResult> {
+    // plan bez ustawień tekstu przyszedł ze starszego okna albo pilot jest wyłączony
+    if !cfg.is_object() {
+        return None;
+    }
+    let opts = Opts {
+        lang: cfg["lang"].as_str().unwrap_or("en").to_string(),
+        preferred: None,
+        prefs: serde_json::from_value(cfg["prefs"].clone()).unwrap_or_default(),
+        smart: cfg["smart"].as_bool().unwrap_or(true),
+        upgrade: false,
+    };
+    fetch(app, track, opts, String::new(), None).await.ok()
+}
+
+async fn fetch(
+    app: &tauri::AppHandle,
+    track: TrackIn,
+    o: Opts,
+    cookie: String,
+    notify: Option<auto::Notify>,
+) -> Result<LyricsResult, String> {
+    let Opts {
+        lang,
+        preferred,
+        prefs,
+        smart,
+        upgrade,
+    } = o;
+    let preferred = preferred
+        .filter(|p| !p.is_empty())
+        .unwrap_or_else(|| "Auto".into());
+    let order = providers(&prefs.order);
+    let off = providers(&prefs.off);
+    let enabled: Vec<Provider> = order.iter().copied().filter(|p| !off.contains(p)).collect();
+    let names: Vec<&str> = enabled.iter().map(|p| p.name()).collect();
+    // zmiana źródeł albo podmian musi pobrać tekst od nowa
+    let key = format!(
+        "{}:{preferred}:{lang}:{}:{}:{}",
+        track.id,
+        u8::from(smart),
+        names.join(","),
+        u8::from(upgrade)
+    );
+    if let Some(hit) = cache_get(&key) {
+        return Ok(hit);
+    }
+    let http = http::Http::net().ok_or("HTTP client unavailable")?;
+    crate::ytm_api::hydrate_innertube(app);
+    let cfg = crate::ytm_api::current_innertube();
+    let mxm = MXM
+        .get_or_init(|| {
+            let dir = app.path().app_data_dir().ok();
+            if let Some(d) = &dir {
+                let _ = std::fs::create_dir_all(d);
+            }
+            Arc::new(musixmatch::Mxm::new(dir.map(|d| d.join("musixmatch.bin"))))
+        })
+        .clone();
+    let ctx = Arc::new(Ctx {
+        http,
+        lang: Lang::of(&lang),
+        smart,
+        cookie,
+        client_version: cfg.client_version,
+        api_key: cfg.api_key,
+        mxm,
+    });
+    let track = Arc::new(track);
+    let fetch: auto::Fetch = Arc::new(move |p| {
+        let (ctx, track) = (ctx.clone(), track.clone());
+        async move { provider_lyrics(&ctx, &track, p).await }.boxed()
+    });
+    let req = auto::Request {
+        preferred,
+        enabled,
+        order,
+        upgrade,
+    };
+    let result = auto::get_lyrics(fetch, notify, req).await;
+    cache_put(key, result.clone());
+    Ok(result)
+}
+
+#[tauri::command]
+pub fn lyrics_clear_cache() {
+    cache().clear();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn cache_keeps_the_newest_twenty_and_drops_unknown_sources() {
+        lyrics_clear_cache();
+        for i in 0..21 {
+            cache_put(
+                format!("k{i}"),
+                LyricsResult::plain("LRCLib", "x".into(), None),
+            );
+        }
+        assert!(cache_get("k0").is_none());
+        assert!(cache_get("k20").is_some());
+        cache_put("k1".into(), LyricsResult::default());
+        assert_eq!(cache()[0].key, "k1");
+        lyrics_clear_cache();
+        let names = ["Boidu", "Nope", "Boidu", "LRCLib"].map(String::from);
+        assert_eq!(providers(&names), [Provider::Boidu, Provider::Lrclib]);
+    }
+}

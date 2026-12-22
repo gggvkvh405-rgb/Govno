@@ -1,0 +1,880 @@
+use std::collections::HashMap;
+use std::io::Read;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+use std::sync::Mutex;
+
+use rusqlite::{params, Connection, OptionalExtension};
+use serde::Serialize;
+use symphonia::core::formats::FormatOptions;
+use symphonia::core::io::MediaSourceStream;
+use symphonia::core::meta::{MetadataOptions, StandardTagKey};
+use symphonia::core::probe::Hint;
+use tauri::{AppHandle, Emitter};
+
+use crate::db::{artist_key, title_key, with};
+
+const SCHEMA: &str = "
+CREATE TABLE IF NOT EXISTS local_files(
+  path TEXT PRIMARY KEY,
+  artist TEXT NOT NULL,
+  title TEXT NOT NULL,
+  album TEXT,
+  duration REAL,
+  mtime INTEGER NOT NULL,
+  artist_key TEXT NOT NULL,
+  title_key TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS local_files_keys ON local_files(artist_key, title_key);
+";
+const EXTS: [&str; 7] = ["flac", "mp3", "opus", "ogg", "m4a", "wav", "aac"];
+// wpis z niższą wersją skan czyta ponownie, bo stare odgadywanie z folderów dawało złego wykonawcę
+const PARSER: i64 = 1;
+
+static SCANNING: AtomicBool = AtomicBool::new(false);
+// pliki bez wykonawcy lub tytułu z ostatniego skanu; ustawienia pokazują je też po skanie przy starcie
+static SKIPPED: AtomicUsize = AtomicUsize::new(0);
+// id z YouTube Music -> lokalny plik tego samego utworu, ustalane przy starcie odtwarzania
+static BOUND: Mutex<Option<HashMap<String, PathBuf>>> = Mutex::new(None);
+
+pub fn migrate(c: &Connection) {
+    let _ = c.execute_batch(SCHEMA);
+    let _ = c.execute_batch("ALTER TABLE local_files ADD COLUMN parser INTEGER NOT NULL DEFAULT 0");
+}
+
+#[derive(Debug, PartialEq, Default)]
+pub struct Tags {
+    pub artist: Option<String>,
+    pub title: Option<String>,
+    pub album: Option<String>,
+    pub duration: Option<f64>,
+}
+
+/// Komentarze Vorbis z nagłówka Ogg (Opus albo Vorbis): symphonia nie czyta ich dla Opusa.
+pub fn vorbis_comments(head: &[u8]) -> Tags {
+    let mut t = Tags::default();
+    let start = head
+        .windows(8)
+        .position(|w| w == b"OpusTags")
+        .map(|i| i + 8)
+        .or_else(|| {
+            head.windows(7)
+                .position(|w| w == b"\x03vorbis")
+                .map(|i| i + 7)
+        });
+    let Some(mut i) = start else { return t };
+    let u32_at = |i: usize| -> Option<usize> {
+        Some(u32::from_le_bytes(head.get(i..i + 4)?.try_into().ok()?) as usize)
+    };
+    let Some(vendor) = u32_at(i) else { return t };
+    i += 4 + vendor;
+    let Some(n) = u32_at(i) else { return t };
+    i += 4;
+    for _ in 0..n.min(200) {
+        let Some(len) = u32_at(i) else { break };
+        let Some(raw) = head.get(i + 4..i + 4 + len) else {
+            break;
+        };
+        i += 4 + len;
+        let s = String::from_utf8_lossy(raw);
+        let Some((k, v)) = s.split_once('=') else {
+            continue;
+        };
+        let v = Some(v.trim().to_string()).filter(|v| !v.is_empty());
+        match k.to_ascii_uppercase().as_str() {
+            "ARTIST" if t.artist.is_none() => t.artist = v,
+            "TITLE" => t.title = v,
+            "ALBUM" => t.album = v,
+            _ => {}
+        }
+    }
+    t
+}
+
+fn symphonia_tags(path: &Path) -> Tags {
+    let mut t = Tags::default();
+    let Ok(f) = std::fs::File::open(path) else {
+        return t;
+    };
+    let mut hint = Hint::new();
+    if let Some(e) = path.extension().and_then(|e| e.to_str()) {
+        hint.with_extension(e);
+    }
+    let mss = MediaSourceStream::new(Box::new(f), Default::default());
+    let Ok(mut probed) = symphonia::default::get_probe().format(
+        &hint,
+        mss,
+        &FormatOptions::default(),
+        &MetadataOptions::default(),
+    ) else {
+        return t;
+    };
+    let mut take = |rev: &symphonia::core::meta::MetadataRevision| {
+        for tag in rev.tags() {
+            let v = Some(tag.value.to_string()).filter(|v| !v.trim().is_empty());
+            match tag.std_key {
+                Some(StandardTagKey::Artist) if t.artist.is_none() => t.artist = v,
+                Some(StandardTagKey::TrackTitle) if t.title.is_none() => t.title = v,
+                Some(StandardTagKey::Album) if t.album.is_none() => t.album = v,
+                _ => {}
+            }
+        }
+    };
+    // ID3 siedzi przed strumieniem (probe), Vorbis/MP4 w samym kontenerze (format)
+    if let Some(rev) = probed.metadata.get().as_ref().and_then(|m| m.current()) {
+        take(rev);
+    }
+    if let Some(rev) = probed.format.metadata().current() {
+        take(rev);
+    }
+    if let Some(tr) = probed.format.default_track() {
+        let p = &tr.codec_params;
+        if let (Some(n), Some(tb)) = (p.n_frames, p.time_base) {
+            let tm = tb.calc_time(n);
+            t.duration = Some(tm.seconds as f64 + tm.frac);
+        }
+    }
+    t
+}
+
+/// Nazwy folderów i tagów, które nie mówią, kto gra: składanki, playlisty, ogólne katalogi.
+fn generic(name: &str) -> bool {
+    const NAMES: [&str; 20] = [
+        "various artists",
+        "various",
+        "va",
+        "v.a.",
+        "unknown artist",
+        "unknown",
+        "compilations",
+        "compilation",
+        "soundtracks",
+        "soundtrack",
+        "playlists",
+        "playlist",
+        "music",
+        "my music",
+        "muzyka",
+        "różni wykonawcy",
+        "nieznany wykonawca",
+        "składanki",
+        "playlisty",
+        "singles",
+    ];
+    NAMES.contains(&name.trim().to_lowercase().as_str())
+}
+
+/// CD1, „Disc 2”: foldery płyt wewnątrz albumu nie są ani albumem, ani wykonawcą.
+fn disc_folder(name: &str) -> bool {
+    let n = name.to_ascii_lowercase();
+    ["cd", "disc", "disk"]
+        .iter()
+        .find_map(|p| n.strip_prefix(p))
+        .map(str::trim)
+        .is_some_and(|r| !r.is_empty() && r.bytes().all(|b| b.is_ascii_digit()))
+}
+
+/// Zdejmuje numer ścieżki („03 ”, „1-01. ”, „07_”); gołą spację po liczbie bez zera
+/// przyjmuje tylko w tytule, bo „50 Cent” to wykonawca.
+fn strip_track_no(mut s: &str, bare_space: bool) -> &str {
+    for _ in 0..2 {
+        let n = s.bytes().take_while(u8::is_ascii_digit).count();
+        let rest = &s[n..];
+        let sep = rest.starts_with(['.', '-', '_', ')'])
+            || (rest.starts_with(' ') && (bare_space || s.starts_with('0')));
+        if n == 0
+            || n > 3
+            || !sep
+            || rest
+                .trim_start_matches(['.', '-', '_', ')', ' '])
+                .is_empty()
+        {
+            break;
+        }
+        s = rest.trim_start_matches(['.', '-', '_', ')', ' ']);
+    }
+    s
+}
+
+/// Wykonawca i tytuł z nazwy pliku („Wykonawca - Tytuł”, „01 - Wykonawca - Tytuł”), a gdy jej brak,
+/// z folderów pod wskazanym korzeniem: płaski folder, Wykonawca/utwór, [Gatunek/]Wykonawca/Album/utwór.
+pub fn from_name(path: &Path, root: &Path) -> Tags {
+    let stem = path
+        .file_stem()
+        .and_then(|s| s.to_str())
+        .unwrap_or("")
+        .replace(" – ", " - ");
+    let parts: Vec<&str> = stem
+        .split(" - ")
+        .map(str::trim)
+        .filter(|p| !p.is_empty())
+        .collect();
+    let parts = match parts.as_slice() {
+        [n, rest @ ..] if !rest.is_empty() && n.bytes().all(|b| b.is_ascii_digit()) => rest,
+        p => p,
+    };
+    let (artist, title) = match parts {
+        [] => (None, String::new()),
+        [title] => (None, strip_track_no(title, true).to_string()),
+        [artist, title @ ..] => (
+            Some(strip_track_no(artist, false).to_string()),
+            title.join(" - "),
+        ),
+    };
+    let mut dirs: Vec<&str> = path
+        .parent()
+        .and_then(|p| p.strip_prefix(root).ok())
+        .map(|rel| rel.iter().rev().filter_map(|s| s.to_str()).collect())
+        .unwrap_or_default();
+    dirs.retain(|d| !disc_folder(d));
+    // plik leżący wprost w dodanym folderze: sam ten folder bywa folderem wykonawcy
+    if dirs.is_empty() {
+        dirs.extend(root.file_name().and_then(|s| s.to_str()));
+    }
+    let from_dirs = match dirs.as_slice() {
+        [d, ..] if d.contains(" - ") => d.split(" - ").next(),
+        [artist] | [_, artist, ..] => Some(*artist),
+        [] => None,
+    };
+    let known = |a: &&str| !a.is_empty() && !generic(a);
+    Tags {
+        artist: artist
+            .filter(|a| known(&a.as_str()))
+            .or_else(|| from_dirs.map(str::trim).filter(known).map(String::from)),
+        title: Some(title).filter(|t| !t.is_empty()),
+        ..Default::default()
+    }
+}
+
+fn read_tags(path: &Path, root: &Path) -> Tags {
+    let ext = path
+        .extension()
+        .and_then(|e| e.to_str())
+        .unwrap_or("")
+        .to_ascii_lowercase();
+    // panika symphonii na uszkodzonym pliku zamknęłaby aplikację przy każdym starcie (skan rusza sam)
+    let mut t = std::panic::catch_unwind(|| symphonia_tags(path)).unwrap_or_default();
+    if (t.artist.is_none() || t.title.is_none()) && (ext == "opus" || ext == "ogg") {
+        let mut head = vec![0u8; 256 * 1024];
+        if let Ok(mut f) = std::fs::File::open(path) {
+            let n = f.read(&mut head).unwrap_or(0);
+            let v = vorbis_comments(&head[..n]);
+            t.artist = t.artist.or(v.artist);
+            t.title = t.title.or(v.title);
+            t.album = t.album.or(v.album);
+        }
+    }
+    // składanki bywają otagowane „Various Artists” zamiast wykonawcy utworu
+    t.artist = t.artist.filter(|a| !generic(a));
+    if t.artist.is_none() || t.title.is_none() {
+        let n = from_name(path, root);
+        t.artist = t.artist.or(n.artist);
+        t.title = t.title.or(n.title);
+    }
+    t
+}
+
+fn walk(dir: &Path, out: &mut Vec<PathBuf>, depth: usize) {
+    if depth > 12 || out.len() > 200_000 {
+        return;
+    }
+    let Ok(rd) = std::fs::read_dir(dir) else {
+        return;
+    };
+    for e in rd.flatten() {
+        let p = e.path();
+        let Ok(ft) = e.file_type() else { continue };
+        // dowiązania pomijamy, bo pętla w drzewie skanowałaby bez końca
+        if ft.is_dir() {
+            walk(&p, out, depth + 1);
+        } else if ft.is_file()
+            && p.extension()
+                .and_then(|x| x.to_str())
+                .is_some_and(|x| EXTS.contains(&x.to_ascii_lowercase().as_str()))
+        {
+            out.push(p);
+        }
+    }
+}
+
+fn mtime(p: &Path) -> i64 {
+    std::fs::metadata(p)
+        .and_then(|m| m.modified())
+        .ok()
+        .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0)
+}
+
+fn expand(folders: &[String]) -> Vec<PathBuf> {
+    let home = std::env::var("HOME")
+        .or_else(|_| std::env::var("USERPROFILE"))
+        .unwrap_or_default();
+    folders
+        .iter()
+        .map(|f| match f.trim().strip_prefix('~') {
+            Some(rest) if !home.is_empty() => PathBuf::from(format!("{home}{rest}")),
+            _ => PathBuf::from(f.trim()),
+        })
+        .collect()
+}
+
+/// Skanuje foldery w tle; niezmienione pliki (ta sama data) nie są czytane drugi raz.
+#[tauri::command(async)]
+pub fn local_scan(app: AppHandle, folders: Vec<String>) -> Result<(), String> {
+    if SCANNING.swap(true, Ordering::SeqCst) {
+        return Err("scan already running".into());
+    }
+    let folders = expand(&folders);
+    std::thread::spawn(move || {
+        let mut files = Vec::new();
+        for f in folders.iter().filter(|p| p.is_dir()) {
+            walk(f, &mut files, 0);
+        }
+        let known: HashMap<String, i64> = with(|c| {
+            let mut q = c.prepare(
+                "SELECT path, CASE WHEN parser=?1 THEN mtime ELSE -1 END FROM local_files",
+            )?;
+            let rows = q.query_map([PARSER], |r| Ok((r.get(0)?, r.get(1)?)))?;
+            Ok(rows.flatten().collect())
+        })
+        .unwrap_or_default();
+        let total = files.len();
+        let (mut added, mut skipped) = (0, 0);
+        for (i, p) in files.iter().enumerate() {
+            let key = p.to_string_lossy().to_string();
+            let m = mtime(p);
+            if known.get(&key) == Some(&m) {
+                continue;
+            }
+            let root = folders.iter().find(|r| p.starts_with(r));
+            let t = read_tags(p, root.map_or(Path::new(""), |r| r.as_path()));
+            let (Some(artist), Some(title)) = (t.artist, t.title) else {
+                skipped += 1;
+                // wpis zgadnięty starszą wersją nie może zostać, skoro dziś pliku nie da się rozpoznać
+                if known.contains_key(&key) {
+                    let _ = with(|c| c.execute("DELETE FROM local_files WHERE path=?1", [&key]));
+                }
+                continue;
+            };
+            let ok = with(|c| {
+                c.execute(
+                    "INSERT OR REPLACE INTO local_files(path,artist,title,album,duration,mtime,artist_key,title_key,parser)
+                     VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9)",
+                    params![key, artist, title, t.album, t.duration, m, artist_key(&artist), title_key(&title), PARSER],
+                )
+            });
+            added += usize::from(ok.is_ok());
+            if i % 50 == 0 {
+                let _ = app.emit(
+                    "local-scan",
+                    serde_json::json!({ "done": false, "seen": i, "total": total }),
+                );
+            }
+        }
+        // pliki usunięte z dysku albo spoza wybranych folderów nie mogą wygrywać ze streamem;
+        // stat każdego pliku idzie poza blokadą bazy, bo przy 30 tys. plików trwa ponad sekundę
+        let gone: Vec<&String> = known
+            .keys()
+            .filter(|p| {
+                !Path::new(p).is_file() || !folders.iter().any(|r| Path::new(p).starts_with(r))
+            })
+            .collect();
+        if !gone.is_empty() {
+            let _ = with(|c| {
+                let tx = c.unchecked_transaction()?;
+                for p in gone {
+                    tx.execute("DELETE FROM local_files WHERE path=?1", params![p])?;
+                }
+                tx.commit()
+            });
+        }
+        if let Ok(mut b) = BOUND.lock() {
+            *b = None;
+        }
+        forget_ids();
+        let count = with(|c| {
+            c.query_row("SELECT COUNT(*) FROM local_files", [], |r| {
+                r.get::<_, i64>(0)
+            })
+        })
+        .unwrap_or(0);
+        SKIPPED.store(skipped, Ordering::SeqCst);
+        let _ = app.emit(
+            "local-scan",
+            serde_json::json!({ "done": true, "seen": total, "total": total, "added": added, "skipped": skipped, "count": count }),
+        );
+        SCANNING.store(false, Ordering::SeqCst);
+    });
+    Ok(())
+}
+
+/// Systemowe okno wyboru folderu; Ok(None), gdy użytkownik je zamknął bez wyboru.
+#[tauri::command]
+pub async fn local_pick_folder(window: tauri::WebviewWindow) -> Result<Option<String>, String> {
+    let (tx, rx) = tokio::sync::oneshot::channel();
+    let parent = window.clone();
+    window
+        .run_on_main_thread(move || {
+            // GTK i AppKit tworzą okna tylko w głównym wątku; na wybór czekamy już poza nim
+            let _ = tx.send(
+                rfd::AsyncFileDialog::new()
+                    .set_parent(&parent)
+                    .pick_folder(),
+            );
+        })
+        .map_err(|e| e.to_string())?;
+    let picked = rx.await.map_err(|e| e.to_string())?.await;
+    Ok(picked.map(|h| h.path().to_string_lossy().into_owned()))
+}
+
+#[derive(Serialize)]
+pub struct LocalStatus {
+    count: usize,
+    folders: Vec<usize>,
+    skipped: usize,
+}
+
+/// Pliki pod każdym folderem po całych członach ścieżki, żeby D:\Music nie liczył D:\Music2.
+fn count_under(paths: &[String], roots: &[PathBuf]) -> Vec<usize> {
+    roots
+        .iter()
+        .map(|r| paths.iter().filter(|p| Path::new(p).starts_with(r)).count())
+        .collect()
+}
+
+#[tauri::command(async)]
+pub fn local_status(folders: Vec<String>) -> LocalStatus {
+    let paths: Vec<String> = with(|c| {
+        let mut q = c.prepare("SELECT path FROM local_files")?;
+        let rows = q.query_map([], |r| r.get(0))?;
+        Ok(rows.flatten().collect())
+    })
+    .unwrap_or_default();
+    LocalStatus {
+        count: paths.len(),
+        skipped: SKIPPED.load(Ordering::SeqCst),
+        folders: count_under(&paths, &expand(&folders)),
+    }
+}
+
+#[tauri::command(async)]
+pub fn local_forget() -> Result<(), String> {
+    if let Ok(mut b) = BOUND.lock() {
+        *b = None;
+    }
+    forget_ids();
+    with(|c| c.execute("DELETE FROM local_files", []).map(|_| ()))
+}
+
+/// Plik dla utworu po wykonawcy i tytule; przy znanej długości różnica ponad 6 s znaczy inną wersję.
+pub fn find(
+    c: &Connection,
+    artist: &str,
+    title: &str,
+    duration: Option<f64>,
+) -> rusqlite::Result<Option<PathBuf>> {
+    let (ak, tk) = (artist_key(artist), title_key(title));
+    if ak.is_empty() || tk.is_empty() || crate::db::is_variant(title) {
+        return Ok(None);
+    }
+    let row: Option<(String, Option<f64>)> = c
+        .query_row(
+            "SELECT path, duration FROM local_files WHERE artist_key=?1 AND title_key=?2
+             ORDER BY CASE WHEN ?3 IS NULL OR duration IS NULL THEN 0 ELSE ABS(duration - ?3) END LIMIT 1",
+            params![ak, tk, duration],
+            |r| Ok((r.get(0)?, r.get(1)?)),
+        )
+        .optional()?;
+    Ok(row
+        .filter(|(_, d)| match (d, duration) {
+            (Some(a), Some(b)) if b > 0.0 => (a - b).abs() <= 6.0,
+            _ => true,
+        })
+        .map(|(p, _)| PathBuf::from(p)))
+}
+
+/// Wiąże id z YouTube Music z lokalnym plikiem; zwraca true, gdy utwór zagra z dysku.
+/// Pusta biblioteka lokalna nie potrzebuje 500 zapytań przy każdej zmianie kolejki.
+pub fn has_files() -> bool {
+    with(|c| {
+        c.query_row("SELECT EXISTS(SELECT 1 FROM local_files)", [], |r| {
+            r.get::<_, bool>(0)
+        })
+    })
+    .unwrap_or(true)
+}
+
+/// 11 znaków jak id z YouTube (kolejka i proxy działają bez zmian), z „L” na końcu, którego YouTube nie daje:
+/// tam ostatni znak niesie 4 z 64 bitów, więc zawsze jest jednym z AEIMQUYcgkosw048.
+pub fn local_id(path: &str) -> String {
+    const ALPHA: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    let h = path.bytes().fold(0xcbf2_9ce4_8422_2325u64, |h, b| {
+        (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3)
+    });
+    let mut id: String = (0..10)
+        .map(|i| ALPHA[((h >> (i * 6)) & 63) as usize] as char)
+        .collect();
+    id.push('L');
+    id
+}
+
+pub fn is_local_id(id: &str) -> bool {
+    crate::downloads::valid_id(id) && id.ends_with('L')
+}
+
+// id pliku -> ścieżka; czytane z bazy na nowo, gdy id brakuje, bo skan w toku dopisuje pliki
+static IDS: Mutex<Option<HashMap<String, PathBuf>>> = Mutex::new(None);
+
+fn forget_ids() {
+    if let Ok(mut g) = IDS.lock() {
+        *g = None;
+    }
+}
+
+fn local_path(id: &str) -> Option<PathBuf> {
+    let mut g = IDS.lock().ok()?;
+    if !g.as_ref().is_some_and(|m| m.contains_key(id)) {
+        let paths: Vec<String> = with(|c| {
+            let mut q = c.prepare("SELECT path FROM local_files")?;
+            let rows = q.query_map([], |r| r.get(0))?;
+            Ok(rows.flatten().collect())
+        })
+        .ok()?;
+        *g = Some(
+            paths
+                .into_iter()
+                .map(|p| (local_id(&p), PathBuf::from(p)))
+                .collect(),
+        );
+    }
+    g.as_ref()?.get(id).cloned().filter(|p| p.is_file())
+}
+
+#[derive(Serialize)]
+pub struct LocalTrack {
+    id: String,
+    title: String,
+    artist: String,
+    album: Option<String>,
+    duration: Option<f64>,
+}
+
+// shortcut: bez okładek z plików, lista pokazuje zastępczą; dodać, gdy ktoś poprosi o okładki z tagów
+#[tauri::command(async)]
+pub fn local_list() -> Result<Vec<LocalTrack>, String> {
+    with(|c| {
+        let mut q = c.prepare(
+            "SELECT path, title, artist, album, duration FROM local_files
+             ORDER BY artist_key, album COLLATE NOCASE, path LIMIT 50000",
+        )?;
+        let rows = q.query_map([], |r| {
+            Ok(LocalTrack {
+                id: local_id(&r.get::<_, String>(0)?),
+                title: r.get(1)?,
+                artist: r.get(2)?,
+                album: r.get(3)?,
+                duration: r.get(4)?,
+            })
+        })?;
+        Ok(rows.flatten().collect())
+    })
+    .map_err(|e| e.to_string())
+}
+
+pub fn bind(id: &str, artist: &str, title: &str, duration: Option<f64>) -> bool {
+    if is_local_id(id) {
+        return local_path(id).is_some();
+    }
+    if !crate::downloads::valid_id(id) {
+        return false;
+    }
+    let found = with(|c| find(c, artist, title, duration))
+        .ok()
+        .flatten()
+        .filter(|p| p.is_file());
+    let Ok(mut g) = BOUND.lock() else {
+        return false;
+    };
+    let map = g.get_or_insert_with(HashMap::new);
+    match found {
+        Some(p) => {
+            if map.len() > 5000 {
+                map.clear();
+            }
+            map.insert(id.to_string(), p);
+            true
+        }
+        None => {
+            map.remove(id);
+            false
+        }
+    }
+}
+
+#[tauri::command(async)]
+pub fn local_bind(id: String, artist: String, title: String, duration: Option<f64>) -> bool {
+    bind(&id, &artist, &title, duration)
+}
+
+pub fn bound(id: &str) -> Option<PathBuf> {
+    if is_local_id(id) {
+        return local_path(id);
+    }
+    BOUND
+        .lock()
+        .ok()?
+        .as_ref()?
+        .get(id)
+        .cloned()
+        .filter(|p| p.is_file())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn local_ids_are_stable_and_never_youtube_ids() {
+        let a = local_id(r"D:\Music\Artist\01 Song.flac");
+        assert_eq!(a, local_id(r"D:\Music\Artist\01 Song.flac"));
+        assert_ne!(a, local_id(r"D:\Music\Artist\02 Song.flac"));
+        assert!(crate::downloads::valid_id(&a) && is_local_id(&a));
+        for yt in ["dQw4w9WgXcQ", "HyHNuVaZJ-k", "StZcUAPRRac", "4NRXx6U8ABQ"] {
+            assert!(!is_local_id(yt), "{yt}");
+        }
+    }
+
+    #[test]
+    #[ignore = "needs BYAZEN_TEST_WEBM pointing at a downloaded track"]
+    fn reads_tags_from_a_real_ogg_opus() {
+        let src = std::env::var("BYAZEN_TEST_WEBM").unwrap();
+        let dst = std::env::temp_dir().join(format!("byazen-local-{}.opus", std::process::id()));
+        let t = crate::opus_tags::Tags {
+            title: "Feel Good Inc",
+            artist: "Gorillaz",
+            album: "Demon Days",
+            cover_jpeg: None,
+        };
+        crate::opus_tags::webm_to_ogg(Path::new(&src), &dst, &t).unwrap();
+        let got = read_tags(&dst, &std::env::temp_dir());
+        let _ = std::fs::remove_file(&dst);
+        assert_eq!(got.artist.as_deref(), Some("Gorillaz"));
+        assert_eq!(got.title.as_deref(), Some("Feel Good Inc"));
+    }
+
+    #[test]
+    fn names_and_vorbis_comments() {
+        let t = from_name(
+            Path::new("/m/Daft Punk - One More Time.flac"),
+            Path::new("/m"),
+        );
+        assert_eq!(
+            (t.artist.as_deref(), t.title.as_deref()),
+            (Some("Daft Punk"), Some("One More Time"))
+        );
+        let t = from_name(
+            Path::new("/m/Justice/Cross/03 Genesis.mp3"),
+            Path::new("/m"),
+        );
+        assert_eq!(
+            (t.artist.as_deref(), t.title.as_deref()),
+            (Some("Justice"), Some("Genesis"))
+        );
+
+        let mut head = b"OggS....OpusTags".to_vec();
+        head.extend(3u32.to_le_bytes());
+        head.extend(b"lib");
+        head.extend(2u32.to_le_bytes());
+        for c in ["ARTIST=Air", "title=La femme d'argent"] {
+            head.extend((c.len() as u32).to_le_bytes());
+            head.extend(c.as_bytes());
+        }
+        let v = vorbis_comments(&head);
+        assert_eq!(v.artist.as_deref(), Some("Air"));
+        assert_eq!(v.title.as_deref(), Some("La femme d'argent"));
+    }
+
+    #[test]
+    fn truncated_webm_named_opus_falls_back_to_the_file_name() {
+        let mut b =
+            std::fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/tone.webm"))
+                .unwrap();
+        b.truncate(b.len() / 2);
+        let p = std::env::temp_dir().join(format!("Air - Kyoto {}.opus", std::process::id()));
+        std::fs::write(&p, b).unwrap();
+        let t = read_tags(&p, &std::env::temp_dir());
+        let _ = std::fs::remove_file(&p);
+        assert_eq!(t.artist.as_deref(), Some("Air"));
+    }
+
+    #[test]
+    fn track_numbers_and_disc_folders() {
+        assert_eq!(strip_track_no("03 Genesis", true), "Genesis");
+        assert_eq!(strip_track_no("1-01. Intro", true), "Intro");
+        assert_eq!(strip_track_no("07_Intro", false), "Intro");
+        assert_eq!(strip_track_no("01 Band", false), "Band");
+        assert_eq!(strip_track_no("50 Cent", false), "50 Cent");
+        assert_eq!(strip_track_no("10cc", false), "10cc");
+        assert_eq!(strip_track_no("1999", true), "1999");
+        assert_eq!(strip_track_no("01", true), "01");
+        assert!(disc_folder("CD1") && disc_folder("Disc 2") && !disc_folder("Cdelta"));
+        assert!(generic("Various Artists") && generic(" VA ") && !generic("Vanessa"));
+    }
+
+    /// Prawdziwe drzewo katalogów: puste pliki nie mają tagów, więc zostają nazwy plików i folderów.
+    #[test]
+    fn scans_common_folder_layouts() {
+        let base = std::env::temp_dir().join(format!("byazen-layouts-{}", std::process::id()));
+        let root = base.join("Muzyka");
+        let _ = std::fs::remove_dir_all(&base);
+        let untagged = [
+            "Wykonawca Plaski - Utwor Jeden.mp3",
+            "07 Bez Wykonawcy.flac",
+            "Rock/Kapela Testowa/Album Probny/01 - Utwor Dwa.flac",
+            "Kapela Testowa/Album Probny/CD2/03 Utwor Trzy.mp3",
+            "Solista/Utwor Cztery.ogg",
+            "Various Artists/Lato Mix/04 - Zespol Inny - Utwor Piec.mp3",
+            "Various Artists/Lato Mix/05 Utwor Szesc.mp3",
+            "Playlisty/Na Silownie/Duet Testowy - Utwor Siedem.m4a",
+            "Playlisty/Na Silownie/Utwor Osiem.wav",
+            "Kapela Testowa - Album Probny/02. Utwor Dziewiec.mp3",
+            "50 Procent - Utwor Dziesiec.aac",
+            "okladka.jpg",
+        ];
+        for f in untagged {
+            let p = root.join(f);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, b"x").unwrap();
+        }
+        let webm = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/tone.webm");
+        for (f, artist) in [
+            (
+                "Various Artists/Lato Mix/06 - Zespol Inny - Utwor Jedenascie.opus",
+                "Various Artists",
+            ),
+            ("Kapela Testowa/sciezka01.opus", "Otagowany Wykonawca"),
+        ] {
+            let tags = crate::opus_tags::Tags {
+                title: "Z Tagu",
+                artist,
+                album: "Lato Mix",
+                cover_jpeg: None,
+            };
+            crate::opus_tags::webm_to_ogg(&webm, &root.join(f), &tags).unwrap();
+        }
+
+        let mut files = Vec::new();
+        walk(&root, &mut files, 0);
+        let mut got: Vec<(String, Option<String>, Option<String>)> = files
+            .iter()
+            .map(|p| {
+                let t = read_tags(p, &root);
+                let rel = p
+                    .strip_prefix(&root)
+                    .unwrap()
+                    .to_string_lossy()
+                    .replace('\\', "/");
+                (rel, t.artist, t.title)
+            })
+            .collect();
+        got.sort();
+        let paths: Vec<String> = files.iter().map(|p| p.to_string_lossy().into()).collect();
+        let counts = count_under(&paths, &[root.join("Kapela Testowa"), base.join("Muz")]);
+        let _ = std::fs::remove_dir_all(&base);
+
+        let s = |v: &str| Some(v.to_string());
+        let want = [
+            ("07 Bez Wykonawcy.flac", None, s("Bez Wykonawcy")),
+            (
+                "50 Procent - Utwor Dziesiec.aac",
+                s("50 Procent"),
+                s("Utwor Dziesiec"),
+            ),
+            (
+                "Kapela Testowa - Album Probny/02. Utwor Dziewiec.mp3",
+                s("Kapela Testowa"),
+                s("Utwor Dziewiec"),
+            ),
+            (
+                "Kapela Testowa/Album Probny/CD2/03 Utwor Trzy.mp3",
+                s("Kapela Testowa"),
+                s("Utwor Trzy"),
+            ),
+            (
+                "Kapela Testowa/sciezka01.opus",
+                s("Otagowany Wykonawca"),
+                s("Z Tagu"),
+            ),
+            (
+                "Playlisty/Na Silownie/Duet Testowy - Utwor Siedem.m4a",
+                s("Duet Testowy"),
+                s("Utwor Siedem"),
+            ),
+            (
+                "Playlisty/Na Silownie/Utwor Osiem.wav",
+                None,
+                s("Utwor Osiem"),
+            ),
+            (
+                "Rock/Kapela Testowa/Album Probny/01 - Utwor Dwa.flac",
+                s("Kapela Testowa"),
+                s("Utwor Dwa"),
+            ),
+            ("Solista/Utwor Cztery.ogg", s("Solista"), s("Utwor Cztery")),
+            (
+                "Various Artists/Lato Mix/04 - Zespol Inny - Utwor Piec.mp3",
+                s("Zespol Inny"),
+                s("Utwor Piec"),
+            ),
+            (
+                "Various Artists/Lato Mix/05 Utwor Szesc.mp3",
+                None,
+                s("Utwor Szesc"),
+            ),
+            (
+                "Various Artists/Lato Mix/06 - Zespol Inny - Utwor Jedenascie.opus",
+                s("Zespol Inny"),
+                s("Z Tagu"),
+            ),
+            (
+                "Wykonawca Plaski - Utwor Jeden.mp3",
+                s("Wykonawca Plaski"),
+                s("Utwor Jeden"),
+            ),
+        ]
+        .map(|(p, a, t)| (p.to_string(), a, t));
+        assert_eq!(got, want);
+        assert_eq!(counts, [2, 0]);
+    }
+
+    #[test]
+    fn find_matches_keys_and_rejects_other_versions() {
+        let c = Connection::open_in_memory().unwrap();
+        migrate(&c);
+        let p = std::env::temp_dir().join(format!("byazen-local-{}.flac", std::process::id()));
+        std::fs::write(&p, b"fLaC").unwrap();
+        c.execute(
+            "INSERT INTO local_files VALUES(?1,'Air','La Femme d''Argent',NULL,428,0,'air','la femme d argent',1)",
+            params![p.to_string_lossy()],
+        )
+        .unwrap();
+        assert_eq!(
+            find(&c, "AIR", "La femme d'argent", Some(430.0)).unwrap(),
+            Some(p.clone())
+        );
+        assert_eq!(
+            find(&c, "Air", "La femme d'argent (Remastered)", None).unwrap(),
+            Some(p.clone())
+        );
+        assert_eq!(
+            find(&c, "Air", "La femme d'argent", Some(300.0)).unwrap(),
+            None
+        );
+        assert_eq!(
+            find(&c, "Air", "La femme d'argent (Live)", None).unwrap(),
+            None
+        );
+        let _ = std::fs::remove_file(p);
+    }
+}

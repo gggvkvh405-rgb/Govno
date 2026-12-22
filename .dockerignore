@@ -1,6 +1,10 @@
-build
+node_modules
+src-tauri/target
+src-tauri/gen
 dist
-.dart_tool
-.idea
-.github
+dist-artifacts
 .git
+certs
+*.pfx
+.vite
+coverage

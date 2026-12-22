@@ -1,0 +1,45 @@
+name: windows-exe
+# быстрый одиночный билд Windows x64 по push этой ветки (полный build.yml гоняет все платформы)
+on:
+  push:
+    branches: [arena/b9a8051c-govno]
+  workflow_dispatch:
+concurrency:
+  group: windows-exe-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    env:
+      REL: src-tauri/target/x86_64-pc-windows-msvc/release
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: pnpm }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: 'x86_64-pc-windows-msvc' }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: src-tauri, key: 'x64-exe' }
+      - run: pnpm install --frozen-lockfile
+      - name: build installer + portable exe
+        shell: bash
+        env:
+          BYAZEN_SKIP_CODESIGN: '1'
+          RUSTFLAGS: '-C target-feature=+crt-static'
+        run: |
+          # секрета TAURI_SIGNING_PRIVATE_KEY в этом репозитории нет, поэтому апдейтер-артефакты выключаем
+          pnpm tauri build --target x86_64-pc-windows-msvc --bundles nsis,msi --config '{"bundle":{"createUpdaterArtifacts":false}}'
+          mkdir -p portable
+          V=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          cp "$REL/byazen-player.exe" "portable/ByAzen_${V}_x64_portable.exe"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: byazen-windows-x64
+          if-no-files-found: error
+          path: |
+            src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*-setup.exe
+            src-tauri/target/x86_64-pc-windows-msvc/release/bundle/msi/*.msi
+            portable/*.exe

@@ -1,0 +1,153 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ByAzen",
+  "version": "4.10.2",
+  "identifier": "com.byazen.player",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "windows": [
+      {
+        "title": "ByAzen",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 720,
+        "minHeight": 460,
+        "center": true,
+        "decorations": false,
+        "backgroundColor": "#171a22",
+        "additionalBrowserArgs": "--disable-features=BlockInsecurePrivateNetworkRequests,PrivateNetworkAccessSendPreflights,PrivateNetworkAccessRespectPreflightResults,IntensiveWakeUpThrottling,msWebOOUI,msPdfOOUI,msSmartScreenProtection,SpareRendererForSitePerProcess,BackForwardCache,Translate,OptimizationHints,MediaRouter,AutofillServerCommunication --disable-background-networking --disable-component-update --disable-domain-reliability --disable-sync --no-pings --renderer-process-limit=1 --in-process-gpu"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; connect-src 'self' ipc: http://ipc.localhost https: wss: ws: http://127.0.0.1:* http://localhost:*; img-src 'self' https: data: blob: http://127.0.0.1:*; media-src 'self' https: blob: http://127.0.0.1:* http://localhost:*; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; worker-src 'self' blob:"
+    }
+  },
+  "bundle": {
+    "category": "Music",
+    "shortDescription": "Independent desktop music player. Not affiliated with Google or YouTube.",
+    "longDescription": "ByAzen is an independent desktop music player (custom UI, synced lyrics, plugins). Catalog and playback use YouTube Music as a data source. The software is not affiliated with, endorsed by, or sponsored by Google or YouTube.",
+    "copyright": "Copyright © 2026 ByAzen contributors",
+    "publisher": "ByAzen",
+    "homepage": "https://github.com/byazen/byazen-player",
+    "license": "AGPL-3.0-only",
+    "licenseFile": "../LICENSE",
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "targets": ["nsis", "msi", "app", "dmg", "deb", "rpm"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../LICENSE": "LICENSE",
+      "../NOTICE": "NOTICE",
+      "../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md"
+    },
+    "windows": {
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "http://timestamp.digicert.com",
+      "tsp": true,
+      "signCommand": {
+        "cmd": "powershell",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "../scripts/sign-windows.ps1",
+          "%1"
+        ]
+      },
+      "webviewInstallMode": {
+        "type": "embedBootstrapper",
+        "silent": true
+      },
+      "wix": {
+        "language": "en-US",
+        "upgradeCode": "c4e8a91b-2f6d-4b70-9e13-7a5c0d18f246",
+        "bannerPath": "wix/banner.bmp",
+        "dialogImagePath": "wix/dialog.bmp"
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": false,
+        "compression": "lzma",
+        "languages": ["English", "Polish"],
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "startMenuFolder": "ByAzen",
+        "headerImage": "nsis/header.bmp",
+        "sidebarImage": "nsis/sidebar.bmp",
+        "template": "nsis/installer.nsi",
+        "customLanguageFiles": {
+          "English": "nsis/English.nsh",
+          "Polish": "nsis/Polish.nsh"
+        }
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "hardenedRuntime": true,
+      "signingIdentity": "-",
+      "entitlements": "macos/Entitlements.plist",
+      "dmg": {
+        "background": "macos/dmg-background.png",
+        "windowSize": { "width": 660, "height": 400 },
+        "appPosition": { "x": 180, "y": 190 },
+        "applicationFolderPosition": { "x": 480, "y": 190 }
+      }
+    },
+    "linux": {
+      "rpm": {
+        "desktopTemplate": "linux/byazen.desktop",
+        "postInstallScript": "linux/postinst.sh",
+        "files": {
+          "/usr/share/metainfo/com.byazen.player.metainfo.xml": "linux/byazen.metainfo.xml",
+          "/usr/lib/udev/rules.d/70-byazen-dualsense.rules": "linux/70-byazen-dualsense.rules"
+        },
+        "recommends": [
+          "gstreamer1-plugins-base",
+          "gstreamer1-plugins-good",
+          "gstreamer1-plugin-libav",
+          "gstreamer-plugins-base",
+          "gstreamer-plugins-good",
+          "gstreamer-plugins-libav"
+        ]
+      },
+      "deb": {
+        "section": "sound",
+        "desktopTemplate": "linux/byazen.desktop",
+        "postInstallScript": "linux/postinst.sh",
+        "files": {
+          "/usr/share/metainfo/com.byazen.player.metainfo.xml": "linux/byazen.metainfo.xml",
+          "/usr/lib/udev/rules.d/70-byazen-dualsense.rules": "linux/70-byazen-dualsense.rules"
+        },
+        "depends": [
+          "libwebkit2gtk-4.1-0",
+          "libgtk-3-0",
+          "libayatana-appindicator3-1",
+          "gstreamer1.0-plugins-base",
+          "gstreamer1.0-plugins-good",
+          "gstreamer1.0-libav"
+        ]
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEZENTM4RkE3M0ExMzI4OUIKUldTYktCTTZwNDlUL2R1Yi9JUENWakw2VG11MFlIQWRkSGU3YU5oanNpT3cwOTJSSTVBSU9SR1UK",
+      "endpoints": [
+        "https://github.com/byazen/byazen-player/releases/latest/download/latest.json"
+      ]
+    }
+  }
+}

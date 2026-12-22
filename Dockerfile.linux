@@ -1,0 +1,27 @@
+# Arch: WebKitGTK z upstreamu bez łatki Debiana na NVIDII i układ katalogów, którego oczekuje quick-sharun
+# oficjalny obraz Archa jest tylko amd64, więc na arm64 CI bierze obraz autorów quick-sharun
+ARG BASE=archlinux:base-devel
+FROM ${BASE}
+
+RUN pacman -Syu --noconfirm --needed \
+    base-devel git curl wget file patchelf cmake xorg-server-xvfb xorg-xauth dbus ttf-dejavu \
+    rustup nodejs npm \
+    webkit2gtk-4.1 gtk3 libayatana-appindicator librsvg openssl systemd-libs alsa-lib \
+    gstreamer gst-plugins-base gst-plugins-good gst-libav pipewire-alsa alsa-plugins \
+  && rustup default stable \
+  && npm install -g pnpm@10.18.3 \
+  && rm -rf /var/cache/pacman/pkg/*
+
+# Mesa z Archa ciągnie LLVM (+100 MB) i radeonsi pod nowe jądro, więc quick-sharun ją odrzuca; mini działa na starszych
+RUN curl -fsSL -o /tmp/gdp.sh \
+    https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/a159da2858637fc3e8c480581b2999640ebbfe30/useful-tools/get-debloated-pkgs.sh \
+  && echo "d215f7676785f1a1bb8784e69085d66c1df81488ef31f1ba7198325a5be05130  /tmp/gdp.sh" | sha256sum -c - \
+  && sh /tmp/gdp.sh --add-opengl \
+  && ! ldd /usr/lib/libgallium-*.so | grep -q libLLVM \
+  && rm -rf /tmp/gdp.sh /var/cache/pacman/pkg/*
+
+WORKDIR /src
+COPY scripts/linux-build-inner.sh /usr/local/bin/byazen-linux-build
+RUN chmod +x /usr/local/bin/byazen-linux-build
+
+ENTRYPOINT ["/usr/local/bin/byazen-linux-build"]

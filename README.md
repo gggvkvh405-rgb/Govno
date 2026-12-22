@@ -1,233 +1,256 @@
-<div align="center">
-  <img width="600" src="assets/branding/spotube_banner.png" alt="ByAzen Logo">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" width="100%" alt="ByAzen, a desktop player for YouTube Music. Windows, Linux, macOS, free and open source">
+</picture>
 
-A cross-platform extensible open-source music streaming platform.<br>
-Bring your own music metadata/playlist/audio-source with plugins created by community or by
-yourself. A small step towards the decentralized music streaming era!
+<p align="center">
+  A desktop player for YouTube Music with synced lyrics and its own audio engine in Rust.<br>
+  10 MB installer on Windows, about 15 MB of RAM when it plays from the tray.
+</p>
 
-<a href="https://spotube.org"><img alt="Visit the website" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/documentation/website_vector.svg"></a>
-<a href="https://discord.gg/uJ94vxB6vg"><img alt="Discord Server" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/social/discord-plural_vector.svg"></a>
+<p align="center">
+  <a href="#download"><b>download</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://byazen.me">website</a>
+  &nbsp;·&nbsp;
+  <a href="#what-it-does">what it does</a>
+  &nbsp;·&nbsp;
+  <a href="#questions">questions</a>
+  &nbsp;·&nbsp;
+  <a href="docs/PLUGINS.md">plugins</a>
+  &nbsp;·&nbsp;
+  <a href="#privacy">privacy</a>
+  &nbsp;·&nbsp;
+  <a href="docs/BUILDING.md">build it yourself</a>
+  &nbsp;·&nbsp;
+  <a href="https://discord.gg/b5raDnbFQY">discord</a>
+</p>
 
-<a href="https://patreon.com/krtirtho"><img alt="Support me on Patron" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/patreon-singular_vector.svg"></a>
-<a href="https://www.buymeacoffee.com/krtirtho"><img alt="Buy me a Coffee" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/buymeacoffee-singular_vector.svg"></a>
+<a href="https://github.com/byazen/byazen-player/releases/latest"><img src="assets/showcase.svg" width="100%" alt="ByAzen screens: home, lyrics, explore, queue and plugins"></a>
 
-[![HackerNews](https://hackerbadge.vercel.app/api?id=39066136&type=dark)](https://news.ycombinator.com/item?id=39066136)
+## Download
 
-<a href="https://opencollective.com/spotube"><img src="https://opencollective.com/spotube/donate/button.png?color=blue" alt="Donate to our Open Collective" height="45"></a>
+<a href="https://github.com/byazen/byazen-player/releases/latest"><img src="assets/dl-windows-wide.svg" width="100%" alt="Download for Windows 10 and 11: installer or portable, 64 or 32 bit"></a><a href="https://github.com/byazen/byazen-player/releases/latest"><img src="assets/dl-linux.svg" width="50%" alt="Download for Linux: deb, rpm or AppImage"></a><a href="https://github.com/byazen/byazen-player/releases/latest"><img src="assets/dl-macos.svg" width="50%" alt="Download for macOS 11 or newer, universal"></a>
 
----
+With [Scoop](https://scoop.sh): `scoop bucket add byazen https://github.com/byazen/scoop-byazen`, then `scoop install byazen/byazen`.
 
-![ByAzen Desktop](assets/feature-graphics/readme-hero.png)
-![ByAzen Mobile](assets/feature-graphics/readme-mobile.png)
-
-****</div>
-
-## 🌃 Features
-
-- 🧩 Plugin powered, supports any platform or custom music service through plugins.
-- 🗺️ Community driven plugins for popular platforms or create your own.
-- ⬇️ Freely downloadable tracks with tagged **metadata**.
-- 🖥️ 📱 Cross-platform support.
-- 🪶 Small size & less data usage.
-- 🕒 Time synced lyrics regardless of the plugin support.
-- ✋ No telemetry, diagnostics or user data collection.
-- 🚀 Native performance.
-- 📖 Open source/libre software.
-- 🔉 Playback control is done locally, not on the server.
-
-### ⬇️ Download
-
-Download ByAzen from the Official Website: https://spotube.org
-
-### 🔄 Nightly Builds
-
-Grab the latest nightly builds of
-ByAzen [from the Offical Website](https://spotube.org/downloads/nightly).
+The builds aren't signed yet, so Windows SmartScreen will complain: More info → Run anyway. Free code signing
+from [SignPath.io](https://about.signpath.io), with a certificate by [SignPath Foundation](https://signpath.org),
+is being set up ([code signing policy](CODE_SIGNING.md)).
 
 <details>
-<summary>
-<h3 style="display: inline;">🕳️ Building from source [Click to expand]</h3>
-</summary>
-<hr/>
-<a href="https://github.com/team-spotube/spotube/actions"><img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/KRTirtho/spotube/spotube-release-binary.yml?+label=Build%20Status"></a>
+<summary>Which file do I need?</summary>
+<br>
 
-ByAzen is a Compose Multiplatform app.
+| System               | File                                                                                |
+| -------------------- | ----------------------------------------------------------------------------------- |
+| Windows 10/11        | `ByAzen_<version>_x64-setup.exe`, or `_x64_portable.exe` if you can't install stuff |
+| Windows on ARM       | `ByAzen_<version>_arm64-setup.exe` / `_arm64_portable.exe`                          |
+| Old 32-bit Windows   | `ByAzen_<version>_x86-setup.exe` / `_x86_portable.exe`                              |
+| Debian, Ubuntu, Mint | `ByAzen_<version>_amd64.deb`                                                        |
+| Fedora, openSUSE     | `ByAzen-<version>-1.x86_64.rpm`                                                     |
+| Any Linux            | `ByAzen_<version>_amd64.AppImage`                                                   |
+| Linux on ARM64       | `ByAzen_<version>_arm64.deb`, `ByAzen-<version>-1.aarch64.rpm`, `_aarch64.AppImage` |
+| macOS 11+            | `ByAzen_<version>_universal.dmg` (built by CI, I don't have a Mac to test it)       |
 
-### 1. Prerequisites
-
-- **JDK 21** to run Gradle (the Gradle daemon JDK and GraalVM are provisioned automatically).
-- **Rust** (`rustup` + `cargo`), for the `composeApp` library built
-  through [Gobley](https://gobley.dev).
-- **Android SDK**, only for Android builds.
-- **[ComposeNativeWebview](https://github.com/kdroidFilter/ComposeNativeWebview)**, which isn't on
-  Maven Central yet. Clone it at the commit pinned as `COMPOSE_WEBVIEW_COMMIT` in [
-  `spotube-release-binary.yml`](.github/workflows/spotube-release-binary.yml) and run
-  `./gradlew publishToMavenLocal` in it.
-- **Linux only: runtime libraries, including VLC.** Needed to run the app, including
-  `:composeApp:run`:
-
-  | Distro                   | Command                                                                                                                                                          |
-  | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-  | Debian/Ubuntu            | `sudo apt-get install libvlc5 vlc-plugin-base libwebkit2gtk-4.1-0 libgtk-3-0 libasound2 libgl1 libxtst6 libxi6 libxrender1`                                      |
-  | Fedora                   | `sudo dnf install vlc-libs webkit2gtk4.1 gtk3 alsa-lib mesa-libGL libXtst libXi libXrender` (`vlc-libs` needs [RPM Fusion](https://rpmfusion.org/Configuration)) |
-  | Arch / CachyOS / Manjaro | `sudo pacman -S vlc webkit2gtk-4.1 gtk3 alsa-lib libglvnd libxtst libxi libxrender`                                                                              |
-  | openSUSE                 | `sudo zypper install libvlc5 libwebkit2gtk-4_1-0 libgtk-3-0 libasound2 Mesa-libGL1 libXtst6 libXi6 libXrender1`                                                  |
-
-  On Ubuntu 24.04+/Debian 13, `libgtk-3-0` and `libasound2` are `libgtk-3-0t64` and `libasound2t64`;
-  apt resolves this itself.
-
-### 2. Run in development
-
-Desktop (JVM), fastest edit/run loop
-```bash
-./gradlew :composeApp:run
-```
-
-Android debug APK
-```bash
-./gradlew :composeApp:assembleStableDebug
-```
-> Use `./gradlew :composeApp:assembleNightlyDebug` for the nightly channel.
-
-Development builds stay fast: the release-only optimizations below are skipped.
-
-### 3. Build the desktop app
-
-A native build takes **about 10 minutes**, uses **every CPU core** and peaks at **~15 GB of RAM**.
-It only happens for the tasks below, never for `run`.
-
-**Native toolchain** (Nucleus downloads GraalVM CE on the first build; set `GRAALVM_HOME` to use
-your own):
-
-| OS      | Requirements                                                                                                                                                                                                                                                    |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Linux   | `gcc`, `zlib` headers, `patchelf`; `rpm` for `.rpm`, `fuse` + `zstd` for `.AppImage`. <br/>Debian/Ubuntu: `sudo apt-get install build-essential zlib1g-dev patchelf rpm fuse zstd`. <br/>Fedora: `sudo dnf install gcc zlib-devel patchelf rpm-build fuse zstd` |
-| macOS   | Xcode Command Line Tools (`xcode-select --install`)                                                                                                                                                                                                             |
-| Windows | Visual Studio Build Tools with "Desktop development with C++" (use an "x64 Native Tools" prompt if `native-image` can't find MSVC)                                                                                                                              |
-
-**Build and run the app folder:**
-
-```bash
-./gradlew :composeApp:createGraalvmNativeDistributable
-```
-> Output folder: composeApp/build/compose/binaries/main/graalvm-app/
-
-Build and launch in one step
-```bash
-./gradlew :composeApp:runGraalvmNativeDistributable
-```
-
-Keep the `spotube` binary next to the libraries it was built with; it loads them from its own
-folder.
-
-**Installers** (each OS builds only its own):
-
-| OS               | Command                                                                 |
-| ---------------- | ----------------------------------------------------------------------- |
-| Linux            | `./gradlew :composeApp:packageGraalvmDeb :composeApp:packageGraalvmRpm` |
-| Linux (AppImage) | `./gradlew :composeApp:packageGraalvmAppImage -PappImage=true`          |
-| Windows          | `./gradlew :composeApp:packageGraalvmExe` (or `packageGraalvmMsi`)      |
-| macOS            | `./gradlew :composeApp:packageGraalvmDmg`                               |
-> Output folder: `composeApp/build/compose/binaries/main/graalvm-<format>`
-
-> [!Tip]
-> Add `-Pnightly=true` for the nightly channel (separate icons and name).
-
-<details>
-<summary>How the Linux AppImage bundle works</summary>
-
-- [`DownloadLinuxGtkBundleTask`](buildSrc/src/main/kotlin/org/spotube/gradle/DownloadLinuxGtkBundleTask.kt)
-  downloads the Ubuntu 24.04 packages (audio-only VLC via
-  [vlcj-bundler](https://github.com/team-spotube/vlcj-bundler-gradle-plugin), GTK 3, WebKitGTK 4.1,
-  glib-networking), keeps only what GTK/WebKit reach and relocates the libraries with `patchelf`.
-  Needs `ar`, `tar`, `zstd`, `readelf`, `patchelf`.
-- WebKitGTK has its helper-process path compiled in, so
-  [`AppImageEnvironment`](composeApp/src/jvmMain/kotlin/org/spotube/spotube/core/appimage/AppImageEnvironment.kt)
-  patches it to a relative path and moves to that directory at startup. It also sets
-  `GIO_EXTRA_MODULES` and `WEBKIT_DISABLE_DMABUF_RENDERER=1` (the bundled WebKitGTK 2.44 never
-  paints against a newer host Mesa).
-- `main()` must call `GraalVmInitializer.initialize()` first: the VLC loader and the environment
-  setup read `compose.application.resources.dir`.
+On macOS open it once, then System Settings → Privacy & Security → Open Anyway. `SHA256SUMS` is attached to
+every release.
 
 </details>
 
-### 4. Native build breaks, JVM works
+## What it does
 
-A native image is a closed world: everything reached through reflection, JNI or JNA (vlcj, Zipline,
-NewPipe, ktor, datastore, ...) must be declared at build time. Nucleus generates most of it; the
-rest lives in [`composeApp/graalvm/reachability-metadata.json`](composeApp/graalvm/reachability-metadata.json).
+<img src="assets/card-lyrics-wide.svg" width="100%" alt="Lyrics from 11 sources: LRCLib, Musixmatch, YouTube Music, LyricsPlus, Boidu, Unison, NetEase, QQ Music, Kugou, Genius and lyrics.ovh. Synced, with karaoke fill, an overlay and a window for your second screen"><img src="assets/card-eq.svg" width="50%" alt="A 15-band EQ in a small Rust audio engine, with loudness normalization next to it"><img src="assets/card-crossfade.svg" width="50%" alt="Crossfade and gapless: 2 to 12 second crossfades, or songs that run into each other without a gap"><img src="assets/card-remote-wide.svg" width="100%" alt="Your phone is the remote: scan the code on the same Wi-Fi, then skip, like and change the volume from the phone. Queue, live lyrics and search are there too"><img src="assets/card-plugins.svg" width="50%" alt="36 plugins: hotkeys, an A-B loop, Discord, ListenBrainz, a mini player. Turn on what you want"><img src="assets/card-offline.svg" width="50%" alt="Offline, no ads, no telemetry: save tracks and play them without internet, settings stay on your computer">
 
-Symptoms: `ClassNotFoundException`, `NoSuchMethodException` or `MissingReflectionRegistrationError`
-in the native binary, while `:composeApp:run` works.
+### Listening
 
-1. `./gradlew :composeApp:runWithNativeAgent` starts the app on the JVM with GraalVM's tracing agent.
-2. Use the broken feature, then **close the window normally**. Ctrl+C discards the recording.
-3. Commit the updated JSON in `composeApp/graalvm/` and rebuild.
+- Home, Explore with charts, moods and genres, Search, and a Library with podcasts and history
+- A queue with drag and drop, shuffle and loop, and a radio that keeps going after the last track. It skips
+  remixes and sped-up copies of the song you just heard, songs you skipped or disliked, and anything played in
+  the last two days
+- Crossfade, gapless playback, loudness normalization and a pick of the output device. Automix picks the
+  crossfade length from the songs' energy and starts it on the beat, and the next songs can be sorted by tempo
+  or genre
+- Headphone correction from the AutoEq index or an Equalizer APO file, and bit-perfect output on Windows
+  (WASAPI exclusive, at the song's own sample rate and bit depth)
+- A waveform in the seek bar, drawn from the loudness of the whole song
+- Speed with the pitch kept, or the key moved up or down by semitones, plus an A-B loop, a sleep timer and a
+  bass boost, with a limiter so loud presets don't clip
+- Cast to a Chromecast, Google TV, DLNA receiver (most smart TVs, Kodi) or AirPlay TV
+- Karaoke: the lead vocals come out on your own computer, with a model from
+  [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui). Nothing is uploaded, and the
+  next songs in the queue are ready before they play
+- Play Anywhere: move the song you're playing, at the same second, to ByAzen on your other computer, and use the
+  phone remote away from home. Both go encrypted through an ntfy relay
+- Block artists you don't want to hear, or skip AI-generated music with a community list
+  ([Soul Over AI](https://souloverai.com) and [Spotify AI Blocker](https://github.com/CennoxX/spotify-ai-blocker))
 
-> [!Tip]
-> `./gradlew :composeApp:runGraalvmNative` is a faster debug loop: a quick `-Ob` build that names the
-> missing registration.
+### Your music
 
-> [!Warning]
-> Keep the hand-written `uk.co.caprica.vlcj.binding.lib.LibVlc` entry, or playback fails to initialize.
+- Playlists you can edit, merge and reorder, synced back to YouTube Music, plus local folders for the sidebar
+- A library on your computer: collections in folders and tags for any song, sorted by title, artist, plays or
+  last played
+- Your own FLAC, MP3 and Opus files: any YouTube Music song that matches a file by artist, title and length plays
+  from the disk, with the same playlists and covers. The files also get their own category in the Library
+- Downloads for offline play, and copies of them in any folder as MP3 320 kb/s, FLAC, WAV or the original file,
+  with title, artist and cover
+- For you starts with shelves worked out from what you play, and a listening recap shows your minutes, top
+  artists and songs, streaks and the hours you listen, per year, month or all time. Both work without an account
+- Playlists go to Spotify and come back from it, matched track by track, or out to CSV and JSON. A public link
+  from Spotify, Apple Music, Deezer or TIDAL, or a pasted list of songs, becomes a YouTube Music playlist
 
-### 5. Production vs development builds
+### Around the player
 
-Production mode turns on automatically for `package*`, `create*`, `notarize*` and
-`nativeImageCompile` tasks. Force it with `-Pproduction=true|false`.
+- Last.fm and ListenBrainz scrobbling, Discord presence, DualSense, global hotkeys you can rebind
+- A Listening Room for friends on the same network, a now playing card, and a webhook for Stream Deck or Home
+  Assistant
+- Optional Google sign-in for your library, the session stays on your machine; you can also take it from Firefox
+  or a Chromium browser, and switch between several accounts from the title bar
+- A local REST API and an MCP server for scripts and automation, off until you turn it on
+- Your own plugins: a folder with a manifest and a script, run in a sandbox with only the permissions it asks for
+- Updates download in the background and install when you close ByAzen
+- English, Polish, German, Spanish, French, Brazilian Portuguese and Italian
 
-| Area        | Development            | Production                                                                                                               |
-| ----------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Rust lib    | fast `debug` profile   | `release` with LTO and stripping (31 MB → 1.8 MB)                                                                        |
-| Desktop app | hot-reloadable JVM app | size-optimized (`-Os`) GraalVM native image                                                                              |
-| Native libs | all                    | host OS/CPU only; Skia loaded from `lib/`; on Linux ~10 KB `libjvm.so`/`libjava.so` shims instead of the JDK's 28 MB one |
+Every plugin is described in [docs/PLUGINS.md](docs/PLUGINS.md).
 
-Android picks the Rust profile from its build type.
+## Light on memory
 
-### 6. Releases
+<img src="assets/card-ram.svg" width="100%" alt="RAM use while a song plays: main window and mini player about 160 MB, main window alone about 135 MB, in the tray with the mini player about 40 MB, in the tray alone 15 MB">
 
-Run [`spotube-release-binary.yml`](.github/workflows/spotube-release-binary.yml) manually
-(`workflow_dispatch`) as `stable`, `beta` or `nightly`.
+Closing to the tray drops the main window after 30 s and the Rust engine keeps playing. On Windows the same
+happens after 90 s minimized; the taskbar button stays and a click brings the window back where you left it.
+With the mini player closed too there's no WebView2 running at all, one process and next to no CPU.
+Scrobbling, Discord, the webhook, stats, SponsorBlock and the sleep timer keep going without it
+([which plugins](docs/PLUGINS.md#when-the-window-is-gone)).
 
-- **Beta:** the stable build as a draft, tagged `v<version>-beta.N`. Set `betaNumber` in
-  `composeApp/build.gradle.kts` to N, and back to `null` for stable.
-- **Desktop:** each platform (Linux x86_64 and aarch64, Windows, macOS Apple silicon and Intel) builds its installers on its
-  own runner.
-- **Android:** a signed APK.
+Measured on Windows 11 with a song playing and synced lyrics on screen: the Memory column in Task Manager for
+every ByAzen and WebView2 process, added up. The tray numbers settle about a minute after the window goes away.
+
+## Questions
+
+<details>
+<summary>Do I need YouTube Premium or a Google account?</summary>
+<br>
+
+No. Without signing in you get everything except your own library, likes and playlists. ByAzen plays the
+best free stream YouTube Music serves, Opus at about 160 kbps. Signed in with Premium, it gets the 256 kbps
+stream like the official app.
 
 </details>
-<hr/>
 
-## 📚 Resources
+<details>
+<summary>Is it allowed? Can my account get banned?</summary>
+<br>
 
-**Core stack**
-- [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform.html)
-- [Compose Multiplatform](https://www.jetbrains.com/compose-multiplatform/)
-- [Compose Hot Reload](https://github.com/JetBrains/compose-hot-reload)
-- [Koin for KMP](https://insert-koin.io/docs/reference/koin-mp/kmp)
-- [Ktor client](https://ktor.io/docs/client-create-multiplatform-application.html)
-- [DataStore for KMP](https://developer.android.com/kotlin/multiplatform/datastore)
+YouTube's terms don't allow unofficial clients, so using ByAzen is your own risk. ByAzen talks to YouTube Music
+the same way the website does, with your session if you sign in, and the cookies only ever go to Google.
+If you'd rather not risk your main account, don't sign in.
 
-**Desktop and native**
-- [Nucleus](https://github.com/kdroidFilter/Nucleus): desktop packaging and GraalVM integration
-- [ComposeNativeWebview](https://github.com/kdroidFilter/ComposeNativeWebview)
-- [GraalVM Native Image](https://www.graalvm.org/latest/reference-manual/native-image/) and its
-  [reachability metadata](https://www.graalvm.org/latest/reference-manual/native-image/metadata/)
-- [Gobley](https://gobley.dev): Rust in Kotlin Multiplatform
-- [vlcj](https://github.com/caprica/vlcj): VLC bindings for audio playback
+</details>
 
-**Plugins**
-- [Zipline](https://github.com/cashapp/zipline): runs the JS plugins
+<details>
+<summary>How is it different from other YouTube Music desktop apps?</summary>
+<br>
 
-## 👥 The ByAzen team
+Most of them put the YouTube Music website in a browser window. ByAzen draws its own interface, plays the audio
+in a small engine written in Rust and doesn't need yt-dlp, Node, mpv or ffmpeg. That's why it can let the whole
+interface go when it sits in the tray, and why it has its own EQ, crossfade and gapless playback.
 
-- [Kingkor Roy Tirtho](https://github.com/team-spotube) - The Founder, Maintainer and Lead Developer
-- [Owen Connor](https://github.com/owencz1998) - The Cool Discord Moderator
-- [Piotr Rogowski](https://github.com/karniv00l) - The MacOS Developer
-- [Rusty Apple](https://github.com/RustyApple) - The Mysterious Unknown Guy
+</details>
 
-## 💼 License
+<details>
+<summary>What doesn't work yet?</summary>
+<br>
 
-ByAzen is open source and licensed under the [AGPL-3.0-or-later](/LICENSE) License.
+- No light theme yet. Themes are next on the list below.
+- AirPlay only reaches receivers that take a link without pairing; newer Apple TVs ask for pairing, which ByAzen
+  doesn't do. The Listening Room only works on one network.
+- Downloads are kept as the `.webm` or `.m4a` files YouTube streams; MP3, FLAC and WAV are copies you save to a
+  folder.
+- I can't test the macOS build myself.
+- Flatpak, AUR and Homebrew packages are prepared in [packaging](packaging/README.md) but not published.
 
-<div align="center"><h4>© Copyright ByAzen 2026</h4></div>
+</details>
+
+## What's next
+
+Planned for the next releases, roughly in this order:
+
+- VST3 effects in the audio chain
+- themes, including ones that look like Apple Music, Windows 11 and Windows 98
+- a new mini player and a visualizer plugin
+- cards to share what you're listening to, as an image or a GIF
+- YouTube comments, and your own covers for playlists
+- music videos up to 1440p with an Audio/Video switch, and animated covers in Now Playing
+- Lyrics Studio: fix lyrics and their timing, and share the fixes with other ByAzen users
+- a plugin store, where every plugin is checked before it's listed
+- one process in Task Manager instead of several
+- Android and iOS, and later a native interface instead of the web view
+
+Ideas and votes: [Discussions](https://github.com/byazen/byazen-player/discussions).
+
+## Help
+
+- Something broken: [Problems](docs/TROUBLESHOOTING.md), then
+  [open an issue](https://github.com/byazen/byazen-player/issues/new/choose).
+- Questions and ideas: [Discussions](https://github.com/byazen/byazen-player/discussions) or
+  [Discord](https://discord.gg/b5raDnbFQY).
+- Phone remote setup: [docs/REMOTE.md](docs/REMOTE.md).
+- Local API and MCP: [docs/LOCAL-API.md](docs/LOCAL-API.md).
+- Building it and sending a PR: [docs/BUILDING.md](docs/BUILDING.md) and
+  [CONTRIBUTING](.github/CONTRIBUTING.md).
+
+## Privacy
+
+No telemetry and no account of mine to sign up for. Settings, history and your Google cookies stay on your
+computer. What leaves it:
+
+- Music, search and your library come from YouTube Music, and the Google cookies only go to Google.
+- Lyrics: the title, artist and length of the song go to the lyrics sources you leave on (Settings → Lyrics).
+- On start ByAzen asks GitHub if there's a newer release.
+- Only after you turn them on: Discord, Last.fm, ListenBrainz, Spotify, the webhook, the phone remote and Cast
+  on your network, lyrics translation (the lines go to Google Translate), and Discover (the names of your top
+  artists go to Deezer).
+- SponsorBlock only gets the first 4 characters of a hash of the video id. Skip AI music downloads its signed
+  list from ailist.flow-tube.org at most once a day. Japanese romanization downloads its dictionary from
+  jsDelivr once.
+- The microphone is used only by the Voice ducking plugin while it's on, and nothing is recorded.
+
+The full version, with where the data is stored and how to delete it: [PRIVACY.md](PRIVACY.md).
+
+## Thanks
+
+Big thanks to [melo](https://github.com/melo-foundation/) for all his help with testing, bug reports and
+debugging ByAzen on Linux on his own machine: Fedora KDE on Wayland, a laptop RTX 3080 Ti and a 4K screen at
+200% scale.
+
+Thanks to tali _(talixces)_ for telling me what's broken and what works, for testing, and for his honest
+opinion on everything I added or changed.
+
+Thanks to bdj _(bedziejadl)_ for refusing to believe ByAzen was safe and not a virus. Every app needs at
+least one user that suspicious.
+
+Thanks to kulson _(culiouscezarus)_ for giving me a bass EQ preset when I asked. It didn't end up in ByAzen, but thanks for
+the time spent on it.
+
+Thanks to Krzyś _(kśek)_ for just being around. Even when he isn't around, he's there, somewhere...
+
+And thanks to Olvi, my mooshroom girlfriend, for sticking with me even though I spend way too much time at
+my PC, and for holding me even when my math grades went down.
+
+ByAzen is free and stays free. If you like it and want to say thanks,
+[buy me a coffee](https://buymeacoffee.com/tonieninja). There's the same link in Settings, About.
+
+<br>
+
+<p align="center">
+  <img src="src-tauri/icons/128x128.png" width="56" alt="">
+</p>
+
+<p align="center">
+  <sub>
+    AGPL-3.0-only, see <a href="LICENSE">LICENSE</a> and <a href="NOTICE">NOTICE</a>. Bundled third-party code is listed in <a href="THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>. <a href="CODE_SIGNING.md">Code signing policy</a>.<br>
+    ByAzen is an independent project, not affiliated with, endorsed by or sponsored by Google or YouTube.<br>
+    YouTube, YouTube Music and Google are trademarks of Google LLC. The music and lyrics belong to whoever owns them.
+  </sub>
+</p>

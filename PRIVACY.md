@@ -1,0 +1,95 @@
+# Privacy policy
+
+Last updated: 5 December 2026
+
+ByAzen is a free, open source desktop player for YouTube Music, made by one person
+([tonieninja](https://github.com/tonieninja)). This page says what data the app and its website touch, where that
+data goes, and how to get rid of it. The source code is public, so every line below can be checked.
+
+## The short version
+
+- There is no ByAzen account, no ByAzen server, no telemetry, no analytics and no ads.
+- Everything ByAzen saves stays on your computer.
+- ByAzen talks to YouTube Music, the lyrics sources you leave on, and GitHub for updates. Everything else only
+  happens after you turn it on.
+
+## What stays on your computer
+
+ByAzen keeps its data in its own folder:
+
+- Windows: `%APPDATA%\com.byazen.player` (the portable build keeps the same folder)
+- Linux: `~/.local/share/com.byazen.player`
+- macOS: `~/Library/Application Support/com.byazen.player`
+
+That folder holds your settings, listening history and stats, saved offline tracks, cached covers and lyrics,
+plugin settings and your own plugins, and a list of the last 20 crashes (error text only) to help when you report a bug.
+
+When you sign in, ByAzen keeps your Google session cookies so you don't have to sign in again. On Windows the
+file is encrypted with your Windows account (DPAPI). On Linux and macOS it's readable only by your user. The
+cookies are only sent to Google and YouTube. With more than one account, the list of accounts is kept the same
+way, and only when you choose to stay signed in.
+
+Signing in from a browser profile reads that profile's cookie file on this computer and keeps only the Google
+and YouTube cookies from it.
+
+To delete everything: sign out in the app, then remove the folder above.
+
+## What leaves your computer
+
+**Always, while you use the app:**
+
+| Where                                          | What                                                                                   | Why                                                                     |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| YouTube Music and Google                       | your requests, and your Google cookies if you signed in                                | music, search, your library, likes and playlists                        |
+| Lyrics sources you leave on (Settings, Lyrics) | the title, artist and length of the song                                               | finding the lyrics                                                      |
+| GitHub                                         | a request for the latest release, once on start, and the new version when there is one | update check, and the download in the background unless you turn it off |
+
+**Only after you turn it on:**
+
+| Feature                        | What goes where                                                                                     |
+| ------------------------------ | --------------------------------------------------------------------------------------------------- |
+| Discord                        | the song you're playing, to the Discord app on your computer                                        |
+| Last.fm, ListenBrainz          | the songs you play, to your account there                                                           |
+| Spotify                        | your playlists, when you export them to your account                                                |
+| Playlist import                | a request for the page of the link you paste, to Spotify, Apple Music, Deezer or TIDAL              |
+| Webhook                        | the song you're playing, to the address you enter                                                   |
+| Phone remote                   | the player state, to devices on your own network that you pair with the code                        |
+| Cast                           | the stream address, to your Chromecast, Google TV, DLNA receiver or AirPlay TV                      |
+| Karaoke                        | one download of the model from GitHub and ONNX Runtime from NuGet; songs are processed here         |
+| Internet remote, Play Anywhere | encrypted state, commands and songs, via ntfy.sh or your server; it sees your IP, not the content   |
+| Lyrics translation             | the lyric lines, to Google Translate                                                                |
+| YouTube Music history          | the songs you play, to your YouTube Music history after half of each song (signed in only)          |
+| Headphone correction           | your search in the AutoEq index on GitHub, and the download of the profile you pick                 |
+| Listening Room                 | the song and its position, to the people on your network who join the room                          |
+| Local API and MCP server       | nothing; it answers only on 127.0.0.1 and only with the token                                       |
+| Your own plugins               | nothing; they run with no file, network or window access                                            |
+| Discover                       | the names of your top artists, to Deezer                                                            |
+| Sort queue by genre            | the artist and title of the next songs in your queue, to Deezer                                     |
+| SponsorBlock                   | the first 4 characters of a hash of the video id                                                    |
+| Skip AI music                  | downloads a signed list from ailist.flow-tube.org, at most once a day; nothing is sent              |
+| Japanese romanization          | downloads its dictionary from jsDelivr once; nothing is sent                                        |
+| Voice ducking                  | uses the microphone on your computer to lower the music while you talk; nothing is recorded or sent |
+
+Each of these services has its own privacy policy, which applies to what you send them.
+
+## The website
+
+The website is a static page hosted on GitHub Pages. It sets no cookies, runs no analytics and loads nothing from
+other sites. GitHub keeps server logs, including IP addresses, as described in the
+[GitHub privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+Downloads come from GitHub Releases under the same terms.
+
+## Children
+
+ByAzen doesn't collect personal data from anyone, including children.
+
+## Changes
+
+Changes to this policy go into this file, and its history shows every edit.
+
+## Contact
+
+Questions go to [GitHub issues](https://github.com/byazen/byazen-player/issues), and security problems to
+the private report form described in [SECURITY.md](.github/SECURITY.md).
+
+ByAzen is an independent project, not affiliated with, endorsed by or sponsored by Google or YouTube.

@@ -1,0 +1,182 @@
+param(
+  [Parameter(Mandatory = $true, Position = 0)]
+  [string]$FilePath
+)
+
+$ErrorActionPreference = 'Stop'
+
+if ($env:BYAZEN_SKIP_CODESIGN -eq '1') {
+  Write-Host "[sign] skipped (BYAZEN_SKIP_CODESIGN=1): $FilePath"
+  exit 0
+}
+
+if (-not (Test-Path -LiteralPath $FilePath)) {
+  throw "[sign] file not found: $FilePath"
+}
+
+Unblock-File -LiteralPath $FilePath -ErrorAction SilentlyContinue
+
+$Description = 'ByAzen'
+$ProductUrl = if ($env:BYAZEN_CODESIGN_URL) {
+  $env:BYAZEN_CODESIGN_URL
+} else {
+  'https://github.com/byazen/byazen-player'
+}
+
+$TimestampServers = @(
+  $(if ($env:BYAZEN_CODESIGN_TIMESTAMP) { $env:BYAZEN_CODESIGN_TIMESTAMP } else { $null }),
+  'http://timestamp.digicert.com',
+  'http://timestamp.acs.microsoft.com',
+  'http://timestamp.sectigo.com'
+) | Where-Object { $_ }
+
+function Find-SignTool {
+  $cmd = Get-Command signtool.exe -ErrorAction SilentlyContinue
+  if ($cmd) { return $cmd.Source }
+  $roots = @(
+    "${env:ProgramFiles(x86)}\Windows Kits\10\bin",
+    "${env:ProgramFiles}\Windows Kits\10\bin"
+  )
+  foreach ($root in $roots) {
+    if (-not (Test-Path -LiteralPath $root)) { continue }
+    $hit = Get-ChildItem -LiteralPath $root -Recurse -Filter signtool.exe -ErrorAction SilentlyContinue |
+      Where-Object { $_.DirectoryName -match '\\x64$' } |
+      Sort-Object FullName -Descending |
+      Select-Object -First 1
+    if ($hit) { return $hit.FullName }
+  }
+  return $null
+}
+
+function Get-SignMaterial {
+  $pfxPath = $env:BYAZEN_CODESIGN_PFX
+  if ($pfxPath -and (Test-Path -LiteralPath $pfxPath)) {
+    $pass = $env:BYAZEN_CODESIGN_PASSWORD
+    if (-not $pass) {
+      throw '[sign] BYAZEN_CODESIGN_PASSWORD required with BYAZEN_CODESIGN_PFX'
+    }
+    return @{ Kind = 'pfx'; Pfx = $pfxPath; Password = $pass }
+  }
+
+  $thumb = $env:BYAZEN_CODESIGN_THUMBPRINT
+  if ($thumb) {
+    $thumb = $thumb.Replace(' ', '').ToUpperInvariant()
+    $c = Get-ChildItem Cert:\CurrentUser\My -CodeSigningCert -ErrorAction SilentlyContinue |
+      Where-Object { $_.Thumbprint -eq $thumb } |
+      Select-Object -First 1
+    if (-not $c) {
+      $c = Get-ChildItem Cert:\LocalMachine\My -CodeSigningCert -ErrorAction SilentlyContinue |
+        Where-Object { $_.Thumbprint -eq $thumb } |
+        Select-Object -First 1
+    }
+    if (-not $c) {
+      throw "[sign] thumbprint not found: $thumb"
+    }
+    return @{ Kind = 'store'; Cert = $c; Thumbprint = $c.Thumbprint }
+  }
+
+  $local = Get-ChildItem Cert:\CurrentUser\My -CodeSigningCert -ErrorAction SilentlyContinue |
+    Where-Object { $_.NotAfter -gt (Get-Date) }
+  $preferred = $local |
+    Where-Object { $_.Subject -eq 'CN=ByAzen, O=ByAzen, C=PL' } |
+    Sort-Object NotAfter -Descending |
+    Select-Object -First 1
+  if (-not $preferred) {
+    $preferred = $local |
+      Where-Object { $_.Subject -like '*CN=ByAzen*' } |
+      Sort-Object NotAfter -Descending |
+      Select-Object -First 1
+  }
+  if ($preferred) {
+    return @{ Kind = 'store'; Cert = $preferred; Thumbprint = $preferred.Thumbprint }
+  }
+
+  return $null
+}
+
+function Invoke-SignTool {
+  param(
+    [string]$Tool,
+    [hashtable]$Material,
+    [string]$Timestamp
+  )
+  $args = @(
+    'sign', '/fd', 'SHA256', '/td', 'SHA256', '/tr', $Timestamp,
+    '/d', $Description, '/du', $ProductUrl, '/v'
+  )
+  if ($Material.Kind -eq 'pfx') {
+    $args += @('/f', $Material.Pfx, '/p', $Material.Password)
+  } else {
+    $args += @('/sha1', $Material.Thumbprint)
+  }
+  $args += $FilePath
+  $p = Start-Process -FilePath $Tool -ArgumentList $args -Wait -PassThru -NoNewWindow
+  return $p.ExitCode
+}
+
+$material = Get-SignMaterial
+if (-not $material) {
+  if ($env:GITHUB_ACTIONS -eq 'true') {
+    Write-Warning '[sign] no certificate on CI, leaving it unsigned'
+    exit 0
+  }
+  Write-Warning "[sign] no certificate - leaving unsigned: $FilePath"
+  Write-Warning '[sign] pnpm codesign:dev then pnpm codesign:trust (Administrator), or set a real PFX'
+  exit 0
+}
+
+$who = if ($material.Kind -eq 'pfx') { "pfx:$($material.Pfx)" } else { $material.Cert.Subject }
+Write-Host "[sign] $who -> $FilePath"
+
+$signTool = Find-SignTool
+$signed = $false
+if ($signTool) {
+  foreach ($ts in $TimestampServers) {
+    Write-Host "[sign] signtool rfc3161 $ts"
+    $code = Invoke-SignTool -Tool $signTool -Material $material -Timestamp $ts
+    if ($code -eq 0) {
+      $signed = $true
+      break
+    }
+    Write-Warning "[sign] signtool exit $code with $ts"
+  }
+}
+
+if (-not $signed) {
+  $cert = $material.Cert
+  if (-not $cert -and $material.Kind -eq 'pfx') {
+    $secure = ConvertTo-SecureString -String $material.Password -AsPlainText -Force
+    $cert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new(
+      $material.Pfx,
+      $secure,
+      [System.Security.Cryptography.X509Certificates.X509KeyStorageFlags]::Exportable
+    )
+  }
+  foreach ($ts in $TimestampServers) {
+    try {
+      Write-Host "[sign] Set-AuthenticodeSignature $ts"
+      $result = Set-AuthenticodeSignature -FilePath $FilePath -Certificate $cert -TimestampServer $ts -HashAlgorithm SHA256
+      if ($result.Status -ne 'NotSigned') {
+        $signed = $true
+        Write-Host "[sign] status=$($result.Status)"
+        break
+      }
+    } catch {
+      Write-Warning "[sign] timestamp $ts failed: $($_.Exception.Message)"
+    }
+  }
+  if (-not $signed) {
+    $result = Set-AuthenticodeSignature -FilePath $FilePath -Certificate $cert -HashAlgorithm SHA256
+    if ($result.Status -eq 'NotSigned') {
+      throw "[sign] failed: $($result.Status) $($result.StatusMessage)"
+    }
+    Write-Warning '[sign] signed without timestamp - get a reachable timestamp server before shipping'
+    $signed = $true
+  }
+}
+
+Unblock-File -LiteralPath $FilePath -ErrorAction SilentlyContinue
+
+$check = Get-AuthenticodeSignature -FilePath $FilePath
+Write-Host "[sign] status=$($check.Status) publisher=$($check.SignerCertificate.Subject)"
+exit 0

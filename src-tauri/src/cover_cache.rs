@@ -1,0 +1,355 @@
+use sha1::{Digest, Sha1};
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::{Mutex, OnceLock};
+use std::time::Duration;
+use tauri::{AppHandle, Manager, Runtime};
+
+const MAX_BYTES: u64 = 64 * 1024 * 1024;
+const TRIM_TO: u64 = 48 * 1024 * 1024;
+const ALLOWED_PX: [u32; 3] = [THUMB_PX, 240, 544];
+const THUMB_PX: u32 = 120;
+const ALLOWED_HOSTS: [&str; 5] = [
+    "i.ytimg.com",
+    "lh3.googleusercontent.com",
+    "yt3.ggpht.com",
+    "yt3.googleusercontent.com",
+    "i9.ytimg.com",
+];
+
+static DIR: OnceLock<PathBuf> = OnceLock::new();
+static WRITES: AtomicU32 = AtomicU32::new(0);
+static FILLING: Mutex<Vec<(u32, String)>> = Mutex::new(Vec::new());
+
+fn cache_dir<R: Runtime>(app: &AppHandle<R>) -> Option<&'static PathBuf> {
+    if let Some(d) = DIR.get() {
+        return Some(d);
+    }
+    let d = app.path().app_cache_dir().ok()?.join("covers");
+    std::fs::create_dir_all(&d).ok()?;
+    Some(DIR.get_or_init(|| d))
+}
+
+pub fn parse_path(path: &str) -> Option<(u32, String)> {
+    let rest = path.strip_prefix('/')?;
+    let (px, enc) = rest.split_once('/')?;
+    let px: u32 = px.parse().ok()?;
+    if !ALLOWED_PX.contains(&px) {
+        return None;
+    }
+    let url = percent_decode(enc)?;
+    let parsed = url::Url::parse(&url).ok()?;
+    if parsed.scheme() != "https" || !ALLOWED_HOSTS.contains(&parsed.host_str()?) {
+        return None;
+    }
+    Some((px, url))
+}
+
+fn percent_decode(s: &str) -> Option<String> {
+    let b = s.as_bytes();
+    let mut out = Vec::with_capacity(b.len());
+    let mut i = 0;
+    while i < b.len() {
+        if b[i] == b'%' {
+            let h = std::str::from_utf8(b.get(i + 1..i + 3)?).ok()?;
+            out.push(u8::from_str_radix(h, 16).ok()?);
+            i += 3;
+        } else {
+            out.push(b[i]);
+            i += 1;
+        }
+    }
+    String::from_utf8(out).ok()
+}
+
+fn key(px: u32, url: &str) -> String {
+    let mut h = Sha1::new();
+    h.update(px.to_le_bytes());
+    h.update(url.as_bytes());
+    h.finalize().iter().map(|b| format!("{b:02x}")).collect()
+}
+
+// YouTube nie ma hq720 ani maxres dla części filmów i oddaje wtedy 404 z szarą zaślepką 120×90
+const YT_SIZES: [&str; 5] = [
+    "hq720.jpg",
+    "maxresdefault.jpg",
+    "sddefault.jpg",
+    "hqdefault.jpg",
+    "mqdefault.jpg",
+];
+
+fn candidates(url: &str) -> Vec<String> {
+    let path = url.split('?').next().unwrap_or(url);
+    let mut out = vec![url.to_string()];
+    let yt =
+        path.starts_with("https://i.ytimg.com/vi/") || path.starts_with("https://i9.ytimg.com/vi/");
+    if let Some((base, file)) = path.rsplit_once('/').filter(|_| yt) {
+        if let Some(i) = YT_SIZES.iter().position(|f| *f == file) {
+            out.extend(YT_SIZES[i + 1..].iter().map(|f| format!("{base}/{f}")));
+        }
+    }
+    out
+}
+
+// miniatury z YouTube mają czarne pasy nad i pod obrazem o różnej grubości, widoczne w kwadratowej okładce
+fn unletterbox(img: image::DynamicImage) -> image::DynamicImage {
+    let (w, h) = (img.width(), img.height());
+    // okładki albumów są kwadratowe, a czarny pas bywa w nich częścią projektu
+    if w <= h || h < 40 {
+        return img;
+    }
+    let luma = img.to_luma8();
+    let dark = |y: u32| (0..w).filter(|&x| luma.get_pixel(x, y)[0] > 32).count() as u32 <= w / 100;
+    let top = (0..h / 4).take_while(|&y| dark(y)).count() as u32;
+    let bottom = (0..h / 4).take_while(|&y| dark(h - 1 - y)).count() as u32;
+    let bar = top.min(bottom);
+    // poniżej 5% to ciemna krawędź samego kadru; pasy przez 1/4 wysokości to ciemne zdjęcie, nie pasy
+    if bar < h / 20 || bar >= h / 4 {
+        return img;
+    }
+    img.crop_imm(0, bar, w, h - 2 * bar)
+}
+
+pub fn resize_to_jpeg(bytes: &[u8], px: u32) -> Option<Vec<u8>> {
+    let img = unletterbox(image::load_from_memory(bytes).ok()?);
+    let img = if px <= THUMB_PX {
+        let short = img.width().min(img.height());
+        if short > px {
+            let (w, h) = (
+                (img.width() as u64 * px as u64 / short as u64) as u32,
+                (img.height() as u64 * px as u64 / short as u64) as u32,
+            );
+            img.resize_exact(w.max(1), h.max(1), image::imageops::FilterType::Triangle)
+        } else {
+            img
+        }
+    } else if img.width() > px || img.height() > px {
+        img.resize(px, px, image::imageops::FilterType::Triangle)
+    } else {
+        img
+    };
+    let rgb = img.to_rgb8();
+    let mut out = Vec::new();
+    let mut enc = image::codecs::jpeg::JpegEncoder::new_with_quality(&mut out, 86);
+    enc.encode_image(&rgb).ok()?;
+    Some(out)
+}
+
+pub fn trim(dir: &Path, max: u64, to: u64) {
+    let Ok(rd) = std::fs::read_dir(dir) else {
+        return;
+    };
+    let mut files: Vec<(std::time::SystemTime, u64, PathBuf)> = rd
+        .flatten()
+        .filter_map(|e| {
+            let m = e.metadata().ok()?;
+            m.is_file().then(|| {
+                (
+                    m.modified().unwrap_or(std::time::UNIX_EPOCH),
+                    m.len(),
+                    e.path(),
+                )
+            })
+        })
+        .collect();
+    let total: u64 = files.iter().map(|f| f.1).sum();
+    if total <= max {
+        return;
+    }
+    files.sort_by_key(|f| f.0);
+    let mut cur = total;
+    for (_, len, p) in files {
+        if cur <= to {
+            break;
+        }
+        if std::fs::remove_file(&p).is_ok() {
+            cur = cur.saturating_sub(len);
+        }
+    }
+}
+
+fn http() -> Option<&'static reqwest::Client> {
+    static C: OnceLock<reqwest::Client> = OnceLock::new();
+    crate::stream_proxy::cached_client(&C, || {
+        crate::win_proxy::wait();
+        reqwest::Client::builder()
+            .timeout(Duration::from_secs(12))
+            .user_agent("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+            .build()
+    })
+}
+
+pub fn init<R: Runtime>(app: &AppHandle<R>) {
+    let _ = cache_dir(app);
+}
+
+pub async fn cached(px: u32, url: &str) -> Option<Vec<u8>> {
+    let f = DIR.get()?.join(format!("{}.jpg", key(px, url)));
+    tokio::fs::read(f).await.ok()
+}
+
+// ta sama okładka bywa naraz w kilku miejscach strony, a pobrać i przeskalować wystarczy ją raz
+pub fn fill_later(px: u32, url: String) {
+    {
+        let mut busy = FILLING.lock().unwrap_or_else(|e| e.into_inner());
+        if busy.iter().any(|(p, u)| *p == px && *u == url) {
+            return;
+        }
+        busy.push((px, url.clone()));
+    }
+    // siatka z setkami nowych okładek dekodowałaby je wszystkie naraz, po kilka MB każda
+    static SLOTS: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(4);
+    tokio::spawn(async move {
+        let _slot = SLOTS.acquire().await;
+        let _ = get(px, url.clone()).await;
+        FILLING
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .retain(|(p, u)| !(*p == px && *u == url));
+    });
+}
+
+pub async fn get(px: u32, url: String) -> Result<Vec<u8>, u16> {
+    if let Some(bytes) = cached(px, &url).await {
+        return Ok(bytes);
+    }
+    let dir = DIR.get().cloned();
+    let file = dir
+        .as_ref()
+        .map(|d| d.join(format!("{}.jpg", key(px, &url))));
+    let client = http().ok_or(502u16)?;
+    let mut src = None;
+    for u in candidates(&url) {
+        match client.get(&u).send().await {
+            Ok(r) if r.status().is_success() => {
+                src = r.bytes().await.ok();
+                break;
+            }
+            // tylko 404 znaczy brak tego rozmiaru; sieć czy 5xx nie poprawią się przy mniejszym pliku
+            Ok(r) if r.status() == reqwest::StatusCode::NOT_FOUND => continue,
+            _ => break,
+        }
+    }
+    let src = src.ok_or(502u16)?;
+    let out = tokio::task::spawn_blocking(move || resize_to_jpeg(&src, px))
+        .await
+        .ok()
+        .flatten()
+        .ok_or(415u16)?;
+    if let (Some(f), Some(d)) = (file, dir) {
+        let tmp = f.with_extension("tmp");
+        if tokio::fs::write(&tmp, &out).await.is_ok() {
+            let _ = tokio::fs::rename(&tmp, &f).await;
+        }
+        if WRITES.fetch_add(1, Ordering::Relaxed).is_multiple_of(64) {
+            tokio::task::spawn_blocking(move || trim(&d, MAX_BYTES, TRIM_TO));
+        }
+    }
+    Ok(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_only_allowed() {
+        let ok = parse_path("/240/https%3A%2F%2Fi.ytimg.com%2Fvi%2Fabc%2Fhqdefault.jpg").unwrap();
+        assert_eq!(ok, (240, "https://i.ytimg.com/vi/abc/hqdefault.jpg".into()));
+        assert!(parse_path("/241/https%3A%2F%2Fi.ytimg.com%2Fx").is_none());
+        assert!(parse_path("/240/https%3A%2F%2Fevil.com%2Fx").is_none());
+        assert!(parse_path("/240/http%3A%2F%2Fi.ytimg.com%2Fx").is_none());
+    }
+
+    #[test]
+    fn resizes_down_not_up() {
+        let mut big = Vec::new();
+        image::DynamicImage::new_rgb8(480, 360)
+            .write_to(&mut std::io::Cursor::new(&mut big), image::ImageFormat::Png)
+            .unwrap();
+        let out = resize_to_jpeg(&big, 240).unwrap();
+        let img = image::load_from_memory(&out).unwrap();
+        assert_eq!((img.width(), img.height()), (240, 180));
+        let out = resize_to_jpeg(&big, 544).unwrap();
+        let img = image::load_from_memory(&out).unwrap();
+        assert_eq!((img.width(), img.height()), (480, 360));
+        let out = resize_to_jpeg(&big, 120).unwrap();
+        let img = image::load_from_memory(&out).unwrap();
+        assert_eq!((img.width(), img.height()), (160, 120));
+    }
+
+    #[test]
+    fn missing_youtube_sizes_fall_back_in_order() {
+        let c = candidates("https://i.ytimg.com/vi/K4DyBUG242c/hq720.jpg");
+        assert_eq!(c.len(), 5);
+        assert_eq!(c[2], "https://i.ytimg.com/vi/K4DyBUG242c/sddefault.jpg");
+        let c = candidates("https://i.ytimg.com/vi/abc/hqdefault.jpg?sqp=x&rs=y");
+        assert_eq!(
+            c,
+            [
+                "https://i.ytimg.com/vi/abc/hqdefault.jpg?sqp=x&rs=y",
+                "https://i.ytimg.com/vi/abc/mqdefault.jpg"
+            ]
+        );
+        assert_eq!(
+            candidates("https://lh3.googleusercontent.com/x=w544-h544").len(),
+            1
+        );
+        assert_eq!(
+            candidates("https://i.ytimg.com/vi/abc/default.jpg").len(),
+            1
+        );
+    }
+
+    #[test]
+    fn crops_letterbox_bars_but_not_dark_frames() {
+        let sized = |w: u32, h: u32, f: &dyn Fn(u32, u32) -> u8| {
+            let img = image::RgbImage::from_fn(w, h, |x, y| image::Rgb([f(x, y); 3]));
+            let mut out = Vec::new();
+            image::DynamicImage::ImageRgb8(img)
+                .write_to(&mut std::io::Cursor::new(&mut out), image::ImageFormat::Png)
+                .unwrap();
+            out
+        };
+        let png = |f: &dyn Fn(u32, u32) -> u8| sized(640, 480, f);
+        let band = |a: u32, b: u32| move |_: u32, y: u32| if (a..b).contains(&y) { 140 } else { 0 };
+        let size = |b: &[u8]| {
+            let i = image::load_from_memory(&resize_to_jpeg(b, 544).unwrap()).unwrap();
+            (i.width(), i.height())
+        };
+        assert_eq!(size(&png(&band(60, 420))), (544, 306));
+        // pas grubszy i cieńszy niż 1/8: film 1,85:1 i 3:2 w ramce 4:3
+        assert_eq!(size(&png(&band(64, 416))), (544, 299));
+        assert_eq!(size(&png(&band(36, 444))), (544, 347));
+        // kino 2,39:1 w kadrze 16:9
+        assert_eq!(size(&sized(1280, 720, &band(92, 628))), (544, 228));
+        // kwadratowa okładka albumu z czarnymi pasami zostaje cała
+        assert_eq!(size(&sized(544, 544, &band(80, 464))), (544, 544));
+        // nocne niebo z gwiazdami u góry to treść, nie pas
+        let stars = png(&|x, y| {
+            if y < 60 && x % 20 == 0 {
+                200
+            } else if y < 420 {
+                30
+            } else {
+                0
+            }
+        });
+        assert_eq!(size(&stars), (544, 408));
+    }
+
+    #[test]
+    fn trims_oldest() {
+        let d = std::env::temp_dir().join(format!("zcover_test_{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        for i in 0..5 {
+            std::fs::write(d.join(format!("{i}.jpg")), vec![0u8; 1000]).unwrap();
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        trim(&d, 3000, 2000);
+        let left: Vec<_> = std::fs::read_dir(&d).unwrap().flatten().collect();
+        assert_eq!(left.len(), 2);
+        assert!(d.join("4.jpg").exists());
+        std::fs::remove_dir_all(&d).unwrap();
+    }
+}

@@ -1,0 +1,25 @@
+# Maintainer: tonieninja <https://github.com/tonieninja>
+pkgname=byazen-player-bin
+pkgver=4.7.0
+pkgrel=1
+pkgdesc='Desktop music player with synced lyrics, crossfade and plugins (not affiliated with Google or YouTube)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/byazen/byazen-player'
+license=('AGPL-3.0-only')
+depends=('alsa-lib' 'gst-libav' 'gst-plugins-base' 'gst-plugins-good' 'gtk3' 'libayatana-appindicator' 'webkit2gtk-4.1')
+optdepends=('xdg-utils: open links in the browser')
+provides=('byazen-player')
+conflicts=('byazen-player')
+options=('!debug')
+source_x86_64=("$pkgname-$pkgver.deb::$url/releases/download/v$pkgver/ByAzen_${pkgver}_amd64.deb")
+sha256sums_x86_64=('0000000000000000000000000000000000000000000000000000000000000000')
+source_aarch64=("$pkgname-$pkgver-aarch64.deb::$url/releases/download/v$pkgver/ByAzen_${pkgver}_arm64.deb")
+sha256sums_aarch64=('0000000000000000000000000000000000000000000000000000000000000000')
+
+package() {
+  # makepkg rozpakował już .deb, zostaje data.tar z drzewem /usr
+  bsdtar -xf data.tar.* -C "$pkgdir"
+  install -Dm644 "$pkgdir"/usr/lib/ByAzen/{LICENSE,NOTICE,THIRD_PARTY_NOTICES.md} -t "$pkgdir/usr/share/licenses/$pkgname"
+  # aplikacja widzi ten plik i zamiast instalować .deb przez dpkg pokazuje link do wydania
+  install -Dm644 /dev/null "$pkgdir/usr/lib/ByAzen/managed-by-pacman"
+}

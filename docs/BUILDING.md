@@ -1,0 +1,48 @@
+# Building ByAzen
+
+Node 20+, pnpm 10, Rust stable.
+
+```bash
+pnpm install
+pnpm tauri dev
+pnpm test && pnpm typecheck && pnpm lint
+pnpm tauri build
+```
+
+`cargo test`, `cargo clippy` and `cargo fmt` run in `src-tauri`.
+
+## Linux packages
+
+```bash
+sudo apt install build-essential cmake pkg-config libwebkit2gtk-4.1-dev libgtk-3-dev \
+  libayatana-appindicator3-dev librsvg2-dev libssl-dev patchelf libudev-dev libunwind-dev \
+  libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-base \
+  gstreamer1.0-plugins-good gstreamer1.0-libav libasound2-dev
+```
+
+Add `rpm` if you want the rpm; CI builds the deb and rpm on Ubuntu 22.04. The AppImage is built in an Arch Linux
+container and carries its own glibc (`Dockerfile.linux`, `pnpm dist:linux`). On ARM64 the container starts from
+`ghcr.io/pkgforge-dev/archlinux` (`docker build --build-arg BASE=ghcr.io/pkgforge-dev/archlinux:latest ...`),
+because the official Arch image is x86_64 only.
+
+## CI
+
+`.github/workflows/build.yml` runs the tests, lint, clippy and Playwright, then builds Windows x64, x86 and ARM64
+(setup, msi and portable), Linux deb, rpm and AppImage for x86_64 and ARM64 (on GitHub's `-arm` runners), and
+the mac dmg.
+
+## Where things are
+
+- `src-tauri/src/native_audio`: the audio engine (decoding, crossfade, EQ, limiter, output). It also runs the
+  queue when the window is gone.
+- `src-tauri/src/innertube`: YouTube Music pages and the Google session; `src/api/youtube.ts` calls it from the
+  UI.
+- `src-tauri/src/lyrics`: the lyrics sources and matching; `src/lyrics` keeps romanization and the lyrics
+  settings.
+- `src-tauri/src/relay.rs`: the phone remote over the internet and Play Anywhere. `src-tauri/src/renderer`: DLNA
+  and AirPlay.
+- `src-tauri/src/karaoke.rs`, `src-tauri/src/user_plugins.rs` and `src-tauri/src/local_api.rs`: karaoke, your own
+  plugins and the local API.
+- `src/plugins`: one file per plugin, listed in [PLUGINS.md](PLUGINS.md).
+- `src/App.tsx`: most of the UI state. Yes, it's about 8800 lines. It gets split up as more of it moves to Rust
+  and when the UI moves to a native toolkit.

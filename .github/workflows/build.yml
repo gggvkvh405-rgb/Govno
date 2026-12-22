@@ -1,0 +1,387 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths-ignore: ['**.md', 'docs/**', 'assets/**', 'LICENSE']
+  pull_request:
+    paths-ignore: ['**.md', 'docs/**', 'assets/**', 'LICENSE']
+  workflow_dispatch:
+# nowy push na main przerywa poprzedni przebieg, tagów nie ruszamy
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+permissions:
+  contents: write
+env:
+  # paczki budujemy tylko dla tagów i na żądanie, zwykły push na main to same testy
+  BUNDLE: ${{ startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' }}
+  TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+  TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        # arm64 dochodzi tylko przy paczkach; testy nie zależą od architektury, więc idą raz, na x64
+        runner: ${{ (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && fromJSON('["ubuntu-22.04", "ubuntu-22.04-arm"]') || fromJSON('["ubuntu-22.04"]') }}
+    runs-on: ${{ matrix.runner }}
+    env:
+      TESTS: ${{ matrix.runner == 'ubuntu-22.04' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: pnpm }
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: src-tauri }
+      - name: system deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential cmake pkg-config \
+            libwebkit2gtk-4.1-dev libgtk-3-dev \
+            libayatana-appindicator3-dev librsvg2-dev \
+            libssl-dev patchelf libudev-dev libunwind-dev \
+            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
+            gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-libav libasound2-dev \
+            rpm
+      - run: pnpm install --frozen-lockfile
+      - if: env.TESTS == 'true'
+        run: pnpm test
+      - if: env.TESTS == 'true'
+        run: pnpm typecheck
+      - if: env.TESTS == 'true'
+        run: pnpm lint
+      - if: env.TESTS == 'true'
+        run: pnpm format:check
+      - if: env.TESTS == 'true'
+        run: cargo fmt --manifest-path src-tauri/Cargo.toml --check
+      - if: env.TESTS == 'true'
+        run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+      - if: env.TESTS == 'true'
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+      - name: e2e (phone remote page, Playwright)
+        if: env.TESTS == 'true'
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm e2e
+      - name: build
+        if: env.BUNDLE == 'true'
+        shell: bash
+        run: |
+          if [ -z "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            pnpm tauri build --bundles deb,rpm --config '{"bundle":{"createUpdaterArtifacts":false}}'
+          else
+            pnpm tauri build --bundles deb,rpm
+          fi
+      - uses: actions/upload-artifact@v7
+        if: env.BUNDLE == 'true'
+        with:
+          name: bundle-${{ matrix.runner }}
+          path: |
+            src-tauri/target/release/bundle/deb/*.deb
+            src-tauri/target/release/bundle/deb/*.sig
+            src-tauri/target/release/bundle/rpm/*.rpm
+            src-tauri/target/release/bundle/rpm/*.sig
+
+  # Ubuntu i Debian wyłączają łatką dmabuf WebKitGTK na NVIDII (całe UI na CPU), a jammy stoi na WebKitGTK 2.50.4
+  linux-appimage:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-24.04, base: 'archlinux:base-devel' }
+          # obraz spoza Docker Hub przypięty po digeście; nowszy wpisywać świadomie
+          - {
+              arch: arm64,
+              runner: ubuntu-24.04-arm,
+              base: 'ghcr.io/pkgforge-dev/archlinux@sha256:f38f60df50f4ccf5a2ff93603f60cdce3809c7d637c5ab8a82f65b85984c8440',
+            }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      # kontener widzi cały katalog roboczy, więc token GitHuba nie może zostać w .git/config
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - name: build AppImage (Arch Linux, glibc bundled by quick-sharun)
+        run: |
+          docker build --platform linux/${{ matrix.arch }} --build-arg BASE=${{ matrix.base }} \
+            -f Dockerfile.linux -t byazen-appimage .
+          docker run --rm --platform linux/${{ matrix.arch }} -v "$PWD:/src" -e CI byazen-appimage
+      # wynik poza workspace, do którego kontener pisał, i tylko zwykłe pliki, żeby nie dorzucił nic do wydania
+      - run: |
+          out="$RUNNER_TEMP/out"
+          rm -rf "$out" && mkdir -p "$out/appimage"
+          for f in src-tauri/target/release/bundle/appimage/*.AppImage; do
+            [ -f "$f" ] && [ ! -L "$f" ] || { echo "nie zwykły plik: $f"; exit 1; }
+            cp "$f" "$out/appimage/"
+          done
+      # klucz nie wchodzi do kontenera, a podpis rusza z pustego katalogu, bo kontener mógł podłożyć .npmrc i node_modules
+      - name: sign AppImage for the updater
+        if: env.TAURI_SIGNING_PRIVATE_KEY != ''
+        run: |
+          out="$RUNNER_TEMP/out/appimage"
+          cd "$(mktemp -d)"
+          for f in "$out"/*.AppImage; do
+            npm exec --yes --package=@tauri-apps/cli@2.12.5 --registry=https://registry.npmjs.org -- \
+              tauri signer sign "$f"
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bundle-linux-appimage-${{ matrix.arch }}
+          path: ${{ runner.temp }}/out
+
+  # najstarsze obsługiwane systemy, bez bibliotek pulpitu: start musi się udać na glibc z paczki, nie z hosta
+  linux-appimage-smoke:
+    needs: linux-appimage
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['ubuntu:22.04', 'debian:12', 'ubuntu:24.04']
+        arch: [amd64, arm64]
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    container: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: 'bundle-linux-appimage-${{ matrix.arch }}', path: dl }
+      - name: start AppImage (${{ matrix.arch }}) on ${{ matrix.image }}
+        run: bash scripts/appimage-smoke.sh dl/appimage/*.AppImage
+
+  macos:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: pnpm }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: 'aarch64-apple-darwin,x86_64-apple-darwin' }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: src-tauri }
+      - run: pnpm install --frozen-lockfile
+      - name: build
+        shell: bash
+        run: |
+          if [ -z "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            pnpm tauri build --target universal-apple-darwin --bundles app,dmg --config '{"bundle":{"createUpdaterArtifacts":false}}'
+          else
+            pnpm tauri build --target universal-apple-darwin --bundles app,dmg
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bundle-macos
+          path: |
+            src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+            src-tauri/target/universal-apple-darwin/release/bundle/macos/*.app.tar.gz
+            src-tauri/target/universal-apple-darwin/release/bundle/macos/*.sig
+
+  windows:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-pc-windows-msvc, arch: x64 }
+          - { target: i686-pc-windows-msvc, arch: x86 }
+          # cross z x64: rquickjs ma gotowe bindingi dla tego celu, ring bierze clang z obrazu runnera
+          - { target: aarch64-pc-windows-msvc, arch: arm64 }
+    runs-on: windows-latest
+    env:
+      # podpis SignPath tylko dla tagów i po ustawieniu zmiennych repo; bez nich build idzie jak dotąd, bez podpisu
+      SIGNPATH: ${{ vars.SIGNPATH_PROJECT_SLUG != '' && startsWith(github.ref, 'refs/tags/v') }}
+      REL: src-tauri/target/${{ matrix.target }}/release
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: pnpm }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: '${{ matrix.target }}' }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: src-tauri, key: '${{ matrix.target }}' }
+      - run: pnpm install --frozen-lockfile
+      - name: rust tests (x64, kod tylko dla Windows)
+        if: matrix.arch == 'x64'
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+      - name: build installer
+        if: env.SIGNPATH != 'true'
+        shell: bash
+        env:
+          BYAZEN_SKIP_CODESIGN: '1'
+          RUSTFLAGS: '-C target-feature=+crt-static'
+        run: |
+          if [ -z "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            pnpm tauri build --target ${{ matrix.target }} --bundles nsis,msi --config '{"bundle":{"createUpdaterArtifacts":false}}'
+          else
+            pnpm tauri build --target ${{ matrix.target }} --bundles nsis,msi
+          fi
+          mkdir -p portable
+          V=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          cp src-tauri/target/${{ matrix.target }}/release/byazen-player.exe "portable/ByAzen_${V}_${{ matrix.arch }}_portable.exe"
+          # portable aktualizuje się sam z tego pliku, więc potrzebuje podpisu jak instalatory
+          if [ -n "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            pnpm tauri signer sign "portable/ByAzen_${V}_${{ matrix.arch }}_portable.exe"
+          fi
+      - uses: actions/upload-artifact@v7
+        if: env.SIGNPATH != 'true'
+        with:
+          name: bundle-windows-${{ matrix.arch }}
+          path: |
+            src-tauri/target/${{ matrix.target }}/release/bundle/nsis/*-setup.exe
+            src-tauri/target/${{ matrix.target }}/release/bundle/nsis/*.sig
+            src-tauri/target/${{ matrix.target }}/release/bundle/msi/*.msi
+            src-tauri/target/${{ matrix.target }}/release/bundle/msi/*.sig
+            portable/*.exe
+            portable/*.sig
+
+      # instalatory pakują exe, więc SignPath podpisuje go przed nimi, a potem same instalatory
+      - name: build exe + msi (SignPath)
+        if: env.SIGNPATH == 'true'
+        shell: bash
+        env:
+          BYAZEN_SKIP_CODESIGN: '1'
+          RUSTFLAGS: '-C target-feature=+crt-static'
+        run: |
+          # MSI od razu, bo Tauri wpisuje typ MSI do kopii exe w środku, a SignPath podpisze ją przy MSI
+          pnpm tauri build --target ${{ matrix.target }} --bundles msi --config '{"bundle":{"createUpdaterArtifacts":false}}'
+          V=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          echo "V=$V" >> "$GITHUB_ENV"
+          mkdir -p sign-exe
+          cp "$REL/byazen-player.exe" "sign-exe/ByAzen_${V}_${{ matrix.arch }}_portable.exe"
+          node scripts/bundle-type-variant.mjs "$REL/byazen-player.exe" sign-exe/byazen-player.exe NSS
+      - id: up-exe
+        if: env.SIGNPATH == 'true'
+        uses: actions/upload-artifact@v7
+        with: { name: 'unsigned-exe-${{ matrix.arch }}', path: sign-exe/ }
+      - name: sign exe (SignPath)
+        if: env.SIGNPATH == 'true'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: exe
+          github-artifact-id: ${{ steps.up-exe.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: signed-exe
+          parameters: |
+            version: "${{ env.V }}"
+      - name: build nsis from signed exe (SignPath)
+        if: env.SIGNPATH == 'true'
+        shell: bash
+        env:
+          BYAZEN_SKIP_CODESIGN: '1'
+          RUSTFLAGS: '-C target-feature=+crt-static'
+        run: |
+          cp signed-exe/byazen-player.exe "$REL/byazen-player.exe"
+          # bez --no-binary-patching Tauri przepisałby typ paczki w exe i zniszczył podpis
+          pnpm tauri bundle --target ${{ matrix.target }} --bundles nsis --no-binary-patching --config '{"bundle":{"createUpdaterArtifacts":false}}'
+          mkdir -p sign-inst
+          cp "$REL"/bundle/nsis/*-setup.exe "$REL"/bundle/msi/*.msi sign-inst/
+      - id: up-inst
+        if: env.SIGNPATH == 'true'
+        uses: actions/upload-artifact@v7
+        with: { name: 'unsigned-installers-${{ matrix.arch }}', path: sign-inst/ }
+      - name: sign installers (SignPath)
+        if: env.SIGNPATH == 'true'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: installers
+          github-artifact-id: ${{ steps.up-inst.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: signed-inst
+          parameters: |
+            version: "${{ env.V }}"
+      - name: verify + updater signatures (SignPath)
+        if: env.SIGNPATH == 'true'
+        shell: bash
+        run: |
+          mkdir -p out/nsis out/msi out/portable
+          cp signed-inst/*-setup.exe out/nsis/
+          cp signed-inst/*.msi out/msi/
+          cp signed-exe/ByAzen_*_portable.exe out/portable/
+          powershell -NoProfile -Command '$bad = Get-ChildItem out -Recurse -File | Get-AuthenticodeSignature | Where-Object Status -ne Valid; if ($bad) { $bad | Format-Table Path,Status; exit 1 }'
+          # minisign dopiero po Authenticode, inaczej .sig aktualizatora nie pasuje do pliku z wydania
+          if [ -n "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            for f in out/nsis/* out/msi/* out/portable/*; do pnpm tauri signer sign "$f"; done
+          fi
+      - uses: actions/upload-artifact@v7
+        if: env.SIGNPATH == 'true'
+        with:
+          name: bundle-windows-${{ matrix.arch }}
+          path: |
+            out/nsis/*
+            out/msi/*
+            out/portable/*
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    needs: [linux, linux-appimage, linux-appimage-smoke, macos, windows]
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { path: dl }
+      - name: merge bundles
+        shell: bash
+        run: |
+          mkdir -p bundle
+          for d in deb appimage rpm dmg macos nsis msi portable; do mkdir -p "bundle/$d"; done
+          find dl -type f | while read -r f; do
+            case "$f" in
+              */deb/*) cp "$f" bundle/deb/ ;;
+              */appimage/*) cp "$f" bundle/appimage/ ;;
+              */dmg/*) cp "$f" bundle/dmg/ ;;
+              */macos/*) cp "$f" bundle/macos/ ;;
+              */nsis/*) cp "$f" bundle/nsis/ ;;
+              */msi/*) cp "$f" bundle/msi/ ;;
+              */rpm/*) cp "$f" bundle/rpm/ ;;
+              */portable/*) cp "$f" bundle/portable/ ;;
+            esac
+          done
+          find bundle -type f | sort
+      - name: latest.json
+        if: env.TAURI_SIGNING_PRIVATE_KEY != ''
+        run: |
+          V=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          node scripts/make-latest-json.mjs bundle "$V" "${GITHUB_REF_NAME}" > bundle/latest.json
+          cat bundle/latest.json
+          # pusty albo niepełny plik zepsułby aktualizację wszystkim zainstalowanym kopiom
+          node -e "const p = require('./bundle/latest.json').platforms || {}; for (const k of ['windows-x86_64-nsis', 'linux-x86_64-appimage', 'darwin-aarch64']) if (!p[k]) throw new Error('latest.json: no ' + k)"
+      - name: checksums
+        run: |
+          cd bundle
+          # pliki wydania leżą płasko, więc bez katalogów, inaczej `sha256sum -c` obok pobranych plików nie przechodzi
+          find . -type f ! -name SHA256SUMS -printf '%P\n' | sort | xargs sha256sum | sed 's#  .*/#  #' > SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: byazen-release
+          path: bundle
+      - name: publish release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v') && env.TAURI_SIGNING_PRIVATE_KEY != ''
+        uses: softprops/action-gh-release@v3
+        with:
+          draft: true
+          files: |
+            bundle/deb/*
+            bundle/appimage/*
+            bundle/dmg/*
+            bundle/macos/*
+            bundle/nsis/*
+            bundle/msi/*
+            bundle/rpm/*
+            bundle/portable/*
+            bundle/latest.json
+            bundle/SHA256SUMS

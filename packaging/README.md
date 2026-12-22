@@ -1,0 +1,102 @@
+# Packaging
+
+Templates for Flathub, the AUR, a Homebrew tap and Nix, plus the winget update.
+
+## After every release
+
+Once the GitHub release is published (draft assets can't be downloaded without a login):
+
+```
+node scripts/update-packaging.mjs 4.10.0
+```
+
+It downloads both `.deb` files (amd64 and arm64), the universal `.dmg` and the pnpm tarball, then writes
+the version and hashes into the AUR, Homebrew, Flatpak and Nix files. The hashes in git stay zeros until the
+first run.
+
+### From CI
+
+`.github/workflows/packages.yml` does the same when a release is published (or by hand: Actions → packages →
+Run workflow, with the tag, v4.10.0 or newer: older releases have no arm64 `.deb` and no NOTICE files). It uploads the filled `packaging/` folder as an artifact, and each store step runs
+only when its secret is set in Settings → Secrets and variables → Actions:
+
+| Secret               | What it does                                                                | What it needs                                                                                                                                                                                                                                        |
+| -------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WINGET_TOKEN`       | `wingetcreate update ByAzen.ByAzenPlayer` with the three `-setup.exe` files | A classic PAT with `public_repo`, from the account that has the `winget-pkgs` fork. Works only once `ByAzen.ByAzenPlayer` is in winget-pkgs ([PR #493457](https://github.com/microsoft/winget-pkgs/pull/493457)); the first version goes in by hand. |
+| `AUR_SSH_KEY`        | pushes `PKGBUILD` and `.SRCINFO` to `byazen-player-bin` on the AUR          | The private half of an SSH key whose public half is in your AUR account (My Account → SSH Public Key). The first push creates the package.                                                                                                           |
+| `HOMEBREW_TAP_TOKEN` | puts `byazen.rb` into `Casks/` of `<owner>/homebrew-tap`                    | The `homebrew-tap` repo must exist. A fine-grained PAT for that repo only, with Contents: read and write.                                                                                                                                            |
+
+Commits in the AUR and the tap are made as the repo owner with the GitHub noreply address. Flathub and
+nixpkgs stay manual: take the files from the artifact.
+
+## Flatpak (Flathub)
+
+Flathub only takes open source apps built from source, so the manifest builds the git tag offline with
+pnpm and cargo instead of repackaging the `.deb`. In the Flathub repo, next to the manifest:
+
+- `node-sources.json` and `cargo-sources.json`, regenerated from the tag for every release with
+  [flatpak-builder-tools](https://github.com/flatpak/flatpak-builder-tools):
+  ```
+  flatpak-node-generator pnpm pnpm-lock.yaml -o node-sources.json
+  python3 flatpak-cargo-generator.py src-tauri/Cargo.lock -o cargo-sources.json
+  ```
+- `shared-modules` as a git submodule (https://github.com/flathub/shared-modules), for the tray icon library.
+
+Build and lint locally:
+
+```
+flatpak run org.flatpak.Builder --force-clean --user --install build io.github.byazen.byazen-player.json
+flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest io.github.byazen.byazen-player.json
+```
+
+The app ID is `io.github.byazen.byazen-player`: Flathub verifies `io.github` IDs through the GitHub
+account, while `com.byazen.player` would need the byazen.com domain. The build installs the
+existing desktop file and metainfo from `src-tauri/linux` and rewrites the ID in both.
+
+Still needed in `byazen.metainfo.xml` before a submission: a `<developer id="io.github.tonieninja">` tag
+with a `<name>`, and at least one `<screenshot>` with a PNG linked to a tag, not a branch. Flathub treats
+appstream warnings as errors.
+
+Doesn't work in the sandbox: the DualSense over hidraw (needs `--device=all`) and its udev rule, `byazen://`
+links (the app registers them outside the sandbox) and Discord presence (needs the Discord socket).
+
+**Before submitting:** read Flathub's current submission requirements and answer the questions in the
+submission form yourself before opening the PR. The manifest asks for `xdg-config/autostart` only for
+Start with the system; drop it if a reviewer prefers the Background portal.
+
+## AUR
+
+`byazen-bin` is taken (the byazen system monitor), so the package is `byazen-player-bin`. It repackages
+the x86_64 `.deb` or, on Arch Linux ARM, the arm64 one.
+
+```
+git clone ssh://aur@aur.archlinux.org/byazen-player-bin.git
+cp packaging/aur/PKGBUILD packaging/aur/.SRCINFO byazen-player-bin/
+cd byazen-player-bin && makepkg -si
+```
+
+If the PKGBUILD changes beyond version and hash, regenerate `.SRCINFO` with `makepkg --printsrcinfo > .SRCINFO`.
+
+## Homebrew
+
+homebrew/cask doesn't accept apps that fail Gatekeeper, and ByAzen isn't signed or notarized, so the cask
+goes into a tap: repo `tonieninja/homebrew-tap`, file `Casks/byazen.rb`. Install with
+`brew install --cask tonieninja/tap/byazen` (plain `brew install byazen` is the system monitor formula).
+macOS is untested; the caveats explain how to open the app the first time.
+
+## Nix
+
+`nix/package.nix` repackages the release `.deb` for `x86_64-linux` and `aarch64-linux` (autoPatchelf and
+wrapGAppsHook3, like other prebuilt Tauri apps in nixpkgs). Build it from the repo root:
+
+```
+nix-build -E 'with import <nixpkgs> {}; callPackage ./packaging/nix/package.nix {}'
+```
+
+It hasn't been built on NixOS yet. For nixpkgs it would go to `pkgs/by-name/ze/byazen-player/package.nix`.
+
+## In-app updater
+
+The in-app updater stays out of these installs. It spots the Flatpak by `FLATPAK_ID`, the AUR package by
+`/usr/lib/ByAzen/managed-by-pacman` and Nix by a binary under `/nix/store`, and shows a link to the release
+instead; updates come from `flatpak update`, the AUR helper or Nix.

@@ -1,0 +1,55 @@
+# Problems
+
+- **Window doesn't open on Windows:** it needs the WebView2 Runtime. The installer sets it up, the portable
+  exe installs it on first start.
+- **Home stays empty:** press _Copy anonymized logs_ in _Settings → Logs_ and open an issue with them, cookies,
+  tokens and your user name are already removed. Proxies with their own root cert are fine.
+- **Playback stutters:** _Shift+I_ (or right-click the cover) opens stats for nerds with the codec, buffer,
+  output latency and underruns. A screenshot of it helps in an issue.
+- **Every track fails at school or work:** the network blocks YouTube. The error says so after three tracks.
+- **Phone remote can't connect at school or in a hotel:** Windows marks that network as Public. Allow it in the
+  plugin (only on a network you trust); some school Wi-Fi also blocks devices from seeing each other.
+- **Age-restricted song:** ByAzen plays the same song from YouTube Music instead. A few have no version without
+  the age check, those need a signed-in account that Google has age-verified.
+- **High CPU in lyrics:** turn on _Settings → Light lyrics mode_.
+- **Karaoke doesn't start on Windows:** it needs the Microsoft Visual C++ Redistributable. Install it and restart
+  ByAzen.
+- **Bit-perfect turns itself off:** Windows doesn't allow exclusive mode for that device, or another app holds it.
+  ByAzen says so and goes on playing in shared mode.
+- **The window takes a moment to come back after a long minimize**, and the taskbar preview is plain meanwhile:
+  that's the WebView being let go to save memory. `BYAZEN_MIN_DROP_MS=0` keeps it.
+- **SmartScreen or Gatekeeper blocks the app:** the builds aren't signed yet. On Windows click More info → Run
+  anyway. On macOS open it once, then System Settings → Privacy & Security → Open Anyway.
+
+## Linux
+
+On Linux most of the RAM with the window open is WebKit itself. Closing to the tray drops the UI completely,
+so the player alone uses a lot less.
+
+On NVIDIA under Wayland ByAzen turns off NVIDIA explicit sync, which WebKitGTK can't start with. If the faster
+DMA-BUF renderer still doesn't come up, the next start uses the slower one by itself until the next update.
+If WebKit crashes or stops responding later on, ByAzen restarts on the slower one right away.
+`BYAZEN_RENDER=gpu` skips all of that, and anything you set yourself wins.
+
+The Flatpak and AUR packages update through `flatpak update` and your AUR helper. ByAzen shows a link to the
+new release instead of installing it over the package.
+
+## Offline downloads
+
+Downloaded tracks are plain files on your disk, so you can copy them to a USB stick or a phone:
+
+- Windows: `%LOCALAPPDATA%\com.byazen.player\downloads`
+- Linux: `~/.local/share/com.byazen.player/downloads`
+- macOS: `~/Library/Application Support/com.byazen.player/downloads`
+
+Files are named `Artist - Title [video id].webm` (sometimes `.m4a`), the same audio YouTube Music streams, and
+most players and phones open them as they are. For an MP3 player, _Plugins → Offline downloads_ saves copies
+into a folder you pick: MP3 320 kb/s, FLAC, WAV or the original file, with title, artist and cover.
+
+## Starting over
+
+Delete `%LOCALAPPDATA%\com.byazen.player` and `%APPDATA%\com.byazen.player` on Windows,
+`~/.local/share/com.byazen.player` on Linux, or `~/Library/Application Support/com.byazen.player`
+on macOS. Settings → Backup can save your settings to one file first.
+
+Still stuck? [Open an issue](https://github.com/byazen/byazen-player/issues/new/choose).

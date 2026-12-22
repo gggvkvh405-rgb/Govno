@@ -1,0 +1,69 @@
+import { ByAzenPlugin } from './types';
+
+export const PLAYBACK_SPEED_KEY = 'byazen_playback_speed';
+export const PLAYBACK_SPEEDS = [0.75, 0.85, 1, 1.15, 1.25, 1.5, 1.75, 2] as const;
+
+export function getPlaybackSpeed(enabled: boolean): number {
+  if (!enabled) return 1;
+  const v = Number(localStorage.getItem(PLAYBACK_SPEED_KEY));
+  if (PLAYBACK_SPEEDS.includes(v as (typeof PLAYBACK_SPEEDS)[number])) return v;
+  return 1;
+}
+
+export function setPlaybackSpeed(rate: number) {
+  localStorage.setItem(PLAYBACK_SPEED_KEY, String(rate));
+}
+
+export const PLAYBACK_PITCH_KEY = 'byazen_playback_pitch';
+export const PLAYBACK_PITCHES = [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6] as const;
+
+export function getPlaybackPitch(enabled: boolean): number {
+  if (!enabled) return 0;
+  const v = Number(localStorage.getItem(PLAYBACK_PITCH_KEY));
+  return PLAYBACK_PITCHES.includes(v as (typeof PLAYBACK_PITCHES)[number]) ? v : 0;
+}
+
+export function setPlaybackPitch(semitones: number) {
+  localStorage.setItem(PLAYBACK_PITCH_KEY, String(semitones));
+}
+
+export const PLAYBACK_REVERB_KEY = 'byazen_playback_reverb';
+export const PLAYBACK_REVERBS = [0, 0.12, 0.22, 0.35] as const;
+
+export function getPlaybackReverb(enabled: boolean): number {
+  if (!enabled) return 0;
+  const v = Number(localStorage.getItem(PLAYBACK_REVERB_KEY));
+  return PLAYBACK_REVERBS.includes(v as (typeof PLAYBACK_REVERBS)[number]) ? v : 0;
+}
+
+export function setPlaybackReverb(wet: number) {
+  localStorage.setItem(PLAYBACK_REVERB_KEY, String(wet));
+}
+
+export const SKIP_SILENCE_KEY = 'byazen_skip_silence';
+
+export function getSkipSilence(enabled: boolean): boolean {
+  return enabled && localStorage.getItem(SKIP_SILENCE_KEY) === '1';
+}
+
+export function saveSkipSilence(on: boolean) {
+  localStorage.setItem(SKIP_SILENCE_KEY, on ? '1' : '0');
+}
+
+export const TRIM_TAILS_KEY = 'byazen_trim_tails';
+
+export function getTrimTails(enabled: boolean): boolean {
+  return enabled && localStorage.getItem(TRIM_TAILS_KEY) === '1';
+}
+
+export function saveTrimTails(on: boolean) {
+  localStorage.setItem(TRIM_TAILS_KEY, on ? '1' : '0');
+}
+
+export const playbackSpeedPlugin: ByAzenPlugin = {
+  id: 'playback-speed',
+  name: 'Variable speed',
+  category: 'playback',
+  description: 'Play tracks faster or slower, change the key, add reverb or skip silence.',
+  defaultEnabled: false,
+};

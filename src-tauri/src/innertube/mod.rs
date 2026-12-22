@@ -1,0 +1,650 @@
+use std::time::Duration;
+
+use serde::Serialize;
+use serde_json::{json, Value};
+use tauri::{Manager, Webview};
+
+use crate::lyrics::http::{Http, Reply};
+use crate::lyrics::{truthy, Lang};
+
+mod parse;
+
+use parse::{
+    about_text, account_profile, artist_header, continuation_token, created_playlist_id,
+    extract_all_tracks, find_renderer, home_chips, is_generated_mix_id, like_status, mood_groups,
+    parse_shelves, playlist_entries, playlist_head, playlist_root, radio_chips, related_browse_id,
+    runs_text, says_logged_in, says_logged_out, search_chips, suggestions, AccountProfile,
+    ArtistHeader, Chip, Labels, MoodGroup, PlaylistEntry, PlaylistHead, RadioChip, Section,
+    Suggestions, Track,
+};
+
+const ORIGIN: &str = "https://music.youtube.com";
+const UA: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+const SESSION_EXPIRED: &str = "session expired";
+// tylko zmiany, których używa frontend; ciasteczko konta nie może podpisać dowolnego wywołania z okna
+const ACTIONS: [&str; 6] = [
+    "playlist/create",
+    "playlist/delete",
+    "browse/edit_playlist",
+    "like/like",
+    "like/dislike",
+    "like/removelike",
+];
+
+pub(crate) struct Ctx {
+    http: Http,
+    lang: Lang,
+    cookie: String,
+    client_version: String,
+    api_key: String,
+}
+
+// sesję dostaje tylko okno główne; mini i nakładki tekstu jej nie potrzebują, więc pytają jako gość
+pub(crate) fn signs_for(label: &str) -> bool {
+    label == "main"
+}
+
+fn session_cookie(webview: &Webview) -> String {
+    if signs_for(webview.label()) {
+        crate::ytm_api::resolve_cookies_public(webview.app_handle())
+    } else {
+        String::new()
+    }
+}
+
+impl Ctx {
+    fn new(webview: &Webview, lang: &str) -> Result<Ctx, String> {
+        Ctx::with_cookie(webview.app_handle(), lang, session_cookie(webview))
+    }
+
+    fn with_cookie(app: &tauri::AppHandle, lang: &str, cookie: String) -> Result<Ctx, String> {
+        crate::ytm_api::hydrate_innertube(app);
+        let cfg = crate::ytm_api::current_innertube();
+        Ok(Ctx {
+            http: Http::api().ok_or("HTTP client unavailable")?,
+            lang: Lang::of(lang),
+            cookie,
+            client_version: cfg.client_version,
+            api_key: cfg.api_key,
+        })
+    }
+
+    fn authorization(&self) -> String {
+        crate::ytm_api::sapisid_authorization(&self.cookie, ORIGIN, crate::now_secs())
+    }
+}
+
+fn request(ctx: &Ctx, fields: Value) -> Value {
+    let mut body = json!({"context": {"client": {
+        "clientName": "WEB_REMIX",
+        "clientVersion": ctx.client_version,
+        "hl": ctx.lang.hl,
+        "gl": ctx.lang.gl,
+    }}});
+    if let (Some(b), Value::Object(f)) = (body.as_object_mut(), fields) {
+        b.extend(f);
+    }
+    body
+}
+
+async fn post(ctx: &Ctx, action: &str, body: &Value, secs: u64) -> Result<Reply, String> {
+    let url = format!(
+        "https://music.youtube.com/youtubei/v1/{action}?prettyPrint=false&key={}",
+        ctx.api_key
+    );
+    let accept = ctx.lang.accept_language();
+    let auth = ctx.authorization();
+    let mut headers = vec![
+        ("Content-Type", "application/json"),
+        ("Origin", ORIGIN),
+        ("X-Origin", ORIGIN),
+        ("User-Agent", UA),
+        ("Accept", "*/*"),
+        ("Accept-Language", accept.as_str()),
+    ];
+    // ciasteczka bez podpisu dałyby pół-zalogowaną sesję zamiast gościa
+    if !auth.is_empty() {
+        headers.extend([
+            ("Cookie", ctx.cookie.as_str()),
+            ("Authorization", auth.as_str()),
+            ("X-Goog-AuthUser", "0"),
+        ]);
+    }
+    let send = ctx.http.post(&url, &headers, body.to_string());
+    tokio::time::timeout(Duration::from_secs(secs), send)
+        .await
+        .map_err(|_| format!("{action} timed out"))?
+}
+
+fn parse_json(reply: &Reply) -> Result<Value, String> {
+    serde_json::from_str(&reply.body).map_err(|e| e.to_string())
+}
+
+async fn post_json(ctx: &Ctx, action: &str, fields: Value, secs: u64) -> Result<Value, String> {
+    let reply = post(ctx, action, &request(ctx, fields), secs).await?;
+    if !reply.ok() {
+        return Err(format!("{action} HTTP {}", reply.status));
+    }
+    parse_json(&reply)
+}
+
+async fn api_json(ctx: &Ctx, action: &str, fields: Value, secs: u64) -> Result<Value, String> {
+    let data = post_json(ctx, action, fields, secs).await?;
+    if truthy(data.get("error")) {
+        let msg = data["error"]["message"].as_str().filter(|m| !m.is_empty());
+        return Err(format!("{action}: {}", msg.unwrap_or("api error")));
+    }
+    Ok(data)
+}
+
+async fn browse(ctx: &Ctx, fields: Value, visitor: Option<&str>) -> Result<Value, String> {
+    let mut body = request(ctx, fields);
+    // bez visitorData z pierwszej odpowiedzi gość dostaje pustą kontynuację i puste podstrony wykonawcy
+    if let Some(v) = visitor.filter(|v| !v.is_empty()) {
+        body["context"]["client"]["visitorData"] = json!(v);
+    }
+    let reply = match post(ctx, "browse", &body, 14).await {
+        Ok(r) => r,
+        // po przekroczeniu czasu wywołujący już zrezygnował, więc druga próba tylko by wisiała
+        Err(e) if e.ends_with("timed out") => return Err(e),
+        Err(e) => {
+            crate::diag::warn(format!("[ytm_browse] send failed, retrying once: {e}"));
+            tokio::time::sleep(Duration::from_millis(800)).await;
+            post(ctx, "browse", &body, 14).await?
+        }
+    };
+    if !reply.ok() {
+        let head: String = reply.body.chars().take(240).collect();
+        return Err(format!("HTTP {}: {head}", reply.status));
+    }
+    let data = parse_json(&reply)?;
+    if truthy(data.get("error")) {
+        return Err(format!("ytm error: {}", data["error"]));
+    }
+    Ok(data)
+}
+
+#[derive(Serialize, Default, Debug)]
+#[serde(rename_all = "camelCase")]
+pub struct BrowsePage {
+    sections: Vec<Section>,
+    next: Option<String>,
+    visitor: Option<String>,
+    chips: Vec<Chip>,
+    header: Option<ArtistHeader>,
+}
+
+async fn browse_page(
+    ctx: &Ctx,
+    l: &Labels,
+    browse_id: Option<String>,
+    params: Option<String>,
+    continuation: Option<String>,
+    visitor: Option<String>,
+) -> Result<BrowsePage, String> {
+    let fields = match continuation {
+        Some(token) => json!({ "continuation": token }),
+        None => {
+            let mut f = json!({ "browseId": browse_id.unwrap_or_default() });
+            if let Some(p) = params.filter(|p| !p.trim().is_empty()) {
+                f["params"] = json!(p);
+            }
+            f
+        }
+    };
+    let data = browse(ctx, fields, visitor.as_deref()).await?;
+    Ok(BrowsePage {
+        sections: parse_shelves(&data, l),
+        next: continuation_token(&data),
+        visitor: data["responseContext"]["visitorData"]
+            .as_str()
+            .map(String::from),
+        chips: home_chips(&data),
+        header: artist_header(&data),
+    })
+}
+
+/// Strona browse już rozłożona na półki; JS dostaje gotowe kształty zamiast surowego JSON-a.
+#[tauri::command]
+pub async fn ytm_browse_page(
+    webview: Webview,
+    lang: String,
+    labels: Labels,
+    browse_id: Option<String>,
+    params: Option<String>,
+    continuation: Option<String>,
+    visitor: Option<String>,
+) -> Result<BrowsePage, String> {
+    let ctx = Ctx::new(&webview, &lang)?;
+    browse_page(&ctx, &labels, browse_id, params, continuation, visitor).await
+}
+
+#[tauri::command]
+pub async fn ytm_mood_groups(webview: Webview, lang: String) -> Result<Vec<MoodGroup>, String> {
+    let ctx = Ctx::new(&webview, &lang)?;
+    let data = browse(
+        &ctx,
+        json!({ "browseId": "FEmusic_moods_and_genres" }),
+        None,
+    )
+    .await?;
+    Ok(mood_groups(&data))
+}
+
+#[derive(Serialize, Default, Debug)]
+#[serde(rename_all = "camelCase")]
+pub struct PlaylistPage {
+    tracks: Vec<Track>,
+    next: Option<String>,
+    empty: bool,
+    album_artist: String,
+}
+
+async fn playlist_page(
+    ctx: &Ctx,
+    l: &Labels,
+    browse_id: &str,
+    continuation: Option<String>,
+) -> Result<PlaylistPage, String> {
+    if let Some(token) = continuation {
+        let data = post_json(ctx, "browse", json!({ "continuation": token }), 14).await?;
+        return Ok(PlaylistPage {
+            tracks: extract_all_tracks(&data, l),
+            next: continuation_token(&data),
+            ..Default::default()
+        });
+    }
+    let secs = if is_generated_mix_id(browse_id) {
+        15
+    } else {
+        20
+    };
+    let data = post_json(ctx, "browse", json!({ "browseId": browse_id }), secs).await?;
+    if truthy(data.get("error")) || !truthy(data.get("contents")) {
+        return Err("playlist without contents".into());
+    }
+    let Some(root) = playlist_root(&data, browse_id) else {
+        return Ok(PlaylistPage {
+            empty: true,
+            ..Default::default()
+        });
+    };
+    // utwory albumu nie mają wykonawcy, a karta z artysty bywa samym „Album • 2019”; nagłówek go zna
+    let album_artist = if browse_id.starts_with("MPRE") {
+        find_renderer(&data, "musicResponsiveHeaderRenderer")
+            .map(|h| runs_text(&h["straplineTextOne"]))
+            .unwrap_or_default()
+    } else {
+        String::new()
+    };
+    Ok(PlaylistPage {
+        tracks: extract_all_tracks(root, l),
+        next: continuation_token(root),
+        empty: false,
+        album_artist,
+    })
+}
+
+/// Pierwsza strona albumu lub playlisty albo jej kontynuacja; pusta lista to `empty`, a błąd to Err.
+#[tauri::command]
+pub async fn ytm_playlist_page(
+    webview: Webview,
+    lang: String,
+    labels: Labels,
+    browse_id: Option<String>,
+    continuation: Option<String>,
+) -> Result<PlaylistPage, String> {
+    let ctx = Ctx::new(&webview, &lang)?;
+    playlist_page(
+        &ctx,
+        &labels,
+        browse_id.as_deref().unwrap_or(""),
+        continuation,
+    )
+    .await
+}
+
+#[derive(Serialize)]
+pub struct DetailsPage {
+    #[serde(flatten)]
+    head: PlaylistHead,
+    entries: Vec<PlaylistEntry>,
+    next: Option<String>,
+}
+
+async fn details_page(
+    ctx: &Ctx,
+    browse_id: Option<String>,
+    continuation: Option<String>,
+) -> Result<DetailsPage, String> {
+    let fields = match continuation {
+        Some(token) => json!({ "continuation": token }),
+        None => json!({ "browseId": browse_id.unwrap_or_default() }),
+    };
+    let data = post_json(ctx, "browse", fields, 14).await?;
+    Ok(DetailsPage {
+        head: playlist_head(&data),
+        entries: playlist_entries(&data),
+        next: continuation_token(&data),
+    })
+}
+
+/// Wpisy playlisty z id slotów do edycji, bez półki propozycji.
+#[tauri::command]
+pub async fn ytm_playlist_details(
+    webview: Webview,
+    lang: String,
+    browse_id: Option<String>,
+    continuation: Option<String>,
+) -> Result<DetailsPage, String> {
+    let ctx = Ctx::new(&webview, &lang)?;
+    details_page(&ctx, browse_id, continuation).await
+}
+
+#[derive(Serialize, Default, Debug)]
+pub struct NextQueue {
+    tracks: Vec<Track>,
+    chips: Vec<RadioChip>,
+}
+
+async fn next_queue(
+    ctx: &Ctx,
+    l: &Labels,
+    video_id: Option<String>,
+    playlist_id: String,
+    params: Option<String>,
+) -> Result<NextQueue, String> {
+    let mut fields = json!({});
+    if let Some(v) = video_id {
+        fields["videoId"] = json!(v);
+    }
+    fields["playlistId"] = json!(playlist_id);
+    if let Some(p) = params {
+        fields["params"] = json!(p);
+    }
+    fields["enablePersistentPlaylistPanel"] = json!(true);
+    fields["isAudioOnly"] = json!(true);
+    let reply = post(ctx, "next", &request(ctx, fields), 15).await?;
+    if !reply.ok() {
+        return Ok(NextQueue::default());
+    }
+    let data = parse_json(&reply)?;
+    Ok(NextQueue {
+        tracks: extract_all_tracks(&data, l),
+        chips: radio_chips(&data),
+    })
+}
+
+/// Radio dla silnika bez okna: to samo żądanie, strojenie i parser co w oknie, z sesją jak okno główne.
+pub(crate) async fn radio_for(app: &tauri::AppHandle, seed: &str, cfg: &Value) -> Vec<Value> {
+    let Ok(labels) = serde_json::from_value::<Labels>(cfg["labels"].clone()) else {
+        return Vec::new();
+    };
+    let lang = cfg["lang"].as_str().unwrap_or("en");
+    let Ok(ctx) = Ctx::with_cookie(app, lang, crate::ytm_api::resolve_cookies_public(app)) else {
+        return Vec::new();
+    };
+    let tune = &cfg["tune"];
+    let (playlist, params) = match tune["playlistId"].as_str().filter(|p| !p.is_empty()) {
+        Some(p) => (p.to_string(), tune["params"].as_str().map(str::to_string)),
+        None => (format!("RDAMVM{seed}"), Some("wAEB".to_string())),
+    };
+    let tracks = next_queue(&ctx, &labels, Some(seed.into()), playlist, params)
+        .await
+        .map(|q| q.tracks)
+        .unwrap_or_default();
+    tracks
+        .into_iter()
+        .filter(|t| t.kind == "track" && t.id != seed)
+        .filter_map(|t| serde_json::to_value(t).ok())
+        .collect()
+}
+
+/// Kolejka radia, miksu lub strojenia z endpointu next razem z przełącznikami nad „Następne”.
+#[tauri::command]
+pub async fn ytm_next_queue(
+    webview: Webview,
+    lang: String,
+    labels: Labels,
+    video_id: Option<String>,
+    playlist_id: String,
+    params: Option<String>,
+) -> Result<NextQueue, String> {
+    let ctx = Ctx::new(&webview, &lang)?;
+    next_queue(&ctx, &labels, video_id, playlist_id, params).await
+}
+
+async fn like_of(ctx: &Ctx, video_id: &str) -> Result<Option<&'static str>, String> {
+    if ctx.authorization().is_empty() {
+        return Ok(None);
+    }
+    let fields = json!({ "videoId": video_id, "isAudioOnly": true });
+    let reply = post(ctx, "next", &request(ctx, fields), 12).await?;
+    if !reply.ok() || says_logged_out(&reply.body) {
+        return Ok(None);
+    }
+    Ok(parse_json(&reply)
+        .ok()
+        .and_then(|data| like_status(&data["playerOverlays"])))
+}
+
+#[tauri::command]
+pub async fn ytm_like_status(
+    webview: Webview,
+    lang: String,
+    video_id: String,
+) -> Result<Option<&'static str>, String> {
+    let ctx = Ctx::new(&webview, &lang)?;
+    like_of(&ctx, &video_id).await
+}
+
+#[derive(Serialize, Default, Debug)]
+pub struct Related {
+    sections: Vec<Section>,
+    about: Option<String>,
+}
+
+async fn related(ctx: &Ctx, l: &Labels, video_id: &str) -> Result<Related, String> {
+    let next = post_json(ctx, "next", json!({ "videoId": video_id }), 14).await?;
+    let Some(browse_id) = related_browse_id(&next) else {
+        return Ok(Related::default());
+    };
+    let rel = post_json(ctx, "browse", json!({ "browseId": browse_id }), 14).await?;
+    Ok(Related {
+        sections: parse_shelves(&rel, l),
+        about: about_text(&rel),
+    })
+}
+
+#[tauri::command]
+pub async fn ytm_related(
+    webview: Webview,
+    lang: String,
+    labels: Labels,
+    video_id: String,
+) -> Related {
+    match Ctx::new(&webview, &lang) {
+        Ok(ctx) => related(&ctx, &labels, &video_id).await.unwrap_or_default(),
+        Err(_) => Related::default(),
+    }
+}
+
+#[derive(Serialize, Default, Debug)]
+pub struct SearchPage {
+    sections: Vec<Section>,
+    chips: Vec<Chip>,
+    next: Option<String>,
+}
+
+async fn search(
+    ctx: &Ctx,
+    l: &Labels,
+    query: Option<String>,
+    params: Option<String>,
+    continuation: Option<String>,
+) -> Result<SearchPage, String> {
+    let paged = continuation.is_some();
+    let fields = match continuation {
+        Some(token) => json!({ "continuation": token }),
+        None => {
+            let mut f = json!({ "query": query.unwrap_or_default() });
+            if let Some(p) = params.filter(|p| !p.is_empty()) {
+                f["params"] = json!(p);
+            }
+            f
+        }
+    };
+    let data = api_json(ctx, "search", fields, 10).await?;
+    // odpowiedź na token powtarza w `contents` nagłówek pierwszej strony, wyniki są tylko w continuationContents
+    let root = if paged {
+        &data["continuationContents"]
+    } else {
+        &data
+    };
+    Ok(SearchPage {
+        sections: parse_shelves(root, l),
+        chips: search_chips(&data),
+        next: continuation_token(root),
+    })
+}
+
+/// Wyszukiwanie z chipami filtrów; z tokenem kolejna strona tego samego filtra.
+#[tauri::command]
+pub async fn ytm_search(
+    webview: Webview,
+    lang: String,
+    labels: Labels,
+    query: Option<String>,
+    params: Option<String>,
+    continuation: Option<String>,
+) -> Result<SearchPage, String> {
+    let ctx = Ctx::new(&webview, &lang)?;
+    search(&ctx, &labels, query, params, continuation).await
+}
+
+#[tauri::command]
+pub async fn ytm_suggestions(
+    webview: Webview,
+    lang: String,
+    labels: Labels,
+    input: String,
+) -> Result<Suggestions, String> {
+    let ctx = Ctx::new(&webview, &lang)?;
+    let data = api_json(
+        &ctx,
+        "music/get_search_suggestions",
+        json!({ "input": input }),
+        6,
+    )
+    .await?;
+    Ok(suggestions(&data, &labels))
+}
+
+#[tauri::command]
+pub fn ytm_signed_in(webview: Webview) -> bool {
+    let cookie = session_cookie(&webview);
+    !crate::ytm_api::sapisid_authorization(&cookie, ORIGIN, 0).is_empty()
+}
+
+async fn session_state(ctx: &Ctx) -> &'static str {
+    if ctx.authorization().is_empty() {
+        return "out";
+    }
+    let Ok(reply) = post(ctx, "account/account_menu", &request(ctx, json!({})), 6).await else {
+        return "network";
+    };
+    if says_logged_out(&reply.body) {
+        return "out";
+    }
+    match reply.status {
+        401 => return "out",
+        // 403 bywa chwilową blokadą, więc nie wylogowuje
+        403 => return "inconclusive",
+        _ if !reply.ok() => return "network",
+        _ => {}
+    }
+    let data = if reply.body.is_empty() {
+        Value::Null
+    } else {
+        match parse_json(&reply) {
+            Ok(d) => d,
+            Err(_) => return "network",
+        }
+    };
+    if truthy(data.get("error")) || !says_logged_in(&reply.body) {
+        "out"
+    } else {
+        "in"
+    }
+}
+
+/// Stan sesji Google: in, out, network albo inconclusive.
+#[tauri::command]
+pub async fn ytm_session(webview: Webview, lang: String) -> Result<&'static str, String> {
+    let ctx = Ctx::new(&webview, &lang)?;
+    Ok(session_state(&ctx).await)
+}
+
+async fn account(ctx: &Ctx) -> Option<AccountProfile> {
+    if ctx.authorization().is_empty() {
+        return None;
+    }
+    let reply = post(ctx, "account/account_menu", &request(ctx, json!({})), 8)
+        .await
+        .ok()?;
+    let data = parse_json(&reply).ok().filter(|_| reply.ok())?;
+    if truthy(data.get("error")) {
+        return None;
+    }
+    account_profile(&data)
+}
+
+#[tauri::command]
+pub async fn ytm_account(webview: Webview, lang: String) -> Option<AccountProfile> {
+    account(&Ctx::new(&webview, &lang).ok()?).await
+}
+
+async fn action(ctx: &Ctx, endpoint: &str, fields: Value) -> Result<Option<String>, String> {
+    // własny context w treści podmieniłby klienta, w którego imieniu idzie podpisane żądanie
+    if !ACTIONS.contains(&endpoint) || !fields.is_object() || fields.get("context").is_some() {
+        return Err(format!("{endpoint}: not allowed"));
+    }
+    if ctx.authorization().is_empty() {
+        return Err(SESSION_EXPIRED.into());
+    }
+    let reply = post(ctx, endpoint, &request(ctx, fields), 12).await?;
+    if says_logged_out(&reply.body) || reply.status == 401 {
+        return Err(SESSION_EXPIRED.into());
+    }
+    if !reply.ok() {
+        return Err(format!("{endpoint} HTTP {}", reply.status));
+    }
+    let data = if reply.body.is_empty() {
+        json!({})
+    } else {
+        parse_json(&reply).map_err(|_| format!("{endpoint}: bad response"))?
+    };
+    if truthy(data.get("error")) {
+        let msg = data["error"]["message"].as_str().filter(|m| !m.is_empty());
+        return Err(format!("{endpoint}: {}", msg.unwrap_or("api error")));
+    }
+    if let Some(status) = data["status"].as_str().filter(|s| *s != "STATUS_SUCCEEDED") {
+        return Err(format!("{endpoint}: {status}"));
+    }
+    Ok(created_playlist_id(&data))
+}
+
+/// Zmiana na koncie YouTube Music; zwraca id utworzonej playlisty, a wygasła sesja to błąd „session expired”.
+#[tauri::command]
+pub async fn ytm_action(
+    webview: Webview,
+    lang: String,
+    endpoint: String,
+    body: Value,
+) -> Result<Option<String>, String> {
+    let ctx = Ctx::new(&webview, &lang)?;
+    action(&ctx, &endpoint, body).await
+}
+
+#[cfg(test)]
+mod tests;

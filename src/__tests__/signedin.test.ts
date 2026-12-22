@@ -1,0 +1,301 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+// rozkład stron playlist i kolejek radia sprawdzają testy w src-tauri/src/innertube/tests.rs
+const invokeMock = vi.fn();
+vi.mock('@tauri-apps/api/core', () => ({
+  invoke: (cmd: string, args?: unknown) => invokeMock(cmd, args),
+}));
+vi.mock('@tauri-apps/api/event', () => ({
+  emit: vi.fn(async () => {}),
+  emitTo: vi.fn(async () => {}),
+  listen: vi.fn(async () => () => {}),
+}));
+
+import type { Track } from '../api/youtube';
+import {
+  addToPlaylist,
+  AlreadyInPlaylistError,
+  applyPlaylistOverrides,
+  getRadioTracks,
+  invalidateLibraryCache,
+  isGeneratedMixId,
+  loadPlaylistItems,
+  playlistBrowseCandidates,
+  rememberPlaylistDeleted,
+  rememberPlaylistRenamed,
+  pickSongTwins,
+  searchSongsStrict,
+  toPlaylistBrowseId,
+} from '../api/youtube';
+import { addMissingTracks } from '../api/playlistManager';
+import { translations } from '../i18n';
+import { loadPersistedQueue, savePersistedQueue } from '../plugins/queuePersist';
+
+type Args = Record<string, unknown>;
+const track = (id: string, artist = 'Artist'): Track => ({
+  id,
+  type: 'track',
+  title: id,
+  artist,
+  cover: '',
+});
+const page = (tracks: Track[], next: string | null = null, albumArtist = '') => ({
+  tracks,
+  next,
+  empty: false,
+  albumArtist,
+});
+const ids = (n: number, from = 0) =>
+  Array.from({ length: n }, (_, i) => `mix${String(i + from).padStart(8, '0')}`);
+const route = (handler: (cmd: string, args: Args) => unknown) =>
+  invokeMock.mockImplementation(async (cmd: string, args: Args = {}) => handler(cmd, args));
+const calls = (cmd: string) =>
+  invokeMock.mock.calls.filter(([c]) => c === cmd).map(([, a]) => a as Args);
+
+beforeEach(() => {
+  invokeMock.mockReset();
+  invalidateLibraryCache();
+});
+
+describe('playlist content', () => {
+  it('tells an empty playlist from a failed request', async () => {
+    route(() => ({ ...page([]), empty: true }));
+    expect(await loadPlaylistItems('VLPLempty', 'en')).toEqual({ items: [], status: 'empty' });
+    route(() => Promise.reject('playlist HTTP 500'));
+    expect((await loadPlaylistItems('VLPLx', 'en')).status).toBe('failed');
+  });
+
+  it('gives tracks without an artist the album artist from the header', async () => {
+    const various = translations.en.variousArtists;
+    route(() => page([track('aaaaaaaaaaa', various), track('bbbbbbbbbbb')], null, 'Ado'));
+    const res = await loadPlaylistItems('MPREb_album', 'en');
+    expect(res.items.map((t) => t.artist)).toEqual(['Ado', 'Artist']);
+    expect(calls('ytm_playlist_page')[0]).toMatchObject({ browseId: 'MPREb_album' });
+  });
+
+  it('browses generated mix / supermix ids as VLRD..., never the bare RD id', () => {
+    expect(isGeneratedMixId('VLRDTMAK5uyEnergy')).toBe(true);
+    expect(isGeneratedMixId('RDTMAK5uyEnergy')).toBe(true);
+    expect(isGeneratedMixId('VLPLabc')).toBe(false);
+    expect(toPlaylistBrowseId('RDTMAK5uyEnergy')).toBe('VLRDTMAK5uyEnergy');
+    expect(toPlaylistBrowseId('VLRDTMAK5uyEnergy')).toBe('VLRDTMAK5uyEnergy');
+    expect(toPlaylistBrowseId('PLabc')).toBe('VLPLabc');
+    expect(playlistBrowseCandidates('VLRDTMAK5uyEnergy')).toEqual(['VLRDTMAK5uyEnergy']);
+    expect(playlistBrowseCandidates('RDTMAK5uyEnergy')).toEqual(['VLRDTMAK5uyEnergy']);
+  });
+
+  it('loads a supermix from VLRD... and stops when the next pages only repeat', async () => {
+    const first = ids(100);
+    route((_cmd, args) =>
+      args.continuation
+        ? page(
+            first.slice(0, 50).map((id) => track(id)),
+            'cN'
+          )
+        : page(
+            first.map((id) => track(id)),
+            'c1'
+          )
+    );
+    const pages: number[] = [];
+    const res = await loadPlaylistItems('VLRDTMAK5uyEnergy', 'en', (items) =>
+      pages.push(items.length)
+    );
+    expect(res.status).toBe('ok');
+    expect(res.items).toHaveLength(100);
+    expect(pages[0]).toBe(100);
+    const sent = calls('ytm_playlist_page');
+    expect(sent.map((a) => a.browseId)).toEqual(['VLRDTMAK5uyEnergy', null]);
+    expect(sent[1].continuation).toBe('c1');
+  });
+
+  it('caps a generated mix at a few continuation pages', async () => {
+    let n = 0;
+    route((_cmd, args) => {
+      if (!args.continuation)
+        return page(
+          ids(100).map((id) => track(id)),
+          'c'
+        );
+      n += 1;
+      return page(
+        ids(100, n * 100).map((id) => track(id)),
+        `c${n}`
+      );
+    });
+    const res = await loadPlaylistItems('RDTMAK5uyEnergy', 'en');
+    expect(res.items).toHaveLength(300);
+    expect(n).toBe(2);
+  });
+
+  it('keeps the first page when a later page fails', async () => {
+    route((_cmd, args) =>
+      args.continuation ? Promise.reject('timed out') : page([track('aaaaaaaaaaa')], 'c')
+    );
+    const res = await loadPlaylistItems('VLPLlong', 'en');
+    expect(res.status).toBe('ok');
+    expect(res.items.map((t) => t.id)).toEqual(['aaaaaaaaaaa']);
+  });
+
+  it('falls back to the watch queue for a radio mix without a browse page', async () => {
+    route((cmd) =>
+      cmd === 'ytm_next_queue'
+        ? { tracks: [track('ZP69PLBqFUo', 'Some Artist')], chips: [] }
+        : Promise.reject('playlist without contents')
+    );
+    const res = await loadPlaylistItems('RDAMVMZP69PLBqFUo', 'en');
+    expect(res).toEqual({ items: [track('ZP69PLBqFUo', 'Some Artist')], status: 'ok' });
+    expect(calls('ytm_next_queue')[0]).toMatchObject({
+      playlistId: 'RDAMVMZP69PLBqFUo',
+      videoId: null,
+      params: null,
+    });
+  });
+});
+
+describe('add to playlist', () => {
+  const editsOf = () => calls('ytm_action').filter((a) => a.endpoint === 'browse/edit_playlist');
+  const target = () =>
+    route((cmd) => (cmd === 'ytm_action' ? null : page([track('aaaaaaaaaaa', 'Mine')])));
+
+  it('refuses a duplicate and does not call edit_playlist', async () => {
+    target();
+    await expect(addToPlaylist('PLxyz', 'aaaaaaaaaaa', 'en')).rejects.toBeInstanceOf(
+      AlreadyInPlaylistError
+    );
+    expect(editsOf()).toHaveLength(0);
+    expect(calls('ytm_playlist_page')[0]).toMatchObject({ browseId: 'VLPLxyz' });
+  });
+
+  it('adds a new track, and a duplicate when asked to', async () => {
+    target();
+    await addToPlaylist('PLxyz', 'ddddddddddd', 'en');
+    await addToPlaylist('PLxyz', 'aaaaaaaaaaa', 'en', { allowDuplicate: true });
+    const edits = editsOf();
+    expect(edits).toHaveLength(2);
+    expect(edits[0].body).toEqual({
+      playlistId: 'PLxyz',
+      actions: [{ action: 'ACTION_ADD_VIDEO', addedVideoId: 'ddddddddddd' }],
+    });
+    expect(JSON.stringify(edits[1].body)).toContain('DEDUPE_OPTION_SKIP');
+  });
+
+  it('sends only tracks the target does not have yet', async () => {
+    route((cmd) =>
+      cmd === 'ytm_action'
+        ? null
+        : {
+            title: 'Mine',
+            description: '',
+            privacy: 'PRIVATE',
+            owned: true,
+            next: null,
+            entries: [{ videoId: 'aaaaaaaaaaa' }],
+          }
+    );
+    expect(
+      await addMissingTracks('PLxyz', ['aaaaaaaaaaa', 'bbbbbbbbbbb', 'bbbbbbbbbbb'], 'en')
+    ).toBe(1);
+    expect(await addMissingTracks('PLxyz', ['aaaaaaaaaaa'], 'en')).toBe(0);
+    const edits = editsOf();
+    expect(edits).toHaveLength(1);
+    expect(edits[0].body).toEqual({
+      playlistId: 'PLxyz',
+      actions: [{ action: 'ACTION_ADD_VIDEO', addedVideoId: 'bbbbbbbbbbb' }],
+    });
+  });
+});
+
+describe('import search', () => {
+  it('fails loudly on a rate limit instead of returning no songs', async () => {
+    route(() => Promise.reject('search HTTP 429'));
+    await expect(searchSongsStrict('Hello Adele', 'en')).rejects.toThrow(/429/);
+    expect(calls('ytm_search')).toHaveLength(1);
+  });
+});
+
+describe('radio', () => {
+  it('drops the seed unless asked to keep it', async () => {
+    route(() => ({ tracks: [track('aaaaaaaaaaa'), track('ccccccccccc')], chips: [] }));
+    const plain = await getRadioTracks('aaaaaaaaaaa', 'en');
+    const kept = await getRadioTracks('aaaaaaaaaaa', 'en', true);
+    expect(plain.map((t) => t.id)).toEqual(['ccccccccccc']);
+    expect(kept.map((t) => t.id)).toEqual(['aaaaaaaaaaa', 'ccccccccccc']);
+  });
+});
+
+describe('playlist overrides', () => {
+  it('hides deleted and renames renamed playlists for a while', () => {
+    const now = 1_000_000;
+    rememberPlaylistDeleted('VLPLgone', now);
+    rememberPlaylistRenamed('PLren', 'New name', now);
+    const list = [
+      { id: 'VLPLgone', title: 'Gone' },
+      { id: 'VLPLren', title: 'Old' },
+      { id: 'VLPLkeep', title: 'Keep' },
+    ];
+    expect(applyPlaylistOverrides(list, now + 1000).map((p) => p.title)).toEqual([
+      'New name',
+      'Keep',
+    ]);
+    expect(applyPlaylistOverrides(list, now + 11 * 60 * 1000)).toHaveLength(3);
+  });
+});
+
+describe('queue persistence', () => {
+  it('persists the playlist id behind "playing from"', () => {
+    savePersistedQueue(
+      [{ id: 'aaaaaaaaaaa', type: 'track', title: 't', artist: 'a', cover: '' }],
+      0,
+      'My list',
+      0,
+      false,
+      'PLmine'
+    );
+    expect(loadPersistedQueue()?.playingFromId).toBe('PLmine');
+  });
+});
+
+describe('song twin of an age-gated video', () => {
+  const t = (id: string, title: string, artist: string) => ({
+    id,
+    type: 'track' as const,
+    title,
+    artist,
+    cover: '',
+  });
+
+  it('finds the YouTube Music song behind a fan upload title', () => {
+    const video = t(
+      'qkO6iBwcoe4',
+      "Rammstein - ''Pussy'' - (OFFICIAL VIDEO) -  [FIXED AUDIO]",
+      'Eliass Kevrelis'
+    );
+    const found = [
+      t('wyS_Kg5MvXI', 'Pussy', 'Rammstein'),
+      t('xxxxxxxxxxx', 'Pussy Galore', 'Someone Else'),
+    ];
+    expect(pickSongTwins(video, found)).toEqual(['wyS_Kg5MvXI']);
+  });
+
+  it('accepts a longer song title and either part order', () => {
+    const lyrics = t('kDhhjD74C8M', 'GHOSTEMANE - Mercury (LYRICS)', 'Promo Sound');
+    expect(pickSongTwins(lyrics, [t('4wvTEbsEOws', 'Mercury: Retrograde', 'Ghostemane')])).toEqual([
+      '4wvTEbsEOws',
+    ]);
+    const swapped = t('Tq92D6wQ1mg', '[MMD] Adios - EVERGLOW [+Motion DL]', 'Projekt Melody');
+    expect(pickSongTwins(swapped, [t('aaaaaaaaaaa', 'Adios', 'EVERGLOW')])).toEqual([
+      'aaaaaaaaaaa',
+    ]);
+  });
+
+  it('uses the uploader as the artist and skips other artists and itself', () => {
+    const omv = t('p7FCgw_GlWc', 'Famous', 'Kanye West');
+    const found = [
+      t('p7FCgw_GlWc', 'Famous', 'Kanye West'),
+      t('bbbbbbbbbbb', 'Famous', 'Charli XCX'),
+      t('Lq2TmRzg19k', 'Famous', 'Kanye West, Rihanna'),
+    ];
+    expect(pickSongTwins(omv, found)).toEqual(['Lq2TmRzg19k']);
+  });
+});

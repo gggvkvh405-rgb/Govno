@@ -1,0 +1,36 @@
+# Phone remote
+
+Turn on _Plugins → Control and remote → Phone remote_. You get an address like `http://192.168.x.x:8765/`
+(or `http://byazen.local:8765/`) and a QR code. Open it on your phone on the same network and pair it once.
+
+From the phone you can play, skip, like, seek and change the volume, and see the queue, live lyrics and search.
+Add the page to your home screen and it opens like an app.
+
+- Only local addresses get an answer, and a phone has to be paired before it can do anything.
+- On Windows tick the firewall option at the end of the installer or use the button in the plugin. On Linux open
+  the port yourself, for example `sudo ufw allow 8765/tcp`.
+- With the plugin off there's no server at all.
+- At school or in a hotel the network is often marked Public or blocks devices from seeing each other, see
+  [Problems](TROUBLESHOOTING.md).
+
+## Over the internet
+
+Switch on _Over the internet_ under the phone remote and scan the second QR code. It opens
+`byazen.me/remote/`, which talks to ByAzen through an [ntfy](https://ntfy.sh) server instead of your
+network.
+
+- Commands and the player state are encrypted with AES-256-GCM on your computer and phone. The key sits in the
+  part of the link after `#`, which the browser never sends to any server. The relay sees your IP address and
+  random topic names.
+- Lyrics and the long queue stay at home; the phone sees the song, a few next ones and search.
+- ntfy.sh takes about 250 messages a day from one address, so ByAzen only sends the state while the phone page
+  is open and something changed. You can set your own ntfy server in _Settings → Play Anywhere_.
+- _New link_ changes the key, and phones with the old link stop working.
+- _Continue on this phone_ opens the song in YouTube at the same second and pauses ByAzen.
+
+## Play Anywhere
+
+In _Settings → Play Anywhere_ copy this computer's code and paste it into ByAzen on your other computer, with
+both open. After that the cast menu has _Continue on …_ and _Take over from …_: the song, the second it's at and
+the next few songs move to the other computer, and the first one pauses. Songs from your own files stay where
+they are.

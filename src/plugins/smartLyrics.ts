@@ -1,0 +1,23 @@
+import { ByAzenPlugin } from './types';
+
+export const SMART_LYRICS_KEY = 'byazen_smart_lyrics';
+
+export function setSmartLyricsEnabled(on: boolean) {
+  localStorage.setItem(SMART_LYRICS_KEY, on ? '1' : '0');
+}
+
+export const smartLyricsPlugin: ByAzenPlugin = {
+  id: 'smart-lyrics',
+  name: 'Smart lyrics search',
+  category: 'lyrics',
+  description:
+    'Cleans track titles before lyrics lookup (drops Artist - prefix and feat. credits). Turn off if a match is wrong.',
+  defaultEnabled: true,
+  core: 'toggle',
+  onEnable() {
+    setSmartLyricsEnabled(true);
+  },
+  onDisable() {
+    setSmartLyricsEnabled(false);
+  },
+};

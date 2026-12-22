@@ -1,0 +1,108 @@
+import en from './locales/en.json';
+import pl from './locales/pl.json';
+import de from './locales/de.json';
+import es from './locales/es.json';
+import fr from './locales/fr.json';
+import ptBR from './locales/pt-BR.json';
+import it from './locales/it.json';
+
+export type Strings = typeof en;
+
+export function streamStuckMessage(
+  t: Strings,
+  kind: string | null | undefined,
+  signedIn: boolean
+): string {
+  if (kind === 'network') return t.streamBlockedNetwork;
+  if (kind === 'bot') return signedIn ? t.streamBlockedBotSignedIn : t.streamBlockedBot;
+  if (kind === 'component') return t.streamBlockedComponent;
+  if (kind === 'age') return signedIn ? t.streamAgeRestrictedSignedIn : t.streamAgeRestricted;
+  if (kind === 'gone') return t.streamGone;
+  if (kind === 'region') return t.streamRegion;
+  if (kind === 'ratelimit') return t.streamRateLimited;
+  return signedIn ? t.streamUnavailableStuckSignedIn : t.streamUnavailableStuck;
+}
+
+// usunięty film, blokada regionu i zła sieć nie znikają po zalogowaniu, więc tam przycisk tylko by mylił
+export function streamStuckAsksSignIn(kind: string | null | undefined, signedIn: boolean): boolean {
+  return !signedIn && !['network', 'component', 'gone', 'region', 'ratelimit'].includes(kind ?? '');
+}
+
+// te powody są pewne już po pierwszej porażce, a ogólne „pomijam” nie mówi, że ponowna próba nic nie da
+export function isDefiniteStreamFailure(kind: string | null | undefined): boolean {
+  return kind === 'age' || kind === 'gone' || kind === 'region' || kind === 'ratelimit';
+}
+
+// komunikaty z Rusta i API są po angielsku; znane przypadki tłumaczymy, resztę pokazujemy bez zmian
+export function errorText(t: Strings, e: unknown): string {
+  const raw = String((e as Error)?.message ?? e);
+  const http = /\bhttp (\d{3})\b/i.exec(raw);
+  if (/already downloading/i.test(raw)) return t.errAlreadyDownloading;
+  if (/already offline/i.test(raw)) return t.errAlreadyOffline;
+  if (/no stream|empty download/i.test(raw)) return t.errNoStream;
+  if (/cancelled/i.test(raw)) return t.errCancelled;
+  if (/not a byazen backup/i.test(raw)) return t.errNotBackup;
+  if (/backup too big/i.test(raw)) return t.errBackupTooBig;
+  if (/not connected/i.test(raw)) return t.errNotConnected;
+  if (/port \d+.*(10048|in use|busy)/i.test(raw)) return t.errPortBusy;
+  if (http) return t.errHttp.replace('{code}', http[1]);
+  if (/timed? ?out/i.test(raw)) return t.errTimeout;
+  if (/error sending request|dns|connection refused|network|offline/i.test(raw))
+    return t.errNetwork;
+  return raw;
+}
+
+// nazwy w swoim języku, bo ktoś, kto nie zna bieżącego, musi znaleźć własny
+// hl i gl idą do YouTube Music: język nazw półek i region list przebojów
+export const LANGUAGES = [
+  { code: 'en', name: 'English', locale: 'en-GB', hl: 'en', gl: 'US' },
+  { code: 'pl', name: 'Polski', locale: 'pl-PL', hl: 'pl', gl: 'PL' },
+  { code: 'de', name: 'Deutsch', locale: 'de-DE', hl: 'de', gl: 'DE' },
+  { code: 'es', name: 'Español', locale: 'es-ES', hl: 'es', gl: 'ES' },
+  { code: 'fr', name: 'Français', locale: 'fr-FR', hl: 'fr', gl: 'FR' },
+  { code: 'pt-BR', name: 'Português (Brasil)', locale: 'pt-BR', hl: 'pt', gl: 'BR' },
+  { code: 'it', name: 'Italiano', locale: 'it-IT', hl: 'it', gl: 'IT' },
+] as const;
+export type Language = (typeof LANGUAGES)[number]['code'];
+
+// tłumaczenie z Weblate bywa niepełne; brakujący klucz pokazuje angielski tekst zamiast pustego miejsca
+const withFallback = (part: Partial<Strings>): Strings => ({ ...en, ...part });
+
+export const translations: Record<Language, Strings> = {
+  en,
+  pl: withFallback(pl),
+  de: withFallback(de),
+  es: withFallback(es),
+  fr: withFallback(fr),
+  'pt-BR': withFallback(ptBR),
+  it: withFallback(it),
+};
+
+export function isLanguage(v: unknown): v is Language {
+  return LANGUAGES.some((l) => l.code === v);
+}
+
+export function currentLang(): Language {
+  const stored = localStorage.getItem('byazen_lang');
+  return isLanguage(stored) ? stored : 'en';
+}
+
+const entry = (lang: Language) => LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
+
+export function localeOf(lang: Language): string {
+  return entry(lang).locale;
+}
+
+export function regionOf(lang: Language): { hl: string; gl: string } {
+  const { hl, gl } = entry(lang);
+  return { hl, gl };
+}
+
+export function acceptLanguage(lang: Language): string {
+  const { hl, locale } = entry(lang);
+  return hl === 'en' ? 'en-US,en;q=0.9' : `${locale},${hl};q=0.9,en-US;q=0.8,en;q=0.7`;
+}
+
+export function currentT() {
+  return translations[currentLang()];
+}
