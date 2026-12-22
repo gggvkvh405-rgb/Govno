@@ -94,8 +94,8 @@ async fn tray_availability_gates_minimized_without_erasing_flag() {
 #[tokio::test]
 async fn starts_hidden_checks_arg_flag_tray_and_restart() {
     let (_dir, app, handle) = test_app();
-    let login = ["soundcloud-desktop", LOGIN_ARG];
-    let normal = ["soundcloud-desktop"];
+    let login = ["byazen", LOGIN_ARG];
+    let normal = ["byazen"];
 
     assert!(!handle.starts_hidden_with(&login, false));
     handle.set_tray_available(true);
@@ -147,11 +147,11 @@ async fn set_enabled_round_trip_writes_and_removes_os_entry() {
     let entry_path = if cfg!(target_os = "macos") {
         dir.path()
             .join("autostart-os")
-            .join("com.soundcloud.desktop.plist")
+            .join("app.byazen.desktop.plist")
     } else {
         dir.path()
             .join("autostart-os")
-            .join("soundcloud-desktop.desktop")
+            .join("byazen.desktop")
     };
 
     assert!(!entry_path.exists());
@@ -167,7 +167,7 @@ async fn set_enabled_round_trip_writes_and_removes_os_entry() {
     assert!(entry_path.exists());
 
     let text = std::fs::read_to_string(&entry_path).unwrap();
-    assert!(text.contains("/opt/soundcloud/soundcloud-desktop"));
+    assert!(text.contains("/opt/soundcloud/byazen"));
     assert!(text.contains(LOGIN_ARG));
 
     std::fs::remove_file(&entry_path).unwrap();

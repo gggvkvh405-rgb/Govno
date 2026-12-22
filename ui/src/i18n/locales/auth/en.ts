@@ -27,10 +27,10 @@ export const authEn = {
   auErrLimitedDesc: 'The server is limiting sign-ins right now. Try again in {seconds} s.',
   qrPullTitle: 'Sign in with another device',
   qrPullSubtitle:
-    "Open SoundCloud Desktop on your phone or another device that's already signed in, then scan this code.",
+    "Open ByAzen on your phone or another device that's already signed in, then scan this code.",
   qrPushTitle: 'Add another device',
   qrPushSubtitle:
-    'Open SoundCloud Desktop on your phone (or another device) and scan this code to sign in there.',
+    'Open ByAzen on your phone (or another device) and scan this code to sign in there.',
   qrPreparing: 'Generating secure code…',
   qrExpiresIn: 'Expires in {seconds}s',
   qrPullSuccess: "You're signed in.",

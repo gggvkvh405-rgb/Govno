@@ -29,10 +29,10 @@ export const authFr = {
   auErrLimitedDesc: 'Le serveur limite actuellement les connexions. Réessayez dans {seconds} s.',
   qrPullTitle: 'Se connecter depuis un autre appareil',
   qrPullSubtitle:
-    'Ouvrez SoundCloud Desktop sur votre téléphone ou un autre appareil déjà connecté, puis scannez ce code.',
+    'Ouvrez ByAzen sur votre téléphone ou un autre appareil déjà connecté, puis scannez ce code.',
   qrPushTitle: 'Ajouter un appareil',
   qrPushSubtitle:
-    'Ouvrez SoundCloud Desktop sur votre téléphone (ou un autre appareil) et scannez ce code pour vous y connecter.',
+    'Ouvrez ByAzen sur votre téléphone (ou un autre appareil) et scannez ce code pour vous y connecter.',
   qrPreparing: 'Génération du code sécurisé…',
   qrExpiresIn: 'Expire dans {seconds} s',
   qrPullSuccess: 'Vous êtes connecté.',

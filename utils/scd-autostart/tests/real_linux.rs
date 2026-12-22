@@ -18,7 +18,7 @@ async fn linux_system_autostart_writes_refreshes_and_removes_xdg_desktop_file() 
         std::env::remove_var("APPIMAGE");
     }
 
-    let exe = PathBuf::from("/opt/soundcloud/soundcloud-desktop");
+    let exe = PathBuf::from("/opt/soundcloud/byazen");
     let (_app, handle) = boot_system(dir.path(), exe.clone());
     let desktop_path = xdg_config
         .join("autostart")

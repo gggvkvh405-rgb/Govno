@@ -14,11 +14,11 @@ fn system_config_uses_chat_service_name_and_covers_all_key_names() {
 
     let dir = tempfile::tempdir().unwrap();
     let db = dir.path().join("chat.db");
-    let cfg = KeychainConfig::system("com.soundcloud.desktop", dir.path(), &db);
+    let cfg = KeychainConfig::system("app.byazen.desktop", dir.path(), &db);
     let expected = if cfg!(debug_assertions) {
-        "com.soundcloud.desktop.chat.dev"
+        "app.byazen.desktop.chat.dev"
     } else {
-        "com.soundcloud.desktop.chat"
+        "app.byazen.desktop.chat"
     };
     assert_eq!(cfg.service, expected);
     assert_eq!(cfg.dir, dir.path());

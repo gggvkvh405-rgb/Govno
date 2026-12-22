@@ -29,10 +29,10 @@ export const authEs = {
     'El servidor está limitando los inicios de sesión ahora. Inténtalo de nuevo en {seconds} s.',
   qrPullTitle: 'Iniciar sesión con otro dispositivo',
   qrPullSubtitle:
-    'Abre SoundCloud Desktop en tu teléfono o en otro dispositivo donde ya hayas iniciado sesión y escanea este código.',
+    'Abre ByAzen en tu teléfono o en otro dispositivo donde ya hayas iniciado sesión y escanea este código.',
   qrPushTitle: 'Añadir otro dispositivo',
   qrPushSubtitle:
-    'Abre SoundCloud Desktop en tu teléfono (o en otro dispositivo) y escanea este código para iniciar sesión allí.',
+    'Abre ByAzen en tu teléfono (o en otro dispositivo) y escanea este código para iniciar sesión allí.',
   qrPreparing: 'Generando código seguro…',
   qrExpiresIn: 'Caduca en {seconds} s',
   qrPullSuccess: 'Has iniciado sesión.',

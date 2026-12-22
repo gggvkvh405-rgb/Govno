@@ -143,7 +143,7 @@ fn catalog_parse_and_helpers_work_over_cli() {
                 "name": "Midnight",
                 "description": { "en": "Deep blue", "ru": "Синий" },
                 "version": "1.0.0",
-                "author": { "name": "SoundCloud Desktop", "github": "zxcloli666" },
+                "author": { "name": "ByAzen", "github": "gggvkvh405-rgb" },
                 "license": "MIT",
                 "updated": "2026-10-17T11:58:00Z",
                 "hash": sha,

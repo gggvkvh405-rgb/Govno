@@ -2,7 +2,7 @@ export const systemKo = {
   hsStarOfferTitle: '메인 호스트가 다운됐어요',
   hsStarOfferBody:
     '메인 호스트는 다운됐지만 Star 백업 호스트는 작동 중이에요. 여기서 바로 STAR를 받으세요. 즉시 적용되고 앱은 백업 호스트에서 계속 작동해요.',
-  hsStarOfferHow: '앱에서 구매하거나 Boosty / Discord를 이용하세요:',
+  hsStarOfferHow: '앱에서 구매하거나 Discord를 이용하세요:',
   hsAllDownTitle: '모든 호스트가 다운됐어요',
   hsAllDownBody:
     '서비스를 일시적으로 사용할 수 없어요. 지금 복구하고 있어요. 다운로드한 음악은 오프라인 라이브러리에서 들을 수 있어요.',
@@ -98,7 +98,7 @@ export const systemKo = {
   upHintDeb: '새 패키지를 다운로드해 현재 버전 위에 설치하고 앱을 다시 시작하세요:',
   upHintRpm: '새 패키지를 다운로드해 현재 버전 위에 설치하고 앱을 다시 시작하세요:',
   upHintAur:
-    'AUR에서 설치한 버전이에요. soundcloud-bin 패키지는 릴리스 후 1분 안에 업데이트되니 AUR 헬퍼로 업데이트하면 돼요:',
+    'AUR에서 설치한 버전이에요. byazen-bin 패키지는 릴리스 후 1분 안에 업데이트되니 AUR 헬퍼로 업데이트하면 돼요:',
   upHintFlatpak:
     '앱 센터에서 업데이트하거나 첫 번째 명령어를 실행하세요. 업데이트할 항목이 없다고 나오면 업데이트 소스가 없는 예전 번들로 설치한 경우예요. 새 번들을 다운로드해 두 번째 명령어로 한 번만 다시 설치하세요. 그냥 덮어서 설치하면 "Directory not empty" 오류가 발생해요.',
   upHintSource: '소스에서 빌드한 버전이에요. git pull을 실행한 뒤 다시 빌드하세요.',

@@ -10,9 +10,9 @@
 
 - Нажмите **Ctrl+Alt+Shift+C** (**Cmd+Option+Shift+C** на macOS). Выключатся свой CSS и тема из каталога. Повторное нажатие вернёт то, что выключило первое.
 - Или запустите приложение с флагом `--no-custom-css`. Он выключает свой CSS и тему из каталога до загрузки интерфейса:
-  - Windows: допишите ` --no-custom-css` в конец поля «Объект» у ярлыка или запустите `soundcloud-desktop.exe --no-custom-css`.
-  - macOS: `open -n -a soundcloud-desktop --args --no-custom-css`
-  - Linux: `soundcloud-desktop --no-custom-css`
+  - Windows: допишите ` --no-custom-css` в конец поля «Объект» у ярлыка или запустите `byazen.exe --no-custom-css`.
+  - macOS: `open -n -a byazen --args --no-custom-css`
+  - Linux: `byazen --no-custom-css`
 
 Если приложение уже запущено, например свёрнуто в трей, флаг дойдёт до этой копии: выключит оба и покажет окно.
 

@@ -5540,7 +5540,6 @@ dependencies = [
 [[package]]
 name = "sc-app-icon"
 version = "0.1.0"
-source = "git+https://github.com/zxcloli666/SoundCloud-Core?branch=main#b59eed26f2667c9887f4d916e2a790bcaf1cce8d"
 dependencies = [
  "bytes",
  "image",
@@ -5740,7 +5739,6 @@ dependencies = [
 [[package]]
 name = "sc-diag-app"
 version = "0.1.0"
-source = "git+https://github.com/zxcloli666/SoundCloud-Core?branch=main#b59eed26f2667c9887f4d916e2a790bcaf1cce8d"
 dependencies = [
  "chrono",
  "regex",
@@ -5782,7 +5780,6 @@ dependencies = [
 [[package]]
 name = "sc-i18n"
 version = "0.1.0"
-source = "git+https://github.com/zxcloli666/SoundCloud-Core?branch=main#b59eed26f2667c9887f4d916e2a790bcaf1cce8d"
 dependencies = [
  "serde",
  "serde_json",
@@ -6157,7 +6154,6 @@ dependencies = [
 [[package]]
 name = "sc-scrobble"
 version = "0.1.0"
-source = "git+https://github.com/zxcloli666/SoundCloud-Core?branch=main#b59eed26f2667c9887f4d916e2a790bcaf1cce8d"
 dependencies = [
  "hex",
  "md-5",

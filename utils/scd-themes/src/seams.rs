@@ -5,7 +5,7 @@ use futures_util::future::BoxFuture;
 pub use sc_net::{RawFetchError as FetchError, RawFetcher as NetFetcher};
 
 pub const DEFAULT_THEMES_RAW_BASE: &str =
-    "https://raw.githubusercontent.com/zxcloli666/SoundCloud-Desktop";
+    "https://raw.githubusercontent.com/gggvkvh405-rgb/Govno";
 
 pub trait Clock: Send + Sync {
     fn now_unix_ms(&self) -> u64;

@@ -13,7 +13,7 @@ use serde_json::{Value, json};
 use tokio::sync::broadcast::error::RecvError;
 
 const ARTIFACT: &str = "signed app archive";
-const EXE: &str = "SoundCloud.app/Contents/MacOS/soundcloud-desktop";
+const EXE: &str = "SoundCloud.app/Contents/MacOS/byazen";
 
 async fn release_server(key: &TestKey) -> Server {
     let base = Arc::new(OnceLock::<String>::new());

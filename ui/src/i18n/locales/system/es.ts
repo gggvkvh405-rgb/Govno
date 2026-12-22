@@ -2,7 +2,7 @@ export const systemEs = {
   hsStarOfferTitle: 'El host principal está caído',
   hsStarOfferBody:
     'El host principal está caído, pero el host de respaldo de Star funciona. Consigue STAR aquí mismo: se activa al instante y la app sigue funcionando con el host de respaldo.',
-  hsStarOfferHow: 'Compra en la app, o por Boosty / Discord:',
+  hsStarOfferHow: 'Compra en la app, o por Discord:',
   hsAllDownTitle: 'Todos los hosts están caídos',
   hsAllDownBody:
     'El servicio no está disponible temporalmente, estamos en ello. Tu música descargada está disponible en la biblioteca sin conexión.',
@@ -100,7 +100,7 @@ export const systemEs = {
   upHintDeb: 'Descarga el paquete nuevo, instálalo sobre el actual y reinicia la app:',
   upHintRpm: 'Descarga el paquete nuevo, instálalo sobre el actual y reinicia la app:',
   upHintAur:
-    'Instalada desde AUR. El paquete soundcloud-bin se actualiza un minuto después de cada versión, así que solo actualízalo con tu ayudante de AUR:',
+    'Instalada desde AUR. El paquete byazen-bin se actualiza un minuto después de cada versión, así que solo actualízalo con tu ayudante de AUR:',
   upHintFlatpak:
     'Actualiza desde tu centro de aplicaciones o con el primer comando. Si dice que no hay nada que actualizar, esta copia viene de un paquete antiguo sin fuente de actualización: descarga el paquete nuevo y reinstálalo una vez con el segundo comando. Instalar encima sin más falla con "Directory not empty".',
   upHintSource:

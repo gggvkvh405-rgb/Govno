@@ -31,7 +31,7 @@ export const settingsCorePt = {
   stStartupLibrary: 'Biblioteca',
   stStartupSettings: 'Configurações',
   stAutostart: 'Abrir ao iniciar o sistema',
-  stAutostartDesc: 'Abre o SoundCloud Desktop automaticamente quando você entra no computador',
+  stAutostartDesc: 'Abre o ByAzen automaticamente quando você entra no computador',
   stAutostartMin: 'Iniciar minimizado na bandeja',
   stAutostartMinDesc: 'A janela fica fora do caminho ao iniciar, abra pelo ícone da bandeja',
   stCloseButton: 'Botão de fechar',

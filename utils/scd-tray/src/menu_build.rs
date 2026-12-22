@@ -209,9 +209,9 @@ fn status_header_label(state: &MenuState, labels: &TrayLabels) -> String {
         return format!("{} {version}", labels.update);
     }
     let mut base = if state.version.is_empty() {
-        "SoundCloud".to_owned()
+        "ByAzen".to_owned()
     } else {
-        format!("SoundCloud v{}", state.version)
+        format!("ByAzen v{}", state.version)
     };
     if state.offline {
         base.push_str(" · ");

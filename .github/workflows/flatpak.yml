@@ -45,13 +45,13 @@ jobs:
 
       - name: Check manifest and desktop entry
         run: |
-          desktop=".github/flatpak/io.github.zxcloli666.SoundcloudDesktop.desktop"
-          manifest=".github/flatpak/io.github.zxcloli666.SoundcloudDesktop.yml"
+          desktop=".github/flatpak/io.github.gggvkvh405-rgb.ByAzen.desktop"
+          manifest=".github/flatpak/io.github.gggvkvh405-rgb.ByAzen.yml"
           desktop-file-validate "$desktop"
           grep -qxF 'MimeType=x-scheme-handler/sc;' "$desktop"
           grep -qxF 'Actions=safe-render;' "$desktop"
           grep -qxF '[Desktop Action safe-render]' "$desktop"
-          grep -qxF 'Exec=soundcloud-desktop --safe-render' "$desktop"
+          grep -qxF 'Exec=byazen --safe-render' "$desktop"
           for arg in \
             --share=ipc \
             --share=network \
@@ -61,7 +61,7 @@ jobs:
             --device=dri \
             --talk-name=org.freedesktop.Notifications \
             --talk-name=org.kde.StatusNotifierWatcher \
-            --own-name=org.mpris.MediaPlayer2.soundcloud_desktop \
+            --own-name=org.mpris.MediaPlayer2.byazen \
             --talk-name=org.mpris.MediaPlayer2.Player \
             --filesystem=xdg-run/discord-ipc-0 \
             --filesystem=xdg-run/app/com.discordapp.Discord \
@@ -97,5 +97,5 @@ jobs:
 
       - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
-          manifest-path: .github/flatpak/io.github.zxcloli666.SoundcloudDesktop.yml
-          bundle: soundcloud-desktop.flatpak
+          manifest-path: .github/flatpak/io.github.gggvkvh405-rgb.ByAzen.yml
+          bundle: byazen.flatpak

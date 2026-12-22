@@ -1,7 +1,7 @@
 import type { Messages } from './en';
 
 export const ko: Messages = {
-  appName: 'SoundCloud',
+  appName: 'ByAzen',
   open: '열기',
   openApp: '앱 열기',
   close: '닫기',

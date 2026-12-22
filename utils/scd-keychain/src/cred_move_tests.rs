@@ -8,7 +8,7 @@ use super::{
     save, spare,
 };
 
-const TARGET: &str = "db.com.soundcloud.desktop.chat";
+const TARGET: &str = "db.app.byazen.desktop.chat";
 const USER: &str = "db";
 const SECRET: &[u8] = b"device key bytes";
 const NEWER: &[u8] = b"newer key bytes";

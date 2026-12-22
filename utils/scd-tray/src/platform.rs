@@ -14,7 +14,7 @@ use crate::muda_menu::to_tray_rect;
 
 pub type MainThread = Arc<dyn Fn(Box<dyn FnOnce() + Send>) + Send + Sync>;
 
-pub(crate) const TRAY_ID: &str = "com.soundcloud.desktop";
+pub(crate) const TRAY_ID: &str = "app.byazen.desktop";
 
 pub(crate) struct EventPump {
     stop_tx: Option<Sender<()>>,

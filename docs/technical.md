@@ -1,6 +1,6 @@
 # Technical guide
 
-Developer reference for SoundCloud Desktop: stack, local setup, build, checks, packaging, and soak profiling. See [crates.md](crates.md) for the full workspace crate list.
+Developer reference for ByAzen: stack, local setup, build, checks, packaging, and soak profiling. See [crates.md](crates.md) for the full workspace crate list.
 
 ## Stack
 
@@ -25,8 +25,8 @@ Developer reference for SoundCloud Desktop: stack, local setup, build, checks, p
 ### Quick start
 
 ```bash
-git clone https://github.com/zxcloli666/SoundCloud-Desktop.git
-cd SoundCloud-Desktop
+git clone https://github.com/gggvkvh405-rgb/Govno.git
+cd Govno
 (cd ui && pnpm install --frozen-lockfile && pnpm build)
 cargo run -p scd-shell-native --bin scd-native-dev
 ```
@@ -35,7 +35,7 @@ cargo run -p scd-shell-native --bin scd-native-dev
 
 - `cargo run -p scd-shell-native --bin scd-native-dev` starts the native `tao` + `wry` shell on a fresh temporary data directory and prints its path.
 - `cargo run -p scd-host --bin scd-host-dev` starts the host without a native window, prints `http://127.0.0.1:<port>/#t=<token>`, and serves until Ctrl-C. Open the URL in a browser; native window buttons return a `port` error there.
-- `cargo run -p scd-shell-native --bin soundcloud-desktop` runs the production shell against the real `com.soundcloud.desktop` app directories.
+- `cargo run -p scd-shell-native --bin byazen` runs the production shell against the real `app.byazen.desktop` app directories.
 - Pass `-- --data-dir <path>` to dev binaries to use a specific data directory instead of a temp dir (audio cache goes to `<path>/cache`).
 
 ### HTTP/WS bridge and HMR
@@ -59,7 +59,7 @@ cargo run -p scd-shell-native --bin scd-native-dev
 cargo build --release -p scd-shell-native --locked
 ```
 
-Output binary: `target/release/soundcloud-desktop` (Windows: `soundcloud-desktop.exe`). UI sourcemaps go to `ui/dist-maps/`.
+Output binary: `target/release/byazen` (Windows: `byazen.exe`). UI sourcemaps go to `ui/dist-maps/`.
 
 ## Checks
 
@@ -73,8 +73,8 @@ cargo test --workspace --locked
 ## Packaging and Linux metadata
 
 - **Packaging CLI** (`installer/package/`, crate `scd-package`): builds `.app`/`.app.tar.gz`/styled DMG on macOS, `.deb`/`.rpm`/AppImage on Linux, `setup.exe`/WiX MSI on Windows, fetches Microsoft Evergreen `MicrosoftEdgeWebview2Setup.exe`, renders AppStream metainfo (native and Flatpak IDs), signs updater artifacts with `minisign`, and generates verified tag-pinned `latest.json`.
-- **Windows installer** (`installer/windows/`, crate `scd-installer-windows`): build `soundcloud-desktop.exe` (`-p scd-shell-native --bin soundcloud-desktop`) and `soundcloud-uninstall.exe` (`-p scd-installer-windows --bin soundcloud-uninstall`), place them into a staging directory as `soundcloud-desktop.exe` and `uninstall.exe`, and build `soundcloud-setup.exe` with `SCD_SETUP_PAYLOAD_DIR=<staging_dir>` (optional `SCD_SETUP_VERSION=<ver>`): `cargo build --release --locked -p scd-installer-windows --bin soundcloud-setup`. `build.rs` embeds the staging directory as a zstd tar archive.
-- **Linux AppStream metadata** (`installer/linux/com.soundcloud.desktop.metainfo.xml`): references the 4 PNG screenshots in `installer/linux/screenshots/` (`screenshot-home.png`, `screenshot-search.png`, `screenshot-library.png`, `screenshot-settings.png`) at `https://github.com/zxcloli666/SoundCloud-Desktop/releases/download/<version>/screenshot-<name>.png`. Release builds upload those 4 PNGs alongside release assets.
+- **Windows installer** (`installer/windows/`, crate `scd-installer-windows`): build `byazen.exe` (`-p scd-shell-native --bin byazen`) and `byazen-uninstall.exe` (`-p scd-installer-windows --bin byazen-uninstall`), place them into a staging directory as `byazen.exe` and `uninstall.exe`, and build `byazen-setup.exe` with `SCD_SETUP_PAYLOAD_DIR=<staging_dir>` (optional `SCD_SETUP_VERSION=<ver>`): `cargo build --release --locked -p scd-installer-windows --bin byazen-setup`. `build.rs` embeds the staging directory as a zstd tar archive.
+- **Linux AppStream metadata** (`installer/linux/app.byazen.desktop.metainfo.xml`): references the 4 PNG screenshots in `installer/linux/screenshots/` (`screenshot-home.png`, `screenshot-search.png`, `screenshot-library.png`, `screenshot-settings.png`) at `https://github.com/gggvkvh405-rgb/Govno/releases/download/<version>/screenshot-<name>.png`. Release builds upload those 4 PNGs alongside release assets.
 
 ## Soak runs
 

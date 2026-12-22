@@ -15,7 +15,7 @@ use serde_json::Value;
 
 use super::types::{AppearanceThemesView, ThemeCatalogItemView};
 
-const THEMES_GUIDE_BASE: &str = "https://github.com/zxcloli666/SoundCloud-Desktop/blob/main/themes";
+const THEMES_GUIDE_BASE: &str = "https://github.com/gggvkvh405-rgb/Govno/blob/main/themes";
 
 fn read_slice<T: DeserializeOwned + Default>(store: &Store, key: &str) -> T {
     store

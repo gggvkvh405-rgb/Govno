@@ -64,7 +64,7 @@ fn appimage_lifecycle_prompt_noop_on_same_path_and_refresh_on_move() {
         AppImagePlan::PromptUser {
             appimage_path: path_v1.clone(),
             xdg_data_home: xdg.clone(),
-            display_desktop_path: "~/.local/share/applications/soundcloud-desktop.desktop"
+            display_desktop_path: "~/.local/share/applications/byazen.desktop"
                 .to_owned(),
         }
     );
@@ -74,7 +74,7 @@ fn appimage_lifecycle_prompt_noop_on_same_path_and_refresh_on_move() {
     assert!(entry.is_file());
     for size in [48, 64, 128, 256] {
         let icon = xdg.join(format!(
-            "icons/hicolor/{size}x{size}/apps/soundcloud-desktop.png"
+            "icons/hicolor/{size}x{size}/apps/byazen.png"
         ));
         assert!(icon.is_file(), "missing icon {}", icon.display());
     }
@@ -133,7 +133,7 @@ fn appimage_scene_renders_and_supports_keyboard_focus() {
 
     let model = AppImageDialogModel {
         lang: Lang::En,
-        display_desktop_path: "~/.local/share/applications/soundcloud-desktop.desktop".to_owned(),
+        display_desktop_path: "~/.local/share/applications/byazen.desktop".to_owned(),
         screen: AppImageDialogScreen::Prompt,
     };
     let (scene, groups) = build_appimage_scene(&model, 2.0, None, false);

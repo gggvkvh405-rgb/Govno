@@ -2,7 +2,7 @@ export const systemEn = {
   hsStarOfferTitle: 'Main host is down',
   hsStarOfferBody:
     "The main host is down, but the Star backup host is up. Get STAR right here — it's granted instantly and the app keeps working on the backup host.",
-  hsStarOfferHow: 'Buy in the app, or via Boosty / Discord:',
+  hsStarOfferHow: 'Buy in the app, or via Discord:',
   hsAllDownTitle: 'All hosts are down',
   hsAllDownBody:
     "The service is temporarily unavailable — we're on it. Your downloaded music is available in the offline library.",
@@ -99,7 +99,7 @@ export const systemEn = {
   upHintDeb: 'Download the new package, install it over the current one and restart the app:',
   upHintRpm: 'Download the new package, install it over the current one and restart the app:',
   upHintAur:
-    'Installed from the AUR. The soundcloud-bin package is updated within a minute of every release, so just update it with your AUR helper:',
+    'Installed from the AUR. The byazen-bin package is updated within a minute of every release, so just update it with your AUR helper:',
   upHintFlatpak:
     'Update it from your app center or with the first command. If it says there is nothing to update, this copy came from an older bundle without an update source: download the new bundle and reinstall it once with the second command. Plain install over it fails with "Directory not empty".',
   upHintSource: 'This build was compiled from source: run git pull and rebuild it.',

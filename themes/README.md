@@ -2,7 +2,7 @@
 
 [Русская версия](README.ru.md)
 
-The theme catalog for SoundCloud Desktop. A theme installs in one click: **Settings -> Appearance -> Themes**.
+The theme catalog for ByAzen. A theme installs in one click: **Settings -> Appearance -> Themes**.
 
 ## Add a theme
 

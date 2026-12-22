@@ -8,7 +8,7 @@ use sc_player::{Player, SleepKind};
 use sc_settings::{Language, SettingsHandle, StreamQuality};
 use scd_tray::{MenuQuality, MenuState};
 
-const DEFAULT_TOOLTIP: &str = "SoundCloud Desktop";
+const DEFAULT_TOOLTIP: &str = "ByAzen";
 
 pub(crate) fn is_relevant(key: &str) -> bool {
     key == sc_auth::SLICE_KEY
@@ -79,7 +79,7 @@ pub(crate) fn menu_state_of(
 
 pub(crate) fn tooltip_of(menu: &MenuState) -> String {
     match menu.now_playing.as_deref() {
-        Some(line) if !line.is_empty() => format!("SoundCloud — {line}"),
+        Some(line) if !line.is_empty() => format!("ByAzen — {line}"),
         _ => DEFAULT_TOOLTIP.to_owned(),
     }
 }

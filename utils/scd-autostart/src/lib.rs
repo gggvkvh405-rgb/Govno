@@ -30,9 +30,9 @@ pub use crate::windows::{
 pub const SLICE_KEY: &str = "autostart.state";
 pub const LOGIN_ARG: &str = "--autostart";
 pub const USER_RESTART_ENV: &str = "SOUNDCLOUD_DESKTOP_USER_RESTART";
-pub const APP_IDENTIFIER: &str = "com.soundcloud.desktop";
-pub const ENTRY_NAME: &str = "soundcloud-desktop";
-pub const DISPLAY_NAME: &str = "SoundCloud Desktop";
+pub const APP_IDENTIFIER: &str = "app.byazen.desktop";
+pub const ENTRY_NAME: &str = "byazen";
+pub const DISPLAY_NAME: &str = "ByAzen";
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum AutostartMode {
@@ -276,20 +276,20 @@ mod tests {
 
     #[test]
     fn login_launch_requires_autostart_arg() {
-        assert!(is_login_launch(&["soundcloud-desktop", LOGIN_ARG]));
-        assert!(!is_login_launch(&["soundcloud-desktop"]));
-        assert!(!is_login_launch(&["soundcloud-desktop", "--autostart=1"]));
+        assert!(is_login_launch(&["byazen", LOGIN_ARG]));
+        assert!(!is_login_launch(&["byazen"]));
+        assert!(!is_login_launch(&["byazen", "--autostart=1"]));
     }
 
     #[test]
     fn windows_run_command_quotes_exe_with_login_arg() {
         let cmd = windows_run_command(std::path::Path::new(
-            r"C:\Users\Alex\AppData\Local\soundcloud-desktop\soundcloud-desktop.exe",
+            r"C:\Users\Alex\AppData\Local\byazen\byazen.exe",
         ));
         assert_eq!(
             cmd,
             format!(
-                r#""C:\Users\Alex\AppData\Local\soundcloud-desktop\soundcloud-desktop.exe" {LOGIN_ARG}"#
+                r#""C:\Users\Alex\AppData\Local\byazen\byazen.exe" {LOGIN_ARG}"#
             )
         );
     }

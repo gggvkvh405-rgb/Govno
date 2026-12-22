@@ -6,11 +6,11 @@
 Desktop/
   ui/            React 19 + Vite + TypeScript UI (HTTP + WebSocket к host/)
   host/          сборка sc-app + desktop-крейты + scd-http + scd-host-dev
-  shell/native/  нативная оболочка tao + wry (бинарник soundcloud-desktop)
+  shell/native/  нативная оболочка tao + wry (бинарник byazen)
   installer/
     package/     scd-package (упаковка macOS .app/DMG, Linux deb/rpm/AppImage, Windows setup/MSI, minisign, latest.json)
-    windows/     scd-installer-windows (soundcloud-setup, soundcloud-uninstall; payload из SCD_SETUP_PAYLOAD_DIR)
-    linux/       AppStream metainfo (com.soundcloud.desktop.metainfo.xml) и PNG-скриншоты
+    windows/     scd-installer-windows (byazen-setup, byazen-uninstall; payload из SCD_SETUP_PAYLOAD_DIR)
+    linux/       AppStream metainfo (app.byazen.desktop.metainfo.xml) и PNG-скриншоты
   utils/         десктопные Rust-крейты scd-* и voice/
   assets/        общие иконки и ресурсы (assets/icons/)
   themes/        каталог тем и валидатор (через scd-themes-validate)

@@ -31,7 +31,7 @@ export const settingsCoreRu = {
   stStartupLibrary: 'Библиотека',
   stStartupSettings: 'Настройки',
   stAutostart: 'Запускать вместе с системой',
-  stAutostartDesc: 'SoundCloud Desktop откроется сам, когда вы войдёте в систему',
+  stAutostartDesc: 'ByAzen откроется сам, когда вы войдёте в систему',
   stAutostartMin: 'Запускать свёрнутым в трей',
   stAutostartMinDesc: 'При входе в систему окно не всплывает, открыть его можно из иконки в трее',
   stCloseButton: 'Кнопка закрытия',

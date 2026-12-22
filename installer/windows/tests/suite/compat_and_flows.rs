@@ -37,7 +37,7 @@ fn parses_updater_args_with_trailing_installer_flags() {
             "--autostart",
             "--flag=a b",
             "/NS",
-            r"/D=C:\Custom Path\soundcloud-desktop",
+            r"/D=C:\Custom Path\byazen",
         ],
         AppMode::Install,
     );
@@ -46,7 +46,7 @@ fn parses_updater_args_with_trailing_installer_flags() {
     assert_eq!(opts.relaunch_args, vec!["--autostart", "--flag=a b"]);
     assert_eq!(
         opts.install_dir,
-        Some(PathBuf::from(r"C:\Custom Path\soundcloud-desktop"))
+        Some(PathBuf::from(r"C:\Custom Path\byazen"))
     );
 }
 
@@ -66,7 +66,7 @@ fn parses_nsis_d_flag_with_unquoted_spaces_and_trailing_flags() {
     assert_eq!(opts.ui_mode, UiMode::Silent);
     assert_eq!(
         opts.install_dir,
-        Some(PathBuf::from(r"C:\My Apps\SoundCloud Desktop"))
+        Some(PathBuf::from(r"C:\My Apps\ByAzen"))
     );
     assert_eq!(opts.log_file, Some(PathBuf::from("setup.log")));
 }
@@ -74,7 +74,7 @@ fn parses_nsis_d_flag_with_unquoted_spaces_and_trailing_flags() {
 #[test]
 fn parses_uninstaller_flags_and_in_place_marker() {
     let opts = CliOptions::parse_args(
-        &["/S", "/DELETE-DATA", "_?=C:\\Apps\\soundcloud-desktop"],
+        &["/S", "/DELETE-DATA", "_?=C:\\Apps\\byazen"],
         AppMode::Uninstall,
     );
     assert_eq!(opts.app_mode, AppMode::Uninstall);
@@ -82,7 +82,7 @@ fn parses_uninstaller_flags_and_in_place_marker() {
     assert!(opts.delete_data && opts.in_place);
     assert_eq!(
         opts.install_dir,
-        Some(PathBuf::from(r"C:\Apps\soundcloud-desktop"))
+        Some(PathBuf::from(r"C:\Apps\byazen"))
     );
 }
 
@@ -109,7 +109,7 @@ fn payload_pack_and_extract_roundtrip() {
     let archive_dir = tempfile::tempdir().unwrap();
 
     fs::write(
-        src.path().join("soundcloud-desktop.exe"),
+        src.path().join("byazen.exe"),
         b"MZ-fake-app-bytes",
     )
     .unwrap();
@@ -130,7 +130,7 @@ fn payload_pack_and_extract_roundtrip() {
     assert!(report.has_uninstaller);
     assert_eq!(report.files.len(), 3);
     assert_eq!(
-        fs::read(dst.path().join("soundcloud-desktop.exe")).unwrap(),
+        fs::read(dst.path().join("byazen.exe")).unwrap(),
         b"MZ-fake-app-bytes"
     );
     assert_eq!(
@@ -151,15 +151,17 @@ fn sanitize_relative_rejects_traversal() {
 #[test]
 fn webview2_mirror_url_and_real_http_fallback() {
     let urls = default_candidate_urls();
-    assert_eq!(urls.len(), 3);
-    assert!(urls[0].starts_with("https://images.scnative.dev/x-target/"));
-    assert_eq!(urls[2], MICROSOFT_EVERGREEN_URL);
+    assert_eq!(urls.len(), 2);
+    assert!(urls[0].starts_with(
+        "https://github.com/gggvkvh405-rgb/Govno/releases/latest/download/"
+    ));
+    assert_eq!(urls[1], MICROSOFT_EVERGREEN_URL);
     assert_eq!(
         mirrored_url("https://images.scnative.dev/", "https://example.com/a"),
         "https://images.scnative.dev/x-target/aHR0cHM6Ly9leGFtcGxlLmNvbS9h"
     );
-    assert!(guide_url(Lang::Ru).ends_with("/webview2"));
-    assert!(guide_url(Lang::En).ends_with("/en/webview2"));
+    assert!(guide_url(Lang::Ru).ends_with("/Govno/issues"));
+    assert!(guide_url(Lang::En).ends_with("/Govno/issues"));
 
     let bad_listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let bad_addr = bad_listener.local_addr().unwrap();

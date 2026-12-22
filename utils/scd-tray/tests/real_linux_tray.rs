@@ -64,11 +64,11 @@ async fn linux_ksni_tray_registers_with_watcher_exposes_sni_and_tracks_watcher_l
         .unwrap();
     assert_eq!(
         sni.get_property::<String>("Id").await.unwrap(),
-        "com.soundcloud.desktop"
+        "app.byazen.desktop"
     );
     assert_eq!(
         sni.get_property::<String>("Title").await.unwrap(),
-        "SoundCloud Desktop"
+        "ByAzen"
     );
     assert_eq!(
         sni.get_property::<String>("Status").await.unwrap(),

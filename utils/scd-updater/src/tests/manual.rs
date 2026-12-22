@@ -5,18 +5,18 @@ use crate::release::GithubAsset;
 use crate::status::UpdaterInfo;
 
 const NAMES: [&str; 13] = [
-    "soundcloud-desktop_9.2.0_x64-setup.exe",
-    "soundcloud-desktop_9.2.0_x64_en-US.msi",
-    "soundcloud-desktop-9.2.0-portable.exe",
-    "soundcloud-desktop_9.2.0_aarch64.dmg",
-    "soundcloud-desktop_9.2.0_x64.dmg",
-    "soundcloud-desktop_9.2.0_amd64.AppImage",
-    "soundcloud-desktop_9.2.0_aarch64.AppImage",
-    "soundcloud-desktop_9.2.0_amd64.deb",
-    "soundcloud-desktop_9.2.0_arm64.deb",
-    "soundcloud-desktop-9.2.0-1.x86_64.rpm",
-    "soundcloud-desktop-9.2.0-1.aarch64.rpm",
-    "soundcloud-desktop.flatpak",
+    "byazen_9.2.0_x64-setup.exe",
+    "byazen_9.2.0_x64_en-US.msi",
+    "byazen-9.2.0-portable.exe",
+    "byazen_9.2.0_aarch64.dmg",
+    "byazen_9.2.0_x64.dmg",
+    "byazen_9.2.0_amd64.AppImage",
+    "byazen_9.2.0_aarch64.AppImage",
+    "byazen_9.2.0_amd64.deb",
+    "byazen_9.2.0_arm64.deb",
+    "byazen-9.2.0-1.x86_64.rpm",
+    "byazen-9.2.0-1.aarch64.rpm",
+    "byazen.flatpak",
     "latest.json",
 ];
 
@@ -99,7 +99,7 @@ fn hints_per_install() {
 fn package_manager_commands() {
     assert_eq!(
         commands(InstallKind::Aur, None, None),
-        ["yay -Syu soundcloud-bin"]
+        ["yay -Syu byazen-bin"]
     );
     assert_eq!(
         commands(
@@ -108,17 +108,17 @@ fn package_manager_commands() {
             Some("a.flatpak")
         ),
         [
-            "flatpak update io.github.zxcloli666.SoundcloudDesktop",
+            "flatpak update io.github.gggvkvh405-rgb.ByAzen",
             "flatpak install --user --reinstall a.flatpak",
         ]
     );
     assert_eq!(
         commands(InstallKind::Flatpak, Some(FlatpakScope::System), None)[1],
-        "flatpak install --system --reinstall soundcloud-desktop.flatpak"
+        "flatpak install --system --reinstall byazen.flatpak"
     );
     assert_eq!(
         commands(InstallKind::Flatpak, None, None)[1],
-        "flatpak install --reinstall soundcloud-desktop.flatpak"
+        "flatpak install --reinstall byazen.flatpak"
     );
     assert_eq!(
         commands(InstallKind::Deb, None, Some("a.deb")),
@@ -159,6 +159,6 @@ fn manual_download_goes_through_the_mirror() {
         [format!("sudo apt install ./{}", NAMES[7])]
     );
     assert_eq!(manual.hint, "update.hintDeb");
-    assert_eq!(manual.downloads, "https://getsoundcloud.app/download");
+    assert_eq!(manual.downloads, "https://github.com/gggvkvh405-rgb/Govno/releases");
     assert_eq!(manual.page.as_deref(), Some("https://m.test/page"));
 }

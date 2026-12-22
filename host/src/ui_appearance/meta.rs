@@ -23,7 +23,7 @@ const ACCENT_SWATCHES: [&str; 10] = [
 const CATALOG_SEARCH_FROM: u32 = 12;
 
 const THEME_GUIDE_URL: &str =
-    "https://github.com/zxcloli666/SoundCloud-Desktop/blob/main/themes/README.md";
+    "https://github.com/gggvkvh405-rgb/Govno/blob/main/themes/README.md";
 
 const WALLHAVEN_KEY_URL: &str = "https://wallhaven.cc/settings/account";
 

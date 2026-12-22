@@ -2,7 +2,7 @@
 
 [Русская версия](README.ru.md)
 
-Remote news for SoundCloud Desktop. Merged items reach running apps within an hour without an app release.
+Remote news for ByAzen. Merged items reach running apps within an hour without an app release.
 
 ## Add a news item
 
@@ -48,7 +48,7 @@ Remote news for SoundCloud Desktop. Merged items reach running apps within an ho
     "en": {
       "title": "New Wave stations",
       "summary": "Pick a station directly from Home",
-      "body": "## What changed\n\n- Added **Fresh Drops** and **Deep Cuts**.\n- Works in [the latest release](https://getsoundcloud.app)."
+      "body": "## What changed\n\n- Added **Fresh Drops** and **Deep Cuts**.\n- Works in [the latest release](https://github.com/gggvkvh405-rgb/Govno/releases)."
     },
     "ru": {
       "title": "Новые станции Волны",

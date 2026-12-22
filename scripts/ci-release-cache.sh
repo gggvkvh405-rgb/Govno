@@ -138,7 +138,7 @@ restore_cache() {
   fi
 
   if [ "$job" = flatpak ]; then
-    if [ ! -f "$stage/soundcloud-desktop.flatpak" ] || [ ! -f "$stage/repo.flag" ]; then
+    if [ ! -f "$stage/byazen.flatpak" ] || [ ! -f "$stage/repo.flag" ]; then
       echo "::warning::flatpak release cache incomplete, building fresh"
       rm -rf "$pack" "$stage"
       write_output hit false
@@ -153,7 +153,7 @@ restore_cache() {
       write_output repo false
       return 0
     fi
-    cp "$stage/soundcloud-desktop.flatpak" ./soundcloud-desktop.flatpak
+    cp "$stage/byazen.flatpak" ./byazen.flatpak
     rm -rf ./flatpak-site
     if [ "$has_repo" = true ]; then
       cp -r "$stage/flatpak-site" ./flatpak-site
@@ -207,7 +207,7 @@ save_cache() {
   mkdir -p "$stage" "$pack"
 
   if [ "$job" = flatpak ]; then
-    cp ./soundcloud-desktop.flatpak "$stage/soundcloud-desktop.flatpak"
+    cp ./byazen.flatpak "$stage/byazen.flatpak"
     printf '%s' "${FLATPAK_REPO:-false}" > "$stage/repo.flag"
     if [ "${FLATPAK_REPO:-false}" = true ] && [ -d ./flatpak-site ]; then
       cp -r ./flatpak-site "$stage/flatpak-site"

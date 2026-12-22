@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/zxcloli666/SoundCloud-Desktop/main/themes/theme.schema.json",
-  "title": "SoundCloud Desktop theme",
+  "$id": "https://raw.githubusercontent.com/gggvkvh405-rgb/Govno/main/themes/theme.schema.json",
+  "title": "ByAzen theme",
   "type": "object",
   "additionalProperties": false,
   "required": ["id", "name", "description", "version", "author", "license"],

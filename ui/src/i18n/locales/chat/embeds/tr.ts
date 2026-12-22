@@ -40,7 +40,7 @@ export const chatEmbedsTr = {
   chMsgUnavailable: '{name} adlı kişiye henüz yazamazsın',
   chMsgFailed: 'Sohbet açılamadı',
   chMsgInvite: 'Davet et',
-  chMsgInviteText: "Bana SoundCloud Desktop'tan yaz: {url}",
+  chMsgInviteText: "Bana ByAzen'den yaz: {url}",
   chMsgInviteCopied: 'Davet kopyalandı',
   chMsgCopyFailed: 'Kopyalanamadı',
   chEmbUserFollowersOne: '{value} takipçi',

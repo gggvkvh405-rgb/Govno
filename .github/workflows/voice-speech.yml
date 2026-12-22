@@ -3,6 +3,7 @@ name: Voice speech
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'utils/voice/voice-models/manifest.json'
       - 'utils/voice/voice-models/fetch.sh'

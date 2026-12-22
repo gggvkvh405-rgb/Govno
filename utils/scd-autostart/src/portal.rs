@@ -12,7 +12,7 @@ const DESTINATION: &str = "org.freedesktop.portal.Desktop";
 const OBJECT_PATH: &str = "/org/freedesktop/portal/desktop";
 const BACKGROUND: &str = "org.freedesktop.portal.Background";
 const REQUEST: &str = "org.freedesktop.portal.Request";
-const DEFAULT_REASON: &str = "Start SoundCloud Desktop when you sign in";
+const DEFAULT_REASON: &str = "Start ByAzen when you sign in";
 const RESPONSE_TIMEOUT: Duration = Duration::from_secs(120);
 
 pub fn is_sandboxed() -> bool {
@@ -125,22 +125,22 @@ mod tests {
             .await
             .unwrap();
 
-        let granted = request_autostart("soundcloud-desktop", true, "Launch at login")
+        let granted = request_autostart("byazen", true, "Launch at login")
             .await
             .unwrap();
         assert!(granted);
 
-        let canceled = request_autostart("soundcloud-desktop", true, "")
+        let canceled = request_autostart("byazen", true, "")
             .await
             .unwrap();
         assert!(!canceled);
 
-        let disabled = request_autostart("soundcloud-desktop", false, "Turn off")
+        let disabled = request_autostart("byazen", false, "Turn off")
             .await
             .unwrap();
         assert!(!disabled);
 
-        let denied = request_autostart("soundcloud-desktop", true, "Denied").await;
+        let denied = request_autostart("byazen", true, "Denied").await;
         assert!(denied.is_err());
 
         let recorded = seen.lock().unwrap();
@@ -149,7 +149,7 @@ mod tests {
         assert_eq!(recorded[0].reason, "Launch at login");
         assert_eq!(
             recorded[0].commandline,
-            vec!["soundcloud-desktop".to_owned(), LOGIN_ARG.to_owned()]
+            vec!["byazen".to_owned(), LOGIN_ARG.to_owned()]
         );
         assert!(!recorded[0].dbus_activatable);
         assert_eq!(recorded[1].reason, DEFAULT_REASON);

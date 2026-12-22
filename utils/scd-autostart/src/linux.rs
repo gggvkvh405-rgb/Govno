@@ -176,10 +176,10 @@ mod tests {
     #[test]
     fn entry_launches_with_the_login_arg() {
         let config = AutostartConfig::system();
-        let entry = desktop_entry(&config, Path::new("/usr/bin/soundcloud-desktop"));
-        assert!(entry.contains("Exec=\"/usr/bin/soundcloud-desktop\" --autostart\n"));
-        assert!(entry.contains("Name=SoundCloud Desktop\n"));
-        assert!(entry.contains("Icon=soundcloud-desktop\n"));
+        let entry = desktop_entry(&config, Path::new("/usr/bin/byazen"));
+        assert!(entry.contains("Exec=\"/usr/bin/byazen\" --autostart\n"));
+        assert!(entry.contains("Name=ByAzen\n"));
+        assert!(entry.contains("Icon=byazen\n"));
         assert!(entry_enabled(&entry));
     }
 
@@ -203,7 +203,7 @@ mod tests {
     fn round_trip_and_refresh_in_temp_dir() {
         let dir = tempfile::tempdir().unwrap();
         let mut config = AutostartConfig::in_dir(dir.path());
-        config.exe = Some(PathBuf::from("/opt/old/soundcloud-desktop"));
+        config.exe = Some(PathBuf::from("/opt/old/byazen"));
 
         assert!(!entry_exists(&config));
         refresh(&config).unwrap();
@@ -213,12 +213,12 @@ mod tests {
         assert!(entry_exists(&config));
         let path = entry_path(&config).unwrap();
         let text = std::fs::read_to_string(&path).unwrap();
-        assert!(text.contains("/opt/old/soundcloud-desktop"));
+        assert!(text.contains("/opt/old/byazen"));
 
-        config.exe = Some(PathBuf::from("/opt/new/soundcloud-desktop"));
+        config.exe = Some(PathBuf::from("/opt/new/byazen"));
         refresh(&config).unwrap();
         let updated = std::fs::read_to_string(&path).unwrap();
-        assert!(updated.contains("/opt/new/soundcloud-desktop"));
+        assert!(updated.contains("/opt/new/byazen"));
 
         write_entry(&config, false).unwrap();
         assert!(!entry_exists(&config));

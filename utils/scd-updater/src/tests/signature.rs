@@ -5,7 +5,7 @@ use crate::signature::{usable_key, verify};
 use crate::testing::TestKey;
 
 const TRUSTED: &str =
-    "timestamp:1764496800\tfile:soundcloud-desktop_9.2.0_x64-setup.exe\tversion:9.2.0";
+    "timestamp:1764496800\tfile:byazen_9.2.0_x64-setup.exe\tversion:9.2.0";
 
 fn artifact(bytes: &[u8]) -> (tempfile::NamedTempFile, File) {
     let mut file = tempfile::NamedTempFile::new().unwrap();
@@ -87,7 +87,7 @@ fn a_signature_without_a_version_fails() {
     let (_file, mut opened) = artifact(b"payload");
     let signature = key.sign(
         b"payload",
-        "timestamp:1\tfile:soundcloud-desktop.app.tar.gz",
+        "timestamp:1\tfile:byazen.app.tar.gz",
     );
     assert!(verify(&mut opened, &signature, &key.pubkey(), "9.2.0").is_err());
 }

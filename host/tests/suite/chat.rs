@@ -177,7 +177,7 @@ async fn chat_comes_up_and_a_message_raises_the_badge_the_title_and_an_alert() {
         .script(&chats.chat(), vec![first], vec![user(PEER, "Peer")]);
     let mut title = chats.fixture.host.window_title();
     let mut tray = chats.fixture.host.tray_events();
-    assert_eq!(*title.borrow(), "SoundCloud Desktop");
+    assert_eq!(*title.borrow(), "ByAzen");
 
     chats.sign_in().await;
     let status: Value = chats
@@ -197,7 +197,7 @@ async fn chat_comes_up_and_a_message_raises_the_badge_the_title_and_an_alert() {
     assert_eq!(badge.label.as_deref(), Some("1"));
     tokio::time::timeout(
         Duration::from_secs(15),
-        title.wait_for(|text| text == "(1) SoundCloud Desktop"),
+        title.wait_for(|text| text == "(1) ByAzen"),
     )
     .await
     .expect("the window title shows the count")

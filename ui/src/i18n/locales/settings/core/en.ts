@@ -31,7 +31,7 @@ export const settingsCoreEn = {
   stStartupLibrary: 'Library',
   stStartupSettings: 'Settings',
   stAutostart: 'Launch at login',
-  stAutostartDesc: 'Open SoundCloud Desktop automatically when you sign in to your computer',
+  stAutostartDesc: 'Open ByAzen automatically when you sign in to your computer',
   stAutostartMin: 'Start minimized to tray',
   stAutostartMinDesc: 'The window stays out of the way at login, open it from the tray icon',
   stCloseButton: 'Close button',

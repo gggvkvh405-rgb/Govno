@@ -63,7 +63,7 @@ fn main() {
 
         let appimg = AppImageDialogModel {
             lang,
-            display_desktop_path: "~/.local/share/applications/soundcloud-desktop.desktop"
+            display_desktop_path: "~/.local/share/applications/byazen.desktop"
                 .to_owned(),
             screen: AppImageDialogScreen::Prompt,
         };

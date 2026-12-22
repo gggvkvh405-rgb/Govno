@@ -46,7 +46,7 @@ impl CliOptions {
                     .map(|n| n.to_string_lossy().to_ascii_lowercase())
             })
             .is_some_and(|name| {
-                name == "uninstall.exe" || name.starts_with("soundcloud-uninstall")
+                name == "uninstall.exe" || name.starts_with("byazen-uninstall")
             });
         let base_mode = if exe_is_uninstaller {
             AppMode::Uninstall

@@ -1,0 +1,16 @@
+# Vendored copies of a few SoundCloud-Core crates, patched for ByAzen.
+# The rest of the Core crates are still consumed from the upstream git
+# repository (see the workspace dependencies in the root Cargo.toml).
+[workspace]
+resolver = "3"
+members = [
+    "crates/sc-app-icon",
+    "crates/sc-diag-app",
+    "crates/sc-i18n",
+    "crates/sc-scrobble",
+]
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/gggvkvh405-rgb/Govno"

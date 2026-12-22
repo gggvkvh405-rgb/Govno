@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/zxcloli666/SoundCloud-Desktop/main/news/news.schema.json",
-  "title": "SoundCloud Desktop news item",
+  "$id": "https://raw.githubusercontent.com/gggvkvh405-rgb/Govno/main/news/news.schema.json",
+  "title": "ByAzen news item",
   "type": "object",
   "additionalProperties": false,
   "required": ["id", "kind", "publishedAt", "text"],

@@ -40,7 +40,7 @@ export const chatEmbedsAr = {
   chMsgUnavailable: 'لا يمكنك مراسلة {name} بعد',
   chMsgFailed: 'تعذر فتح الدردشة',
   chMsgInvite: 'دعوة',
-  chMsgInviteText: 'راسلني في SoundCloud Desktop: {url}',
+  chMsgInviteText: 'راسلني في ByAzen: {url}',
   chMsgInviteCopied: 'تم نسخ الدعوة',
   chMsgCopyFailed: 'تعذر النسخ',
   chEmbUserFollowersOne: '{value} متابع',

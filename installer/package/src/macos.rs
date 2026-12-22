@@ -289,13 +289,13 @@ mod tests {
     #[test]
     fn info_plist_contains_bundle_id_and_sc_scheme() {
         let plist = render_info_plist("v9.2.0");
-        assert!(plist.contains("<string>com.soundcloud.desktop</string>"));
+        assert!(plist.contains("<string>app.byazen.desktop</string>"));
         assert!(
-            plist.contains("<key>CFBundleDisplayName</key>\n\t<string>SoundCloud Desktop</string>")
+            plist.contains("<key>CFBundleDisplayName</key>\n\t<string>ByAzen</string>")
         );
-        assert!(plist.contains("<key>CFBundleName</key>\n\t<string>SoundCloud Desktop</string>"));
+        assert!(plist.contains("<key>CFBundleName</key>\n\t<string>ByAzen</string>"));
         assert!(
-            plist.contains("<key>CFBundleExecutable</key>\n\t<string>soundcloud-desktop</string>")
+            plist.contains("<key>CFBundleExecutable</key>\n\t<string>byazen</string>")
         );
         assert!(plist.contains("<string>9.2.0</string>"));
         assert!(plist.contains("<string>sc</string>"));

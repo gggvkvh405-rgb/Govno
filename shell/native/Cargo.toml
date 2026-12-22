@@ -4,12 +4,12 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "Native tao + wry shell for SoundCloud Desktop"
-default-run = "soundcloud-desktop"
+description = "Native tao + wry shell for ByAzen"
+default-run = "byazen"
 
 [[bin]]
-name = "soundcloud-desktop"
-path = "src/bin/soundcloud-desktop.rs"
+name = "byazen"
+path = "src/bin/byazen.rs"
 
 [[bin]]
 name = "scd-native-dev"

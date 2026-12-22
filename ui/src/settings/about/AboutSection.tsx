@@ -6,7 +6,6 @@ import { openStar } from '../../star';
 import {
   CheckIcon,
   FolderIcon,
-  OpenExternalIcon,
   RefreshIcon,
   SmartphoneIcon,
   StarIcon,
@@ -103,7 +102,7 @@ const UpdatesCard = memo(function UpdatesCard() {
         )
       }
     >
-      <SettingsRow title={`SoundCloud Desktop ${version ? `v${version}` : ''}`} desc={kindDesc}>
+      <SettingsRow title={`ByAzen ${version ? `v${version}` : ''}`} desc={kindDesc}>
         {chip}
       </SettingsRow>
     </SettingsCard>
@@ -125,13 +124,6 @@ const SupportAndMobileCards = memo(function SupportAndMobileCards() {
             icon={<StarIcon size={14} filled />}
             label={t('stStarStatus')}
             onClick={() => openStar()}
-          />
-        </SettingsRow>
-        <SettingsRow title="Boosty" desc={t('stSupportDonateDesc')}>
-          <SettingsButton
-            icon={<OpenExternalIcon size={13} />}
-            label="Boosty"
-            onClick={() => void rpc('opener.open_url', { url: APP_LINKS.boosty }).catch(() => {})}
           />
         </SettingsRow>
       </SettingsCard>

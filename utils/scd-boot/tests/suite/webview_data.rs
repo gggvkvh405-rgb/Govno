@@ -12,7 +12,7 @@ fn wipes_windows_macos_linux_targets_and_leftovers_preserving_siblings() {
     let cache_dir = dir.path().join("cache");
     let local_dir = dir.path().join("local");
     let home_dir = dir.path().join("home");
-    let app_id = "com.soundcloud.desktop";
+    let app_id = "app.byazen.desktop";
 
     fs::create_dir_all(cache_dir.join("EBWebView/Default/Cache")).unwrap();
     fs::write(cache_dir.join("EBWebView/Default/Cache/data"), b"win").unwrap();

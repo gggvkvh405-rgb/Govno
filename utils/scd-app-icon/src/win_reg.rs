@@ -7,7 +7,7 @@ use windows::Win32::System::Registry::{
 };
 use windows::core::{HSTRING, PCWSTR};
 
-const UNINST_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\soundcloud-desktop";
+const UNINST_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\byazen";
 const PROTOCOL_ICON_KEY: &str = r"Software\Classes\sc\DefaultIcon";
 
 pub(crate) fn update_registry_icons(exe: &Path, icon: Option<&Path>) {

@@ -6,7 +6,7 @@ use sc_cache::Roots;
 use crate::error::RelocateError;
 use crate::{create_roots, probe_writable};
 
-pub const ROOT_FOLDER: &str = "SoundCloud Desktop";
+pub const ROOT_FOLDER: &str = "ByAzen";
 
 pub fn root_for_pick(picked: &Path) -> PathBuf {
     if picked.file_name().is_some_and(|name| name == ROOT_FOLDER) {

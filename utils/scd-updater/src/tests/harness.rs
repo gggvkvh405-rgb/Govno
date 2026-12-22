@@ -107,7 +107,7 @@ impl Harness {
             pubkey: options.pubkey.then(|| key.pubkey()),
             every: options.every,
             kind: Some(options.kind),
-            exe: Some(bundle(dir.path()).join("Contents/MacOS/soundcloud-desktop")),
+            exe: Some(bundle(dir.path()).join("Contents/MacOS/byazen")),
             args: ["/app", "--autostart", "--minimized"]
                 .map(str::to_owned)
                 .to_vec(),
@@ -170,7 +170,7 @@ pub(crate) fn publish(server: &Server, key: &TestKey, version: &str, served: Rep
     let file = server.url("/files/app.tar.gz");
     let entry = json!({
         "url": mirrored(&server.base, &file),
-        "signature": key.sign(ARTIFACT, &format!("timestamp:1764496800\tfile:soundcloud-desktop.app.tar.gz\tversion:{version}")),
+        "signature": key.sign(ARTIFACT, &format!("timestamp:1764496800\tfile:byazen.app.tar.gz\tversion:{version}")),
     });
     let platform = targets(updater_os(), updater_arch(), InstallKind::MacApp)[0].clone();
     let manifest = json!({ "version": version, "pub_date": "2026-11-30T10:00:00Z", "platforms": { platform: entry } });
@@ -187,7 +187,7 @@ pub(crate) fn publish(server: &Server, key: &TestKey, version: &str, served: Rep
             "body": body,
             "html_url": "https://github.com/x/y/releases/tag/v9.2.0",
             "published_at": "2026-11-30T09:00:00Z",
-            "assets": [{ "name": "soundcloud-desktop_9.2.0_amd64.deb", "browser_download_url": "https://github.com/x/y/d.deb", "size": 5 }],
+            "assets": [{ "name": "byazen_9.2.0_amd64.deb", "browser_download_url": "https://github.com/x/y/d.deb", "size": 5 }],
         })
         .to_string()
         .into_bytes()

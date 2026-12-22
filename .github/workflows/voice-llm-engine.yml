@@ -3,7 +3,7 @@ name: LLM engine
 on:
   workflow_dispatch:
   push:
-    branches: ['**']
+    branches: [main]
     paths:
       - 'utils/voice/llm-engine/**'
       - '.github/actions/apt-packages/**'

@@ -13,6 +13,9 @@ pub fn origin_of(url: &str) -> Option<String> {
 }
 
 pub fn mirrored(base: &str, url: &str) -> String {
+    if base.trim().is_empty() {
+        return url.to_owned();
+    }
     format!(
         "{}{MIRROR_PREFIX}{}",
         base.trim_end_matches('/'),

@@ -6,7 +6,7 @@ use image::RgbaImage;
 use crate::platform::atomic_write;
 
 pub(crate) const SIZES: [u32; 6] = [32, 48, 64, 128, 256, 512];
-const PNG_NAME: &str = "soundcloud-desktop.png";
+const PNG_NAME: &str = "byazen.png";
 const SYSTEM_INDEX_THEME: &str = "/usr/share/icons/hicolor/index.theme";
 const FALLBACK_INDEX_THEME: &str = "\
 [Icon Theme]

@@ -1,7 +1,7 @@
 import type { Messages } from './en';
 
 export const ru: Messages = {
-  appName: 'SoundCloud',
+  appName: 'ByAzen',
   open: 'Открыть',
   openApp: 'Открыть приложение',
   close: 'Закрыть',

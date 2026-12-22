@@ -111,7 +111,7 @@ fn windows_installer_is_copied_out_before_it_runs() {
     };
     assert_eq!(
         program.file_name().unwrap(),
-        "soundcloud-desktop-9.2.0-installer.exe"
+        "byazen-9.2.0-installer.exe"
     );
     assert!(program.parent().unwrap().starts_with(dir.path()));
     assert_eq!(fs::read(&program).unwrap(), b"MZ installer");
@@ -124,7 +124,7 @@ fn windows_installer_is_copied_out_before_it_runs() {
     };
     assert_eq!(program.file_name().unwrap(), "msiexec.exe");
     assert!(params.starts_with("/i \""));
-    assert!(params.contains("soundcloud-desktop-9.2.0-installer.msi\" /passive"));
+    assert!(params.contains("byazen-9.2.0-installer.msi\" /passive"));
 
     let refused = prepare(&file, b"PK", "9.2.0", &args, dir.path().to_path_buf()).unwrap_err();
     assert_eq!(refused.kind(), std::io::ErrorKind::InvalidData);
@@ -200,13 +200,13 @@ fn relaunch_targets_the_new_bundle_or_appimage() {
     fs::create_dir_all(bundle.join("Contents")).unwrap();
     fs::write(
         bundle.join("Contents/Info.plist"),
-        "<dict>\n  <key>CFBundleExecutable</key>\n  <string>soundcloud-desktop</string>\n</dict>",
+        "<dict>\n  <key>CFBundleExecutable</key>\n  <string>byazen</string>\n</dict>",
     )
     .unwrap();
     assert_eq!(
         plan(InstallKind::MacApp, &bundle, &exe, &args),
         Some(Launch {
-            program: bundle.join("Contents/MacOS/soundcloud-desktop"),
+            program: bundle.join("Contents/MacOS/byazen"),
             args: args.to_vec(),
             env: Vec::new(),
         })
@@ -267,10 +267,10 @@ fn msi_args_with_tabs_spaced_names_and_trailing_backslashes_stay_one_arg() {
 #[test]
 fn old_installer_folders_are_swept() {
     let temp = tempfile::tempdir().unwrap();
-    let stale = temp.path().join("soundcloud-desktop-9.2.0-updater-abc");
+    let stale = temp.path().join("byazen-9.2.0-updater-abc");
     let other = temp.path().join("someone-else-updater-abc");
     fs::create_dir_all(&stale).unwrap();
-    fs::write(stale.join("soundcloud-desktop-9.2.0-installer.exe"), b"MZ").unwrap();
+    fs::write(stale.join("byazen-9.2.0-installer.exe"), b"MZ").unwrap();
     fs::create_dir_all(&other).unwrap();
     sweep(temp.path());
     assert!(!stale.exists());

@@ -90,7 +90,7 @@ async fn pre_launch_instance_lock_guards_webview_wipe_and_secondary_exits_withou
 
     assert!(
         primary
-            .acquire_instance(&["soundcloud-desktop".into()])
+            .acquire_instance(&["byazen".into()])
             .unwrap()
     );
     assert!(primary.local_data_dir.join("instance.lock").is_file());
@@ -116,7 +116,7 @@ async fn pre_launch_instance_lock_guards_webview_wipe_and_secondary_exits_withou
         seed_os_webview_cache(&cache_dir, &local_dir, home.path(), Setup::app_identifier());
     let mut secondary = Setup::in_dir(dir.path());
     let acquired = secondary
-        .acquire_instance(&["soundcloud-desktop".into()])
+        .acquire_instance(&["byazen".into()])
         .unwrap();
     assert!(!acquired);
     if acquired {

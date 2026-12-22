@@ -117,13 +117,13 @@ export const starManageKo = {
   spGiftReady: '선물 준비됨',
   spGiftHowTo: '코드를 친구에게 보내세요. 친구가 STAR을 열고 "코드가 있어요"를 누르면 됩니다.',
   spGiftShareText:
-    'SoundCloud Desktop용 STAR 패스, 제가 드려요 🎁\n코드: {code}\nSTAR 열기 → "코드가 있어요". 앱 받기: https://getsoundcloud.app',
+    'ByAzen용 STAR 패스, 제가 드려요 🎁\n코드: {code}\nSTAR 열기 → "코드가 있어요". 앱 받기: https://github.com/gggvkvh405-rgb/Govno/releases',
   spInviteLink: '친구 초대',
   spInviteCta: '초대하기',
   spInviteTitle: '친구가 STAR을 받으면, 둘 다 +{days}일 추가됩니다',
   spInviteCopy: '초대 코드 복사',
   spInviteShareText:
-    '저는 SoundCloud Desktop에서 SoundCloud를 듣습니다. 제 코드 {code}로 STAR을 받으면 우리 둘 다 +{days}일을 받습니다. https://getsoundcloud.app',
+    '저는 ByAzen에서 SoundCloud를 듣습니다. 제 코드 {code}로 STAR을 받으면 우리 둘 다 +{days}일을 받습니다. https://github.com/gggvkvh405-rgb/Govno/releases',
   spInviteFriends: '{count} / {cap}명의 친구',
   spInviteEarned: '+{count}일',
   spInviteDaysUnit: '일',
@@ -145,7 +145,7 @@ export const starManageKo = {
   spSharedInviteRegenerate: '새 코드',
   spSharedInviteRegenerated: '새 코드가 준비되었습니다. 이전 코드는 더 이상 쓸 수 없습니다',
   spSharedInviteShareText:
-    'SoundCloud Desktop에서 내 STAR {tier}에 참여하세요: STAR를 열고 "코드가 있어요"를 눌러 {code}를 입력하세요. https://getsoundcloud.app',
+    'ByAzen에서 내 STAR {tier}에 참여하세요: STAR를 열고 "코드가 있어요"를 눌러 {code}를 입력하세요. https://github.com/gggvkvh405-rgb/Govno/releases',
   spSharedSeatFree: '빈 자리',
   spSharedSeatJoined: '{date} 참여',
   spSharedSeatRemove: '내보내기',

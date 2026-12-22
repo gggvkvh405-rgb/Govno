@@ -119,7 +119,7 @@ mod tests {
     #[test]
     fn escapes_xml_special_chars() {
         let plist = launch_agent(
-            "com.soundcloud.desktop",
+            "app.byazen.desktop",
             Path::new("/Applications/Sound & 'Cloud' <\"App\">/bin"),
         );
         assert!(plist.contains(

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Name=ByAzen
+Comment=ByAzen music player
+Exec=byazen %u
+Icon=io.github.gggvkvh405-rgb.ByAzen
+Type=Application
+Categories=AudioVideo;Audio;Music;Player;
+MimeType=x-scheme-handler/sc;
+Keywords=soundcloud;music;player;
+Actions=safe-render;
+
+[Desktop Action safe-render]
+Name=Safe render mode
+Name[ru]=Безопасный режим отрисовки
+Exec=byazen --safe-render

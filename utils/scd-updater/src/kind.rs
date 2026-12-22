@@ -83,7 +83,7 @@ fn detect_for(exe: &Path) -> InstallKind {
     let probe = LinuxProbe {
         flatpak: std::env::var_os("FLATPAK_ID").is_some() || Path::new("/.flatpak-info").exists(),
         appimage: std::env::var_os("APPIMAGE").is_some(),
-        dpkg_entry: Path::new("/var/lib/dpkg/info/soundcloud-desktop.list").exists(),
+        dpkg_entry: Path::new("/var/lib/dpkg/info/byazen.list").exists(),
         pacman: Path::new("/var/lib/pacman").is_dir(),
         rpm: Path::new("/var/lib/rpm").is_dir(),
     };

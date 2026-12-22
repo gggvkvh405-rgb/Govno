@@ -260,22 +260,22 @@ mod tests {
     fn matches_tauri_bundler_wix_guids_and_template() {
         assert_eq!(
             upgrade_code().to_string(),
-            "5e23877d-0e60-5d30-aeff-742d7947f24a"
+            "baeb6f88-6a5f-5f47-a3f4-d21e7e9128c2"
         );
         assert_eq!(
             path_component_guid().to_string(),
-            "0cfecc5e-da25-5682-b0e6-485912204c90"
+            "ef75977e-6850-5a8d-8d1c-cacf8df137d3"
         );
         assert_eq!(normalize_msi_version("v9.2.0-rc.1"), "9.2.0");
 
         let rendered = render_main_wxs(
-            Path::new(r"C:\build\soundcloud-desktop.exe"),
+            Path::new(r"C:\build\byazen.exe"),
             Path::new(r"C:\build\icon.ico"),
             "9.2.0",
             Some(Path::new(r"C:\build\MicrosoftEdgeWebview2Setup.exe")),
         );
-        assert!(rendered.contains("UpgradeCode=\"5e23877d-0e60-5d30-aeff-742d7947f24a\""));
-        assert!(rendered.contains("Guid=\"0cfecc5e-da25-5682-b0e6-485912204c90\""));
+        assert!(rendered.contains("UpgradeCode=\"baeb6f88-6a5f-5f47-a3f4-d21e7e9128c2\""));
+        assert!(rendered.contains("Guid=\"ef75977e-6850-5a8d-8d1c-cacf8df137d3\""));
         assert!(rendered.contains("Key=\"Software\\Classes\\sc\""));
         assert!(rendered.contains("ComponentGroupRef Id=\"AutostartCleanup\""));
         assert!(rendered.contains("AUTOLAUNCHAPP"));

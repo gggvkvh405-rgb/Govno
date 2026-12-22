@@ -36,7 +36,7 @@ impl UpdaterFixture {
             pubkey: Some(self.key.pubkey()),
             every: None,
             kind: Some(InstallKind::MacApp),
-            exe: Some(root.join("SoundCloud.app/Contents/MacOS/soundcloud-desktop")),
+            exe: Some(root.join("SoundCloud.app/Contents/MacOS/byazen")),
             args: vec!["--preview".to_owned()],
             runner: self.runner.clone(),
         }
@@ -48,7 +48,7 @@ pub async fn start_updater() -> UpdaterFixture {
     let payload = vec![0x5Au8; PAYLOAD_BYTES];
     let sig = key.sign(
         &payload,
-        "timestamp:1765000000\tfile:soundcloud-desktop.app.tar.gz\tversion:9.9.0",
+        "timestamp:1765000000\tfile:byazen.app.tar.gz\tversion:9.9.0",
     );
     let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).await.unwrap();
     let port = listener.local_addr().unwrap().port();
@@ -63,9 +63,9 @@ pub async fn start_updater() -> UpdaterFixture {
     let rel = |body: &str| {
         json!({
             "tag_name": "v9.9.0",
-            "name": "SoundCloud Desktop 9.9.0",
+            "name": "ByAzen 9.9.0",
             "body": body,
-            "html_url": "https://github.com/zxcloli666/SoundCloud-Desktop/releases/tag/v9.9.0",
+            "html_url": "https://github.com/gggvkvh405-rgb/Govno/releases/tag/v9.9.0",
             "published_at": "2026-12-05T12:00:00Z",
             "assets": [{ "name": "SoundCloud_9.9.0.dmg", "browser_download_url": format!("{base}/files/app.tar.gz"), "size": PAYLOAD_BYTES }]
         })

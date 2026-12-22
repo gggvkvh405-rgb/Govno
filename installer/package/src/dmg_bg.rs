@@ -28,7 +28,7 @@ pub fn build_dmg_scene(version: &str, scale: f32) -> Scene {
     push_arrow_pill(&mut scene);
     scene.layers.push(text_sans(
         "dmg-footer-hint",
-        "Drag SoundCloud to Applications",
+        "Drag ByAzen to Applications",
         Rect::new(40.0, DMG_HEIGHT - 54.0, DMG_WIDTH - 80.0, 22.0),
         13.0,
         FontWeight::NORMAL,

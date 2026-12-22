@@ -28,10 +28,10 @@ export const authPt = {
   auErrLimitedDesc: 'O servidor está limitando logins agora. Tente de novo em {seconds} s.',
   qrPullTitle: 'Entrar com outro dispositivo',
   qrPullSubtitle:
-    'Abra o SoundCloud Desktop no celular ou em outro dispositivo que já está conectado e escaneie este código.',
+    'Abra o ByAzen no celular ou em outro dispositivo que já está conectado e escaneie este código.',
   qrPushTitle: 'Adicionar outro dispositivo',
   qrPushSubtitle:
-    'Abra o SoundCloud Desktop no celular (ou em outro dispositivo) e escaneie este código para entrar lá.',
+    'Abra o ByAzen no celular (ou em outro dispositivo) e escaneie este código para entrar lá.',
   qrPreparing: 'Gerando código seguro…',
   qrExpiresIn: 'Expira em {seconds}s',
   qrPullSuccess: 'Você entrou.',

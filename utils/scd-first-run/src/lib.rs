@@ -11,8 +11,8 @@ mod mac_translocate;
 pub mod prefs;
 pub mod ui;
 
-pub const MAC_BUNDLE_NAME: &str = "soundcloud-desktop.app";
-pub const MAC_BUNDLE_ID: &str = "com.soundcloud.desktop";
+pub const MAC_BUNDLE_NAME: &str = "byazen.app";
+pub const MAC_BUNDLE_ID: &str = "app.byazen.desktop";
 pub const MAC_APPLICATIONS_DIR: &str = "/Applications";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

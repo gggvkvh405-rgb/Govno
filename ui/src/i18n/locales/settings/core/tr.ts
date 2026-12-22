@@ -31,7 +31,7 @@ export const settingsCoreTr = {
   stStartupLibrary: 'Kütüphane',
   stStartupSettings: 'Ayarlar',
   stAutostart: 'Oturum açılınca başlat',
-  stAutostartDesc: 'Bilgisayarınızda oturum açtığınızda SoundCloud Desktop otomatik olarak açılır',
+  stAutostartDesc: 'Bilgisayarınızda oturum açtığınızda ByAzen otomatik olarak açılır',
   stAutostartMin: 'Tepsiye küçültülmüş başlat',
   stAutostartMinDesc: 'Oturum açılırken pencere açılmaz, tepsi simgesinden açabilirsiniz',
   stCloseButton: 'Kapat düğmesi',

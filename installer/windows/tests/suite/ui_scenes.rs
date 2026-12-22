@@ -24,7 +24,7 @@ fn setup_and_uninstall_scenes_render_and_support_keyboard_focus() {
         version: "9.1.0".to_owned(),
         arch: "Windows x64".to_owned(),
         screen: SetupScreen::Welcome {
-            install_dir: r"C:\Users\Alex\AppData\Local\soundcloud-desktop".to_owned(),
+            install_dir: r"C:\Users\Alex\AppData\Local\byazen".to_owned(),
             desktop_shortcut: true,
             start_with_windows: true,
             required_bytes: 50_751_078,
@@ -73,10 +73,10 @@ fn setup_and_uninstall_scenes_render_and_support_keyboard_focus() {
         screen: SetupScreen::Progress {
             stage_label: t(Lang::Ru, "stage_webview2_check"),
             percent: 64,
-            current_file: "soundcloud-desktop.exe".to_owned(),
+            current_file: "byazen.exe".to_owned(),
             done_bytes: 32_715_571,
             total_bytes: 50_751_078,
-            install_dir: r"C:\Users\Alex\AppData\Local\soundcloud-desktop".to_owned(),
+            install_dir: r"C:\Users\Alex\AppData\Local\byazen".to_owned(),
             tasks: vec![
                 TaskRow {
                     label: t(Lang::Ru, "task_extract"),
@@ -114,7 +114,7 @@ fn setup_and_uninstall_scenes_render_and_support_keyboard_focus() {
         lang: Lang::En,
         version: "9.1.0".to_owned(),
         screen: UninstallScreen::Confirm {
-            install_dir: r"C:\Users\Alex\AppData\Local\soundcloud-desktop".to_owned(),
+            install_dir: r"C:\Users\Alex\AppData\Local\byazen".to_owned(),
             app_bytes: 50_751_078,
             data_bytes: 1_503_238_553,
             keep_data: true,

@@ -393,19 +393,19 @@ mod linux_app_id_tests {
     #[test]
     fn flatpak_id_overrides_default_gtk_app_id() {
         assert_eq!(
-            resolve_linux_app_id(Some("io.github.zxcloli666.SoundcloudDesktop")),
-            "io.github.zxcloli666.SoundcloudDesktop"
+            resolve_linux_app_id(Some("io.github.gggvkvh405-rgb.ByAzen")),
+            "io.github.gggvkvh405-rgb.ByAzen"
         );
         assert_eq!(
-            resolve_linux_app_id(Some("  io.github.zxcloli666.SoundcloudDesktop  ")),
-            "io.github.zxcloli666.SoundcloudDesktop"
+            resolve_linux_app_id(Some("  io.github.gggvkvh405-rgb.ByAzen  ")),
+            "io.github.gggvkvh405-rgb.ByAzen"
         );
     }
 
     #[test]
     fn empty_or_missing_flatpak_id_uses_default_app_identifier() {
-        assert_eq!(resolve_linux_app_id(None), "com.soundcloud.desktop");
-        assert_eq!(resolve_linux_app_id(Some("")), "com.soundcloud.desktop");
-        assert_eq!(resolve_linux_app_id(Some("   ")), "com.soundcloud.desktop");
+        assert_eq!(resolve_linux_app_id(None), "app.byazen.desktop");
+        assert_eq!(resolve_linux_app_id(Some("")), "app.byazen.desktop");
+        assert_eq!(resolve_linux_app_id(Some("   ")), "app.byazen.desktop");
     }
 }

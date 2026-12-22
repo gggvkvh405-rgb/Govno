@@ -340,7 +340,7 @@ pub fn build_load_error_scene(view: &LoadErrorView, width: f32, height: f32, sca
     ));
     scene.layers.push(text_line(
         "err-brand",
-        "SoundCloud Desktop",
+        "ByAzen",
         Rect::new(text_x, cy + 54.0, header_w, 16.0),
         12.0,
         FontWeight::NORMAL,

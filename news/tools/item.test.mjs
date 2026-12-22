@@ -239,7 +239,7 @@ test('markdown rejects raw HTML, images, non-web links, tables and bad headings'
   assert.match(inspectMarkdown('# Heading 1').join('\n'), /only ## and ###/);
   assert.match(inspectMarkdown('#### Heading 4').join('\n'), /only ## and ###/);
   assert.deepEqual(
-    inspectMarkdown('## Title\n\n- **Bold** *it* `code <tag>` [ok](https://getsoundcloud.app)'),
+    inspectMarkdown('## Title\n\n- **Bold** *it* `code <tag>` [ok](https://github.com/gggvkvh405-rgb/Govno/releases)'),
     [],
   );
 });

@@ -26,7 +26,7 @@ fn zoom_math_matches_old_rules() {
 #[test]
 fn restart_arg_filtering_and_appimage_resolution() {
     let args = vec![
-        "/usr/bin/soundcloud-desktop",
+        "/usr/bin/byazen",
         "--autostart",
         "--safe-render",
         "sc://auth?code=123",

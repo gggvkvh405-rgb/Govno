@@ -71,7 +71,7 @@ mod tests {
     #[test]
     fn validates_rfc3986_schemes() {
         assert!(is_valid_scheme("sc"));
-        assert!(is_valid_scheme("sc-desktop+1.0"));
+        assert!(is_valid_scheme("byazen+1.0"));
         assert!(!is_valid_scheme(""));
         assert!(!is_valid_scheme("1sc"));
         assert!(!is_valid_scheme("sc://"));

@@ -9,7 +9,7 @@
       "title": "Chat update",
       "summary": "Short summary",
       "badge": "New",
-      "body": "## Details\n\n- **Bold** and *italic* and `code`.\n- See [docs](https://getsoundcloud.app).\n\n> Quoted line\n\n---"
+      "body": "## Details\n\n- **Bold** and *italic* and `code`.\n- See [docs](https://github.com/gggvkvh405-rgb/Govno/releases).\n\n> Quoted line\n\n---"
     },
     "ru": { "title": "Обновление", "body": "Текст новости." },
     "tr": { "title": "Guncelleme", "body": "Haber metni." },

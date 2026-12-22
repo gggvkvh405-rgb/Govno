@@ -31,7 +31,7 @@ export const settingsCoreDe = {
   stStartupLibrary: 'Bibliothek',
   stStartupSettings: 'Einstellungen',
   stAutostart: 'Beim Anmelden starten',
-  stAutostartDesc: 'SoundCloud Desktop automatisch öffnen, wenn du dich am Computer anmeldest',
+  stAutostartDesc: 'ByAzen automatisch öffnen, wenn du dich am Computer anmeldest',
   stAutostartMin: 'Minimiert im Tray starten',
   stAutostartMinDesc: 'Das Fenster bleibt beim Start im Hintergrund, öffne es über das Tray-Symbol',
   stCloseButton: 'Schließen-Button',

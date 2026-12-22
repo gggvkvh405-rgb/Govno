@@ -108,7 +108,6 @@ const HostStatusModalOpen = memo(function HostStatusModalOpen() {
           {!allDown && <p className="hs-how">{t('hsStarOfferHow')}</p>}
 
           <div className="hs-links">
-            {!allDown && <ExtLink href={APP_LINKS.boosty} label={t('hsGoBoosty')} />}
             {allDown && <ExtLink href={APP_LINKS.status} label={t('hsActStatusPage')} />}
             <ExtLink href={APP_LINKS.discord} label={t('hsGoDiscord')} />
           </div>

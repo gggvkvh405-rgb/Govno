@@ -40,7 +40,7 @@ export const chatEmbedsRu = {
   chMsgUnavailable: '{name} пока нельзя написать',
   chMsgFailed: 'Не удалось открыть чат',
   chMsgInvite: 'Пригласить',
-  chMsgInviteText: 'Пиши мне в SoundCloud Desktop: {url}',
+  chMsgInviteText: 'Пиши мне в ByAzen: {url}',
   chMsgInviteCopied: 'Приглашение скопировано',
   chMsgCopyFailed: 'Не удалось скопировать',
   chEmbUserFollowersOne: '{value} подписчик',

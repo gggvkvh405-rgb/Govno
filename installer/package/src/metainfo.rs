@@ -3,7 +3,7 @@ use std::path::{Path, PathBuf};
 
 use crate::{BUNDLE_ID, repo_root, strip_v_prefix};
 
-pub const SOURCE_METAINFO_REL: &str = "installer/linux/com.soundcloud.desktop.metainfo.xml";
+pub const SOURCE_METAINFO_REL: &str = "installer/linux/app.byazen.desktop.metainfo.xml";
 pub const SCREENSHOT_NAMES: &[&str] = &[
     "screenshot-home.png",
     "screenshot-search.png",
@@ -33,7 +33,7 @@ pub fn render_metainfo(
         xml = xml.replacen(&from, &to, 1);
     }
     if let Some(desktop) = desktop_id {
-        let from = "<launchable type=\"desktop-id\">soundcloud-desktop.desktop</launchable>";
+        let from = "<launchable type=\"desktop-id\">byazen.desktop</launchable>";
         let to = format!("<launchable type=\"desktop-id\">{desktop}</launchable>");
         if !xml.contains(from) {
             return Err("metainfo template missing launchable desktop-id".to_owned());
@@ -69,7 +69,7 @@ pub fn screenshot_paths() -> Vec<PathBuf> {
 }
 
 fn rewrite_screenshot_tag(template: &str, tag: &str) -> String {
-    let prefix = "https://github.com/zxcloli666/SoundCloud-Desktop/releases/download/";
+    let prefix = "https://github.com/gggvkvh405-rgb/Govno/releases/download/";
     let mut out = String::with_capacity(template.len() + 32);
     let mut rest = template;
     while let Some(pos) = rest.find(prefix) {
@@ -122,16 +122,16 @@ mod tests {
             "9.2.0",
             None,
             Some(FLATPAK_APP_ID),
-            Some("io.github.zxcloli666.SoundcloudDesktop.desktop"),
+            Some("io.github.gggvkvh405-rgb.ByAzen.desktop"),
         )
         .unwrap();
         assert!(rendered.contains(&format!("<id>{FLATPAK_APP_ID}</id>")));
         assert!(rendered.contains(
-            "<launchable type=\"desktop-id\">io.github.zxcloli666.SoundcloudDesktop.desktop</launchable>"
+            "<launchable type=\"desktop-id\">io.github.gggvkvh405-rgb.ByAzen.desktop</launchable>"
         ));
         for shot in SCREENSHOT_NAMES {
             let expected = format!(
-                "https://github.com/zxcloli666/SoundCloud-Desktop/releases/download/9.2.0/{shot}"
+                "https://github.com/gggvkvh405-rgb/Govno/releases/download/9.2.0/{shot}"
             );
             assert!(rendered.contains(&expected), "missing {expected}");
         }

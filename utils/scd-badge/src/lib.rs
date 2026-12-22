@@ -25,7 +25,7 @@ pub use crate::driver::BadgeDriver;
 pub use crate::platform::MainThread;
 pub use sc_notify::BadgeState as AppBadgeState;
 
-const DEFAULT_PACKAGE: &str = "soundcloud-desktop";
+const DEFAULT_PACKAGE: &str = "byazen";
 
 enum Backend {
     System,

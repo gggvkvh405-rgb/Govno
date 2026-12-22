@@ -33,7 +33,7 @@ No persistent background tasks or timers. Uses `spawn_blocking` for OS entry rea
 
 Desktop only (Windows, macOS, Linux); does not target Android or iOS.
 - macOS: `~/Library/LaunchAgents/<app_id>.plist` (`RunAtLoad = true`).
-- Windows: `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\<entry_name>` (checks `StartupApproved\Run` and removes legacy `"SoundCloud Desktop"` value).
+- Windows: `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\<entry_name>` (checks `StartupApproved\Run` and removes legacy `"ByAzen"` value).
 - Linux: Flatpak uses `org.freedesktop.portal.Background::RequestBackground` over `zbus`; non-Flatpak writes `~/.config/autostart/<entry_name>.desktop` (prefers `APPIMAGE`).
 
 ## Test

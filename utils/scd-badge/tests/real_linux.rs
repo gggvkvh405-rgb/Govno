@@ -71,7 +71,7 @@ async fn linux_unity_launcher_entry_emits_update_signals_over_session_dbus() {
     assert_eq!(
         first.0,
         (
-            "application://soundcloud-desktop.desktop".to_owned(),
+            "application://byazen.desktop".to_owned(),
             4,
             true
         )
@@ -87,7 +87,7 @@ async fn linux_unity_launcher_entry_emits_update_signals_over_session_dbus() {
     assert_eq!(
         cleared,
         (
-            "application://soundcloud-desktop.desktop".to_owned(),
+            "application://byazen.desktop".to_owned(),
             0,
             false
         )

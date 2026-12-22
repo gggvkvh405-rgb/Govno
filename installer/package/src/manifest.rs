@@ -179,12 +179,12 @@ mod tests {
         let sk = decode_secret_key(&sk_b64, Some(String::new())).unwrap();
 
         let files = [
-            "soundcloud-desktop_x64-setup.exe",
-            "soundcloud-desktop_x64_en-US.msi",
-            "soundcloud-desktop_amd64.AppImage",
-            "soundcloud-desktop_aarch64.AppImage",
-            "soundcloud-desktop_arm64.app.tar.gz",
-            "soundcloud-desktop_x64.app.tar.gz",
+            "byazen_x64-setup.exe",
+            "byazen_x64_en-US.msi",
+            "byazen_amd64.AppImage",
+            "byazen_aarch64.AppImage",
+            "byazen_arm64.app.tar.gz",
+            "byazen_x64.app.tar.gz",
         ];
         for name in files {
             let p = dir.path().join(name);
@@ -211,14 +211,10 @@ mod tests {
             "darwin-x86_64-app",
         ] {
             let entry = parsed.platforms.get(key).expect(key);
-            let encoded = entry
-                .url
-                .strip_prefix("https://images.scnative.dev/x-target/")
-                .unwrap();
-            let decoded = String::from_utf8(STANDARD.decode(encoded).unwrap()).unwrap();
-            assert!(decoded.starts_with(
-                "https://github.com/zxcloli666/SoundCloud-Desktop/releases/download/9.2.0/"
+            assert!(entry.url.starts_with(
+                "https://github.com/gggvkvh405-rgb/Govno/releases/download/9.2.0/"
             ));
+            assert!(!entry.url.contains("/x-target/"));
         }
     }
 }

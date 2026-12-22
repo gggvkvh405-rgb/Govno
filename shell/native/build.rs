@@ -44,8 +44,8 @@ fn embed_windows_icon_and_version() {
 
     let ver_quad = version_quad(&version);
     let icon_escaped = icon_path.display().to_string().replace('\\', "\\\\");
-    let rc_path = out_dir.join("soundcloud-desktop.rc");
-    let res_path = out_dir.join("soundcloud-desktop.res");
+    let rc_path = out_dir.join("byazen.rc");
+    let res_path = out_dir.join("byazen.res");
     let rc = format!(
         "1 ICON \"{icon_escaped}\"\n\
          1 VERSIONINFO\n\
@@ -58,12 +58,12 @@ fn embed_windows_icon_and_version() {
            BEGIN\n\
              BLOCK \"040904B0\"\n\
              BEGIN\n\
-               VALUE \"CompanyName\", \"soundcloud\"\n\
-               VALUE \"FileDescription\", \"SoundCloud Desktop\"\n\
+               VALUE \"CompanyName\", \"byazen\"\n\
+               VALUE \"FileDescription\", \"ByAzen\"\n\
                VALUE \"FileVersion\", \"{version}\"\n\
-               VALUE \"InternalName\", \"soundcloud-desktop\"\n\
-               VALUE \"OriginalFilename\", \"soundcloud-desktop.exe\"\n\
-               VALUE \"ProductName\", \"soundcloud-desktop\"\n\
+               VALUE \"InternalName\", \"byazen\"\n\
+               VALUE \"OriginalFilename\", \"byazen.exe\"\n\
+               VALUE \"ProductName\", \"byazen\"\n\
                VALUE \"ProductVersion\", \"{version}\"\n\
              END\n\
            END\n\
@@ -73,12 +73,12 @@ fn embed_windows_icon_and_version() {
            END\n\
          END\n"
     );
-    fs::write(&rc_path, rc).expect("write soundcloud-desktop.rc");
+    fs::write(&rc_path, rc).expect("write byazen.rc");
     assert!(
         compile_rc(&rc_path, &res_path),
         "failed to compile Windows resource file with rc.exe or llvm-rc"
     );
-    for bin in ["soundcloud-desktop", "scd-native-dev"] {
+    for bin in ["byazen", "scd-native-dev"] {
         println!("cargo::rustc-link-arg-bin={bin}={}", res_path.display());
     }
 }

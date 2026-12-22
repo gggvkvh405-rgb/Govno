@@ -112,13 +112,13 @@ export const starManageAr = {
   spGiftReady: 'الهدية جاهزة',
   spGiftHowTo: 'أرسل الرمز لصديق. يفتح STAR وينقر على "لدي رمز".',
   spGiftShareText:
-    'اشتراك STAR لتطبيق SoundCloud Desktop، مني إليك\nالرمز: {code}\nافتح STAR ثم "لدي رمز". احصل على التطبيق: https://getsoundcloud.app',
+    'اشتراك STAR لتطبيق ByAzen، مني إليك\nالرمز: {code}\nافتح STAR ثم "لدي رمز". احصل على التطبيق: https://github.com/gggvkvh405-rgb/Govno/releases',
   spInviteLink: 'دعوة صديق',
   spInviteCta: 'دعوة',
   spInviteTitle: 'يحصل صديقك على STAR، وتحصلان معاً على +{days} يوماً',
   spInviteCopy: 'نسخ الدعوة',
   spInviteShareText:
-    'أستمع إلى SoundCloud في SoundCloud Desktop. احصل على STAR برمزي {code} وسيحصل كل منا على +{days} يوماً. https://getsoundcloud.app',
+    'أستمع إلى SoundCloud في ByAzen. احصل على STAR برمزي {code} وسيحصل كل منا على +{days} يوماً. https://github.com/gggvkvh405-rgb/Govno/releases',
   spInviteFriends: '{count} من {cap} أصدقاء',
   spInviteEarned: '+{count} يوماً',
   spInviteDaysUnit: 'أيام',
@@ -140,7 +140,7 @@ export const starManageAr = {
   spSharedInviteRegenerate: 'رمز جديد',
   spSharedInviteRegenerated: 'الرمز الجديد جاهز، الرمز القديم لم يعد يعمل',
   spSharedInviteShareText:
-    'انضم إلى STAR {tier} في SoundCloud Desktop: افتح STAR، انقر "لدي رمز" وأدخل {code}. https://getsoundcloud.app',
+    'انضم إلى STAR {tier} في ByAzen: افتح STAR، انقر "لدي رمز" وأدخل {code}. https://github.com/gggvkvh405-rgb/Govno/releases',
   spSharedSeatFree: 'مقعد فارغ',
   spSharedSeatJoined: 'انضم في {date}',
   spSharedSeatRemove: 'إزالة',

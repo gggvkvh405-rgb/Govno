@@ -32,7 +32,7 @@ fn windows_manifest_build_script_and_subsystem_match_contract() {
     assert!(build.contains("VERSIONINFO"));
     assert!(build.contains("icon.ico"));
 
-    let bin = read("shell/native/src/bin/soundcloud-desktop.rs");
+    let bin = read("shell/native/src/bin/byazen.rs");
     assert!(bin.contains("#![cfg_attr(not(debug_assertions), windows_subsystem = \"windows\")]"));
 }
 
@@ -42,7 +42,7 @@ fn macos_info_plist_entitlements_and_signing_script_match_contract() {
     assert!(plist.contains("<key>NSMicrophoneUsageDescription</key>"));
     assert!(plist.contains("<key>CFBundleURLTypes</key>"));
     assert!(plist.contains("<key>CFBundleURLName</key>"));
-    assert!(plist.contains("<string>com.soundcloud.desktop</string>"));
+    assert!(plist.contains("<string>app.byazen.desktop</string>"));
     assert!(plist.contains("<key>CFBundleURLSchemes</key>"));
     assert!(plist.contains("<string>sc</string>"));
 
@@ -53,7 +53,7 @@ fn macos_info_plist_entitlements_and_signing_script_match_contract() {
     let signing = read("scripts/ci-macos-signing.sh");
     assert!(signing.contains("security create-keychain"));
     assert!(signing.contains("/usr/bin/codesign"));
-    assert!(signing.contains("\"SoundCloud Desktop\""));
+    assert!(signing.contains("\"ByAzen\""));
     assert!(signing.contains("APPLE_SIGNING_IDENTITY="));
 }
 
@@ -62,25 +62,25 @@ fn linux_linker_flag_appstream_metainfo_and_aur_script_match_contract() {
     let build = read("shell/native/build.rs");
     assert!(build.contains("-Wl,--exclude-libs,ALL"));
 
-    let metainfo = read("installer/linux/com.soundcloud.desktop.metainfo.xml");
-    assert!(metainfo.contains("<id>com.soundcloud.desktop</id>"));
-    assert!(metainfo.contains("<binary>soundcloud-desktop</binary>"));
+    let metainfo = read("installer/linux/app.byazen.desktop.metainfo.xml");
+    assert!(metainfo.contains("<id>app.byazen.desktop</id>"));
+    assert!(metainfo.contains("<binary>byazen</binary>"));
     assert!(metainfo.contains("<mediatype>x-scheme-handler/sc</mediatype>"));
 
     let aur = read(".github/scripts/aur-publish.sh");
-    assert!(aur.contains("soundcloud-bin"));
+    assert!(aur.contains("byazen-bin"));
 }
 
 #[test]
 fn flatpak_manifest_runtime_finish_args_desktop_entry_and_repo_match_contract() {
-    let manifest = read(".github/flatpak/io.github.zxcloli666.SoundcloudDesktop.yml");
+    let manifest = read(".github/flatpak/io.github.gggvkvh405-rgb.ByAzen.yml");
     for required in [
-        "app-id: io.github.zxcloli666.SoundcloudDesktop",
+        "app-id: io.github.gggvkvh405-rgb.ByAzen",
         "runtime: org.gnome.Platform",
         "org.freedesktop.Sdk.Extension.rust-stable",
         "cargo-sources.json",
         "node-sources.json",
-        "/app/share/applications/io.github.zxcloli666.SoundcloudDesktop.desktop",
+        "/app/share/applications/io.github.gggvkvh405-rgb.ByAzen.desktop",
     ] {
         assert!(manifest.contains(required), "manifest missing: {required}");
     }
@@ -94,7 +94,7 @@ fn flatpak_manifest_runtime_finish_args_desktop_entry_and_repo_match_contract() 
         "--device=dri",
         "--talk-name=org.freedesktop.Notifications",
         "--talk-name=org.kde.StatusNotifierWatcher",
-        "--own-name=org.mpris.MediaPlayer2.soundcloud_desktop",
+        "--own-name=org.mpris.MediaPlayer2.byazen",
         "--talk-name=org.mpris.MediaPlayer2.Player",
         "--filesystem=xdg-run/discord-ipc-0",
         "--filesystem=xdg-run/app/com.discordapp.Discord",
@@ -112,19 +112,19 @@ fn flatpak_manifest_runtime_finish_args_desktop_entry_and_repo_match_contract() 
         );
     }
 
-    let desktop = read(".github/flatpak/io.github.zxcloli666.SoundcloudDesktop.desktop");
-    assert!(desktop.contains("Exec=soundcloud-desktop %u"));
+    let desktop = read(".github/flatpak/io.github.gggvkvh405-rgb.ByAzen.desktop");
+    assert!(desktop.contains("Exec=byazen %u"));
     assert!(desktop.contains("MimeType=x-scheme-handler/sc;"));
     assert!(desktop.contains("Actions=safe-render;"));
     assert!(desktop.contains("[Desktop Action safe-render]"));
-    assert!(desktop.contains("Exec=soundcloud-desktop --safe-render"));
+    assert!(desktop.contains("Exec=byazen --safe-render"));
 
     let repo_script = read(".github/scripts/flatpak-repo.sh");
     assert!(repo_script.contains("flatpak build-update-repo"));
     assert!(repo_script.contains("--gpg-sign="));
     assert!(repo_script.contains("flatpak build-bundle"));
-    assert!(repo_script.contains("soundcloud-desktop.flatpakrepo"));
-    assert!(repo_script.contains("soundcloud-desktop.flatpakref"));
+    assert!(repo_script.contains("byazen.flatpakrepo"));
+    assert!(repo_script.contains("byazen.flatpakref"));
 
     let pages = read(".github/workflows/flatpak-pages.yml");
     assert!(pages.contains("actions/deploy-pages"));
@@ -134,7 +134,7 @@ fn flatpak_manifest_runtime_finish_args_desktop_entry_and_repo_match_contract() 
 #[test]
 fn flatpak_desktop_entry_passes_desktop_file_validate_when_available() {
     let desktop =
-        repo_root().join(".github/flatpak/io.github.zxcloli666.SoundcloudDesktop.desktop");
+        repo_root().join(".github/flatpak/io.github.gggvkvh405-rgb.ByAzen.desktop");
     let output = match std::process::Command::new("desktop-file-validate")
         .arg(&desktop)
         .output()

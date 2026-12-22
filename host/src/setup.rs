@@ -28,7 +28,9 @@ use crate::error::StartError;
 use crate::mobile_sync::MobileSyncSetup;
 use crate::pay::PaySetup;
 
-const IDENTIFIER: &str = "com.soundcloud.desktop";
+const IDENTIFIER: &str = "app.byazen.desktop";
+const NEWS_RAW_BASE: &str =
+    "https://raw.githubusercontent.com/gggvkvh405-rgb/Govno";
 const CACHE_DIR: &str = "cache";
 const LOGS_DIR: &str = "logs";
 const DOWNLOADS_DIR: &str = "downloads";
@@ -125,7 +127,7 @@ impl Setup {
             keychain,
             chat,
             media_keys: MediaKeysConfig::system(),
-            news: NewsConfig::default(),
+            news: news_config(),
             notify: NotifyConfig::system(),
             obs: ObsConfig::system(),
             pay: PaySetup {
@@ -195,7 +197,7 @@ impl Setup {
         setup.discord = DiscordConfig::system();
         setup.hotkeys = HotkeysConfig::system();
         setup.media_keys = MediaKeysConfig::system();
-        setup.news = NewsConfig::default();
+        setup.news = news_config();
         setup.notify = NotifyConfig::system();
         setup.obs = ObsConfig::system();
         setup.themes = ThemesConfig::system();
@@ -274,6 +276,7 @@ impl Setup {
             chat,
             media_keys: MediaKeysConfig::disabled(),
             news: NewsConfig {
+                raw_base: NEWS_RAW_BASE.to_owned(),
                 startup_delay: Duration::from_secs(3600),
                 ..NewsConfig::default()
             },
@@ -303,6 +306,13 @@ impl Setup {
 }
 
 const DEFAULT_MOBILE_SYNC_BUNDLE_KEYS: &str = "k1:N14IMVSynD3jKbEqgauNbSLOPU3eGcUMB0yfog2CNuc=";
+
+fn news_config() -> NewsConfig {
+    NewsConfig {
+        raw_base: NEWS_RAW_BASE.to_owned(),
+        ..NewsConfig::default()
+    }
+}
 
 fn mobile_sync_bundle_keys() -> String {
     if let Ok(keys) = std::env::var("MOBILE_SYNC_BUNDLE_KEYS") {

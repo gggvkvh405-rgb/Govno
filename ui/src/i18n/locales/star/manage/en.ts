@@ -116,13 +116,13 @@ export const starManageEn = {
   spGiftReady: 'Gift ready',
   spGiftHowTo: 'Send the code to a friend. They open STAR and tap "I have a code".',
   spGiftShareText:
-    'A STAR pass for SoundCloud Desktop, from me 🎁\nCode: {code}\nOpen STAR → "I have a code". Get the app: https://getsoundcloud.app',
+    'A STAR pass for ByAzen, from me 🎁\nCode: {code}\nOpen STAR → "I have a code". Get the app: https://github.com/gggvkvh405-rgb/Govno/releases',
   spInviteLink: 'Invite a friend',
   spInviteCta: 'Invite',
   spInviteTitle: 'A friend gets STAR, you both get +{days} days',
   spInviteCopy: 'Copy invite',
   spInviteShareText:
-    'I listen to SoundCloud in SoundCloud Desktop. Get STAR with my code {code} and we both get +{days} days. https://getsoundcloud.app',
+    'I listen to SoundCloud in ByAzen. Get STAR with my code {code} and we both get +{days} days. https://github.com/gggvkvh405-rgb/Govno/releases',
   spInviteFriends: '{count} of {cap} friends',
   spInviteEarned: '+{count} days',
   spInviteDaysUnit: 'days',
@@ -144,7 +144,7 @@ export const starManageEn = {
   spSharedInviteRegenerate: 'New code',
   spSharedInviteRegenerated: 'New code is ready, the old one no longer works',
   spSharedInviteShareText:
-    'Join my STAR {tier} in SoundCloud Desktop: open STAR, tap "I have a code" and enter {code}. https://getsoundcloud.app',
+    'Join my STAR {tier} in ByAzen: open STAR, tap "I have a code" and enter {code}. https://github.com/gggvkvh405-rgb/Govno/releases',
   spSharedSeatFree: 'Free seat',
   spSharedSeatJoined: 'Joined {date}',
   spSharedSeatRemove: 'Remove',

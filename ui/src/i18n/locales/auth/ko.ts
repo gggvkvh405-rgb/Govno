@@ -27,11 +27,10 @@ export const authKo = {
   auErrLimitedDesc:
     '지금은 서버에서 로그인을 제한하고 있어요. {seconds}초 후에 다시 시도해 주세요.',
   qrPullTitle: '다른 기기로 로그인',
-  qrPullSubtitle:
-    '이미 로그인된 휴대폰이나 다른 기기에서 SoundCloud Desktop을 열고 이 코드를 스캔하세요.',
+  qrPullSubtitle: '이미 로그인된 휴대폰이나 다른 기기에서 ByAzen을 열고 이 코드를 스캔하세요.',
   qrPushTitle: '다른 기기 추가',
   qrPushSubtitle:
-    '휴대폰(또는 다른 기기)에서 SoundCloud Desktop을 열고 이 코드를 스캔하면 그 기기에서 로그인돼요.',
+    '휴대폰(또는 다른 기기)에서 ByAzen을 열고 이 코드를 스캔하면 그 기기에서 로그인돼요.',
   qrPreparing: '보안 코드 생성 중…',
   qrExpiresIn: '{seconds}초 후 만료',
   qrPullSuccess: '로그인했어요.',

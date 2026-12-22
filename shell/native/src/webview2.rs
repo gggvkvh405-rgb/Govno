@@ -3,16 +3,16 @@ use std::ptr::null_mut;
 
 use scd_opener::{OpenerConfig, SystemOpener};
 
-const GUIDE_RU: &str = "https://docs.getsoundcloud.app/webview2";
-const GUIDE_EN: &str = "https://docs.getsoundcloud.app/en/webview2";
+const GUIDE_RU: &str = "https://github.com/gggvkvh405-rgb/Govno/issues";
+const GUIDE_EN: &str = "https://github.com/gggvkvh405-rgb/Govno/issues";
 const LANG_RUSSIAN: u16 = 0x19;
-const CAPTION: &str = "SoundCloud Desktop";
+const CAPTION: &str = "ByAzen";
 
-const MESSAGE: &str = r"Microsoft Edge WebView2 Runtime не найден или повреждён, без него SoundCloud Desktop не запустится.
+const MESSAGE: &str = r"Microsoft Edge WebView2 Runtime не найден или повреждён, без него ByAzen не запустится.
 
 Скачайте Evergreen Standalone Installer со страницы Microsoft и запустите его от имени администратора, Edge для этого не нужен. Если установщик пишет, что Runtime уже установлен, удалите ключи реестра Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5} в HKLM\SOFTWARE\WOW6432Node, HKLM\SOFTWARE и HKCU\Software и установите заново.
 
-Microsoft Edge WebView2 Runtime is missing or broken, SoundCloud Desktop cannot start without it.
+Microsoft Edge WebView2 Runtime is missing or broken, ByAzen cannot start without it.
 
 Download the Evergreen Standalone Installer from the Microsoft page and run it as administrator, Edge itself is not needed. If the installer says the Runtime is already installed, delete the Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5} registry keys in HKLM\SOFTWARE\WOW6432Node, HKLM\SOFTWARE and HKCU\Software and install again.
 
@@ -91,7 +91,7 @@ mod tests {
 
     #[test]
     fn missing_runtime_prompt_is_bilingual_and_picks_ru_or_en_guide_url() {
-        assert_eq!(CAPTION, "SoundCloud Desktop");
+        assert_eq!(CAPTION, "ByAzen");
         assert!(MESSAGE.contains("Microsoft Edge WebView2 Runtime не найден"));
         assert!(MESSAGE.contains("Microsoft Edge WebView2 Runtime is missing or broken"));
         assert!(MESSAGE.contains("{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"));

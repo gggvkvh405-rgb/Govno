@@ -47,15 +47,13 @@ const Brand = memo(function Brand() {
     <div className="sh-brand">
       <SafeImg
         src={`/m/app_icon/current?v=${iconVersion}`}
-        alt="SoundCloud"
+        alt="ByAzen"
         draggable={false}
         data-ui="brand"
         className="sh-brand__img"
         fallback={<span data-ui="brand" className="sh-brand__img" aria-hidden="true" />}
       />
-      <span className={collapsed ? 'sh-brand__name is-collapsed' : 'sh-brand__name'}>
-        SoundCloud
-      </span>
+      <span className={collapsed ? 'sh-brand__name is-collapsed' : 'sh-brand__name'}>ByAzen</span>
     </div>
   );
 });

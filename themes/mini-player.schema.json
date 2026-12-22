@@ -2026,7 +2026,7 @@
       ]
     }
   },
-  "$id": "https://raw.githubusercontent.com/zxcloli666/SoundCloud-Desktop/main/themes/mini-player.schema.json",
+  "$id": "https://raw.githubusercontent.com/gggvkvh405-rgb/Govno/main/themes/mini-player.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "properties": {
@@ -2103,6 +2103,6 @@
   "required": [
     "version"
   ],
-  "title": "SoundCloud Desktop mini-player theme",
+  "title": "ByAzen mini-player theme",
   "type": "object"
 }

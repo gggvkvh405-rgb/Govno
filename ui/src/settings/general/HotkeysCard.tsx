@@ -21,9 +21,9 @@ export { HotkeyCaps } from '../../ui';
 export { eventToAccelerator };
 
 const WAYLAND_COMMANDS = [
-  'playerctl -p soundcloud_desktop play-pause',
-  'playerctl -p soundcloud_desktop next',
-  'playerctl -p soundcloud_desktop previous',
+  'playerctl -p byazen play-pause',
+  'playerctl -p byazen next',
+  'playerctl -p byazen previous',
 ] as const;
 
 const WaylandHotkeysHint = memo(function WaylandHotkeysHint() {

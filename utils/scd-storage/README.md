@@ -19,7 +19,7 @@ let storage = scd_storage::register(&mut builder, location.clone(), opener_handl
 - Event: `storage.relocate_progress` (`StorageRelocateProgress`, throttled to 150 ms).
 - RPC methods (4): `storage.info`, `storage.pick_folder`, `storage.relocate` (error codes `busy`, `missing`, `same`, `nested`, `not_writable`, `no_space`, `sandboxed`, `failed`), `storage.open_folder`.
 - Direct JSON file (not `sc-store`): `<data_dir>/storage_location.json` (`audio_root`, `stale_roots`, `fallback_roots`, atomic write).
-- Transfer behavior: two-pass transfer into a `SoundCloud Desktop` subfolder, hardlinking new files when possible (including `.audio.meta.json` if not yet present at destination) and falling back to `.part` copy with timestamps preserved; pass 2 skips `.audio.meta.json` if bytes match.
+- Transfer behavior: two-pass transfer into a `ByAzen` subfolder, hardlinking new files when possible (including `.audio.meta.json` if not yet present at destination) and falling back to `.part` copy with timestamps preserved; pass 2 skips `.audio.meta.json` if bytes match.
 - No families, streams, routes, or `sc-store` docs.
 
 ## Runs on its own

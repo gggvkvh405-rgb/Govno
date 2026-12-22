@@ -117,13 +117,13 @@ export const starManageTr = {
   spGiftReady: 'Hediye hazır',
   spGiftHowTo: 'Kodu arkadaşınıza gönderin. STAR\'ı açıp "Kodum var"a tıklasın.',
   spGiftShareText:
-    'SoundCloud Desktop için STAR geçişi, benden 🎁\nKod: {code}\nSTAR\'ı aç → "Kodum var". Uygulamayı indir: https://getsoundcloud.app',
+    'ByAzen için STAR geçişi, benden 🎁\nKod: {code}\nSTAR\'ı aç → "Kodum var". Uygulamayı indir: https://github.com/gggvkvh405-rgb/Govno/releases',
   spInviteLink: 'Arkadaş davet et',
   spInviteCta: 'Davet et',
   spInviteTitle: 'Arkadaş STAR alsın, ikiniz de +{days} gün kazansın',
   spInviteCopy: 'Davet kodunu kopyala',
   spInviteShareText:
-    "SoundCloud Desktop'ta SoundCloud dinliyorum. Kodum {code} ile STAR alsanız ikimiz de +{days} gün kazanırız. https://getsoundcloud.app",
+    "ByAzen'de SoundCloud dinliyorum. Kodum {code} ile STAR alsanız ikimiz de +{days} gün kazanırız. https://github.com/gggvkvh405-rgb/Govno/releases",
   spInviteFriends: '{count} / {cap} arkadaş',
   spInviteEarned: '+{count} gün',
   spInviteDaysUnit: 'gün',
@@ -145,7 +145,7 @@ export const starManageTr = {
   spSharedInviteRegenerate: 'Yeni kod',
   spSharedInviteRegenerated: 'Yeni kod hazır, eskisi artık çalışmaz',
   spSharedInviteShareText:
-    'SoundCloud Desktop\'taki STAR {tier} planıma katıl: STAR\'ı aç, "Kodum var"a dokun ve {code} gir. https://getsoundcloud.app',
+    'ByAzen\'taki STAR {tier} planıma katıl: STAR\'ı aç, "Kodum var"a dokun ve {code} gir. https://github.com/gggvkvh405-rgb/Govno/releases',
   spSharedSeatFree: 'Boş yer',
   spSharedSeatJoined: '{date} tarihinde katıldı',
   spSharedSeatRemove: 'Çıkar',

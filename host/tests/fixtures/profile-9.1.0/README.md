@@ -1,6 +1,6 @@
-# Profile written by SoundCloud Desktop 9.1.0
+# Profile written by ByAzen 9.1.0
 
-Release asset: `soundcloud-desktop_9.1.0_amd64.deb` of release 9.1.0.
+Release asset: `byazen_9.1.0_amd64.deb` of release 9.1.0.
 Runner: GitHub `ubuntu-24.04` x64, Xvfb, a fresh `HOME`, the app driven through `tauri-driver` and WebKitWebDriver with real clicks and typing. A tray watcher on the session bus made the tray available.
 
 Path: Login screen, "Continue without signing in", then Settings, the sidebar and the title bar search. The window was closed with its close button (close action set to quit). Every value below was read back from the files the app wrote.

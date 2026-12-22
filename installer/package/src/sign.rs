@@ -154,7 +154,7 @@ mod tests {
     #[test]
     fn signs_and_verifies_tauri_compatible_signature() {
         let dir = tempfile::tempdir().unwrap();
-        let payload = dir.path().join("soundcloud-desktop_x64-setup.exe");
+        let payload = dir.path().join("byazen_x64-setup.exe");
         fs::write(&payload, b"installer-payload-bytes").unwrap();
 
         let kp = KeyPair::generate_encrypted_keypair(Some("test-pass".to_owned())).unwrap();
@@ -167,7 +167,7 @@ mod tests {
 
         let sig_text = decode_maybe_base64(&sig_b64).unwrap();
         assert!(sig_text.starts_with("untrusted comment: signature from tauri secret key\n"));
-        assert!(sig_text.contains("\tfile:soundcloud-desktop_x64-setup.exe\tversion:9.2.0\n"));
+        assert!(sig_text.contains("\tfile:byazen_x64-setup.exe\tversion:9.2.0\n"));
 
         verify_file(&payload, &sig_b64, &pk_b64, "9.2.0").unwrap();
         assert!(verify_file(&payload, &sig_b64, &pk_b64, "9.2.1").is_err());

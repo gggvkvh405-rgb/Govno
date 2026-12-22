@@ -1,12 +1,12 @@
 # scd-first-run
 
-Native first-run setup dialogs rendered with `scd-paint`, `scd-surface`, and `scd-native-ui::dialog` across all 7 locales: macOS "Move to Applications" (DMG, `~/Downloads`, and App Translocation detection, copy, quarantine removal, admin fallback, relaunch, and DMG eject), Linux AppImage desktop integration (`soundcloud-desktop.desktop` and icon install plus automatic `Exec=` refresh when the AppImage moves), and `first-run.json` opt-out preferences. Does not touch `sc-store`.
+Native first-run setup dialogs rendered with `scd-paint`, `scd-surface`, and `scd-native-ui::dialog` across all 7 locales: macOS "Move to Applications" (DMG, `~/Downloads`, and App Translocation detection, copy, quarantine removal, admin fallback, relaunch, and DMG eject), Linux AppImage desktop integration (`byazen.desktop` and icon install plus automatic `Exec=` refresh when the AppImage moves), and `first-run.json` opt-out preferences. Does not touch `sc-store`.
 
 ## Wire it
 
 - Needs: `sc-i18n`, `scd-native-ui`, `scd-paint`, `scd-surface` (`tao` on macOS/Linux).
 - Ports: none.
-- Call order in `shell/native/src/bin/soundcloud-desktop.rs`:
+- Call order in `shell/native/src/bin/byazen.rs`:
   - macOS: call `maybe_run_macos_move(&setup.data_dir, &args)` after diagnostics boot and before `setup.acquire_instance(&args)`; return immediately on `FirstRunOutcome::ExitForRelaunch` so the relaunched `/Applications` bundle acquires the lock.
   - Linux: call `maybe_run_appimage_integration(&setup.data_dir)` right after `setup.acquire_instance(&args)` succeeds.
 
@@ -25,8 +25,8 @@ scd_first_run::maybe_run_appimage_integration(&setup.data_dir);
 ## Owns
 
 - Direct JSON file (not `sc-store`): `<data_dir>/first-run.json` (`FirstRunPrefs { skipMoveToApplications, skipAppimageIntegration }`, written atomically).
-- macOS bundle install target: `/Applications/soundcloud-desktop.app` (strips `com.apple.quarantine`, falls back to `osascript` admin copy when `/Applications` is not writable, relaunches with non-PSN args, and ejects source DMG via `hdiutil`).
-- Linux desktop artifacts: `$XDG_DATA_HOME/applications/soundcloud-desktop.desktop` (defaults to `~/.local/share/applications/`) with `x-scheme-handler/sc` and `$XDG_DATA_HOME/icons/hicolor/256x256/apps/soundcloud-desktop.png`.
+- macOS bundle install target: `/Applications/byazen.app` (strips `com.apple.quarantine`, falls back to `osascript` admin copy when `/Applications` is not writable, relaunches with non-PSN args, and ejects source DMG via `hdiutil`).
+- Linux desktop artifacts: `$XDG_DATA_HOME/applications/byazen.desktop` (defaults to `~/.local/share/applications/`) with `x-scheme-handler/sc` and `$XDG_DATA_HOME/icons/hicolor/256x256/apps/byazen.png`.
 - Localized strings in `utils/scd-first-run/locales/*.json` (en, ru, tr, ko, pt, es, fr) and scene builders `build_mac_move_scene` / `build_appimage_scene`.
 - No `sc-app` slices, RPCs, events, streams, routes, or `sc-store` docs.
 

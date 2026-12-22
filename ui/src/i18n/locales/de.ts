@@ -1,5 +1,5 @@
 export const de = {
-  appName: 'SoundCloud',
+  appName: 'ByAzen',
   open: 'Öffnen',
   openApp: 'App öffnen',
   close: 'Schließen',

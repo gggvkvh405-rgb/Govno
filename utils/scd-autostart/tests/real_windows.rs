@@ -15,14 +15,14 @@ use windows_registry::{CURRENT_USER, Type};
 const RUN_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
 const APPROVED_KEY: &str =
     r"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
-const LEGACY_VALUE: &str = "SoundCloud Desktop";
+const LEGACY_VALUE: &str = "ByAzen";
 
 #[tokio::test]
 #[ignore = "real OS session, CI step Real OS session"]
 async fn windows_autostart_round_trips_hkcu_run_cleans_legacy_and_detects_disabled_bit() {
     let _cleanup = AutostartCleanup::capture();
     let dir = tempfile::tempdir().unwrap();
-    let exe = PathBuf::from(r"C:\Program Files\SoundCloud\soundcloud-desktop.exe");
+    let exe = PathBuf::from(r"C:\Program Files\SoundCloud\byazen.exe");
     let (_app, handle) = boot_system(dir.path(), exe.clone());
 
     assert!(!handle.get().enabled);

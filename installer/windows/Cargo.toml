@@ -4,16 +4,16 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "Native Windows installer and uninstaller for SoundCloud Desktop"
-default-run = "soundcloud-setup"
+description = "Native Windows installer and uninstaller for ByAzen"
+default-run = "byazen-setup"
 
 [[bin]]
-name = "soundcloud-setup"
-path = "src/bin/soundcloud-setup.rs"
+name = "byazen-setup"
+path = "src/bin/byazen-setup.rs"
 
 [[bin]]
-name = "soundcloud-uninstall"
-path = "src/bin/soundcloud-uninstall.rs"
+name = "byazen-uninstall"
+path = "src/bin/byazen-uninstall.rs"
 
 [dependencies]
 base64 = "0.22"

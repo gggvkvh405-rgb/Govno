@@ -40,7 +40,7 @@ export const chatEmbedsKo = {
   chMsgUnavailable: '아직 {name} 님에게 메시지를 보낼 수 없어요',
   chMsgFailed: '채팅을 열지 못했어요',
   chMsgInvite: '초대',
-  chMsgInviteText: 'SoundCloud Desktop에서 메시지 보내 줘: {url}',
+  chMsgInviteText: 'ByAzen에서 메시지 보내 줘: {url}',
   chMsgInviteCopied: '초대 문구를 복사했어요',
   chMsgCopyFailed: '복사하지 못했어요',
   chEmbUserFollowersOne: '팔로워 {value}명',

@@ -28,10 +28,10 @@ export const authDe = {
   auErrLimitedDesc: 'Der Server begrenzt gerade Anmeldungen. Versuch es in {seconds} Sek. nochmal.',
   qrPullTitle: 'Mit anderem Gerät anmelden',
   qrPullSubtitle:
-    'Öffne SoundCloud Desktop auf deinem Handy oder einem anderen angemeldeten Gerät und scanne diesen Code.',
+    'Öffne ByAzen auf deinem Handy oder einem anderen angemeldeten Gerät und scanne diesen Code.',
   qrPushTitle: 'Weiteres Gerät hinzufügen',
   qrPushSubtitle:
-    'Öffne SoundCloud Desktop auf deinem Handy (oder einem anderen Gerät) und scanne diesen Code, um dich dort anzumelden.',
+    'Öffne ByAzen auf deinem Handy (oder einem anderen Gerät) und scanne diesen Code, um dich dort anzumelden.',
   qrPreparing: 'Erstelle sicheren Code…',
   qrExpiresIn: 'Läuft ab in {seconds}s',
   qrPullSuccess: 'Du bist angemeldet.',

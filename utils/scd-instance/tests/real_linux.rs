@@ -21,16 +21,16 @@ fn linux_scheme_registration_installs_desktop_entry_sets_xdg_mime_and_skips_in_f
     }
 
     let mut config = InstanceConfig::system();
-    config.exe = Some(PathBuf::from("/opt/soundcloud/soundcloud-desktop"));
+    config.exe = Some(PathBuf::from("/opt/soundcloud/byazen"));
     register_scheme(&config).unwrap();
 
     let desktop_file = xdg_data
         .join("applications")
-        .join("soundcloud-desktop-handler.desktop");
+        .join("byazen-handler.desktop");
     assert!(desktop_file.is_file());
     let text = std::fs::read_to_string(&desktop_file).unwrap();
     assert!(text.contains("MimeType=x-scheme-handler/sc;\n"));
-    assert!(text.contains("Exec=\"/opt/soundcloud/soundcloud-desktop\" %u\n"));
+    assert!(text.contains("Exec=\"/opt/soundcloud/byazen\" %u\n"));
 
     let validate = Command::new("desktop-file-validate")
         .arg(&desktop_file)
@@ -53,12 +53,12 @@ fn linux_scheme_registration_installs_desktop_entry_sets_xdg_mime_and_skips_in_f
     );
     assert_eq!(
         String::from_utf8_lossy(&queried.stdout).trim(),
-        "soundcloud-desktop-handler.desktop"
+        "byazen-handler.desktop"
     );
 
     std::fs::remove_file(&desktop_file).unwrap();
     unsafe {
-        std::env::set_var("FLATPAK_ID", "io.github.zxcloli666.SoundcloudDesktop");
+        std::env::set_var("FLATPAK_ID", "io.github.gggvkvh405-rgb.ByAzen");
     }
     register_scheme(&config).unwrap();
     assert!(!desktop_file.exists());

@@ -36,7 +36,7 @@ fn linux_app_icon_writes_removes_hicolor_icons_and_skips_in_flatpak() {
             .join("hicolor")
             .join(format!("{size}x{size}"))
             .join("apps")
-            .join("soundcloud-desktop.png");
+            .join("byazen.png");
         let bytes = std::fs::read(&path).unwrap();
         let decoded = sc_app_icon::decode(&bytes).unwrap();
         assert_eq!(decoded.dimensions(), (size, size));
@@ -55,12 +55,12 @@ fn linux_app_icon_writes_removes_hicolor_icons_and_skips_in_flatpak() {
             .join("hicolor")
             .join(format!("{size}x{size}"))
             .join("apps")
-            .join("soundcloud-desktop.png");
+            .join("byazen.png");
         assert!(!path.exists());
     }
 
     unsafe {
-        std::env::set_var("FLATPAK_ID", "io.github.zxcloli666.SoundcloudDesktop");
+        std::env::set_var("FLATPAK_ID", "io.github.gggvkvh405-rgb.ByAzen");
     }
     assert_eq!(
         drivers.driver.persistence(),
@@ -76,7 +76,7 @@ fn linux_app_icon_writes_removes_hicolor_icons_and_skips_in_flatpak() {
             .join("hicolor")
             .join(format!("{size}x{size}"))
             .join("apps")
-            .join("soundcloud-desktop.png");
+            .join("byazen.png");
         assert!(!path.exists());
     }
     unsafe {

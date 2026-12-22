@@ -116,13 +116,13 @@ export const starManageRu = {
   spGiftReady: 'Подарок готов',
   spGiftHowTo: 'Отправь код другу. Он откроет STAR и нажмёт «У меня есть код».',
   spGiftShareText:
-    'Дарю тебе STAR в SoundCloud Desktop 🎁\nКод: {code}\nОткрой STAR → «У меня есть код». Скачать: https://getsoundcloud.app',
+    'Дарю тебе STAR в ByAzen 🎁\nКод: {code}\nОткрой STAR → «У меня есть код». Скачать: https://github.com/gggvkvh405-rgb/Govno/releases',
   spInviteLink: 'Пригласить друга',
   spInviteCta: 'Пригласить',
   spInviteTitle: 'Друг берёт STAR — вам обоим +{days} дн.',
   spInviteCopy: 'Скопировать приглашение',
   spInviteShareText:
-    'Слушаю SoundCloud в SoundCloud Desktop. Возьми STAR с моим кодом {code} — получишь +{days} дней, и я тоже. https://getsoundcloud.app',
+    'Слушаю SoundCloud в ByAzen. Возьми STAR с моим кодом {code} — получишь +{days} дней, и я тоже. https://github.com/gggvkvh405-rgb/Govno/releases',
   spInviteFriends: '{count} друзей из {cap}',
   spInviteEarned: '+{count} дней',
   spInviteDaysUnit: 'дн.',
@@ -144,7 +144,7 @@ export const starManageRu = {
   spSharedInviteRegenerate: 'Новый код',
   spSharedInviteRegenerated: 'Новый код готов, старый больше не работает',
   spSharedInviteShareText:
-    'Присоединяйся к моему STAR {tier} в SoundCloud Desktop: открой STAR, нажми «У меня есть код» и введи {code}. https://getsoundcloud.app',
+    'Присоединяйся к моему STAR {tier} в ByAzen: открой STAR, нажми «У меня есть код» и введи {code}. https://github.com/gggvkvh405-rgb/Govno/releases',
   spSharedSeatFree: 'Свободное место',
   spSharedSeatJoined: 'Вступил {date}',
   spSharedSeatRemove: 'Убрать',

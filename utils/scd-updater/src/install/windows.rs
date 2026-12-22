@@ -3,7 +3,7 @@ use std::path::{Path, PathBuf};
 
 use crate::install::Step;
 
-const APP: &str = "soundcloud-desktop";
+const APP: &str = "byazen";
 const MSI_MAGIC: [u8; 8] = [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

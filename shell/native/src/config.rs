@@ -1,4 +1,4 @@
-pub const APP_TITLE: &str = "SoundCloud Desktop";
+pub const APP_TITLE: &str = "ByAzen";
 pub const MAIN_LABEL: &str = "main";
 pub const MAIN_DEFAULT_WIDTH: f64 = 1200.0;
 pub const MAIN_DEFAULT_HEIGHT: f64 = 800.0;

@@ -53,7 +53,7 @@ fn unique_id() -> String {
         .unwrap()
         .as_nanos();
     format!(
-        "com.soundcloud.desktop.test.linux.{}.{nanos}",
+        "app.byazen.desktop.test.linux.{}.{nanos}",
         std::process::id()
     )
 }

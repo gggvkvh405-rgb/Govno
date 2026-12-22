@@ -64,7 +64,7 @@ pub struct SurfaceConfig {
 impl Default for SurfaceConfig {
     fn default() -> Self {
         Self {
-            title: "SoundCloud".to_string(),
+            title: "ByAzen".to_string(),
             width: 360.0,
             height: 120.0,
             position: None,

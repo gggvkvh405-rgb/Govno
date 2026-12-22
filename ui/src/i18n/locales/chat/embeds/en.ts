@@ -40,7 +40,7 @@ export const chatEmbedsEn = {
   chMsgUnavailable: "You can't message {name} yet",
   chMsgFailed: 'Could not open the chat',
   chMsgInvite: 'Invite',
-  chMsgInviteText: 'Message me in SoundCloud Desktop: {url}',
+  chMsgInviteText: 'Message me in ByAzen: {url}',
   chMsgInviteCopied: 'Invite copied',
   chMsgCopyFailed: 'Could not copy',
   chEmbUserFollowersOne: '{value} follower',

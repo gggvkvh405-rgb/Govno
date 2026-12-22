@@ -16,9 +16,9 @@ read -r -a others <<< "$(security list-keychains -d user | tr -d '"' | tr '\n' '
 security list-keychains -d user -s "$keychain" "${others[@]}"
 
 security find-identity -p codesigning "$keychain"
-identity=$(security find-identity -p codesigning "$keychain" | awk '/"SoundCloud Desktop"/ { print $2; exit }')
+identity=$(security find-identity -p codesigning "$keychain" | awk '/"ByAzen"/ { print $2; exit }')
 if [ -z "$identity" ]; then
-  echo "no SoundCloud Desktop signing identity in MACOS_CERTIFICATE" >&2
+  echo "no ByAzen signing identity in MACOS_CERTIFICATE" >&2
   exit 1
 fi
 echo "APPLE_SIGNING_IDENTITY=$identity" >> "$GITHUB_ENV"

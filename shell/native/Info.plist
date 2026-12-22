@@ -10,7 +10,7 @@
       <key>CFBundleTypeRole</key>
       <string>Viewer</string>
       <key>CFBundleURLName</key>
-      <string>com.soundcloud.desktop</string>
+      <string>app.byazen.desktop</string>
       <key>CFBundleURLSchemes</key>
       <array>
         <string>sc</string>

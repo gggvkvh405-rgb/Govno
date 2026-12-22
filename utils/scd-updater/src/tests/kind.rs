@@ -13,9 +13,9 @@ use crate::mirror::{mirrored, origin_of};
 fn windows_installer_layouts() {
     let roots = vec!["C:\\Program Files".to_string()];
     let nsis =
-        Path::new("C:\\Users\\me\\AppData\\Local\\soundcloud-desktop\\soundcloud-desktop.exe");
-    let msi = Path::new("C:\\Program Files\\soundcloud-desktop\\soundcloud-desktop.exe");
-    let portable = Path::new("D:\\apps\\soundcloud-desktop-portable.exe");
+        Path::new("C:\\Users\\me\\AppData\\Local\\byazen\\byazen.exe");
+    let msi = Path::new("C:\\Program Files\\byazen\\byazen.exe");
+    let portable = Path::new("D:\\apps\\byazen-portable.exe");
     assert_eq!(classify_windows(nsis, true, &roots), InstallKind::Nsis);
     assert_eq!(classify_windows(msi, false, &roots), InstallKind::Msi);
     assert_eq!(
@@ -28,28 +28,28 @@ fn windows_installer_layouts() {
 #[test]
 fn macos_bundle_detection() {
     let bundled =
-        Path::new("/Applications/soundcloud-desktop.app/Contents/MacOS/soundcloud-desktop");
-    let loose = Path::new("/Users/me/src/target/release/soundcloud-desktop");
+        Path::new("/Applications/byazen.app/Contents/MacOS/byazen");
+    let loose = Path::new("/Users/me/src/target/release/byazen");
     assert_eq!(classify_macos(bundled), InstallKind::MacApp);
     assert_eq!(classify_macos(loose), InstallKind::Source);
     assert_eq!(
         install_path(InstallKind::MacApp, bundled),
-        Path::new("/Applications/soundcloud-desktop.app")
+        Path::new("/Applications/byazen.app")
     );
 }
 
 #[test]
 fn linux_channels() {
-    let system = Path::new("/usr/bin/soundcloud-desktop");
+    let system = Path::new("/usr/bin/byazen");
     let home = Path::new(
-        "/home/pi/SoundCloud-Desktop/desktop/src-tauri/target/release/soundcloud-desktop",
+        "/home/pi/Govno/desktop/src-tauri/target/release/byazen",
     );
     let flatpak = LinuxProbe {
         flatpak: true,
         ..LinuxProbe::default()
     };
     assert_eq!(
-        classify_linux(Path::new("/app/bin/soundcloud-desktop"), &flatpak),
+        classify_linux(Path::new("/app/bin/byazen"), &flatpak),
         InstallKind::Flatpak
     );
     let appimage = LinuxProbe {
@@ -58,7 +58,7 @@ fn linux_channels() {
     };
     assert_eq!(
         classify_linux(
-            Path::new("/tmp/.mount_x/usr/bin/soundcloud-desktop"),
+            Path::new("/tmp/.mount_x/usr/bin/byazen"),
             &appimage
         ),
         InstallKind::AppImage
@@ -116,18 +116,18 @@ fn missing_flatpak_instance_path_has_no_scope() {
 
 #[test]
 fn decodes_the_mirrored_github_url() {
-    let origin = "https://github.com/zxcloli666/SoundCloud-Desktop/releases/latest/download/app_1.0.0_x64-setup.exe";
+    let origin = "https://github.com/gggvkvh405-rgb/Govno/releases/latest/download/app_1.0.0_x64-setup.exe";
     let mirror = format!(
-        "https://images.scnative.dev/x-target/{}",
+        "https://mirror.test/x-target/{}",
         STANDARD.encode(origin)
     );
     assert_eq!(origin_of(&mirror).as_deref(), Some(origin));
-    assert_eq!(mirrored("https://images.scnative.dev/", origin), mirror);
+    assert_eq!(mirrored("https://mirror.test/", origin), mirror);
 }
 
 #[test]
 fn plain_urls_have_no_origin() {
     assert!(origin_of("https://github.com/a/b/releases/latest/download/latest.json").is_none());
-    assert!(origin_of("https://images.scnative.dev/x-target/not*base64").is_none());
+    assert!(origin_of("https://mirror.test/x-target/not*base64").is_none());
     assert!(origin_of("not a url").is_none());
 }

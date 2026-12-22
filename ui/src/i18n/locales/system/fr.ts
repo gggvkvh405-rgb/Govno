@@ -2,7 +2,7 @@ export const systemFr = {
   hsStarOfferTitle: 'Hôte principal hors service',
   hsStarOfferBody:
     "L'hôte principal est hors service, mais l'hôte de secours Star fonctionne. Obtenez STAR ici même : il est activé immédiatement et l'appli continue de fonctionner via l'hôte de secours.",
-  hsStarOfferHow: "Achetez dans l'appli, ou via Boosty / Discord :",
+  hsStarOfferHow: "Achetez dans l'appli, ou via Discord :",
   hsAllDownTitle: 'Tous les hôtes sont hors service',
   hsAllDownBody:
     'Le service est temporairement indisponible, nous y travaillons. Votre musique téléchargée est disponible dans la bibliothèque hors ligne.',
@@ -103,7 +103,7 @@ export const systemFr = {
   upHintRpm:
     "Téléchargez le nouveau paquet, installez-le par-dessus l'actuel et relancez l'application :",
   upHintAur:
-    "Installé depuis l'AUR. Le paquet soundcloud-bin est mis à jour dans la minute qui suit chaque version, il suffit donc de le mettre à jour avec votre assistant AUR :",
+    "Installé depuis l'AUR. Le paquet byazen-bin est mis à jour dans la minute qui suit chaque version, il suffit donc de le mettre à jour avec votre assistant AUR :",
   upHintFlatpak:
     "Mettez-la à jour depuis votre centre d'applications ou avec la première commande. Si aucune mise à jour n'est signalée, cette copie vient d'un ancien bundle sans source de mise à jour : téléchargez le nouveau bundle et réinstallez-le une fois avec la seconde commande. Une installation simple par-dessus échoue avec \"Directory not empty\".",
   upHintSource:

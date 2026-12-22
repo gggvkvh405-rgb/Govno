@@ -8,8 +8,8 @@ use crate::types::{MediaKeyEvent, PlaybackState, TrackMetadata};
 
 pub type MainThread = Arc<dyn Fn(Box<dyn FnOnce() + Send>) + Send + Sync>;
 
-pub const DISPLAY_NAME: &str = "SoundCloud Desktop";
-pub const MPRIS_BUS_SUFFIX: &str = "soundcloud_desktop";
+pub const DISPLAY_NAME: &str = "ByAzen";
+pub const MPRIS_BUS_SUFFIX: &str = "byazen";
 pub const SEEK_STEP_SECS: f64 = 10.0;
 
 pub(crate) fn create_driver(

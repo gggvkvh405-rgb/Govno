@@ -31,9 +31,9 @@ pub use crate::driver::{NotifyDriver, NotifyStatus, PreparedAlert};
 pub use crate::platform::MainThread;
 pub use sc_notify::{Alert as NotifyAlert, SoundKind};
 
-const DEFAULT_APP_ID: &str = "com.soundcloud.desktop";
-const DEFAULT_APP_NAME: &str = "SoundCloud Desktop";
-const DEFAULT_PACKAGE: &str = "soundcloud-desktop";
+const DEFAULT_APP_ID: &str = "app.byazen.desktop";
+const DEFAULT_APP_NAME: &str = "ByAzen";
+const DEFAULT_PACKAGE: &str = "byazen";
 
 enum Backend {
     System,

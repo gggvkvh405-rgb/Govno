@@ -185,11 +185,11 @@ pub fn sample_index() -> serde_json::Value {
                 "text": {
                     "en": {
                         "title": "New Wave release",
-                        "body": "## Highlights\n\nTry **New Wave** and read [the guide](https://getsoundcloud.app)."
+                        "body": "## Highlights\n\nTry **New Wave** and read [the guide](https://github.com/gggvkvh405-rgb/Govno/releases)."
                     },
                     "ru": {
                         "title": "Новая волна",
-                        "body": "## Главное\n\nПопробуй **Новую волну** и открой [справку](https://getsoundcloud.app)."
+                        "body": "## Главное\n\nПопробуй **Новую волну** и открой [справку](https://github.com/gggvkvh405-rgb/Govno/releases)."
                     }
                 },
                 "media": [],

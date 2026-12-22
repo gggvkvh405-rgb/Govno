@@ -1,0 +1,11 @@
+{
+  "arranged": "Parçaların sırası değişti",
+  "dupes_removed": "Kopyalar kaldırıldı",
+  "reordered": "Parça sırası kaydedildi",
+  "comment_deleted": "Silindi",
+  "undo": "Geri al",
+  "releases_title": "Yeni çıkışlar",
+  "releases_open": "Aç",
+  "releases_notify_body_one": "{count} yeni çıkış: {artists}",
+  "releases_notify_body_other": "{count} yeni çıkış: {artists}"
+}

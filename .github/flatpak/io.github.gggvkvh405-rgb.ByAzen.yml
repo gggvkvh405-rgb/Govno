@@ -1,0 +1,115 @@
+app-id: io.github.gggvkvh405-rgb.ByAzen
+runtime: org.gnome.Platform
+runtime-version: "49"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+  - org.freedesktop.Sdk.Extension.node22
+  - org.freedesktop.Sdk.Extension.llvm20
+
+command: byazen
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --own-name=org.mpris.MediaPlayer2.byazen
+  - --talk-name=org.mpris.MediaPlayer2.Player
+  - --filesystem=xdg-run/discord-ipc-0
+  - --filesystem=xdg-run/app/com.discordapp.Discord
+  - --filesystem=xdg-run/app/dev.vencord.Vesktop
+  - --filesystem=xdg-run/snap.discord
+  - --filesystem=/media
+  - --filesystem=/run/media
+  - --filesystem=/mnt
+  - --filesystem=xdg-music
+  - --filesystem=xdg-download
+
+build-options:
+  append-path: /usr/lib/sdk/node22/bin:/usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/llvm20/bin
+  prepend-ld-library-path: /usr/lib/sdk/llvm20/lib
+  env:
+    CARGO_HOME: /run/build/byazen/cargo
+    npm_config_nodedir: /usr/lib/sdk/node22
+    LIBCLANG_PATH: /usr/lib/sdk/llvm20/lib
+
+modules:
+  - name: protoc
+    buildsystem: simple
+    cleanup:
+      - "*"
+    build-commands:
+      - install -Dm755 bin/protoc /app/bin/protoc
+      - mkdir -p /app/include && cp -r include/. /app/include/
+    sources:
+      - type: archive
+        url: https://github.com/protocolbuffers/protobuf/releases/download/v29.3/protoc-29.3-linux-x86_64.zip
+        sha256: 3e866620c5be27664f3d2fa2d656b5f3e09b5152b42f1bedbf427b333e90021a
+        strip-components: 0
+  - name: byazen
+    buildsystem: simple
+    build-options:
+      env:
+        XDG_CACHE_HOME: /run/build/byazen/flatpak-node/cache
+        npm_config_cache: /run/build/byazen/flatpak-node/npm-cache
+        npm_config_offline: "true"
+        SHERPA_ONNX_ARCHIVE_DIR: /run/build/byazen/sherpa-onnx
+        NODE_OPTIONS: --max_old_space_size=4096
+    build-commands:
+      - cd ui && npm ci --offline && npx tsc && npx vite build && node scripts/move-sourcemaps.mjs
+      - cargo --offline fetch --manifest-path Cargo.toml
+      - cargo --offline build --release --manifest-path Cargo.toml -p scd-shell-native --bin byazen
+      - install -Dm755 target/release/byazen /app/bin/byazen
+      - install -Dm644 assets/icons/128x128@2x.png /app/share/icons/hicolor/256x256/apps/io.github.gggvkvh405-rgb.ByAzen.png
+      - install -Dm644 assets/icons/128x128.png /app/share/icons/hicolor/128x128/apps/io.github.gggvkvh405-rgb.ByAzen.png
+      - install -Dm644 assets/icons/64x64.png /app/share/icons/hicolor/64x64/apps/io.github.gggvkvh405-rgb.ByAzen.png
+      - install -Dm644 assets/icons/32x32.png /app/share/icons/hicolor/32x32/apps/io.github.gggvkvh405-rgb.ByAzen.png
+      - install -Dm644 .github/flatpak/io.github.gggvkvh405-rgb.ByAzen.desktop /app/share/applications/io.github.gggvkvh405-rgb.ByAzen.desktop
+      - |
+        python3 - <<'PY'
+        import datetime, pathlib, re, tomllib
+
+        ver = tomllib.loads(pathlib.Path("Cargo.toml").read_text())["workspace"]["package"]["version"]
+        src = pathlib.Path("installer/linux/app.byazen.desktop.metainfo.xml").read_text()
+        xml = src.replace(
+            "<id>app.byazen.desktop</id>",
+            "<id>io.github.gggvkvh405-rgb.ByAzen</id>",
+            1,
+        ).replace(
+            '<launchable type="desktop-id">byazen.desktop</launchable>',
+            '<launchable type="desktop-id">io.github.gggvkvh405-rgb.ByAzen.desktop</launchable>',
+            1,
+        )
+        xml = re.sub(
+            r"(https://github\.com/gggvkvh405-rgb/Govno/releases/download/)[^/]+/(screenshot-(?:home|search|library|settings)\.png)",
+            rf"\g<1>{ver}/\2",
+            xml,
+        )
+        if f'version="{ver}"' not in xml:
+            today = datetime.date.today().isoformat()
+            xml = xml.replace("<releases>\n", f'<releases>\n    <release version="{ver}" date="{today}"/>\n', 1)
+        dst = pathlib.Path("/app/share/metainfo/io.github.gggvkvh405-rgb.ByAzen.metainfo.xml")
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(xml)
+        PY
+      - appstreamcli validate --no-net /app/share/metainfo/io.github.gggvkvh405-rgb.ByAzen.metainfo.xml
+    sources:
+      - type: dir
+        path: ../../
+      - type: file
+        url: https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.1/sherpa-onnx-v2.0.1-linux-x64-static-lib.tar.bz2
+        sha256: 55cfadf65ba50d0afc1a802b7a337942819e51c94a5b5a384def1978f7c70871
+        dest: sherpa-onnx
+        only-arches: [x86_64]
+      - type: file
+        url: https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.1/sherpa-onnx-v2.0.1-linux-aarch64-static-lib.tar.bz2
+        sha256: b6c6090e40fd18d6812f04fe21260602cd1223d7b5e83ad39dab87ad7c1c031d
+        dest: sherpa-onnx
+        only-arches: [aarch64]
+      - cargo-sources.json
+      - node-sources.json

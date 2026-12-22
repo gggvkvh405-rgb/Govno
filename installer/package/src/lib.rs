@@ -20,18 +20,18 @@ use std::time::Duration;
 
 use sha2::{Digest, Sha256};
 
-pub const APP_NAME: &str = "soundcloud-desktop";
-pub const DISPLAY_NAME: &str = "SoundCloud Desktop";
-pub const BUNDLE_ID: &str = "com.soundcloud.desktop";
-pub const FLATPAK_APP_ID: &str = "io.github.zxcloli666.SoundcloudDesktop";
-pub const MANUFACTURER: &str = "soundcloud";
-pub const MAINTAINER: &str = "zxcloli666";
-pub const HOMEPAGE: &str = "https://getsoundcloud.app";
+pub const APP_NAME: &str = "byazen";
+pub const DISPLAY_NAME: &str = "ByAzen";
+pub const BUNDLE_ID: &str = "app.byazen.desktop";
+pub const FLATPAK_APP_ID: &str = "io.github.gggvkvh405-rgb.ByAzen";
+pub const MANUFACTURER: &str = "byazen";
+pub const MAINTAINER: &str = "gggvkvh405-rgb";
+pub const HOMEPAGE: &str = "https://github.com/gggvkvh405-rgb/Govno";
 pub const LICENSE: &str = "MIT";
 pub const SUMMARY: &str = "Fast native desktop client for SoundCloud";
-pub const DESCRIPTION: &str = "SoundCloud Desktop is a native music player for SoundCloud with synchronized library browsing, custom themes, audio controls, and desktop integrations.";
-pub const GITHUB_REPO: &str = "zxcloli666/SoundCloud-Desktop";
-pub const MIRROR_BASE: &str = "https://images.scnative.dev";
+pub const DESCRIPTION: &str = "ByAzen is a native music player for SoundCloud with synchronized library browsing, custom themes, audio controls, and desktop integrations.";
+pub const GITHUB_REPO: &str = "gggvkvh405-rgb/Govno";
+pub const MIRROR_BASE: &str = "";
 
 pub fn repo_root() -> PathBuf {
     let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));

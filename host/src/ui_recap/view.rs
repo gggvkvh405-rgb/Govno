@@ -66,7 +66,7 @@ pub(super) fn read_recap_state(app: &App) -> RecapState {
 fn format_share_text(data: &RecapData) -> String {
     let mut lines = vec![
         format!(
-            "SoundCloud Desktop {} Recap [{}]",
+            "ByAzen {} Recap [{}]",
             data.year, data.archetype.dna_code
         ),
         format!(
@@ -76,7 +76,7 @@ fn format_share_text(data: &RecapData) -> String {
     ];
     if let Some(pct) = data.totals.top_listener_pct {
         lines.push(format!(
-            "Top {}% of SoundCloud Desktop listeners",
+            "Top {}% of ByAzen listeners",
             format_pct(pct)
         ));
     }

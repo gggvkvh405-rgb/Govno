@@ -62,7 +62,7 @@ pub fn app_in(dir: &Path, exe: Option<PathBuf>) -> (App, AutostartHandle) {
         picker: Arc::new(NoPicker),
     };
     let mut autostart = AutostartConfig::in_dir(dir.join("autostart-os"));
-    autostart.exe = exe.or_else(|| Some(PathBuf::from("/opt/soundcloud/soundcloud-desktop")));
+    autostart.exe = exe.or_else(|| Some(PathBuf::from("/opt/soundcloud/byazen")));
     let mut builder = App::builder(config, runtime, ports);
     let handle = register(&mut builder, &store, autostart).unwrap();
     (builder.build(), handle)

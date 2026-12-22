@@ -20,7 +20,7 @@ let app_icon = sc_app_icon::register(&mut builder, sc_app_icon::Deps {
 
 - Files written:
   - Windows: `<data_dir>/app-icon-<12-hex-sha256>.ico` (multi-size 16..256 px) and `.lnk` shortcut icon updates on Desktop, taskbar pins, and Start Menu Programs.
-  - Linux: `<xdg_data_dir>/icons/hicolor/{32,64,128,256,512}x{size}/apps/soundcloud-desktop.png`.
+  - Linux: `<xdg_data_dir>/icons/hicolor/{32,64,128,256,512}x{size}/apps/byazen.png`.
 - No slices, families, RPC methods, events, streams, routes, or `sc-store` docs.
 
 ## Runs on its own

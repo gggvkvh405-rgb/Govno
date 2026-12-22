@@ -61,7 +61,7 @@ fn pack_single_exe(exe: &Path, dest: &Path) -> io::Result<u64> {
     let file = File::create(dest)?;
     let encoder = zstd::Encoder::new(file, compression_level())?.auto_finish();
     let mut builder = tar::Builder::new(encoder);
-    builder.append_path_with_name(exe, "soundcloud-desktop.exe")?;
+    builder.append_path_with_name(exe, "byazen.exe")?;
     builder.finish()?;
     Ok(size)
 }
@@ -119,13 +119,13 @@ fn embed_windows_resources(out_dir: &Path, version: &str) {
 
     for (bin, desc, orig) in [
         (
-            "soundcloud-setup",
-            "SoundCloud Desktop Setup",
-            "soundcloud-desktop-setup.exe",
+            "byazen-setup",
+            "ByAzen Setup",
+            "byazen-setup.exe",
         ),
         (
-            "soundcloud-uninstall",
-            "SoundCloud Desktop Uninstaller",
+            "byazen-uninstall",
+            "ByAzen Uninstaller",
             "uninstall.exe",
         ),
     ] {
@@ -144,12 +144,12 @@ fn embed_windows_resources(out_dir: &Path, version: &str) {
                BEGIN\n\
                  BLOCK \"040904B0\"\n\
                  BEGIN\n\
-                   VALUE \"CompanyName\", \"soundcloud\"\n\
+                   VALUE \"CompanyName\", \"byazen\"\n\
                    VALUE \"FileDescription\", \"{desc}\"\n\
                    VALUE \"FileVersion\", \"{version}\"\n\
                    VALUE \"InternalName\", \"{bin}\"\n\
                    VALUE \"OriginalFilename\", \"{orig}\"\n\
-                   VALUE \"ProductName\", \"soundcloud-desktop\"\n\
+                   VALUE \"ProductName\", \"byazen\"\n\
                    VALUE \"ProductVersion\", \"{version}\"\n\
                  END\n\
                END\n\

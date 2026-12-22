@@ -14,7 +14,7 @@ Desktop OS keychain plus automatic `0600` file-vault fallback (`<dir>/keys/`) im
 ```rust
 let keychain = scd_keychain::register(
     &mut builder,
-    scd_keychain::KeychainConfig::system("com.soundcloud.desktop", chat_dir, chat_db),
+    scd_keychain::KeychainConfig::system("app.byazen.desktop", chat_dir, chat_db),
 );
 ```
 

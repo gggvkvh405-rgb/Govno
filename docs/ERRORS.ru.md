@@ -36,8 +36,8 @@ SoundCloud временно заблокировал запрос сервера
 
 | Система | Путь |
 |---|---|
-| Windows | `%LOCALAPPDATA%\com.soundcloud.desktop\logs\desktop.log` |
-| macOS | `~/Library/Logs/com.soundcloud.desktop/desktop.log` |
-| Linux | `~/.local/share/com.soundcloud.desktop/logs/desktop.log` |
+| Windows | `%LOCALAPPDATA%\app.byazen.desktop\logs\desktop.log` |
+| macOS | `~/Library/Logs/app.byazen.desktop/desktop.log` |
+| Linux | `~/.local/share/app.byazen.desktop/logs/desktop.log` |
 
-Приложите этот файл, когда сообщаете о проблеме в [Discord](https://discord.gg/xQcGBP8fGG) или в [обсуждении #144](https://github.com/zxcloli666/SoundCloud-Desktop/discussions/144).
+Приложите этот файл, когда сообщаете о проблеме в [Discord](https://discord.gg/xQcGBP8fGG) или в [GitHub issues](https://github.com/gggvkvh405-rgb/Govno/issues).

@@ -3,7 +3,7 @@
     <Fragment>
         <ComponentGroup Id="AutostartCleanup" />
 
-        <Property Id="WixQuietExecCmdLine" Value="&quot;[SystemFolder]cmd.exe&quot; /d /c (for %k in (Run Explorer\StartupApproved\Run) do for %v in (soundcloud-desktop &quot;SoundCloud Desktop&quot;) do reg delete HKCU\Software\Microsoft\Windows\CurrentVersion\%k /v %v /f) &amp; exit 0" />
+        <Property Id="WixQuietExecCmdLine" Value="&quot;[SystemFolder]cmd.exe&quot; /d /c (for %k in (Run Explorer\StartupApproved\Run) do for %v in (byazen &quot;ByAzen&quot; soundcloud-desktop &quot;SoundCloud Desktop&quot;) do reg delete HKCU\Software\Microsoft\Windows\CurrentVersion\%k /v %v /f) &amp; exit 0" />
 
         <CustomAction Id="RemoveAutostart" BinaryKey="WixCA" DllEntry="WixQuietExec" Execute="immediate" Return="ignore" />
 

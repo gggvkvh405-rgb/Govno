@@ -200,22 +200,22 @@ mod tests {
     #[test]
     fn stages_appdir_with_metainfo_desktop_and_icons() {
         let dir = tempfile::tempdir().unwrap();
-        let fake_bin = dir.path().join("soundcloud-desktop");
+        let fake_bin = dir.path().join("byazen");
         fs::write(&fake_bin, b"\x7fELFfake-binary").unwrap();
-        let app_dir = dir.path().join("soundcloud-desktop.AppDir");
+        let app_dir = dir.path().join("byazen.AppDir");
         stage_appdir(&app_dir, &fake_bin, "9.2.0", None, "/nonexistent").unwrap();
 
-        assert!(app_dir.join("usr/bin/soundcloud-desktop").is_file());
+        assert!(app_dir.join("usr/bin/byazen").is_file());
         assert!(
             app_dir
-                .join("usr/share/applications/soundcloud-desktop.desktop")
+                .join("usr/share/applications/byazen.desktop")
                 .is_file()
         );
         assert!(
             app_dir
-                .join("usr/share/metainfo/com.soundcloud.desktop.metainfo.xml")
+                .join("usr/share/metainfo/app.byazen.desktop.metainfo.xml")
                 .is_file()
         );
-        assert!(app_dir.join("soundcloud-desktop.png").is_file());
+        assert!(app_dir.join("byazen.png").is_file());
     }
 }

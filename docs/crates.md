@@ -5,10 +5,10 @@ Desktop-only Rust crates and workspace modules in this repository. Shared cross-
 ## Top-level modules
 
 - [`host/`](../host) (`scd-host`): composes `sc-app` with all Core and `scd-*` modules, runs desktop UI view-model slices, manages lifecycle and drag-and-drop fanout, starts `scd-http`, and ships the `scd-host-dev` browser binary.
-- [`shell/native/`](../shell/native) (`scd-shell-native`): native `tao` + `wry` shell (`soundcloud-desktop` and `scd-native-dev`) that opens the main window (dropping the main webview when hidden to tray), native mini-player, custom tray menu, and payment webview against `scd-http`, implements `sc_app::Window` and `sc_pay::PayWindow`, and forwards OS window/drop/open events to `host/`.
+- [`shell/native/`](../shell/native) (`scd-shell-native`): native `tao` + `wry` shell (`byazen` and `scd-native-dev`) that opens the main window (dropping the main webview when hidden to tray), native mini-player, custom tray menu, and payment webview against `scd-http`, implements `sc_app::Window` and `sc_pay::PayWindow`, and forwards OS window/drop/open events to `host/`.
 - [`installer/package/`](../installer/package) (`scd-package`): release packaging CLI assembling macOS `.app`/`.app.tar.gz` and styled DMG (`scd-paint` 1x/2x), Linux `.deb`/`.rpm`/AppImage/metainfo, Windows `setup.exe` and WiX MSI, minisign signatures, WebView2 bootstrapper fetch, and `latest.json`.
-- [`installer/windows/`](../installer/windows) (`scd-installer-windows`): native Windows installer (`soundcloud-setup`) and uninstaller (`soundcloud-uninstall`) on `scd-paint`/`scd-surface`/`scd-native-ui`, embedding a zstd-compressed payload from `SCD_SETUP_PAYLOAD_DIR`, keeping installer flag and registry compatibility, and bootstrapping WebView2 with Microsoft Authenticode verification.
-- [`installer/linux/`](../installer/linux): AppStream metadata (`com.soundcloud.desktop.metainfo.xml`) and 1280x800 PNG store screenshots (`screenshots/`).
+- [`installer/windows/`](../installer/windows) (`scd-installer-windows`): native Windows installer (`byazen-setup`) and uninstaller (`byazen-uninstall`) on `scd-paint`/`scd-surface`/`scd-native-ui`, embedding a zstd-compressed payload from `SCD_SETUP_PAYLOAD_DIR`, keeping installer flag and registry compatibility, and bootstrapping WebView2 with Microsoft Authenticode verification.
+- [`installer/linux/`](../installer/linux): AppStream metadata (`app.byazen.desktop.metainfo.xml`) and 1280x800 PNG store screenshots (`screenshots/`).
 - [`ui/`](../ui): React 19 + Vite + TypeScript renderer subscribing to slices over `/ws` and calling `/rpc/<method>`.
 
 ## Utility crates

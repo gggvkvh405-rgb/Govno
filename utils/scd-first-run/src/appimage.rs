@@ -7,9 +7,9 @@ use image::imageops::FilterType;
 use crate::icons::APP_ICON_PNG;
 use crate::prefs::load_prefs;
 
-pub const DESKTOP_ENTRY_NAME: &str = "soundcloud-desktop.desktop";
-pub const ICON_NAME: &str = "soundcloud-desktop";
-pub const WM_CLASS: &str = "com.soundcloud.desktop";
+pub const DESKTOP_ENTRY_NAME: &str = "byazen.desktop";
+pub const ICON_NAME: &str = "byazen";
+pub const WM_CLASS: &str = "app.byazen.desktop";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum AppImagePlan {
@@ -87,7 +87,7 @@ pub fn render_desktop_entry(appimage_path: &Path) -> String {
         "[Desktop Entry]\n\
 Type=Application\n\
 Version=1.0\n\
-Name=SoundCloud Desktop\n\
+Name=ByAzen\n\
 Comment=SoundCloud music player\n\
 Comment[ru]=Плеер SoundCloud для компьютера\n\
 Exec={exec_target} %u\n\

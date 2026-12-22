@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Публикация soundcloud-bin в AUR (вызов — .github/workflows/aur-publish.yml).
+# Публикация byazen-bin в AUR (вызов — .github/workflows/aur-publish.yml).
 #
 # Идемпотентен: в режиме auto публикует, только если релиз новее версии в AUR.
 # Поэтому его гоняет ещё и расписание — упавший на релизе запуск догоняется сам.
@@ -13,7 +13,7 @@
 #   ARCH_IMAGES  образы archlinux:base-devel через пробел, пробуются по порядку
 set -euo pipefail
 
-PKG=soundcloud-bin
+PKG=byazen-bin
 REPO=${REPO:-${GITHUB_REPOSITORY:?нужен REPO или GITHUB_REPOSITORY}}
 TAG=${TAG:-}
 MODE=${MODE:-auto}
@@ -74,8 +74,8 @@ trap 'rm -rf "$WORK"' EXIT
 URL="https://github.com/${REPO}/releases/download/${TAG}"
 for deb_arch in amd64 arm64; do
   curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 --max-time 900 \
-    -o "$WORK/$deb_arch.deb" "${URL}/soundcloud-desktop_${deb_arch}.deb" ||
-    die "не скачал soundcloud-desktop_${deb_arch}.deb из релиза $TAG"
+    -o "$WORK/$deb_arch.deb" "${URL}/byazen_${deb_arch}.deb" ||
+    die "не скачал byazen_${deb_arch}.deb из релиза $TAG"
 done
 SHA_AMD=$(sha256 "$WORK/amd64.deb")
 SHA_ARM=$(sha256 "$WORK/arm64.deb")
@@ -115,14 +115,14 @@ sed -e "s/^pkgver=.*/pkgver=${NEW_VER}/" \
   -e "s/^pkgrel=.*/pkgrel=${REL}/" \
   -e "s/^sha256sums_x86_64=.*/sha256sums_x86_64=('${SHA_AMD}')/" \
   -e "s/^sha256sums_aarch64=.*/sha256sums_aarch64=('${SHA_ARM}')/" \
-  -e 's#/soundcloud-desktop_${pkgver}_amd64\.deb"#/soundcloud-desktop_amd64.deb"#' \
-  -e 's#/soundcloud-desktop_${pkgver}_arm64\.deb"#/soundcloud-desktop_arm64.deb"#' \
+  -e 's#/byazen_${pkgver}_amd64\.deb"#/byazen_amd64.deb"#' \
+  -e 's#/byazen_${pkgver}_arm64\.deb"#/byazen_arm64.deb"#' \
   PKGBUILD >PKGBUILD.new
 mv PKGBUILD.new PKGBUILD
 for want in "pkgver=${NEW_VER}" "pkgrel=${REL}" "sha256sums_x86_64=('${SHA_AMD}')" "sha256sums_aarch64=('${SHA_ARM}')"; do
   grep -qxF "$want" PKGBUILD || die "PKGBUILD не принял «$want» — поменялась разметка?"
 done
-for want in '/releases/download/${pkgver}/soundcloud-desktop_amd64.deb"' '/releases/download/${pkgver}/soundcloud-desktop_arm64.deb"'; do
+for want in '/releases/download/${pkgver}/byazen_amd64.deb"' '/releases/download/${pkgver}/byazen_arm64.deb"'; do
   grep -qF "$want" PKGBUILD || die "source в PKGBUILD не указывает на «$want» — поменялась разметка?"
 done
 

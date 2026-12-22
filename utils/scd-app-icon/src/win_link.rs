@@ -15,7 +15,7 @@ use windows::Win32::UI::Shell::{
 use windows::core::{GUID, HSTRING, Interface, PCWSTR};
 
 const PATH_LEN: usize = 1024;
-const BUNDLE_ID: &str = "com.soundcloud.desktop";
+const BUNDLE_ID: &str = "app.byazen.desktop";
 const PKEY_APP_USER_MODEL_ID: PROPERTYKEY = PROPERTYKEY {
     fmtid: GUID::from_u128(0x9f4c2855_9f79_4b39_a8d0_e1d42de1d5f3),
     pid: 5,

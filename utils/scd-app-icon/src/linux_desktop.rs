@@ -7,14 +7,14 @@ use sha2::{Digest, Sha256};
 
 use crate::platform::atomic_write;
 
-const DESKTOP_NAME: &str = "soundcloud-desktop.desktop";
-const DEFAULT_ICON_NAME: &str = "soundcloud-desktop";
-const MANAGED_MARKER: &str = "# managed-icon-override=soundcloud-desktop";
+const DESKTOP_NAME: &str = "byazen.desktop";
+const DEFAULT_ICON_NAME: &str = "byazen";
+const MANAGED_MARKER: &str = "# managed-icon-override=byazen";
 const PNG_PREFIX: &str = "app-icon-";
 const PNG_SUFFIX: &str = ".png";
 const SYSTEM_DESKTOP_PATHS: [&str; 2] = [
-    "/usr/share/applications/soundcloud-desktop.desktop",
-    "/usr/local/share/applications/soundcloud-desktop.desktop",
+    "/usr/share/applications/byazen.desktop",
+    "/usr/local/share/applications/byazen.desktop",
 ];
 
 pub(crate) fn is_appimage_install(xdg_data_dir: &Path) -> bool {
@@ -205,14 +205,14 @@ mod tests {
 
     #[test]
     fn rewrites_icon_line_only_in_main_desktop_section() {
-        let src = "[Desktop Entry]\nName=SoundCloud\nIcon=soundcloud-desktop\nExec=sc\n\n[Desktop Action safe]\nName=Safe\nExec=sc --safe\n";
+        let src = "[Desktop Entry]\nName=SoundCloud\nIcon=byazen\nExec=sc\n\n[Desktop Action safe]\nName=Safe\nExec=sc --safe\n";
         let updated = rewrite_icon_line(src, "/tmp/app-icon-1.png", true);
         assert!(is_managed_override(&updated));
         assert!(updated.contains("Icon=/tmp/app-icon-1.png\n"));
-        assert!(!updated.contains("Icon=soundcloud-desktop"));
+        assert!(!updated.contains("Icon=byazen"));
 
         let restored = rewrite_icon_line(&updated, DEFAULT_ICON_NAME, false);
-        assert!(restored.contains("Icon=soundcloud-desktop\n"));
+        assert!(restored.contains("Icon=byazen\n"));
     }
 
     #[test]
@@ -224,7 +224,7 @@ mod tests {
         let entry = apps.join(DESKTOP_NAME);
         std::fs::write(
             &entry,
-            "[Desktop Entry]\nName=SoundCloud\nExec=/opt/sc.AppImage\nIcon=soundcloud-desktop\n",
+            "[Desktop Entry]\nName=SoundCloud\nExec=/opt/sc.AppImage\nIcon=byazen\n",
         )
         .unwrap();
 
@@ -237,7 +237,7 @@ mod tests {
         sync_desktop_entry(&xdg, None).unwrap();
         assert!(entry.is_file());
         let after_reset = std::fs::read_to_string(&entry).unwrap();
-        assert!(after_reset.contains("Icon=soundcloud-desktop"));
+        assert!(after_reset.contains("Icon=byazen"));
     }
 
     #[test]

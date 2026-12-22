@@ -33,7 +33,7 @@ const LANGUAGES: ReadonlyArray<{ id: Language; label: string }> = [
   { id: 'ar', label: 'العربية' },
 ];
 
-const REQUEST_LANG_URL = 'https://github.com/zxcloli666/SoundCloud-Desktop/issues/new';
+const REQUEST_LANG_URL = 'https://github.com/gggvkvh405-rgb/Govno/issues/new';
 
 export const LanguageCard = memo(function LanguageCard() {
   const t = useT();

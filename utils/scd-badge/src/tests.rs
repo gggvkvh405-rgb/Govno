@@ -100,29 +100,29 @@ fn unity_launcher_entry_id_and_update_body_match_spec() {
     assert_eq!(SIGNAL, "Update");
 
     let flatpak_uri = app_uri(
-        Some("io.github.zxcloli666.SoundcloudDesktop"),
+        Some("io.github.gggvkvh405-rgb.ByAzen"),
         None,
-        "soundcloud-desktop",
+        "byazen",
     );
     assert_eq!(
         flatpak_uri,
-        "application://io.github.zxcloli666.SoundcloudDesktop.desktop"
+        "application://io.github.gggvkvh405-rgb.ByAzen.desktop"
     );
     assert_eq!(
         app_uri(
             None,
-            Some("/usr/share/applications/soundcloud-desktop-bin.desktop"),
-            "soundcloud-desktop",
+            Some("/usr/share/applications/byazen-bin.desktop"),
+            "byazen",
         ),
-        "application://soundcloud-desktop-bin.desktop"
+        "application://byazen-bin.desktop"
     );
     assert_eq!(
         app_uri(
             Some(" "),
             Some("/tmp/not-a-desktop-file"),
-            "soundcloud-desktop",
+            "byazen",
         ),
-        "application://soundcloud-desktop.desktop"
+        "application://byazen.desktop"
     );
 
     assert_eq!(

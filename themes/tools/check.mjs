@@ -4,7 +4,7 @@ import { git, previousIndex, repoRoot } from './git.mjs';
 import { kib, print, table, writeSummary } from './summary.mjs';
 import { listThemes, loadTheme, readRevoked } from './theme.mjs';
 
-const MAINTAINERS = ['zxcloli666', 'github-actions[bot]'];
+const MAINTAINERS = ['gggvkvh405-rgb', 'github-actions[bot]'];
 
 const { values, positionals } = parseArgs({
   options: { previous: { type: 'string' }, 'pr-author': { type: 'string' } },

@@ -10,7 +10,7 @@ import {
 
 const sha = (char) => char.repeat(64);
 const rev = (char) => char.repeat(40);
-const RAW = 'https://raw.githubusercontent.com/zxcloli666/SoundCloud-Desktop';
+const RAW = 'https://raw.githubusercontent.com/gggvkvh405-rgb/Govno';
 
 function entry(overrides = {}) {
   return {
@@ -19,7 +19,7 @@ function entry(overrides = {}) {
     name: 'Midnight',
     description: { ru: 'Глубокий синий', en: 'Deep blue' },
     version: '1.0.0',
-    author: { name: 'SoundCloud Desktop', github: 'zxcloli666' },
+    author: { name: 'ByAzen', github: 'gggvkvh405-rgb' },
     license: 'MIT',
     accent: '#7aa2ff',
     background: '#070a12',

@@ -99,13 +99,13 @@ mod tests {
     #[test]
     fn builds_valid_rpm_package() {
         let dir = tempfile::tempdir().unwrap();
-        let fake_bin = dir.path().join("soundcloud-desktop");
+        let fake_bin = dir.path().join("byazen");
         fs::write(&fake_bin, b"\x7fELFfake-binary").unwrap();
 
         let rpm_path = build_rpm(&fake_bin, "9.2.0", "x86_64", dir.path(), None).unwrap();
         assert_eq!(
             rpm_path.file_name().unwrap().to_str().unwrap(),
-            "soundcloud-desktop.x86_64.rpm"
+            "byazen.x86_64.rpm"
         );
         let bytes = fs::read(&rpm_path).unwrap();
         assert_eq!(&bytes[..4], &[0xed, 0xab, 0xee, 0xdb]);

@@ -4,10 +4,10 @@ use crate::mirror::mirrored;
 use crate::release::GithubAsset;
 use crate::status::{ManualUpdate, UpdateAsset, UpdaterInfo};
 
-pub const DOWNLOAD_PAGE_URL: &str = "https://getsoundcloud.app/download";
-const FLATPAK_APP_ID: &str = "io.github.zxcloli666.SoundcloudDesktop";
-const FLATPAK_FILE: &str = "soundcloud-desktop.flatpak";
-const AUR_PACKAGE: &str = "soundcloud-bin";
+pub const DOWNLOAD_PAGE_URL: &str = "https://github.com/gggvkvh405-rgb/Govno/releases";
+const FLATPAK_APP_ID: &str = "io.github.gggvkvh405-rgb.ByAzen";
+const FLATPAK_FILE: &str = "byazen.flatpak";
+const AUR_PACKAGE: &str = "byazen-bin";
 
 pub fn build(
     info: &UpdaterInfo,

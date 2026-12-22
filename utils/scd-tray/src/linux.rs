@@ -20,7 +20,7 @@ use crate::platform::TRAY_ID;
 const WATCHER_NAME: &str = "org.kde.StatusNotifierWatcher";
 const PROBE_TIMEOUT: Duration = Duration::from_millis(1500);
 const NO_WATCHER_REASON: &str = "no StatusNotifierWatcher on session D-Bus";
-const APP_TITLE: &str = "SoundCloud Desktop";
+const APP_TITLE: &str = "ByAzen";
 
 pub(crate) struct ScdKsniTray {
     menu: MenuState,

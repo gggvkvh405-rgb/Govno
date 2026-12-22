@@ -143,7 +143,7 @@ fn windows_toast_tag_and_group_follow_group_and_stay_bounded() {
 async fn custom_notifier_delivers_alerts_and_clicks_by_id() {
     let driver = RecordingDriver::default();
     let handle = NotifyHandle::new(
-        NotifyConfig::custom(Box::new(driver.clone())).with_app_name("SoundCloud Desktop"),
+        NotifyConfig::custom(Box::new(driver.clone())).with_app_name("ByAzen"),
         tokio::runtime::Handle::current(),
     );
     let port: Arc<dyn Notifier> = Arc::new(handle.clone());
@@ -167,7 +167,7 @@ async fn custom_notifier_delivers_alerts_and_clicks_by_id() {
         driver.shown(),
         vec![PreparedAlert {
             id: "chat:7".to_owned(),
-            title: "SoundCloud Desktop".to_owned(),
+            title: "ByAzen".to_owned(),
             body: "hello".to_owned(),
             sound: SoundKind::Message,
             group: Some("7".to_owned()),

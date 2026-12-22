@@ -13,7 +13,7 @@ use tokio::sync::broadcast::error::RecvError;
 use tokio::sync::watch;
 use tokio::task::AbortHandle;
 
-const BASE_TITLE: &str = "SoundCloud Desktop";
+const BASE_TITLE: &str = "ByAzen";
 
 pub struct Follow {
     pub chat: Chat,

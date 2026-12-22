@@ -17,7 +17,7 @@
     {
       "id": "status-link",
       "type": "link",
-      "url": "https://getsoundcloud.app/status",
+      "url": "https://example.com/status",
       "style": "ghost",
       "label": { "en": "Status" }
     }

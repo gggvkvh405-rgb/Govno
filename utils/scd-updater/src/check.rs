@@ -83,7 +83,11 @@ impl UpdaterHandle {
     async fn github(&self, url: Option<&str>) -> Option<GithubRelease> {
         let url = url?;
         let mirror = mirrored(&self.inner.mirror, url);
-        for (url, timeout) in [(url, RELEASE_DIRECT_TIMEOUT), (&mirror, CHECK_TIMEOUT)] {
+        let mut attempts = vec![(url, RELEASE_DIRECT_TIMEOUT)];
+        if mirror != url {
+            attempts.push((mirror.as_str(), CHECK_TIMEOUT));
+        }
+        for (url, timeout) in attempts {
             let body = fetch::get(&self.inner.net, self.next_id(), url, timeout).await;
             if let Some(release) = body
                 .ok()

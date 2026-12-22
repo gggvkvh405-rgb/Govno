@@ -14,7 +14,7 @@ use scd_installer_windows::ui::{
 use scd_native_ui::dialog::setup_dialog_palette;
 use scd_paint::{InteractionState, Renderer, Scene};
 
-const SAMPLE_DIR: &str = r"C:\Users\Alex\AppData\Local\soundcloud-desktop";
+const SAMPLE_DIR: &str = r"C:\Users\Alex\AppData\Local\byazen";
 const SAMPLE_APP_BYTES: u64 = 50_751_078;
 const SAMPLE_DONE_BYTES: u64 = 32_715_571;
 const SAMPLE_DATA_BYTES: u64 = 1_503_238_553;
@@ -123,7 +123,7 @@ fn make_progress(lang: Lang) -> SetupModel {
         screen: SetupScreen::Progress {
             stage_label: t(lang, "stage_webview2_check"),
             percent: 64,
-            current_file: "soundcloud-desktop.exe".to_owned(),
+            current_file: "byazen.exe".to_owned(),
             done_bytes: SAMPLE_DONE_BYTES,
             total_bytes: SAMPLE_APP_BYTES,
             install_dir: SAMPLE_DIR.to_owned(),

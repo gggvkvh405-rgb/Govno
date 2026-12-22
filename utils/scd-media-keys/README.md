@@ -19,7 +19,7 @@ let media_keys = scd_media_keys::register(
 ## Owns
 
 - Broadcast channel (`MediaKeysHandle::shell_events()`): `MediaShellEvent::{Raise, Quit}` (capacity 16).
-- Constants: `DISPLAY_NAME = "SoundCloud Desktop"`, `MPRIS_BUS_SUFFIX = "soundcloud_desktop"`, `SEEK_STEP_SECS = 10.0`.
+- Constants: `DISPLAY_NAME = "ByAzen"`, `MPRIS_BUS_SUFFIX = "byazen"`, `SEEK_STEP_SECS = 10.0`.
 - No slices, families, RPC methods, `sc-app` events, streams, routes, or `sc-store` docs.
 
 ## Runs on its own
@@ -33,7 +33,7 @@ let media_keys = scd_media_keys::register(
 Desktop only (Windows, macOS, Linux); does not target Android or iOS (other OSes use `NoopDriver`).
 - macOS: `MPNowPlayingInfoCenter`/`MPRemoteCommandCenter`; requires main thread (`on_main_thread` dispatcher, else `NoopDriver`).
 - Windows: SMTC on `scd-media-keys` thread; waits for `attach_window(hwnd)`.
-- Linux: MPRIS over session D-Bus (`soundcloud_desktop`) with 2 s periodic position sync.
+- Linux: MPRIS over session D-Bus (`byazen`) with 2 s periodic position sync.
 
 ## Test
 

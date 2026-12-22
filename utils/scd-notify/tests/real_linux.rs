@@ -65,14 +65,14 @@ async fn linux_notify_sends_dbus_notify_replaces_by_group_and_routes_action_invo
     let first = sink
         .send("chat:42", "<b>hi & bye</b>", SoundKind::Message, "conv-42")
         .await;
-    assert_eq!(first.app_name, "SoundCloud Desktop");
+    assert_eq!(first.app_name, "ByAzen");
     assert_eq!(first.replaces_id, 0);
-    assert_eq!(first.app_icon, "soundcloud-desktop");
+    assert_eq!(first.app_icon, "byazen");
     assert_eq!(first.summary, "Alice");
     assert_eq!(first.body, "&lt;b&gt;hi &amp; bye&lt;/b&gt;");
     assert_eq!(first.sound_name, None);
     assert_eq!(first.suppress_sound, Some(true));
-    assert_eq!(first.desktop_entry.as_deref(), Some("soundcloud-desktop"));
+    assert_eq!(first.desktop_entry.as_deref(), Some("byazen"));
     assert_eq!(first.category.as_deref(), Some("im.received"));
 
     let second = sink

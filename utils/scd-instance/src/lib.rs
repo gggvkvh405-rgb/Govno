@@ -24,8 +24,8 @@ pub const FOCUS_EVENT: &str = "instance.focus";
 pub const SCHEME: &str = "sc";
 pub const NO_CUSTOM_CSS_ARG: &str = "--no-custom-css";
 pub const LOGIN_ARG: &str = "--autostart";
-pub const ENTRY_NAME: &str = "soundcloud-desktop";
-pub const DISPLAY_NAME: &str = "SoundCloud Desktop";
+pub const ENTRY_NAME: &str = "byazen";
+pub const DISPLAY_NAME: &str = "ByAzen";
 
 const FOCUS_CAPACITY: usize = 32;
 const SCHEME_PREFIX: &str = "sc://";
@@ -307,6 +307,6 @@ mod tests {
         assert!(looks_like_sc_url("sc://auth?code=c&state=s"));
         assert!(looks_like_sc_url("  SC://AUTH?code=c&state=s "));
         assert!(!looks_like_sc_url("--autostart"));
-        assert!(!looks_like_sc_url("/usr/bin/soundcloud-desktop"));
+        assert!(!looks_like_sc_url("/usr/bin/byazen"));
     }
 }

@@ -173,7 +173,7 @@ export function drawChrome(
     ctx.stroke();
   }
 
-  drawPill(ctx, `SOUNDCLOUD DESKTOP · ${labels.yearLabel.toUpperCase()}`, pad, pad + 6, {
+  drawPill(ctx, `BYAZEN · ${labels.yearLabel.toUpperCase()}`, pad, pad + 6, {
     font: `700 22px ${MONO}`,
     padX: 20,
     height: 44,
@@ -203,7 +203,7 @@ export function drawChrome(
 
   ctx.textAlign = 'right';
   ctx.fillStyle = 'rgba(255,255,255,0.56)';
-  ctx.fillText(`sc-desktop // ${data.year}`, w - pad, footY);
+  ctx.fillText(`byazen // ${data.year}`, w - pad, footY);
   ctx.restore();
 }
 

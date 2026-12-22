@@ -18,13 +18,13 @@ use scd_surface::{KeyCode, Modifiers, SurfaceInput};
 #[test]
 fn detects_enclosing_app_bundle() {
     let exe =
-        Path::new("/Volumes/SoundCloud/soundcloud-desktop.app/Contents/MacOS/soundcloud-desktop");
+        Path::new("/Volumes/SoundCloud/byazen.app/Contents/MacOS/byazen");
     assert_eq!(
         enclosing_app_bundle(exe),
-        Some(PathBuf::from("/Volumes/SoundCloud/soundcloud-desktop.app"))
+        Some(PathBuf::from("/Volumes/SoundCloud/byazen.app"))
     );
     assert_eq!(
-        enclosing_app_bundle(Path::new("/usr/local/bin/soundcloud-desktop")),
+        enclosing_app_bundle(Path::new("/usr/local/bin/byazen")),
         None
     );
 }
@@ -37,7 +37,7 @@ fn classifies_dmg_downloads_translocation_and_skips_applications() {
 
     assert_eq!(
         classify_bundle_origin(
-            Path::new("/Applications/soundcloud-desktop.app"),
+            Path::new("/Applications/byazen.app"),
             None,
             Some(home),
             apps,
@@ -47,7 +47,7 @@ fn classifies_dmg_downloads_translocation_and_skips_applications() {
     );
     assert_eq!(
         classify_bundle_origin(
-            Path::new("/Users/alex/Applications/soundcloud-desktop.app"),
+            Path::new("/Users/alex/Applications/byazen.app"),
             None,
             Some(home),
             apps,
@@ -57,7 +57,7 @@ fn classifies_dmg_downloads_translocation_and_skips_applications() {
     );
     assert_eq!(
         classify_bundle_origin(
-            Path::new("/Users/alex/Downloads/soundcloud-desktop.app"),
+            Path::new("/Users/alex/Downloads/byazen.app"),
             None,
             Some(home),
             apps,
@@ -67,7 +67,7 @@ fn classifies_dmg_downloads_translocation_and_skips_applications() {
     );
     assert_eq!(
         classify_bundle_origin(
-            Path::new("/Volumes/SoundCloud 9.1.0/soundcloud-desktop.app"),
+            Path::new("/Volumes/SoundCloud 9.1.0/byazen.app"),
             None,
             Some(home),
             apps,
@@ -81,10 +81,10 @@ fn classifies_dmg_downloads_translocation_and_skips_applications() {
     assert_eq!(
         classify_bundle_origin(
             Path::new(
-                "/private/var/folders/aa/bb/T/AppTranslocation/1234/d/soundcloud-desktop.app"
+                "/private/var/folders/aa/bb/T/AppTranslocation/1234/d/byazen.app"
             ),
             Some(Path::new(
-                "/Volumes/SoundCloud 9.1.0/soundcloud-desktop.app"
+                "/Volumes/SoundCloud 9.1.0/byazen.app"
             )),
             Some(home),
             apps,
@@ -106,10 +106,10 @@ fn parses_hdiutil_info_mount_points_and_plist_and_psn_args() {
         vec![PathBuf::from("/Volumes/SoundCloud Proof")]
     );
 
-    let plist = "<dict><key>CFBundleExecutable</key><string>soundcloud-desktop</string></dict>";
+    let plist = "<dict><key>CFBundleExecutable</key><string>byazen</string></dict>";
     assert_eq!(
         plist_string_value(plist, "CFBundleExecutable"),
-        Some("soundcloud-desktop".to_owned())
+        Some("byazen".to_owned())
     );
     assert_eq!(
         strip_psn_args(&[

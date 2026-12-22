@@ -8,12 +8,12 @@ use base64::engine::general_purpose::STANDARD;
 use sc_i18n::Lang;
 
 pub const WEBVIEW2_APP_GUID: &str = "{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}";
-pub const MIRROR_BASE: &str = "https://images.scnative.dev";
-pub const GITHUB_REPO: &str = "zxcloli666/SoundCloud-Desktop";
+pub const MIRROR_BASE: &str = "";
+pub const GITHUB_REPO: &str = "gggvkvh405-rgb/Govno";
 pub const WEBVIEW2_ASSET_NAME: &str = "MicrosoftEdgeWebview2Setup.exe";
 pub const MICROSOFT_EVERGREEN_URL: &str = "https://go.microsoft.com/fwlink/p/?LinkId=2124703";
-pub const GUIDE_RU: &str = "https://docs.getsoundcloud.app/webview2";
-pub const GUIDE_EN: &str = "https://docs.getsoundcloud.app/en/webview2";
+pub const GUIDE_RU: &str = "https://github.com/gggvkvh405-rgb/Govno/issues";
+pub const GUIDE_EN: &str = "https://github.com/gggvkvh405-rgb/Govno/issues";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum WebView2Status {
@@ -61,11 +61,7 @@ pub fn mirrored_url(base: &str, origin: &str) -> String {
 pub fn default_candidate_urls() -> Vec<String> {
     let release_asset =
         format!("https://github.com/{GITHUB_REPO}/releases/latest/download/{WEBVIEW2_ASSET_NAME}");
-    vec![
-        mirrored_url(MIRROR_BASE, &release_asset),
-        release_asset,
-        MICROSOFT_EVERGREEN_URL.to_owned(),
-    ]
+    vec![release_asset, MICROSOFT_EVERGREEN_URL.to_owned()]
 }
 
 #[cfg(windows)]

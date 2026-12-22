@@ -12,7 +12,7 @@ const RUN_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
 fn windows_installer_writes_and_cleans_hkcu_protocol_autostart_and_uninstall_keys() {
     let _cleanup = InstallerRegCleanup::capture();
     let dir = tempfile::tempdir().unwrap();
-    let install_dir = dir.path().join("soundcloud-desktop");
+    let install_dir = dir.path().join("byazen");
     let exe = install_dir.join(MAIN_BINARY);
     let other_exe = dir.path().join("other").join(MAIN_BINARY);
 

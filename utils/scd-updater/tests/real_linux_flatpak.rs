@@ -12,7 +12,7 @@ use scd_updater::{InstallKind, UpdaterConfig};
 async fn flatpak_detection_disables_self_update_and_probes_flatpak_info() {
     let orig = std::env::var("FLATPAK_ID").ok();
     unsafe {
-        std::env::set_var("FLATPAK_ID", "io.github.zxcloli666.SoundcloudDesktop");
+        std::env::set_var("FLATPAK_ID", "io.github.gggvkvh405-rgb.ByAzen");
     }
 
     let dir = tempfile::tempdir().unwrap();

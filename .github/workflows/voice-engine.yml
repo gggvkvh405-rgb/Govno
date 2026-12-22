@@ -3,7 +3,7 @@ name: Voice engine
 on:
   workflow_dispatch:
   push:
-    branches: ['**']
+    branches: [main]
     paths:
       - 'utils/voice/qwen-engine/**'
       - '.github/actions/apt-packages/**'

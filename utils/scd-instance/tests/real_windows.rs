@@ -11,14 +11,14 @@ const SCHEME_KEY: &str = r"Software\Classes\sc";
 #[ignore = "real OS session, CI step Real OS session"]
 fn windows_scheme_registration_writes_hkcu_classes_keys_and_cleans_up() {
     let _cleanup = SchemeCleanup::capture();
-    let exe = PathBuf::from(r"C:\Program Files\SoundCloud\soundcloud-desktop.exe");
+    let exe = PathBuf::from(r"C:\Program Files\SoundCloud\byazen.exe");
     let mut config = InstanceConfig::system();
     config.exe = Some(exe.clone());
 
     register_scheme(&config).unwrap();
 
     let root = CURRENT_USER.open(SCHEME_KEY).unwrap();
-    assert_eq!(root.get_string("").unwrap(), "URL:SoundCloud Desktop");
+    assert_eq!(root.get_string("").unwrap(), "URL:ByAzen");
     assert_eq!(root.get_string("URL Protocol").unwrap(), "");
 
     let icon = CURRENT_USER

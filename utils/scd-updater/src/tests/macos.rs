@@ -9,7 +9,7 @@ use crate::install::macos::{
 fn bundle(root: &Path, body: &str) -> std::path::PathBuf {
     let bundle = root.join("SoundCloud.app");
     fs::create_dir_all(bundle.join("Contents/MacOS")).unwrap();
-    fs::write(bundle.join("Contents/MacOS/soundcloud-desktop"), body).unwrap();
+    fs::write(bundle.join("Contents/MacOS/byazen"), body).unwrap();
     bundle
 }
 
@@ -27,7 +27,7 @@ fn archive(root: &Path) -> std::path::PathBuf {
     header.set_cksum();
     tar.append_data(
         &mut header,
-        "SoundCloud.app/Contents/MacOS/soundcloud-desktop",
+        "SoundCloud.app/Contents/MacOS/byazen",
         &body[..],
     )
     .unwrap();
@@ -42,7 +42,7 @@ fn bundle_is_swapped_with_the_unpacked_update() {
     let target = bundle(apps.path(), "old");
     let archive = archive(work.path());
     install(&archive, &target).unwrap();
-    let exe = target.join("Contents/MacOS/soundcloud-desktop");
+    let exe = target.join("Contents/MacOS/byazen");
     assert_eq!(fs::read_to_string(&exe).unwrap(), "new");
     assert_eq!(
         fs::metadata(&exe).unwrap().permissions().mode() & 0o777,
@@ -60,7 +60,7 @@ fn broken_archive_leaves_the_app_alone() {
     fs::write(&archive, b"not gzip").unwrap();
     assert!(install(&archive, &target).is_err());
     assert_eq!(
-        fs::read_to_string(target.join("Contents/MacOS/soundcloud-desktop")).unwrap(),
+        fs::read_to_string(target.join("Contents/MacOS/byazen")).unwrap(),
         "old"
     );
 }
@@ -75,7 +75,7 @@ fn replace_moves_the_old_bundle_aside() {
     let backup = root.path().join("backup");
     replace_bundle(&target, &staged, &backup).unwrap();
     assert_eq!(fs::read_to_string(target.join("marker")).unwrap(), "new");
-    assert!(backup.join("Contents/MacOS/soundcloud-desktop").exists());
+    assert!(backup.join("Contents/MacOS/byazen").exists());
 }
 
 #[test]
@@ -124,7 +124,7 @@ fn an_archive_that_climbs_out_is_refused() {
     tar.append(&header, &body[..]).unwrap();
     tar.into_inner().unwrap().finish().unwrap();
     assert!(install(&path, &target).is_err());
-    let exe = target.join("Contents/MacOS/soundcloud-desktop");
+    let exe = target.join("Contents/MacOS/byazen");
     assert_eq!(fs::read_to_string(exe).unwrap(), "old");
     assert!(!apps.path().join("evil").exists());
     assert!(!apps.path().parent().unwrap().join("evil").exists());

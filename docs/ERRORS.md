@@ -36,8 +36,8 @@ Open Settings, General, Help, Log file and the app shows `desktop.log`. To find 
 
 | System | Path |
 |---|---|
-| Windows | `%LOCALAPPDATA%\com.soundcloud.desktop\logs\desktop.log` |
-| macOS | `~/Library/Logs/com.soundcloud.desktop/desktop.log` |
-| Linux | `~/.local/share/com.soundcloud.desktop/logs/desktop.log` |
+| Windows | `%LOCALAPPDATA%\app.byazen.desktop\logs\desktop.log` |
+| macOS | `~/Library/Logs/app.byazen.desktop/desktop.log` |
+| Linux | `~/.local/share/app.byazen.desktop/logs/desktop.log` |
 
-Attach this file when you report a problem on [Discord](https://discord.gg/xQcGBP8fGG) or in [discussion #144](https://github.com/zxcloli666/SoundCloud-Desktop/discussions/144).
+Attach this file when you report a problem on [Discord](https://discord.gg/xQcGBP8fGG) or in [GitHub issues](https://github.com/gggvkvh405-rgb/Govno/issues).

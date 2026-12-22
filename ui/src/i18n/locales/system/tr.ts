@@ -2,7 +2,7 @@ export const systemTr = {
   hsStarOfferTitle: 'Ana sunucu kapalı',
   hsStarOfferBody:
     "Ana sunucu kapalı ama yedek Star sunucusu çalışıyor. STAR'ı hemen buradan alın — anında tanınır ve uygulama yedek sunucuda çalışmaya devam eder.",
-  hsStarOfferHow: 'Uygulamadan ya da Boosty / Discord üzerinden alın:',
+  hsStarOfferHow: 'Uygulamadan ya da Discord üzerinden alın:',
   hsAllDownTitle: 'Tüm sunucular kapalı',
   hsAllDownBody:
     'Servis geçici olarak kullanılamıyor, düzeltiyoruz. İndirilen müzik çevrimdışı kitaplıkta kullanılabilir.',
@@ -99,7 +99,7 @@ export const systemTr = {
   upHintDeb: 'Yeni paketi indirin, mevcut olanın üzerine kurun ve uygulamayı yeniden başlatın:',
   upHintRpm: 'Yeni paketi indirin, mevcut olanın üzerine kurun ve uygulamayı yeniden başlatın:',
   upHintAur:
-    'AUR üzerinden kuruldu. soundcloud-bin paketi her sürümden bir dakika sonra güncellenir, AUR yardımcınızla güncellemeniz yeterli:',
+    'AUR üzerinden kuruldu. byazen-bin paketi her sürümden bir dakika sonra güncellenir, AUR yardımcınızla güncellemeniz yeterli:',
   upHintFlatpak:
     'Uygulama merkezinizden veya ilk komutla güncelleyin. Güncellenecek bir şey yok diyorsa, bu kopya güncelleme kaynağı olmayan eski bir paketten kurulmuştur: yeni paketi indirip ikinci komutla bir kez yeniden kurun. Üzerine normal kurulum "Dizin boş değil" hatasıyla başarısız olur.',
   upHintSource: 'Bu sürüm kaynak koddan derlendi: git pull yapıp yeniden derleyin.',

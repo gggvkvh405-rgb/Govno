@@ -391,12 +391,12 @@ jobs:
             if [ "$target_arch" = "x86_64" ]; then export MACOSX_DEPLOYMENT_TARGET="10.15"; fi
           fi
           if [ -n "$TARGET" ]; then
-            cargo build --release --offline --target "$TARGET" -p scd-shell-native --bin soundcloud-desktop --message-format=json-render-diagnostics >> "$RUNNER_TEMP/build.json"
+            cargo build --release --offline --target "$TARGET" -p scd-shell-native --bin byazen --message-format=json-render-diagnostics >> "$RUNNER_TEMP/build.json"
           else
-            cargo build --release --offline -p scd-shell-native --bin soundcloud-desktop --message-format=json-render-diagnostics >> "$RUNNER_TEMP/build.json"
+            cargo build --release --offline -p scd-shell-native --bin byazen --message-format=json-render-diagnostics >> "$RUNNER_TEMP/build.json"
           fi
           if [ "${RUNNER_OS}" = "Windows" ]; then
-            cargo build --release --offline -p scd-installer-windows --bin soundcloud-uninstall --message-format=json-render-diagnostics >> "$RUNNER_TEMP/build.json"
+            cargo build --release --offline -p scd-installer-windows --bin byazen-uninstall --message-format=json-render-diagnostics >> "$RUNNER_TEMP/build.json"
           fi
 
       - name: Stamp
@@ -419,13 +419,13 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: |
           pkg=target/release/scd-package
-          bin=target/release/soundcloud-desktop
+          bin=target/release/byazen
           out="$RUNNER_TEMP/bundle"
           "$pkg" linux-deb --bin "$bin" --version "$V" --tag "$V" --arch "$DEB_ARCH" --out "$out/deb"
           "$pkg" linux-rpm --bin "$bin" --version "$V" --tag "$V" --arch "$RPM_ARCH" --out "$out/rpm"
           "$pkg" linux-appimage --bin "$bin" --version "$V" --tag "$V" --arch "$APPIMAGE_ARCH" --out "$out/appimage"
           if [ "$HAS_UPDATER_KEY" = "true" ]; then
-            "$pkg" sign --version "$V" "$out/appimage/soundcloud-desktop_${APPIMAGE_ARCH}.AppImage"
+            "$pkg" sign --version "$V" "$out/appimage/byazen_${APPIMAGE_ARCH}.AppImage"
           fi
 
       - name: Signing keychain (macos only)
@@ -453,7 +453,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: |
           pkg=target/release/scd-package
-          bin="target/${TARGET}/release/soundcloud-desktop"
+          bin="target/${TARGET}/release/byazen"
           out="$RUNNER_TEMP/bundle"
           notarize_flag=()
           if [ "$HAS_MACOS_NOTARIZE" = "true" ]; then
@@ -464,10 +464,10 @@ jobs:
             fi
           fi
           "$pkg" mac-app --bin "$bin" --version "$V" --arch "$APP_ARCH" --out "$out/macos" "${notarize_flag[@]}"
-          "$pkg" mac-dmg --app "$out/macos/soundcloud-desktop.app" --version "$V" --arch "$DMG_ARCH" --out "$out/dmg" "${notarize_flag[@]}"
-          rm -rf "$out/macos/soundcloud-desktop.app" "$RUNNER_TEMP/apple-api-key.p8"
+          "$pkg" mac-dmg --app "$out/macos/byazen.app" --version "$V" --arch "$DMG_ARCH" --out "$out/dmg" "${notarize_flag[@]}"
+          rm -rf "$out/macos/byazen.app" "$RUNNER_TEMP/apple-api-key.p8"
           if [ "$HAS_UPDATER_KEY" = "true" ]; then
-            "$pkg" sign --version "$V" "$out/macos/soundcloud-desktop_${APP_ARCH}.app.tar.gz"
+            "$pkg" sign --version "$V" "$out/macos/byazen_${APP_ARCH}.app.tar.gz"
           fi
 
       - name: Check CRT imports (windows only)
@@ -475,7 +475,7 @@ jobs:
         shell: bash
         run: |
           python -m pip install --quiet pefile
-          python .github/scripts/crt-imports.py target/release/soundcloud-desktop.exe target/release/soundcloud-uninstall.exe
+          python .github/scripts/crt-imports.py target/release/byazen.exe target/release/byazen-uninstall.exe
 
       - name: Stage Windows binaries and WebView2 (windows only)
         if: steps.release_cache.outputs.hit != 'true' && runner.os == 'Windows'
@@ -483,10 +483,10 @@ jobs:
         run: |
           pkg=target/release/scd-package.exe
           mkdir -p "$RUNNER_TEMP/win-app/nsis" "$RUNNER_TEMP/win-app/msi" "$RUNNER_TEMP/bundle/webview2"
-          cp target/release/soundcloud-desktop.exe "$RUNNER_TEMP/win-app/nsis/soundcloud-desktop.exe"
-          cp target/release/soundcloud-uninstall.exe "$RUNNER_TEMP/win-app/nsis/uninstall.exe"
-          cp target/release/soundcloud-desktop.exe "$RUNNER_TEMP/win-app/msi/soundcloud-desktop.exe"
-          cp target/release/soundcloud-desktop.exe "$RUNNER_TEMP/win-app/soundcloud-desktop-portable.exe"
+          cp target/release/byazen.exe "$RUNNER_TEMP/win-app/nsis/byazen.exe"
+          cp target/release/byazen-uninstall.exe "$RUNNER_TEMP/win-app/nsis/uninstall.exe"
+          cp target/release/byazen.exe "$RUNNER_TEMP/win-app/msi/byazen.exe"
+          cp target/release/byazen.exe "$RUNNER_TEMP/win-app/byazen-portable.exe"
           "$pkg" webview2 --out "$RUNNER_TEMP/bundle/webview2/MicrosoftEdgeWebview2Setup.exe"
 
       - name: Upload unsigned app binaries (windows only)
@@ -504,7 +504,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: cc4a6625-8096-4d81-a969-65f3cdab471e
-          project-slug: SoundCloud-Desktop
+          project-slug: Govno
           signing-policy-slug: ${{ env.SIGNPATH_POLICY }}
           artifact-configuration-slug: app
           github-artifact-id: ${{ steps.unsigned-app.outputs.artifact-id }}
@@ -522,18 +522,18 @@ jobs:
           pkg=target/release/scd-package.exe
           out="$RUNNER_TEMP/bundle"
           "$pkg" windows-setup \
-            --app-exe "$RUNNER_TEMP/win-app/nsis/soundcloud-desktop.exe" \
+            --app-exe "$RUNNER_TEMP/win-app/nsis/byazen.exe" \
             --uninstall-exe "$RUNNER_TEMP/win-app/nsis/uninstall.exe" \
             --version "$V" \
             --out "$out/nsis"
           "$pkg" windows-msi \
-            --app-exe "$RUNNER_TEMP/win-app/msi/soundcloud-desktop.exe" \
+            --app-exe "$RUNNER_TEMP/win-app/msi/byazen.exe" \
             --version "$V" \
             --webview2-bootstrapper "$out/webview2/MicrosoftEdgeWebview2Setup.exe" \
             --out "$out/msi"
           mkdir -p "$out/portable"
-          cp "$RUNNER_TEMP/win-app/soundcloud-desktop-portable.exe" "$out/portable/soundcloud-desktop-portable.exe"
-          python .github/scripts/crt-imports.py "$out/nsis/soundcloud-desktop_x64-setup.exe"
+          cp "$RUNNER_TEMP/win-app/byazen-portable.exe" "$out/portable/byazen-portable.exe"
+          python .github/scripts/crt-imports.py "$out/nsis/byazen_x64-setup.exe"
 
       - name: Upload unsigned installers (windows only)
         id: unsigned-installers
@@ -553,7 +553,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: cc4a6625-8096-4d81-a969-65f3cdab471e
-          project-slug: SoundCloud-Desktop
+          project-slug: Govno
           signing-policy-slug: ${{ env.SIGNPATH_POLICY }}
           artifact-configuration-slug: installers
           github-artifact-id: ${{ steps.unsigned-installers.outputs.artifact-id }}
@@ -572,8 +572,8 @@ jobs:
         run: |
           pkg=target/release/scd-package.exe
           "$pkg" sign --version "$V" \
-            "$RUNNER_TEMP/bundle/nsis/soundcloud-desktop_x64-setup.exe" \
-            "$RUNNER_TEMP/bundle/msi/soundcloud-desktop_x64_en-US.msi"
+            "$RUNNER_TEMP/bundle/nsis/byazen_x64-setup.exe" \
+            "$RUNNER_TEMP/bundle/msi/byazen_x64_en-US.msi"
 
       - name: Pack source maps
         if: steps.release_cache.outputs.hit != 'true' && matrix.job_name == 'linux-amd64'
@@ -643,7 +643,7 @@ jobs:
     env:
       HAS_INTERNAL_PAT: ${{ secrets.INTERNAL_PAT != '' }}
       HAS_FLATPAK_KEY: ${{ secrets.FLATPAK_GPG_PRIVATE_KEY != '' }}
-      FLATPAK_APP_ID: io.github.zxcloli666.SoundcloudDesktop
+      FLATPAK_APP_ID: io.github.gggvkvh405-rgb.ByAzen
       FLATPAK_SITE_URL: ${{ vars.FLATPAK_SITE_URL || format('https://{0}.github.io/{1}/flatpak', github.repository_owner, github.event.repository.name) }}
     outputs:
       repo: ${{ steps.release_cache.outputs.hit == 'true' && steps.release_cache.outputs.repo || steps.bundle.outputs.repo }}
@@ -717,7 +717,7 @@ jobs:
         if: steps.release_cache.outputs.hit != 'true'
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
-          manifest-path: .github/flatpak/io.github.zxcloli666.SoundcloudDesktop.yml
+          manifest-path: .github/flatpak/io.github.gggvkvh405-rgb.ByAzen.yml
           repo-dir: repo
           build-bundle: false
           upload-artifact: false
@@ -734,7 +734,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: linux-flatpak
-          path: soundcloud-desktop.flatpak
+          path: byazen.flatpak
 
       - name: Upload Flatpak repository
         if: ${{ (steps.release_cache.outputs.hit == 'true' && steps.release_cache.outputs.repo == 'true') || steps.bundle.outputs.repo == 'true' }}
@@ -798,34 +798,27 @@ jobs:
           rm -f /tmp/release/*.sig
 
       - name: Publish release
-        uses: zxcloli666/release-helper@main
-        with:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VERSION_TYPE: ${{ github.event.inputs.version_type }}
-          BUILD_COMMAND: "echo 'skip'"
-          ASSET_PATTERNS: "/tmp/release/*"
-          OPENAI_API_BASE_URL: ${{ secrets.AI_BASE_URL }}
-          OPENAI_API_KEY: ${{ secrets.AI_API_KEY }}
-          OPENAI_API_MODEL: deep-think
-          LANGUAGE: "РУССКИЙ"
-          RELEASE_BANNER: |
-            ###### [DISCORD](https://discord.gg/xQcGBP8fGG) · [TELEGRAM](https://t.me/soundcloud_desktop) · [САЙТ](https://getsoundcloud.app/)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          V: ${{ needs.version.outputs.version }}
+        run: |
+          notes=$(mktemp)
+          cat > "$notes" <<EOF
+          ### Скачать
 
-            ### Скачать
-
-            | | |
-            |---|---|
-            | **Windows** | [Установщик](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/soundcloud-desktop_x64-setup.exe) · [MSI](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/soundcloud-desktop_x64_en-US.msi) · [Portable](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/soundcloud-desktop-portable.exe) |
-            | **macOS** | [Apple Silicon](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/soundcloud-desktop_aarch64.dmg) · [Intel](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/soundcloud-desktop_x64.dmg) |
-            | **Linux x64** | [AppImage](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/soundcloud-desktop_amd64.AppImage) · [deb](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/soundcloud-desktop_amd64.deb) · [rpm](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/soundcloud-desktop.x86_64.rpm) · [Flatpak](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/soundcloud-desktop.flatpak) · AUR `soundcloud-bin` |
-            | **Linux ARM** | [AppImage](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/soundcloud-desktop_aarch64.AppImage) · [deb](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/soundcloud-desktop_arm64.deb) · [rpm](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/soundcloud-desktop.aarch64.rpm) · AUR `soundcloud-bin` |
-
-            Не знаешь, что выбрать? [getsoundcloud.app/download](https://getsoundcloud.app/download) подберёт файл под твою систему.
-
-            ---
-          RELEASE_FOOTER: |
-
-            ###### [Code signing policy](https://github.com/zxcloli666/SoundCloud-Desktop#code-signing-policy)
+          | | |
+          |---|---|
+          | **Windows** | [Установщик](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/byazen_x64-setup.exe) · [MSI](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/byazen_x64_en-US.msi) · [Portable](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/byazen-portable.exe) |
+          | **macOS** | [Apple Silicon](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/byazen_aarch64.dmg) · [Intel](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/byazen_x64.dmg) |
+          | **Linux x64** | [AppImage](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/byazen_amd64.AppImage) · [deb](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/byazen_amd64.deb) · [rpm](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/byazen.x86_64.rpm) · [Flatpak](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/byazen.flatpak) |
+          | **Linux ARM** | [AppImage](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/byazen_aarch64.AppImage) · [deb](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/byazen_arm64.deb) · [rpm](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/byazen.aarch64.rpm) · [Flatpak](https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.version }}/byazen.flatpak) |
+          EOF
+          if gh release view "$V" >/dev/null 2>&1; then
+            gh release upload "$V" /tmp/release/* --clobber
+            gh release edit "$V" --notes-file "$notes"
+          else
+            gh release create "$V" /tmp/release/* --title "$V" --notes-file "$notes"
+          fi
 
       - name: Resolve published tag
         id: published

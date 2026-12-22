@@ -112,24 +112,24 @@ mod tests {
     #[test]
     fn desktop_entry_sets_mime_type_and_url_placeholder() {
         let config = InstanceConfig::system();
-        let entry = desktop_entry(&config, Path::new("/usr/bin/soundcloud-desktop"));
-        assert!(entry.contains("Exec=\"/usr/bin/soundcloud-desktop\" %u\n"));
+        let entry = desktop_entry(&config, Path::new("/usr/bin/byazen"));
+        assert!(entry.contains("Exec=\"/usr/bin/byazen\" %u\n"));
         assert!(entry.contains("MimeType=x-scheme-handler/sc;\n"));
         assert!(entry.contains("NoDisplay=true\n"));
-        assert!(entry.contains("Name=SoundCloud Desktop\n"));
+        assert!(entry.contains("Name=ByAzen\n"));
     }
 
     #[test]
     fn writes_desktop_handler_into_temp_dir() {
         let dir = tempfile::tempdir().unwrap();
         let mut config = InstanceConfig::in_dir(dir.path());
-        config.exe = Some(PathBuf::from("/opt/soundcloud/soundcloud-desktop"));
+        config.exe = Some(PathBuf::from("/opt/soundcloud/byazen"));
 
         register(&config).unwrap();
         let path = entry_path(&config).unwrap();
-        assert_eq!(path, dir.path().join("soundcloud-desktop-handler.desktop"));
+        assert_eq!(path, dir.path().join("byazen-handler.desktop"));
         let text = std::fs::read_to_string(&path).unwrap();
-        assert!(text.contains("Exec=\"/opt/soundcloud/soundcloud-desktop\" %u\n"));
+        assert!(text.contains("Exec=\"/opt/soundcloud/byazen\" %u\n"));
         assert!(text.contains("MimeType=x-scheme-handler/sc;\n"));
     }
 }

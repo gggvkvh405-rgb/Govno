@@ -12,7 +12,7 @@ use crate::manager::AvailabilityCallback;
 use crate::menu::MenuState;
 use crate::platform::MainThread;
 
-const DEFAULT_TOOLTIP: &str = "SoundCloud Desktop";
+const DEFAULT_TOOLTIP: &str = "ByAzen";
 
 pub type CloseSaveFuture = Pin<Box<dyn Future<Output = Result<(), String>> + Send>>;
 pub type CloseSaveCallback = Arc<dyn Fn(ClosePromptAction) -> CloseSaveFuture + Send + Sync>;

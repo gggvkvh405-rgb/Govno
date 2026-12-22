@@ -145,7 +145,7 @@ async fn install_downloads_verifies_swaps_and_relaunches() {
     assert_eq!(
         launched,
         [Launch {
-            program: bundle(harness.dir.path()).join("Contents/MacOS/soundcloud-desktop"),
+            program: bundle(harness.dir.path()).join("Contents/MacOS/byazen"),
             args: vec!["--minimized".to_owned()],
             env: Vec::new(),
         }]

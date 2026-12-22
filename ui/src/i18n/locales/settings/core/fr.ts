@@ -31,7 +31,7 @@ export const settingsCoreFr = {
   stStartupLibrary: 'Bibliothèque',
   stStartupSettings: 'Paramètres',
   stAutostart: 'Lancer à la connexion',
-  stAutostartDesc: 'Ouvre SoundCloud Desktop automatiquement quand vous ouvrez votre session',
+  stAutostartDesc: 'Ouvre ByAzen automatiquement quand vous ouvrez votre session',
   stAutostartMin: 'Démarrer réduit dans la zone de notification',
   stAutostartMinDesc:
     "La fenêtre reste discrète à la connexion, ouvrez-la depuis l'icône de la zone de notification",

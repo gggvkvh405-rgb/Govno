@@ -2,7 +2,7 @@ use std::path::PathBuf;
 
 use crate::{APP_NAME, BUNDLE_ID, DISPLAY_NAME, SUMMARY, icons_dir};
 
-pub const DESKTOP_FILE_NAME: &str = "soundcloud-desktop.desktop";
+pub const DESKTOP_FILE_NAME: &str = "byazen.desktop";
 
 pub fn render_desktop_entry() -> String {
     format!(
@@ -33,23 +33,23 @@ pub fn linux_icon_mappings() -> Vec<(PathBuf, &'static str)> {
     vec![
         (
             dir.join("32x32.png"),
-            "usr/share/icons/hicolor/32x32/apps/soundcloud-desktop.png",
+            "usr/share/icons/hicolor/32x32/apps/byazen.png",
         ),
         (
             dir.join("64x64.png"),
-            "usr/share/icons/hicolor/64x64/apps/soundcloud-desktop.png",
+            "usr/share/icons/hicolor/64x64/apps/byazen.png",
         ),
         (
             dir.join("128x128.png"),
-            "usr/share/icons/hicolor/128x128/apps/soundcloud-desktop.png",
+            "usr/share/icons/hicolor/128x128/apps/byazen.png",
         ),
         (
             dir.join("128x128@2x.png"),
-            "usr/share/icons/hicolor/256x256/apps/soundcloud-desktop.png",
+            "usr/share/icons/hicolor/256x256/apps/byazen.png",
         ),
         (
             dir.join("icon.png"),
-            "usr/share/icons/hicolor/512x512/apps/soundcloud-desktop.png",
+            "usr/share/icons/hicolor/512x512/apps/byazen.png",
         ),
     ]
 }

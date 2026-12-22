@@ -10,7 +10,7 @@ pub struct AppMenu {
 pub fn install() -> Option<AppMenu> {
     let menu = Menu::new();
     let app_sub = Submenu::with_items(
-        "SoundCloud Desktop",
+        "ByAzen",
         true,
         &[
             &PredefinedMenuItem::about(None, None),

@@ -31,7 +31,7 @@ export const settingsCoreKo = {
   stStartupLibrary: '라이브러리',
   stStartupSettings: '설정',
   stAutostart: '로그인 시 실행',
-  stAutostartDesc: '컴퓨터에 로그인하면 SoundCloud Desktop을 자동으로 열어요',
+  stAutostartDesc: '컴퓨터에 로그인하면 ByAzen을 자동으로 열어요',
   stAutostartMin: '트레이로 최소화해서 시작',
   stAutostartMinDesc: '로그인할 때 창이 방해되지 않게 숨겨져요. 트레이 아이콘에서 열 수 있어요',
   stCloseButton: '닫기 버튼',

@@ -31,7 +31,7 @@ export const settingsCoreAr = {
   stStartupLibrary: 'المكتبة',
   stStartupSettings: 'الإعدادات',
   stAutostart: 'التشغيل عند تسجيل الدخول',
-  stAutostartDesc: 'فتح SoundCloud Desktop تلقائياً عند تسجيل الدخول إلى الحاسوب',
+  stAutostartDesc: 'فتح ByAzen تلقائياً عند تسجيل الدخول إلى الحاسوب',
   stAutostartMin: 'البدء مصغراً في شريط النظام',
   stAutostartMinDesc: 'تبقى النافذة مخفية عند الدخول، افتحها من أيقونة شريط النظام',
   stCloseButton: 'زر الإغلاق',

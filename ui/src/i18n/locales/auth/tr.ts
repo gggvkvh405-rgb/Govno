@@ -27,10 +27,10 @@ export const authTr = {
   auErrLimitedDesc: 'Sunucu şu anda girişleri sınırlıyor. {seconds} sn sonra tekrar deneyin.',
   qrPullTitle: 'Başka bir cihazla giriş yap',
   qrPullSubtitle:
-    "Telefonunda veya zaten giriş yapılmış başka bir cihazda SoundCloud Desktop'u aç ve bu kodu tara.",
+    "Telefonunda veya zaten giriş yapılmış başka bir cihazda ByAzen'i aç ve bu kodu tara.",
   qrPushTitle: 'Başka bir cihaz ekle',
   qrPushSubtitle:
-    "Telefonunda (veya başka bir cihazda) SoundCloud Desktop'u aç ve orada giriş yapmak için bu kodu tara.",
+    "Telefonunda (veya başka bir cihazda) ByAzen'i aç ve orada giriş yapmak için bu kodu tara.",
   qrPreparing: 'Güvenli kod oluşturuluyor…',
   qrExpiresIn: '{seconds} sn içinde sona erer',
   qrPullSuccess: 'Giriş yaptın.',

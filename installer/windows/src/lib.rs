@@ -21,18 +21,18 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, OnceLock};
 
-pub const PRODUCT_NAME: &str = "soundcloud-desktop";
-pub const DISPLAY_TITLE: &str = "SoundCloud";
-pub const BUNDLE_ID: &str = "com.soundcloud.desktop";
-pub const MANUFACTURER: &str = "soundcloud";
-pub const MAIN_BINARY: &str = "soundcloud-desktop.exe";
+pub const PRODUCT_NAME: &str = "byazen";
+pub const DISPLAY_TITLE: &str = "ByAzen";
+pub const BUNDLE_ID: &str = "app.byazen.desktop";
+pub const MANUFACTURER: &str = "byazen";
+pub const MAIN_BINARY: &str = "byazen.exe";
 pub const UNINSTALLER_BINARY: &str = "uninstall.exe";
 pub const PROTOCOL_SCHEME: &str = "sc";
 
 pub const UNINST_KEY: &str =
-    r"Software\Microsoft\Windows\CurrentVersion\Uninstall\soundcloud-desktop";
-pub const APP_REG_KEY: &str = r"Software\soundcloud\soundcloud-desktop";
-pub const MANU_REG_KEY: &str = r"Software\soundcloud";
+    r"Software\Microsoft\Windows\CurrentVersion\Uninstall\byazen";
+pub const APP_REG_KEY: &str = r"Software\byazen\byazen";
+pub const MANU_REG_KEY: &str = r"Software\byazen";
 pub const PROTOCOL_KEY: &str = r"Software\Classes\sc";
 
 pub const INSTALLER_VERSION: &str = env!("SCD_INSTALLER_VERSION");
@@ -41,7 +41,7 @@ pub const INSTALLER_ARCH: &str = env!("SCD_INSTALLER_ARCH");
 static LOG_FILE: OnceLock<Mutex<Option<PathBuf>>> = OnceLock::new();
 
 pub fn init_log(path: Option<PathBuf>) {
-    let dest = path.unwrap_or_else(|| std::env::temp_dir().join("soundcloud-desktop-setup.log"));
+    let dest = path.unwrap_or_else(|| std::env::temp_dir().join("byazen-setup.log"));
     let lock = LOG_FILE.get_or_init(|| Mutex::new(None));
     if let Ok(mut guard) = lock.lock() {
         *guard = Some(dest);

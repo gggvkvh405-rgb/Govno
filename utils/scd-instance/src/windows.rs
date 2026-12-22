@@ -95,15 +95,15 @@ mod tests {
 
     #[test]
     fn builds_hkcu_classes_command_and_icon() {
-        let exe = Path::new(r"C:\Program Files\SoundCloud\soundcloud-desktop.exe");
+        let exe = Path::new(r"C:\Program Files\SoundCloud\byazen.exe");
         assert_eq!(scheme_key("SC"), r"Software\Classes\sc");
         assert_eq!(
             command_line(exe),
-            r#""C:\Program Files\SoundCloud\soundcloud-desktop.exe" "%1""#
+            r#""C:\Program Files\SoundCloud\byazen.exe" "%1""#
         );
         assert_eq!(
             default_icon(exe),
-            r#""C:\Program Files\SoundCloud\soundcloud-desktop.exe",0"#
+            r#""C:\Program Files\SoundCloud\byazen.exe",0"#
         );
     }
 
@@ -112,7 +112,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let mut config = InstanceConfig::in_dir(dir.path());
         config.exe = Some(PathBuf::from(
-            r"C:\Program Files\SoundCloud\soundcloud-desktop.exe",
+            r"C:\Program Files\SoundCloud\byazen.exe",
         ));
 
         let path = write_reg_file(&config, dir.path()).unwrap();
@@ -123,7 +123,7 @@ mod tests {
         assert!(text.contains(r"[HKEY_CURRENT_USER\Software\Classes\sc\shell\open\command]"));
         assert!(
             text.contains(
-                r#"@="\"C:\\Program Files\\SoundCloud\\soundcloud-desktop.exe\" \"%1\"""#
+                r#"@="\"C:\\Program Files\\SoundCloud\\byazen.exe\" \"%1\"""#
             )
         );
     }

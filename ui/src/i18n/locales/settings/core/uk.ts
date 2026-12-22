@@ -33,7 +33,7 @@ export const settingsCoreUk: Record<keyof typeof settingsCoreEn, string> = {
   stStartupLibrary: 'Бібліотека',
   stStartupSettings: 'Налаштування',
   stAutostart: 'Запускати разом із системою',
-  stAutostartDesc: 'SoundCloud Desktop відкриватиметься сам, коли ви увійдете в систему',
+  stAutostartDesc: 'ByAzen відкриватиметься сам, коли ви увійдете в систему',
   stAutostartMin: 'Запускати згорнутим у трей',
   stAutostartMinDesc:
     'Під час входу в систему вікно не спливає, відкрити його можна з іконки в треї',

@@ -12,9 +12,9 @@ fn main() {
     let data_dir = flag_value(&args, "--data-dir").expect("--data-dir required");
     let target_dir = flag_value(&args, "--target-dir").expect("--target-dir required");
     let bundle_name = flag_value(&args, "--bundle-name")
-        .unwrap_or_else(|| "soundcloud-desktop-proof.app".to_owned());
+        .unwrap_or_else(|| "byazen-proof.app".to_owned());
     let bundle_id = flag_value(&args, "--bundle-id")
-        .unwrap_or_else(|| "com.soundcloud.desktop.proof".to_owned());
+        .unwrap_or_else(|| "app.byazen.desktop.proof".to_owned());
     let marker = flag_value(&args, "--marker").expect("--marker required");
     let mode = flag_value(&args, "--mode").unwrap_or_else(|| "auto".to_owned());
 

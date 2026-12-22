@@ -14,7 +14,7 @@ use crate::menu::MenuChange;
 use crate::muda_menu::{to_tray_icon, to_tray_rect};
 use crate::platform::{MainThread, TRAY_ID};
 
-const AUTOSAVE_NAME: &str = "com.soundcloud.desktop.tray";
+const AUTOSAVE_NAME: &str = "app.byazen.desktop.tray";
 
 static NEXT_SLOT: AtomicU64 = AtomicU64::new(1);
 

@@ -4,9 +4,9 @@ set -euo pipefail
 repo="$1"
 site="$2"
 branch=master
-title="SoundCloud Desktop"
+title="ByAzen"
 runtime_repo=https://dl.flathub.org/repo/flathub.flatpakrepo
-bundle=soundcloud-desktop.flatpak
+bundle=byazen.flatpak
 
 if [ -z "${GPG_FPR:-}" ]; then
   flatpak build-bundle "$repo" "$bundle" "$FLATPAK_APP_ID" "$branch" --runtime-repo="$runtime_repo"
@@ -37,25 +37,25 @@ mkdir -p "$site"
 cp -r "$repo" "$site/repo"
 rm -rf "$site/repo/tmp" "$site/repo/.lock"
 
-cat > "$site/soundcloud-desktop.flatpakrepo" <<REPO
+cat > "$site/byazen.flatpakrepo" <<REPO
 [Flatpak Repo]
 Title=$title
 Url=$repo_url
-Homepage=https://getsoundcloud.app/
-Comment=SoundCloud Desktop updates
+Homepage=https://github.com/gggvkvh405-rgb/Govno/releases/
+Comment=ByAzen updates
 DefaultBranch=$branch
 GPGKey=$gpg_key
 REPO
 
-cat > "$site/soundcloud-desktop.flatpakref" <<REF
+cat > "$site/byazen.flatpakref" <<REF
 [Flatpak Ref]
 Name=$FLATPAK_APP_ID
 Branch=$branch
 Title=$title
 Url=$repo_url
-Homepage=https://getsoundcloud.app/
+Homepage=https://github.com/gggvkvh405-rgb/Govno/releases/
 RuntimeRepo=$runtime_repo
-SuggestRemoteName=soundcloud-desktop
+SuggestRemoteName=byazen
 IsRuntime=false
 GPGKey=$gpg_key
 REF

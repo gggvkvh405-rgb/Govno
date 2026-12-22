@@ -115,7 +115,7 @@ pub(crate) fn create_miniplayer_surface(
     });
     let dark = host.themes().look().scheme != scd_themes::look::ResolvedScheme::White;
     let cfg = SurfaceConfig {
-        title: "SoundCloud Mini Player".to_owned(),
+        title: "ByAzen Mini Player".to_owned(),
         width: metrics.width,
         height: metrics.height,
         mode: WindowMode::Normal,

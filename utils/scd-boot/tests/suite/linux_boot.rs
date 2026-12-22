@@ -65,7 +65,7 @@ fn wipe_before_launch_removes_linux_webkitgtk_entries_and_preserves_siblings() {
     fs::create_dir_all(&cache).unwrap();
     fs::create_dir_all(&home).unwrap();
 
-    let handle = wipe_before_launch(&cache, &local, Some(&home), "com.soundcloud.desktop")
+    let handle = wipe_before_launch(&cache, &local, Some(&home), "app.byazen.desktop")
         .expect("wipe thread should spawn");
     handle.join().unwrap();
 
@@ -74,7 +74,7 @@ fn wipe_before_launch_removes_linux_webkitgtk_entries_and_preserves_siblings() {
     assert!(!local.join("hsts-storage.sqlite").exists());
     assert!(!local.join("cookies.trash-42").exists());
     assert!(local.join("state/settings.json").is_file());
-    assert!(wipe_before_launch(&cache, &local, Some(&home), "com.soundcloud.desktop").is_none());
+    assert!(wipe_before_launch(&cache, &local, Some(&home), "app.byazen.desktop").is_none());
 }
 
 fn run_case(case: &str, envs: &[(&str, Option<&str>)]) {
@@ -107,7 +107,7 @@ fn run_case(case: &str, envs: &[(&str, Option<&str>)]) {
 
 fn child_safe_render() {
     let dir = TempDir::new().unwrap();
-    let mut boot = BootState::init_early(vec!["soundcloud-desktop".into(), SAFE_RENDER_ARG.into()]);
+    let mut boot = BootState::init_early(vec!["byazen".into(), SAFE_RENDER_ARG.into()]);
     boot.apply_render_mode(dir.path());
     assert_eq!(std::env::var(WEBKIT_DISABLE_DMABUF_RENDERER).unwrap(), "1");
     assert_eq!(std::env::var(WEBKIT_DISABLE_COMPOSITING_MODE).unwrap(), "1");
@@ -140,7 +140,7 @@ fn child_safe_render() {
 }
 
 fn child_wayland_display() {
-    let _boot = BootState::init_early(vec!["soundcloud-desktop".into()]);
+    let _boot = BootState::init_early(vec!["byazen".into()]);
     assert_eq!(
         std::env::var(WEBKIT_DMABUF_RENDERER_FORCE_SHM).unwrap(),
         "1"
@@ -148,7 +148,7 @@ fn child_wayland_display() {
 }
 
 fn child_xdg_session_wayland() {
-    let _boot = BootState::init_early(vec!["soundcloud-desktop".into()]);
+    let _boot = BootState::init_early(vec!["byazen".into()]);
     assert_eq!(
         std::env::var(WEBKIT_DMABUF_RENDERER_FORCE_SHM).unwrap(),
         "1"
@@ -158,7 +158,7 @@ fn child_xdg_session_wayland() {
 fn child_software_flag() {
     let dir = TempDir::new().unwrap();
     save_flag_atomic(dir.path(), true).unwrap();
-    let mut boot = BootState::init_early(vec!["soundcloud-desktop".into()]);
+    let mut boot = BootState::init_early(vec!["byazen".into()]);
     boot.apply_render_mode(dir.path());
     assert!(boot.render_mode.launched_software);
     assert!(!boot.render_mode.safe_render);

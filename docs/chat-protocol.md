@@ -69,7 +69,7 @@ Verified across desktop and mobile targets with SQLite writes, FTS5 search, dele
 | macOS x86_64 | Cross from arm64, run under Rosetta | ok |
 | Linux amd64, arm64 | Release build (`.deb`) | ok |
 | Flatpak | GNOME 49 manifest | ok |
-| AUR `soundcloud-bin` | `.deb` unpacked like the PKGBUILD on Arch | ok |
+| AUR `byazen-bin` | `.deb` unpacked like the PKGBUILD on Arch | ok |
 | Arch source build | `cargo build --release` with makepkg.conf flags | ok |
 | Android | cargo-ndk 4.1.2, API 24, arm64-v8a, armeabi-v7a, x86_64, x86 | cdylib links, needs only libc, libm, libdl, exports no sqlite3 or crypto symbol |
 | iOS | xcframework, ios-arm64 and arm64 + x86_64 simulator | store test passes in the simulator |

@@ -3,7 +3,7 @@ name: Bug report
 about: Нашли баг? Создайте баг-репорт. Это позволит нам улучшить приложение
 title: "[BUG]"
 labels: bug, help wanted
-assignees: zxcloli666
+assignees: gggvkvh405-rgb
 
 ---
 
@@ -32,9 +32,9 @@ assignees: zxcloli666
 **Логи**
 Приложите файл `desktop.log`. Папку с ним открывает кнопка «Открыть папку» в Настройки → Общее → Диагностика.
 
-- Windows: `%LOCALAPPDATA%\com.soundcloud.desktop\logs`
-- macOS: `~/Library/Logs/com.soundcloud.desktop`
-- Linux: `~/.local/share/com.soundcloud.desktop/logs`
+- Windows: `%LOCALAPPDATA%\app.byazen.desktop\logs`
+- macOS: `~/Library/Logs/app.byazen.desktop`
+- Linux: `~/.local/share/app.byazen.desktop/logs`
 
 **Дополнительный контекст**
 Добавьте любую другую информацию о проблеме здесь.

@@ -20,7 +20,7 @@ use super::stealth;
 use crate::guard::{FetchRequest, FetchResponse};
 use crate::rules::{CloseRules, WindowEvent, WindowOpenOptions};
 
-const DEFAULT_TITLE: &str = "SoundCloud Sync";
+const DEFAULT_TITLE: &str = "ByAzen Sync";
 const MIN_WIDTH: f64 = 360.0;
 const MIN_HEIGHT: f64 = 480.0;
 

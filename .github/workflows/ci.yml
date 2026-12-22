@@ -233,7 +233,7 @@ jobs:
 
       - name: Native shell binary
         id: native
-        run: cargo build --offline -p scd-shell-native --bin soundcloud-desktop --message-format=json-render-diagnostics >> "$RUNNER_TEMP/build.json"
+        run: cargo build --offline -p scd-shell-native --bin byazen --message-format=json-render-diagnostics >> "$RUNNER_TEMP/build.json"
 
       - name: Stamp
         if: always()

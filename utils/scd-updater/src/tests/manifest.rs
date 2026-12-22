@@ -1,35 +1,35 @@
 use semver::Version;
 
-use crate::config::{MIRROR, UpdaterConfig};
+use crate::config::UpdaterConfig;
 use crate::kind::InstallKind;
 use crate::manifest::{Manifest, newer, parse_version, targets};
 use crate::mirror::{mirrored, origin_of};
 
-const DOWNLOAD: &str = "https://github.com/zxcloli666/SoundCloud-Desktop/releases/latest/download";
+const DOWNLOAD: &str = "https://github.com/gggvkvh405-rgb/Govno/releases/latest/download";
 
 const FILES: [(&str, &[&str]); 6] = [
     (
-        "soundcloud-desktop_9.2.0_x64-setup.exe",
+        "byazen_9.2.0_x64-setup.exe",
         &["windows-x86_64", "windows-x86_64-nsis"],
     ),
     (
-        "soundcloud-desktop_9.2.0_x64_en-US.msi",
+        "byazen_9.2.0_x64_en-US.msi",
         &["windows-x86_64-msi"],
     ),
     (
-        "soundcloud-desktop_9.2.0_amd64.AppImage",
+        "byazen_9.2.0_amd64.AppImage",
         &["linux-x86_64", "linux-x86_64-appimage"],
     ),
     (
-        "soundcloud-desktop_9.2.0_aarch64.AppImage",
+        "byazen_9.2.0_aarch64.AppImage",
         &["linux-aarch64", "linux-aarch64-appimage"],
     ),
     (
-        "soundcloud-desktop_9.2.0_arm64.app.tar.gz",
+        "byazen_9.2.0_arm64.app.tar.gz",
         &["darwin-aarch64", "darwin-aarch64-app"],
     ),
     (
-        "soundcloud-desktop_9.2.0_x64.app.tar.gz",
+        "byazen_9.2.0_x64.app.tar.gz",
         &["darwin-x86_64", "darwin-x86_64-app"],
     ),
 ];
@@ -39,7 +39,7 @@ fn released() -> String {
     for (file, keys) in FILES {
         let entry = serde_json::json!({
             "signature": format!("sig-{file}"),
-            "url": mirrored(MIRROR, &format!("{DOWNLOAD}/{file}")),
+            "url": mirrored("https://m.test", &format!("{DOWNLOAD}/{file}")),
         });
         for key in keys {
             platforms.insert((*key).to_owned(), entry.clone());
@@ -147,16 +147,13 @@ fn only_a_strictly_newer_version_is_an_update() {
 }
 
 #[test]
-fn both_manifest_endpoints_in_the_old_order() {
+fn only_the_own_manifest_endpoint_is_checked() {
     let config = UpdaterConfig::system(Some("key"));
     let github = format!("{DOWNLOAD}/latest.json");
-    assert_eq!(config.manifests.len(), 2);
+    assert_eq!(config.manifests.len(), 1);
     assert_eq!(config.manifests[0], github);
-    assert!(config.manifests[1].starts_with("https://images.scnative.dev/x-target/"));
-    assert_eq!(
-        origin_of(&config.manifests[1]).as_deref(),
-        Some(github.as_str())
-    );
+    assert!(config.mirror.is_empty());
+    assert!(config.release_en.is_none());
     assert_eq!(config.pubkey.as_deref(), Some("key"));
     assert!(UpdaterConfig::system(Some("  ")).pubkey.is_none());
     assert!(UpdaterConfig::disabled().manifests.is_empty());

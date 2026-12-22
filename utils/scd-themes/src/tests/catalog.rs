@@ -5,7 +5,7 @@ use serde_json::{Value, json};
 use crate::catalog::{file_url, index_url, local_name, parse_index, pick_description};
 use crate::rules::ThemeScheme;
 
-const RAW: &str = "https://raw.githubusercontent.com/zxcloli666/SoundCloud-Desktop";
+const RAW: &str = "https://raw.githubusercontent.com/gggvkvh405-rgb/Govno";
 
 fn sha(ch: char) -> String {
     std::iter::repeat_n(ch, 64).collect()
@@ -22,7 +22,7 @@ fn entry(overrides: Value) -> Value {
         "name": "Midnight",
         "description": { "ru": "Глубокий синий", "en": "Deep blue" },
         "version": "1.0.0",
-        "author": { "name": "SoundCloud Desktop", "github": "zxcloli666" },
+        "author": { "name": "ByAzen", "github": "gggvkvh405-rgb" },
         "license": "MIT",
         "accent": "#7aa2ff",
         "background": "#070a12",

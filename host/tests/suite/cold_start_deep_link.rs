@@ -125,7 +125,7 @@ async fn cold_start_sc_auth_deep_link_drains_on_phone_resume_to_callback_endpoin
         &api.base,
         &status,
         vec![
-            "soundcloud-desktop".to_owned(),
+            "byazen".to_owned(),
             "sc://auth?code=cold-code-7&state=cold-state-9".to_owned(),
         ],
     );

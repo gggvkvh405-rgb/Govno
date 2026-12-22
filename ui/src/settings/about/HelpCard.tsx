@@ -141,14 +141,6 @@ export const HelpCard = memo(function HelpCard() {
           onClick={() => void rpc('opener.open_url', { url: APP_LINKS.discord }).catch(() => {})}
         />
       </SettingsRow>
-      <SettingsRow title="Telegram" desc={t('stHelpTelegramDesc')}>
-        <SettingsButton
-          tone="quiet"
-          icon={<OpenExternalIcon size={13} />}
-          label="Telegram"
-          onClick={() => void rpc('opener.open_url', { url: APP_LINKS.telegram }).catch(() => {})}
-        />
-      </SettingsRow>
     </SettingsCard>
   );
 });

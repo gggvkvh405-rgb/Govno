@@ -11,12 +11,12 @@ use common::{Links, app_in, test_app};
 
 #[tokio::test]
 async fn two_instances_in_one_process_hand_off_args_link_and_focus() {
-    let (dir, _app, handle, links) = test_app(vec!["soundcloud-desktop".into()]);
+    let (dir, _app, handle, links) = test_app(vec!["byazen".into()]);
     let mut focus = handle.focus_requests();
 
     let data_dir = dir.path().to_path_buf();
     let forwarded = vec![
-        "soundcloud-desktop".into(),
+        "byazen".into(),
         NO_CUSTOM_CSS_ARG.into(),
         "sc://auth?code=c42&state=s99".into(),
     ];
@@ -39,11 +39,11 @@ async fn two_instances_in_one_process_hand_off_args_link_and_focus() {
 
 #[tokio::test]
 async fn second_instance_autostart_without_link_does_not_focus() {
-    let (dir, _app, handle, links) = test_app(vec!["soundcloud-desktop".into()]);
+    let (dir, _app, handle, links) = test_app(vec!["byazen".into()]);
     let mut focus = handle.focus_requests();
 
     let data_dir = dir.path().to_path_buf();
-    let forwarded = vec!["soundcloud-desktop".into(), LOGIN_ARG.into()];
+    let forwarded = vec!["byazen".into(), LOGIN_ARG.into()];
     let second = tokio::task::spawn_blocking(move || acquire(&data_dir, &forwarded))
         .await
         .unwrap()
@@ -98,7 +98,7 @@ async fn stale_lock_and_endpoint_after_crash_do_not_block_next_start() {
 #[tokio::test]
 async fn launch_args_and_open_urls_reach_the_sink_and_only_new_ones_focus() {
     let (_dir, _app, handle, links) = test_app(vec![
-        "soundcloud-desktop".into(),
+        "byazen".into(),
         NO_CUSTOM_CSS_ARG.into(),
         "sc://auth?code=cold&state=st1".into(),
     ]);
@@ -127,7 +127,7 @@ async fn launch_args_and_open_urls_reach_the_sink_and_only_new_ones_focus() {
 
 #[tokio::test]
 async fn a_launch_without_a_link_is_not_a_link_launch() {
-    let (_dir, _app, handle, links) = test_app(vec!["soundcloud-desktop".into(), LOGIN_ARG.into()]);
+    let (_dir, _app, handle, links) = test_app(vec!["byazen".into(), LOGIN_ARG.into()]);
     assert!(!handle.launched_by_link());
     assert!(links.seen().is_empty());
     handle.shutdown();
@@ -173,13 +173,13 @@ async fn wrong_token_on_local_channel_is_rejected() {
 fn linux_scheme_registration_writes_desktop_file_in_temp_dir() {
     let dir = tempfile::tempdir().unwrap();
     let mut config = scd_instance::InstanceConfig::in_dir(dir.path());
-    config.exe = Some("/opt/soundcloud/soundcloud-desktop".into());
+    config.exe = Some("/opt/soundcloud/byazen".into());
     scd_instance::register_scheme(&config).unwrap();
 
-    let path = dir.path().join("soundcloud-desktop-handler.desktop");
+    let path = dir.path().join("byazen-handler.desktop");
     let text = std::fs::read_to_string(&path).unwrap();
     assert!(text.contains("MimeType=x-scheme-handler/sc;\n"));
-    assert!(text.contains("Exec=\"/opt/soundcloud/soundcloud-desktop\" %u\n"));
+    assert!(text.contains("Exec=\"/opt/soundcloud/byazen\" %u\n"));
 }
 
 #[cfg(target_os = "windows")]
@@ -187,7 +187,7 @@ fn linux_scheme_registration_writes_desktop_file_in_temp_dir() {
 fn windows_scheme_registration_writes_reg_file_in_temp_dir() {
     let dir = tempfile::tempdir().unwrap();
     let mut config = scd_instance::InstanceConfig::in_dir(dir.path());
-    config.exe = Some(r"C:\Program Files\SoundCloud\soundcloud-desktop.exe".into());
+    config.exe = Some(r"C:\Program Files\SoundCloud\byazen.exe".into());
     scd_instance::register_scheme(&config).unwrap();
 
     let path = dir.path().join("sc.reg");

@@ -230,13 +230,13 @@ mod tests {
     #[test]
     fn builds_valid_deb_archive_layout() {
         let dir = tempfile::tempdir().unwrap();
-        let fake_bin = dir.path().join("soundcloud-desktop");
+        let fake_bin = dir.path().join("byazen");
         fs::write(&fake_bin, b"\x7fELFfake-binary").unwrap();
 
         let deb = build_deb(&fake_bin, "9.2.0", "amd64", dir.path(), None).unwrap();
         assert_eq!(
             deb.file_name().unwrap().to_str().unwrap(),
-            "soundcloud-desktop_amd64.deb"
+            "byazen_amd64.deb"
         );
         let bytes = fs::read(&deb).unwrap();
         assert!(bytes.starts_with(b"!<arch>\ndebian-binary   "));

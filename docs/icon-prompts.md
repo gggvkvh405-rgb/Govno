@@ -15,7 +15,7 @@ Generate the **app icon first**, pick a winner, then run the QR badge prompt wit
 ## 1. App Icon — main application icon
 
 ```
-Ultra-premium app icon for "SoundCloud Desktop", a high-fidelity desktop music player.
+Ultra-premium app icon for "ByAzen", a high-fidelity desktop music player.
 Squircle shape (iOS / visionOS rounded-square with continuous corner curvature, ~38%
 corner radius), 1024×1024 hero icon viewed straight-on, perfectly centered, ample
 padding so the icon reads at small sizes.

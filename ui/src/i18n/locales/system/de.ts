@@ -2,7 +2,7 @@ export const systemDe = {
   hsStarOfferTitle: 'Haupthost ist offline',
   hsStarOfferBody:
     'Der Haupthost ist down, aber der Star-Backup-Host läuft. Hol dir STAR direkt hier, wird sofort freigeschaltet und die App läuft über den Backup-Host weiter.',
-  hsStarOfferHow: 'In der App kaufen oder über Boosty / Discord:',
+  hsStarOfferHow: 'In der App kaufen oder über Discord:',
   hsAllDownTitle: 'Alle Hosts sind offline',
   hsAllDownBody:
     'Der Dienst ist vorübergehend nicht erreichbar, wir kümmern uns drum. Deine geladenen Tracks findest du in der Offline-Bibliothek.',
@@ -99,7 +99,7 @@ export const systemDe = {
   upHintDeb: 'Lade das neue Paket, installiere es über das aktuelle und starte die App neu:',
   upHintRpm: 'Lade das neue Paket, installiere es über das aktuelle und starte die App neu:',
   upHintAur:
-    'Über AUR installiert. Das Paket soundcloud-bin wird innerhalb einer Minute nach jedem Release aktualisiert, nutz einfach deinen AUR-Helper:',
+    'Über AUR installiert. Das Paket byazen-bin wird innerhalb einer Minute nach jedem Release aktualisiert, nutz einfach deinen AUR-Helper:',
   upHintFlatpak:
     'Über dein App-Center oder mit dem ersten Befehl aktualisieren. Steht dort nichts Neues, stammt diese Kopie aus einem älteren Bundle ohne Update-Quelle: Lade das neue Bundle und installiere es einmalig mit dem zweiten Befehl neu. Normales Drüberinstallieren scheitert mit "Directory not empty".',
   upHintSource: 'Dieser Build wurde aus dem Quellcode gebaut: führ git pull aus und bau ihn neu.',

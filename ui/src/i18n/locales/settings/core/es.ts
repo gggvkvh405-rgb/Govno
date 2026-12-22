@@ -31,7 +31,7 @@ export const settingsCoreEs = {
   stStartupLibrary: 'Biblioteca',
   stStartupSettings: 'Ajustes',
   stAutostart: 'Iniciar con el sistema',
-  stAutostartDesc: 'Abre SoundCloud Desktop automáticamente al iniciar sesión en tu equipo',
+  stAutostartDesc: 'Abre ByAzen automáticamente al iniciar sesión en tu equipo',
   stAutostartMin: 'Iniciar minimizado en la bandeja',
   stAutostartMinDesc:
     'La ventana no aparece al iniciar sesión, ábrela desde el icono de la bandeja',

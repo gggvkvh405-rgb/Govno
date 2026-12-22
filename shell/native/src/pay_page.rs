@@ -18,7 +18,7 @@ use wry::{NewWindowResponse, PageLoadEvent, WebView, WebViewBuilder};
 use crate::pay_visit::{OpenPayRequest, Visit};
 use crate::{UserEvent, icons, webview};
 
-const TITLE: &str = "SoundCloud Desktop";
+const TITLE: &str = "ByAzen";
 const SIZE: (f64, f64) = (480.0, 760.0);
 const MIN_SIZE: (f64, f64) = (360.0, 520.0);
 

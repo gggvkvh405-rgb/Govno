@@ -1,5 +1,5 @@
 export const ar = {
-  appName: 'SoundCloud',
+  appName: 'ByAzen',
   open: 'فتح',
   openApp: 'فتح التطبيق',
   close: 'إغلاق',

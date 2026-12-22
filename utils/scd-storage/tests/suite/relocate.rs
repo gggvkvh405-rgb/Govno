@@ -46,7 +46,7 @@ fn rejects_same_nested_including_subfolders_and_missing_targets() {
         Err(RelocateError::Missing)
     );
     assert_eq!(
-        validate_target(&active, Path::new("relative/SoundCloud Desktop")),
+        validate_target(&active, Path::new("relative/ByAzen")),
         Err(RelocateError::Missing)
     );
     assert_eq!(
@@ -184,10 +184,10 @@ fn config_save_leaves_no_temp_files() {
 #[test]
 fn detects_linux_document_portal_paths() {
     assert!(scd_storage::target::is_portal_path_linux(Path::new(
-        "/run/user/1000/doc/ab12cd/Music/SoundCloud Desktop"
+        "/run/user/1000/doc/ab12cd/Music/ByAzen"
     )));
     assert!(!scd_storage::target::is_portal_path_linux(Path::new(
-        "/run/user/1000/Music/SoundCloud Desktop"
+        "/run/user/1000/Music/ByAzen"
     )));
     assert!(!scd_storage::target::is_portal_path_linux(Path::new(
         "run/user/1000/doc/ab12cd"
@@ -202,7 +202,7 @@ fn rejects_document_portal_targets() {
     assert_eq!(
         validate_target(
             &active,
-            Path::new("/run/user/1000/doc/ab12cd/Music/SoundCloud Desktop")
+            Path::new("/run/user/1000/doc/ab12cd/Music/ByAzen")
         ),
         Err(RelocateError::Sandboxed)
     );

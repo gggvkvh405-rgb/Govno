@@ -26,11 +26,9 @@ export const authAr = {
   auErrLimitedTitle: 'تسجيل الدخول مقيد مؤقتاً',
   auErrLimitedDesc: 'يقيّد الخادم تسجيل الدخول حالياً. حاول مجدداً بعد {seconds} ث.',
   qrPullTitle: 'تسجيل الدخول بجهاز آخر',
-  qrPullSubtitle:
-    'افتح SoundCloud Desktop على هاتفك أو جهاز آخر مسجل الدخول بالفعل، ثم امسح هذا الرمز.',
+  qrPullSubtitle: 'افتح ByAzen على هاتفك أو جهاز آخر مسجل الدخول بالفعل، ثم امسح هذا الرمز.',
   qrPushTitle: 'إضافة جهاز آخر',
-  qrPushSubtitle:
-    'افتح SoundCloud Desktop على هاتفك (أو جهاز آخر) وامسح هذا الرمز لتسجيل الدخول هناك.',
+  qrPushSubtitle: 'افتح ByAzen على هاتفك (أو جهاز آخر) وامسح هذا الرمز لتسجيل الدخول هناك.',
   qrPreparing: 'جارٍ إنشاء رمز آمن...',
   qrExpiresIn: 'تنتهي الصلاحية خلال {seconds} ث',
   qrPullSuccess: 'تم تسجيل دخولك.',
