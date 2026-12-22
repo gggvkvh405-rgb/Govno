@@ -23,12 +23,15 @@ jobs:
           find out -type f | sort
       - name: commit exe files
         run: |
+          echo "::notice::diag: branch=$(git branch --show-current) sha=$(git rev-parse HEAD) remote=$(git remote get-url origin)"
           mkdir -p dist-exe
           find out -type f -name '*.exe' -exec cp {} dist-exe/ \;
           ls -la dist-exe
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist-exe
-          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "Add built ByAzen Windows exe artifacts [skip winbuild]"
-          git push
+          git add dist-exe 2>add.err || { echo "::error::git add failed: $(cat add.err)"; exit 1; }
+          git status --porcelain | head -10
+          if git diff --cached --quiet; then echo "::notice::nothing to commit"; exit 0; fi
+          git commit -m "Add built ByAzen Windows exe artifacts [skip winbuild]" 2>commit.err || { echo "::error::git commit failed: $(tr '\n' ' ' < commit.err)"; exit 1; }
+          git push 2>push.err || { echo "::error::git push failed: $(tr '\n' ' ' < push.err) remote=$(git remote get-url origin)"; exit 1; }
+          echo "::notice::delivered OK"
