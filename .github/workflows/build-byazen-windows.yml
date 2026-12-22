@@ -1,0 +1,88 @@
+name: Build ByAzen Windows .exe
+
+on:
+  push:
+    branches: [arena/0b4bc3dc-govno]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-byazen-windows-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Windows x86_64 .exe
+    runs-on: windows-latest
+    timeout-minutes: 180
+    env:
+      CARGO_INCREMENTAL: "0"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install protoc and nasm
+        shell: pwsh
+        run: |
+          $protoc = "$env:RUNNER_TEMP\protoc"
+          Invoke-WebRequest -Uri https://github.com/protocolbuffers/protobuf/releases/download/v33.1/protoc-33.1-win64.zip -OutFile "$protoc.zip"
+          Expand-Archive "$protoc.zip" -DestinationPath $protoc
+          Add-Content $env:GITHUB_PATH "$protoc\bin"
+          choco install nasm -y --no-progress
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: ui/pnpm-lock.yaml
+
+      - name: Build UI
+        working-directory: ui
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: Install Rust
+        run: bash scripts/ci-toolchain.sh
+
+      - name: Cache Cargo registry
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: ${{ runner.os }}-${{ runner.arch }}-cargo-reg-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-cargo-reg-
+
+      - name: Check sherpa-onnx native libraries
+        run: |
+          if [ ! -d target/sherpa-onnx-prebuilt ]; then
+            rm -rf target/debug/build/sherpa-onnx-sys-* target/debug/.fingerprint/sherpa-onnx-sys-* target/release/build/sherpa-onnx-sys-* target/release/.fingerprint/sherpa-onnx-sys-*
+          fi
+
+      - name: Build app
+        run: cargo build --release -p scd-shell-native --bin byazen
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          version=$(sed -n 's/^version *= *"\([^"]*\)".*/\1/p' Cargo.toml | head -1)
+          short=$(printf '%s' "$GITHUB_SHA" | cut -c1-9)
+          tag="win64-$RUN_ID"
+          title="ByAzen v$version-dev-g$short for Windows x86_64"
+          notes=$(printf 'Unsigned test build of ByAzen (Windows x86_64).\n\nCommit: %s\nBranch: %s\nRun: %s\n\nSmartScreen may warn because the binary is not signed.' "$GITHUB_SHA" "$GITHUB_REF_NAME" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$RUN_ID")
+          gh release delete "$tag" --yes --cleanup-tag || true
+          gh release create "$tag" target/release/byazen.exe --title "$title" --notes "$notes" --target "$GITHUB_SHA"
+          gh release view "$tag" --json url -q .url
