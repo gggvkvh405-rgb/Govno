@@ -3,3 +3,4 @@ yt-dlp[default]
 pywebview>=6.0
 requests
 PySocks
+mutagen

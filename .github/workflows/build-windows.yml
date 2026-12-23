@@ -1,0 +1,66 @@
+name: Build ByAzen Windows .exe
+
+# Собирает Windows-версию ByAzen (папку программы + установщик Inno Setup)
+# на GitHub-раннере: python build.py сам требует Windows (PyInstaller не кросс-компилирует).
+# Запуск: вручную (workflow_dispatch) — артефакт с .exe можно скачать со страницы запуска.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: x64
+          cache: pip
+
+      - name: Deno (нужен yt-dlp для YouTube, build.py кладёт deno.exe рядом с программой)
+        uses: denoland/setup-deno@v2
+
+      - name: Inno Setup (установщик собирает build.py через ISCC.exe)
+        shell: pwsh
+        run: |
+          winget install --id JRSoftware.InnoSetup --exact --accept-package-agreements --accept-source-agreements --disable-interactivity
+          $iscc = @(
+            "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe",
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) { throw "ISCC.exe не нашёлся после установки Inno Setup" }
+          Write-Host "ISCC: $iscc"
+
+      - name: Зависимости
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Сборка (PyInstaller + установщик)
+        shell: pwsh
+        run: python build.py
+
+      - name: Портативная zip-версия папки программы
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path build.py -Pattern 'VERSION = "(.*)"').Matches.Groups[1].Value
+          Compress-Archive -Path "dist\ByAzen" -DestinationPath "dist\ByAzen-$version-portable.zip"
+
+      - name: Артефакт с готовыми файлами
+        uses: actions/upload-artifact@v4
+        with:
+          name: ByAzen-windows-x64
+          path: |
+            dist/ByAzenSetup-*.exe
+            dist/ByAzenSetup-*.exe.sha256
+            dist/ByAzen-*-portable.zip
+          if-no-files-found: error
