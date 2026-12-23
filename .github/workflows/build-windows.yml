@@ -2,10 +2,15 @@ name: Build ByAzen Windows .exe
 
 # Собирает Windows-версию ByAzen (папку программы + установщик Inno Setup)
 # на GitHub-раннере: python build.py сам требует Windows (PyInstaller не кросс-компилирует).
-# Запуск: вручную (workflow_dispatch) — артефакт с .exe можно скачать со страницы запуска.
+# Запуск: вручную (workflow_dispatch), либо пуш тега build-* (так собирают
+# с неосновной ветки: workflow_dispatch виден только после попадания файла в main).
+# Артефакт с .exe можно скачать со страницы запуска.
 
 on:
   workflow_dispatch:
+  push:
+    tags:
+      - "build-*"
 
 permissions:
   contents: read
