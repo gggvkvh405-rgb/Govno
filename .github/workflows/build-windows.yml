@@ -20,6 +20,12 @@ jobs:
   build:
     runs-on: windows-latest
     timeout-minutes: 45
+    env:
+      # Консоль раннера — cp1252: без этого PyInstaller падает с UnicodeEncodeError
+      # (charmap), едва в логе встречается кириллица. У автора на русской Windows
+      # консоль cp1251, поэтому там собиралось и без этого.
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
     steps:
       - uses: actions/checkout@v4
 
@@ -65,7 +71,7 @@ jobs:
         run: |
           if (Test-Path build-output.txt) {
             Get-Content build-output.txt -Tail 120 |
-              Select-String -Pattern 'error|Error|ERROR|Traceback|Exception|failed' |
+              Select-String -Pattern 'ERROR|Traceback|Error:' |
               Select-Object -First 25 |
               ForEach-Object { Write-Host "::error::build.py: $($_.Line.Trim())" }
           }
