@@ -11,9 +11,10 @@ on:
   push:
     tags:
       - "build-*"
+      - "v*"
 
 permissions:
-  contents: read
+  contents: write   # релиз по тегу v* публикует сам раннер
 
 jobs:
   build:
@@ -48,11 +49,36 @@ jobs:
         shell: pwsh
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt pyinstaller
+          pip install -r requirements.txt pyinstaller yt-dlp-ejs
 
       - name: Сборка (PyInstaller + установщик)
         shell: pwsh
-        run: python build.py
+        run: |
+          python build.py *> build-output.txt
+          $code = $LASTEXITCODE
+          Get-Content build-output.txt -Tail 80
+          if ($code -ne 0) { exit $code }
+
+      - name: Ошибки сборки в аннотации (если упала)
+        if: failure()
+        shell: pwsh
+        run: |
+          if (Test-Path build-output.txt) {
+            Get-Content build-output.txt -Tail 120 |
+              Select-String -Pattern 'error|Error|ERROR|Traceback|Exception|failed' |
+              Select-Object -First 25 |
+              ForEach-Object { Write-Host "::error::build.py: $($_.Line.Trim())" }
+          }
+
+      - name: Debug-артефакт (лог и warn-файл PyInstaller)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-debug-log
+          path: |
+            build-output.txt
+            build/**/warn-*.txt
+          if-no-files-found: ignore
 
       - name: Портативная zip-версия папки программы
         shell: pwsh
@@ -69,3 +95,17 @@ jobs:
             dist/ByAzenSetup-*.exe.sha256
             dist/ByAzen-*-portable.zip
           if-no-files-found: error
+
+      # Релиз собирает и публикует сам раннер — так .exe сразу появляется
+      # по адресу releases/download/<тег>/ByAzenSetup-<версия>.exe.
+      - name: Публикация GitHub Release (только для тегов v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ByAzen ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            dist/ByAzenSetup-*.exe
+            dist/ByAzenSetup-*.exe.sha256
+            dist/ByAzen-*-portable.zip
