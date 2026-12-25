@@ -12,6 +12,14 @@ final class DeezerClient {
     List<Track> search(String query) throws Exception {
         String url = "https://api.deezer.com/search/track?q="
                 + URLEncoder.encode(query, "UTF-8") + "&limit=20";
+        return parse(url);
+    }
+
+    List<Track> chart() throws Exception {
+        return parse("https://api.deezer.com/chart/0/tracks?limit=20");
+    }
+
+    private List<Track> parse(String url) throws Exception {
         Http.Response response = Http.get(url);
         if (!response.isOk()) {
             throw new IOException("Deezer HTTP " + response.status);
