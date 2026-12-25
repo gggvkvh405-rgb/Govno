@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+}
+
+/* Warm Sandstone Paper (Monte × Notion × monopo) */
+:root {
+  --background: #F5F1E8;
+  --foreground: #141210;
+  --surface: #EDE7DA;
+  --surface-2: #E4DCCB;
+  --muted: #E7E0D2;
+  --muted-foreground: rgba(20, 18, 16, 0.56);
+  --border: rgba(20, 18, 16, 0.10);
+  --border-strong: rgba(20, 18, 16, 0.22);
+  --primary: #141210;
+  --primary-foreground: #F5F1E8;
+  --accent: #C4552D;
+  --accent-foreground: #FAF7F2;
+}
+
+/* Warm Obsidian & Molten Ember (Ciridae × monopo saigon × ByAzen) */
+.dark {
+  --background: #0A0908;
+  --foreground: #F5F2EB;
+  --surface: #12100E;
+  --surface-2: #1B1815;
+  --muted: #171512;
+  --muted-foreground: rgba(245, 242, 235, 0.56);
+  --border: rgba(245, 242, 235, 0.09);
+  --border-strong: rgba(245, 242, 235, 0.20);
+  --primary: #F5F2EB;
+  --primary-foreground: #0A0908;
+  --accent: #D96B43;
+  --accent-foreground: #0A0908;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: clip;
+    transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}

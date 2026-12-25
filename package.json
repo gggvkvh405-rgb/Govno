@@ -1,0 +1,22 @@
+{
+  "name": "byazen-music",
+  "version": "0.3.0",
+  "description": "Minimalist Tauri desktop music player with SoundCloud & Spotify parsing",
+  "webUpdater": {
+    "repo": "ByAzen/web-player"
+  },
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "web": "node server.js",
+    "test": "node scripts/smoke-test.js",
+    "build:portable": "powershell -ExecutionPolicy Bypass -File scripts/build-portable.ps1",
+    "build:installer": "powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.5.0"
+  },
+  "dependencies": {
+    "youtubei.js": "^18.3.0"
+  }
+}

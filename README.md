@@ -1,233 +1,150 @@
 <div align="center">
-  <img width="600" src="assets/branding/spotube_banner.png" alt="ByAzen Logo">
 
-A cross-platform extensible open-source music streaming platform.<br>
-Bring your own music metadata/playlist/audio-source with plugins created by community or by
-yourself. A small step towards the decentralized music streaming era!
+<br />
 
-<a href="https://spotube.org"><img alt="Visit the website" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/documentation/website_vector.svg"></a>
-<a href="https://discord.gg/uJ94vxB6vg"><img alt="Discord Server" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/social/discord-plural_vector.svg"></a>
+<img src="docs/logo.png" width="84" height="84" alt="ByAzen" />
 
-<a href="https://patreon.com/krtirtho"><img alt="Support me on Patron" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/patreon-singular_vector.svg"></a>
-<a href="https://www.buymeacoffee.com/krtirtho"><img alt="Buy me a Coffee" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/buymeacoffee-singular_vector.svg"></a>
+<h1>ByAzen</h1>
 
-[![HackerNews](https://hackerbadge.vercel.app/api?id=39066136&type=dark)](https://news.ycombinator.com/item?id=39066136)
+<p>
+  <strong>Минималистичный десктопный музыкальный плеер для Windows.</strong><br />
+  SoundCloud · Spotify / Deezer · Локальные FLAC / MP3 · Рекомендации <strong>Silk</strong> · Live Lyrics
+</p>
 
-<a href="https://opencollective.com/spotube"><img src="https://opencollective.com/spotube/donate/button.png?color=blue" alt="Donate to our Open Collective" height="45"></a>
+<p>
+  <a href="https://github.com/ByAzen/web-player/releases/latest">
+    <img src="https://img.shields.io/github/v/release/ByAzen/web-player?style=flat-square&label=release&color=18181b&labelColor=09090b" alt="Release" />
+  </a>
+  <a href="https://github.com/ByAzen/web-player/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/ByAzen/web-player/ci.yml?branch=main&style=flat-square&label=ci&labelColor=09090b" alt="CI" />
+  </a>
+  <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-18181b?style=flat-square&labelColor=09090b" alt="Windows" />
+  <img src="https://img.shields.io/badge/Zero--VPN-DoH%20%2B%20DPI-18181b?style=flat-square&labelColor=09090b" alt="Zero-VPN" />
+  <img src="https://img.shields.io/badge/Tauri%20v2-Node.js-18181b?style=flat-square&labelColor=09090b" alt="Tauri v2" />
+</p>
 
----
+<br />
 
-![ByAzen Desktop](assets/feature-graphics/readme-hero.png)
-![ByAzen Mobile](assets/feature-graphics/readme-mobile.png)
+<p>
+  <a href="https://github.com/ByAzen/web-player/releases/latest">
+    <img src="https://img.shields.io/badge/%E2%AC%87%20%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20Windows-ByAzen--Setup--0.3.0.exe-ffffff?style=for-the-badge&labelColor=09090b" alt="Download Installer" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/ByAzen/web-player/releases/download/v0.3.0/ByAzen-portable.zip">
+    <img src="https://img.shields.io/badge/Portable-ZIP-27272a?style=for-the-badge&labelColor=09090b" alt="Download Portable ZIP" />
+  </a>
+</p>
 
-****</div>
+<br />
 
-## 🌃 Features
+<img src="docs/screenshots/home.png" alt="ByAzen — Главный экран" width="100%" />
 
-- 🧩 Plugin powered, supports any platform or custom music service through plugins.
-- 🗺️ Community driven plugins for popular platforms or create your own.
-- ⬇️ Freely downloadable tracks with tagged **metadata**.
-- 🖥️ 📱 Cross-platform support.
-- 🪶 Small size & less data usage.
-- 🕒 Time synced lyrics regardless of the plugin support.
-- ✋ No telemetry, diagnostics or user data collection.
-- 🚀 Native performance.
-- 📖 Open source/libre software.
-- 🔉 Playback control is done locally, not on the server.
+</div>
 
-### ⬇️ Download
+<br />
 
-Download ByAzen from the Official Website: https://spotube.org
+## Интерфейс
 
-### 🔄 Nightly Builds
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/lyrics.png" alt="Live Lyrics и виниловая дека" />
+      <br />
+      <strong>Live Lyrics + Винил</strong><br />
+      <sub>Синхронизированный текст с переводом на русский и адаптивным фоном под обложку</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/silk.png" alt="Интерактивная паутина Silk" />
+      <br />
+      <strong>Паутина Silk</strong><br />
+      <sub>Интерактивный граф рекомендаций с фильтрами вайба, языка и глубины открытий</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/settings.png" alt="12 WebGL-шейдеров" />
+      <br />
+      <strong>12 WebGL-шейдеров и пресеты</strong><br />
+      <sub>Aurora, Dither, Grainient, CRT Warp, ASCII, свои фото / GIF / видео и импорт <code>.webbg</code></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/milk.png" alt="Молочная тема Milk" />
+      <br />
+      <strong>Dark · Milk · Light</strong><br />
+      <sub>Три темы, гибкая рамка окна, настройка дока, HSV-палитры и атмосфера (снег / дождь)</sub>
+    </td>
+  </tr>
+</table>
 
-Grab the latest nightly builds of
-ByAzen [from the Offical Website](https://spotube.org/downloads/nightly).
+<br />
 
-<details>
-<summary>
-<h3 style="display: inline;">🕳️ Building from source [Click to expand]</h3>
-</summary>
-<hr/>
-<a href="https://github.com/team-spotube/spotube/actions"><img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/KRTirtho/spotube/spotube-release-binary.yml?+label=Build%20Status"></a>
+## Что внутри
 
-ByAzen is a Compose Multiplatform app.
+- **Работает без VPN и API-ключей** — встроенный локальный прокси с прямым IPv4 DoH (`1.1.1.1`, `8.8.8.8`, `94.140.14.14`) и адаптивной фрагментацией пакетов без драйверов и прав администратора. При желании в настройках доступны режимы *Прямой*, *Proxy* и свой *Cloudflare Worker Relay*.
+- **SoundCloud + Spotify / Deezer + Локальные файлы** — единый поиск, страницы артистов и альбомов, импорт плейлистов по ссылке, локальные папки `FLAC / MP3 / WAV / M4A` и офлайн-сохранение треков.
+- **Система рекомендаций Silk** — подбирает треки по лайкам, тегам, BPM и радио от любого трека; режимы *Знакомое / Баланс / Открытия*, умные миксы на Главной и чёрный список артистов и треков.
+- **Dual-Deck аудиодвижок** — Gapless и Crossfade, 8-полосный EQ с пресетами, выравнивание громкости, скорость `0.75x–1.25x`, реверб, бинауральный Crossfeed, A–B петля, обрезка интро/аутро и игровой **Auto-Duck (WASAPI)** при голосе в Discord.
+- **Живой визуал и Discord RPC** — синхронизированные тексты (`LRCLIB` / `Musixmatch` / `NetEase`), 12 шейдеров, кастомные фоны и отображение текущего трека в Discord.
+- **Локальность и автообновление** — без регистрации и телеметрии: вся библиотека хранится локально в `data\`, а новые версии устанавливаются в один клик в **Настройки → Обновление ByAzen**.
 
-### 1. Prerequisites
+<br />
 
-- **JDK 21** to run Gradle (the Gradle daemon JDK and GraalVM are provisioned automatically).
-- **Rust** (`rustup` + `cargo`), for the `composeApp` library built
-  through [Gobley](https://gobley.dev).
-- **Android SDK**, only for Android builds.
-- **[ComposeNativeWebview](https://github.com/kdroidFilter/ComposeNativeWebview)**, which isn't on
-  Maven Central yet. Clone it at the commit pinned as `COMPOSE_WEBVIEW_COMMIT` in [
-  `spotube-release-binary.yml`](.github/workflows/spotube-release-binary.yml) and run
-  `./gradlew publishToMavenLocal` in it.
-- **Linux only: runtime libraries, including VLC.** Needed to run the app, including
-  `:composeApp:run`:
+## Установка
 
-  | Distro                   | Command                                                                                                                                                          |
-  | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-  | Debian/Ubuntu            | `sudo apt-get install libvlc5 vlc-plugin-base libwebkit2gtk-4.1-0 libgtk-3-0 libasound2 libgl1 libxtst6 libxi6 libxrender1`                                      |
-  | Fedora                   | `sudo dnf install vlc-libs webkit2gtk4.1 gtk3 alsa-lib mesa-libGL libXtst libXi libXrender` (`vlc-libs` needs [RPM Fusion](https://rpmfusion.org/Configuration)) |
-  | Arch / CachyOS / Manjaro | `sudo pacman -S vlc webkit2gtk-4.1 gtk3 alsa-lib libglvnd libxtst libxi libxrender`                                                                              |
-  | openSUSE                 | `sudo zypper install libvlc5 libwebkit2gtk-4_1-0 libgtk-3-0 libasound2 Mesa-libGL1 libXtst6 libXi6 libXrender1`                                                  |
+| Вариант | Файл | Как работает |
+|---|---|---|
+| **Установщик** *(рекомендуется)* | [`ByAzen-Setup-0.3.0.exe`](https://github.com/ByAzen/web-player/releases/download/v0.3.0/ByAzen-Setup-0.3.0.exe) | Ставится в `%LOCALAPPDATA%\Programs\ByAzen` без прав администратора, создаёт ярлыки и сохраняет `data\` при обновлениях. |
+| **Портативная версия** | [`ByAzen-portable.zip`](https://github.com/ByAzen/web-player/releases/download/v0.3.0/ByAzen-portable.zip) | Распакуй в любую папку и запусти `ByAzen.exe` — `node.exe` и `yt-dlp.exe` уже встроены. |
 
-  On Ubuntu 24.04+/Debian 13, `libgtk-3-0` and `libasound2` are `libgtk-3-0t64` and `libasound2t64`;
-  apt resolves this itself.
-
-### 2. Run in development
-
-Desktop (JVM), fastest edit/run loop
-```bash
-./gradlew :composeApp:run
-```
-
-Android debug APK
-```bash
-./gradlew :composeApp:assembleStableDebug
-```
-> Use `./gradlew :composeApp:assembleNightlyDebug` for the nightly channel.
-
-Development builds stay fast: the release-only optimizations below are skipped.
-
-### 3. Build the desktop app
-
-A native build takes **about 10 minutes**, uses **every CPU core** and peaks at **~15 GB of RAM**.
-It only happens for the tasks below, never for `run`.
-
-**Native toolchain** (Nucleus downloads GraalVM CE on the first build; set `GRAALVM_HOME` to use
-your own):
-
-| OS      | Requirements                                                                                                                                                                                                                                                    |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Linux   | `gcc`, `zlib` headers, `patchelf`; `rpm` for `.rpm`, `fuse` + `zstd` for `.AppImage`. <br/>Debian/Ubuntu: `sudo apt-get install build-essential zlib1g-dev patchelf rpm fuse zstd`. <br/>Fedora: `sudo dnf install gcc zlib-devel patchelf rpm-build fuse zstd` |
-| macOS   | Xcode Command Line Tools (`xcode-select --install`)                                                                                                                                                                                                             |
-| Windows | Visual Studio Build Tools with "Desktop development with C++" (use an "x64 Native Tools" prompt if `native-image` can't find MSVC)                                                                                                                              |
-
-**Build and run the app folder:**
-
-```bash
-./gradlew :composeApp:createGraalvmNativeDistributable
-```
-> Output folder: composeApp/build/compose/binaries/main/graalvm-app/
-
-Build and launch in one step
-```bash
-./gradlew :composeApp:runGraalvmNativeDistributable
-```
-
-Keep the `spotube` binary next to the libraries it was built with; it loads them from its own
-folder.
-
-**Installers** (each OS builds only its own):
-
-| OS               | Command                                                                 |
-| ---------------- | ----------------------------------------------------------------------- |
-| Linux            | `./gradlew :composeApp:packageGraalvmDeb :composeApp:packageGraalvmRpm` |
-| Linux (AppImage) | `./gradlew :composeApp:packageGraalvmAppImage -PappImage=true`          |
-| Windows          | `./gradlew :composeApp:packageGraalvmExe` (or `packageGraalvmMsi`)      |
-| macOS            | `./gradlew :composeApp:packageGraalvmDmg`                               |
-> Output folder: `composeApp/build/compose/binaries/main/graalvm-<format>`
-
-> [!Tip]
-> Add `-Pnightly=true` for the nightly channel (separate icons and name).
+<br />
 
 <details>
-<summary>How the Linux AppImage bundle works</summary>
+<summary><strong>Горячие клавиши</strong></summary>
 
-- [`DownloadLinuxGtkBundleTask`](buildSrc/src/main/kotlin/org/spotube/gradle/DownloadLinuxGtkBundleTask.kt)
-  downloads the Ubuntu 24.04 packages (audio-only VLC via
-  [vlcj-bundler](https://github.com/team-spotube/vlcj-bundler-gradle-plugin), GTK 3, WebKitGTK 4.1,
-  glib-networking), keeps only what GTK/WebKit reach and relocates the libraries with `patchelf`.
-  Needs `ar`, `tar`, `zstd`, `readelf`, `patchelf`.
-- WebKitGTK has its helper-process path compiled in, so
-  [`AppImageEnvironment`](composeApp/src/jvmMain/kotlin/org/spotube/spotube/core/appimage/AppImageEnvironment.kt)
-  patches it to a relative path and moves to that directory at startup. It also sets
-  `GIO_EXTRA_MODULES` and `WEBKIT_DISABLE_DMABUF_RENDERER=1` (the bundled WebKitGTK 2.44 never
-  paints against a newer host Mesa).
-- `main()` must call `GraalVmInitializer.initialize()` first: the VLC loader and the environment
-  setup read `compose.application.resources.dir`.
+<br />
+
+| Комбинация | Действие |
+|---|---|
+| `Space` | Плей / пауза |
+| `←` / `→` | Перемотка `±5 сек` |
+| `Ctrl + K` | Быстрый поиск |
+| `Ctrl + Alt + Space` | Глобальный плей / пауза поверх игр и окон |
+| `Ctrl + Alt + ←` / `→` | Глобальный предыдущий / следующий трек |
 
 </details>
 
-### 4. Native build breaks, JVM works
+<details>
+<summary><strong>Свой Cloudflare Worker Relay (опционально)</strong></summary>
 
-A native image is a closed world: everything reached through reflection, JNI or JNA (vlcj, Zipline,
-NewPipe, ktor, datastore, ...) must be declared at build time. Nucleus generates most of it; the
-rest lives in [`composeApp/graalvm/reachability-metadata.json`](composeApp/graalvm/reachability-metadata.json).
+<br />
 
-Symptoms: `ClassNotFoundException`, `NoSuchMethodException` or `MissingReflectionRegistrationError`
-in the native binary, while `:composeApp:run` works.
+Встроенный режим `Локальный` работает без внешних серверов. Если нужен собственный ретранслятор:
 
-1. `./gradlew :composeApp:runWithNativeAgent` starts the app on the JVM with GraalVM's tracing agent.
-2. Use the broken feature, then **close the window normally**. Ctrl+C discards the recording.
-3. Commit the updated JSON in `composeApp/graalvm/` and rebuild.
-
-> [!Tip]
-> `./gradlew :composeApp:runGraalvmNative` is a faster debug loop: a quick `-Ob` build that names the
-> missing registration.
-
-> [!Warning]
-> Keep the hand-written `uk.co.caprica.vlcj.binding.lib.LibVlc` entry, or playback fails to initialize.
-
-### 5. Production vs development builds
-
-Production mode turns on automatically for `package*`, `create*`, `notarize*` and
-`nativeImageCompile` tasks. Force it with `-Pproduction=true|false`.
-
-| Area        | Development            | Production                                                                                                               |
-| ----------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Rust lib    | fast `debug` profile   | `release` with LTO and stripping (31 MB → 1.8 MB)                                                                        |
-| Desktop app | hot-reloadable JVM app | size-optimized (`-Os`) GraalVM native image                                                                              |
-| Native libs | all                    | host OS/CPU only; Skia loaded from `lib/`; on Linux ~10 KB `libjvm.so`/`libjava.so` shims instead of the JDK's 28 MB one |
-
-Android picks the Rust profile from its build type.
-
-### 6. Releases
-
-Run [`spotube-release-binary.yml`](.github/workflows/spotube-release-binary.yml) manually
-(`workflow_dispatch`) as `stable`, `beta` or `nightly`.
-
-- **Beta:** the stable build as a draft, tagged `v<version>-beta.N`. Set `betaNumber` in
-  `composeApp/build.gradle.kts` to N, and back to `null` for stable.
-- **Desktop:** each platform (Linux x86_64 and aarch64, Windows, macOS Apple silicon and Intel) builds its installers on its
-  own runner.
-- **Android:** a signed APK.
+1. Создай Worker в Cloudflare и вставь код из [`worker/relay.js`](worker/relay.js).
+2. Укажи URL в **Настройки → Сеть → Relay** (или положи ссылку в файл `relay.txt` рядом с `ByAzen.exe`).
 
 </details>
-<hr/>
 
-## 📚 Resources
+<details>
+<summary><strong>Сборка из исходников и выпуск релизов</strong></summary>
 
-**Core stack**
-- [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform.html)
-- [Compose Multiplatform](https://www.jetbrains.com/compose-multiplatform/)
-- [Compose Hot Reload](https://github.com/JetBrains/compose-hot-reload)
-- [Koin for KMP](https://insert-koin.io/docs/reference/koin-mp/kmp)
-- [Ktor client](https://ktor.io/docs/client-create-multiplatform-application.html)
-- [DataStore for KMP](https://developer.android.com/kotlin/multiplatform/datastore)
+<br />
 
-**Desktop and native**
-- [Nucleus](https://github.com/kdroidFilter/Nucleus): desktop packaging and GraalVM integration
-- [ComposeNativeWebview](https://github.com/kdroidFilter/ComposeNativeWebview)
-- [GraalVM Native Image](https://www.graalvm.org/latest/reference-manual/native-image/) and its
-  [reachability metadata](https://www.graalvm.org/latest/reference-manual/native-image/metadata/)
-- [Gobley](https://gobley.dev): Rust in Kotlin Multiplatform
-- [vlcj](https://github.com/caprica/vlcj): VLC bindings for audio playback
+Требуется **Node.js 20+**, **Rust / Cargo** и **WebView2** (предустановлен в Windows 10/11).
 
-**Plugins**
-- [Zipline](https://github.com/cashapp/zipline): runs the JS plugins
+```powershell
+npm install
+npm run web              # локальный сервер http://127.0.0.1:3000
+npm test                 # smoke-тесты
+npm run build:installer  # сборка ByAzen-Setup-<ver>.exe и ByAzen-portable.zip в dist\
+```
 
-## 👥 The ByAzen team
+**Автоматический релиз через GitHub Actions:** обнови версию в `package.json`, `src-tauri/tauri.conf.json` и `src-tauri/Cargo.toml`, поставь тег `vX.Y.Z` и запушь — workflow сам соберёт `ByAzen.exe`, `ByAzen-Setup-X.Y.Z.exe`, `ByAzen-portable.zip` и опубликует GitHub Release.
 
-- [Kingkor Roy Tirtho](https://github.com/team-spotube) - The Founder, Maintainer and Lead Developer
-- [Owen Connor](https://github.com/owencz1998) - The Cool Discord Moderator
-- [Piotr Rogowski](https://github.com/karniv00l) - The MacOS Developer
-- [Rusty Apple](https://github.com/RustyApple) - The Mysterious Unknown Guy
+</details>
 
-## 💼 License
+<br />
 
-ByAzen is open source and licensed under the [AGPL-3.0-or-later](/LICENSE) License.
-
-<div align="center"><h4>© Copyright ByAzen 2026</h4></div>
+<div align="center">
+  <sub><a href="https://byazen.github.io/web-player/">Сайт</a> · <a href="https://github.com/ByAzen/web-player/releases">Releases</a> · Windows 10 / 11 · Tauri v2 + Node.js</sub>
+</div>
