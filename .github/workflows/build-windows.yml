@@ -23,31 +23,56 @@ jobs:
         with:
           targets: x86_64-pc-windows-gnu
 
-      - name: Install MinGW-w64 (UCRT64 gcc/binutils for tools/mingw64)
+      - name: Install MinGW-w64 (MINGW64 gcc/binutils for tools/mingw64)
         uses: msys2/setup-msys2@v2
         with:
-          msystem: UCRT64
+          msystem: MINGW64
           install: >-
-            mingw-w64-ucrt-x86_64-gcc
-            mingw-w64-ucrt-x86_64-binutils
-          location: C:\msys64
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-binutils
 
       - name: Prepare build inputs
         shell: pwsh
         run: |
-          $ErrorActionPreference = 'Stop'
+          $ErrorActionPreference = 'Continue'
+          Write-Host "CARGO/RUSTC on PATH:"
+          where.exe cargo
+          where.exe rustc
+          rustc --version
+          cargo --version
+          rustup target list --installed
           # src/main.rs includes tools/local.json at compile time; the template keeps secrets empty.
           if (!(Test-Path tools/local.json)) {
             Copy-Item tools/local.example.json tools/local.json
           }
+          # Locate the MinGW-w64 root installed above (its drive depends on the runner image).
+          $gccCandidates = @(
+            'C:\msys64\mingw64\bin\gcc.exe',
+            'D:\msys64\mingw64\bin\gcc.exe',
+            'C:\msys64\ucrt64\bin\gcc.exe',
+            'D:\msys64\ucrt64\bin\gcc.exe',
+            'C:\tools\mingw64\bin\gcc.exe'
+          )
+          $gcc = $gccCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (!$gcc) {
+            $cmd = Get-Command gcc.exe -ErrorAction SilentlyContinue
+            if ($cmd) { $gcc = $cmd.Source }
+          }
+          if (!$gcc) {
+            Write-Host "gcc.exe not found in MSYS2 locations, installing Chocolatey MinGW:"
+            choco install mingw -y --no-progress
+            $gcc = 'C:\tools\mingw64\bin\gcc.exe'
+          }
+          if (!(Test-Path $gcc)) { throw "gcc.exe still not found (looked in: $($gccCandidates -join ', '))" }
+          $mingwRoot = Split-Path (Split-Path $gcc)
+          Write-Host "MinGW root: $mingwRoot"
+          & $gcc --version
           # build.ps1 expects a real tools/mingw64 directory (gcc under bin/).
           if (!(Test-Path tools/mingw64)) {
-            New-Item -ItemType Junction -Path tools/mingw64 -Target C:\msys64\ucrt64 | Out-Null
+            New-Item -ItemType Junction -Path tools/mingw64 -Target $mingwRoot | Out-Null
           }
           Get-ChildItem tools/mingw64/bin/gcc.exe | Select-Object FullName
-          rustc --version
-          cargo --version
-          rustup target list --installed
+          & tools/mingw64/bin/gcc.exe --version
 
       - name: Build release (tests + cargo build, same as build.ps1)
         shell: pwsh
@@ -63,6 +88,21 @@ jobs:
           Get-ChildItem portable, *.zip -ErrorAction SilentlyContinue |
             Select-Object FullName, Length
           Get-FileHash portable\ByAzen.exe -Algorithm SHA256
+
+      # Commit the built exe back to this branch (GITHUB_TOKEN pushes do not retrigger this workflow).
+      - name: Commit exe back to branch (dist/)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item portable/ByAzen.exe dist/ByAzen.exe -Force
+          Copy-Item portable/WebView2Loader.dll dist/WebView2Loader.dll -Force
+          Copy-Item ByAzen-Tauri-3.0.0.zip dist/ByAzen-Tauri-3.0.0.zip -Force
+          git config user.name "github-actions[bot]"
+          git config user.email "41898266+github-actions[bot]@users.noreply.github.com"
+          git add -f dist/ByAzen.exe dist/WebView2Loader.dll dist/ByAzen-Tauri-3.0.0.zip
+          git commit -m "Add CI-built ByAzen.exe (run $env:GITHUB_RUN_ID)"
+          git push origin "HEAD:$env:GITHUB_REF_NAME"
 
       - name: Upload ByAzen.exe artifact
         uses: actions/upload-artifact@v4
