@@ -119,7 +119,7 @@ public class MainActivity extends Activity {
 
         trackList = new ListView(this);
         trackList.setBackgroundColor(Color.BLACK);
-        trackList.setDividerColor(Color.DKGRAY);
+        trackList.setDivider(new android.graphics.drawable.ColorDrawable(Color.DKGRAY));
         trackList.setDividerHeight(dp(1));
         adapter = new TrackAdapter();
         trackList.setAdapter(adapter);
