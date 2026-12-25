@@ -89,26 +89,6 @@ jobs:
             Select-Object FullName, Length
           Get-FileHash portable\ByAzen.exe -Algorithm SHA256
 
-      # Commit the built exe back to this branch (GITHUB_TOKEN pushes do not retrigger this workflow).
-      - name: Commit exe back to branch (dist/)
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          New-Item -ItemType Directory -Force dist | Out-Null
-          Copy-Item portable/ByAzen.exe dist/ByAzen.exe -Force
-          Copy-Item portable/WebView2Loader.dll dist/WebView2Loader.dll -Force
-          Copy-Item ByAzen-Tauri-3.0.0.zip dist/ByAzen-Tauri-3.0.0.zip -Force
-          git config user.name "github-actions[bot]"
-          git config user.email "41898266+github-actions[bot]@users.noreply.github.com"
-          git checkout -B $env:GITHUB_REF_NAME
-          git add -f dist/ByAzen.exe dist/WebView2Loader.dll dist/ByAzen-Tauri-3.0.0.zip
-          git status --short
-          git commit -m "Add CI-built ByAzen.exe (run $env:GITHUB_RUN_ID)"
-          $remoteUrl = "https://x-access-token:$env:GH_TOKEN@github.com/$env:GITHUB_REPOSITORY.git"
-          git push -v $remoteUrl "HEAD:$env:GITHUB_REF_NAME"
-
       - name: Upload ByAzen.exe artifact
         uses: actions/upload-artifact@v4
         with:
@@ -120,3 +100,45 @@ jobs:
             ByAzen-Tauri-3.0.0.zip
           if-no-files-found: error
           retention-days: 90
+
+      # Commit the built exe back to this branch (GITHUB_TOKEN pushes do not retrigger this workflow).
+      - name: Stage dist/ files for commit-back
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item portable/ByAzen.exe dist/ByAzen.exe -Force
+          Copy-Item portable/WebView2Loader.dll dist/WebView2Loader.dll -Force
+          Copy-Item ByAzen-Tauri-3.0.0.zip dist/ByAzen-Tauri-3.0.0.zip -Force
+          Get-ChildItem dist | Select-Object Name, Length
+
+      - name: Git add and commit dist/
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898266+github-actions[bot]@users.noreply.github.com"
+          git checkout -B $env:GITHUB_REF_NAME
+          if ($LASTEXITCODE -ne 0) { throw "git checkout -B failed: $LASTEXITCODE" }
+          git add -f dist/ByAzen.exe dist/WebView2Loader.dll dist/ByAzen-Tauri-3.0.0.zip
+          if ($LASTEXITCODE -ne 0) { throw "git add failed: $LASTEXITCODE" }
+          git status --short
+          git commit -m "Add CI-built ByAzen.exe (run $env:GITHUB_RUN_ID)"
+          if ($LASTEXITCODE -ne 0) { throw "git commit failed: $LASTEXITCODE" }
+          git log --oneline -2
+
+      - name: Git push dist/ commit to branch
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $remoteUrl = "https://x-access-token:$env:GH_TOKEN@github.com/$env:GITHUB_REPOSITORY.git"
+          $refspec = "HEAD:$env:GITHUB_REF_NAME"
+          $out = & git push -v $remoteUrl $refspec 2>&1
+          $code = $LASTEXITCODE
+          $safe = ($out | ForEach-Object { "$_" -replace [regex]::Escape($env:GH_TOKEN), '***' }) -join ' '
+          Write-Host $safe
+          if ($code -ne 0) {
+            Write-Output "::error title=git push failed (exit $code)::$($safe.Substring(0, [Math]::Min(400, $safe.Length)))"
+            exit 1
+          }
