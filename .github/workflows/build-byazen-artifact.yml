@@ -63,7 +63,7 @@ jobs:
         with:
           tag_name: byazen-windows-x64
           name: ByAzen Windows x64
-          body: ByAzen Windows x64: EXE and portable package.
+          body: "ByAzen Windows x64: EXE and portable package."
           prerelease: true
           overwrite_files: true
           fail_on_unmatched_files: true
