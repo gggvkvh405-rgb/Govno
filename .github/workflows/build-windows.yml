@@ -1,0 +1,77 @@
+name: Build ByAzen.exe (Windows x64)
+
+on:
+  push:
+    branches:
+      - arena/98c53e01-govno
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust (stable, x86_64-pc-windows-gnu)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-gnu
+
+      - name: Install MinGW-w64 (UCRT64 gcc/binutils for tools/mingw64)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-binutils
+          location: C:\msys64
+
+      - name: Prepare build inputs
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # src/main.rs includes tools/local.json at compile time; the template keeps secrets empty.
+          if (!(Test-Path tools/local.json)) {
+            Copy-Item tools/local.example.json tools/local.json
+          }
+          # build.ps1 expects a real tools/mingw64 directory (gcc under bin/).
+          if (!(Test-Path tools/mingw64)) {
+            New-Item -ItemType Junction -Path tools/mingw64 -Target C:\msys64\ucrt64 | Out-Null
+          }
+          Get-ChildItem tools/mingw64/bin/gcc.exe | Select-Object FullName
+          rustc --version
+          cargo --version
+          rustup target list --installed
+
+      - name: Build release (tests + cargo build, same as build.ps1)
+        shell: pwsh
+        run: .\build.ps1 -Release
+
+      - name: Package portable ByAzen.exe + ZIP
+        shell: pwsh
+        run: .\tools\package.ps1
+
+      - name: Show artifacts
+        shell: pwsh
+        run: |
+          Get-ChildItem portable, *.zip -ErrorAction SilentlyContinue |
+            Select-Object FullName, Length
+          Get-FileHash portable\ByAzen.exe -Algorithm SHA256
+
+      - name: Upload ByAzen.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ByAzen-windows-x64
+          path: |
+            portable/ByAzen.exe
+            portable/WebView2Loader.dll
+            portable/LICENSE
+            ByAzen-Tauri-3.0.0.zip
+          if-no-files-found: error
+          retention-days: 90
