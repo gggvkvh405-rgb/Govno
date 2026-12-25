@@ -145,6 +145,18 @@ npm run build:installer  # сборка ByAzen-Setup-<ver>.exe и ByAzen-portabl
 
 <br />
 
+## Android (native)
+
+В каталоге `android/` находится автономный нативный Android-плеер без desktop-сервера:
+
+- локальная музыкальная библиотека через `MediaStore`;
+- play / pause, next / previous и перемотка;
+- воспроизведение прямой HTTP(S) ссылки на аудио.
+
+Это отдельная нативная версия, а не WebView-обёртка desktop-приложения. Для сборки откройте `android/` в Android Studio или запустите workflow **Build ByAzen Android APK**. Готовый APK публикуется в GitHub Release `byazen-android`.
+
+<br />
+
 <div align="center">
   <sub><a href="https://byazen.github.io/web-player/">Сайт</a> · <a href="https://github.com/ByAzen/web-player/releases">Releases</a> · Windows 10 / 11 · Tauri v2 + Node.js</sub>
 </div>

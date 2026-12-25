@@ -25,6 +25,15 @@ promo/bin/
 worker/.wrangler/
 worker/node_modules/
 
+# Android build outputs and generated wrapper
+android/.gradle/
+android/app/build/
+android/dist/
+android/local.properties
+android/gradle/
+android/gradlew
+android/gradlew.bat
+
 # Logs & OS Noise
 *.log
 npm-debug.log*
