@@ -25,11 +25,14 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.SeekBar;
+import android.widget.Spinner;
 import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
     private static final int AUDIO_PERMISSION_REQUEST = 41;
@@ -43,6 +46,11 @@ public class MainActivity extends Activity {
     private TextView status;
     private TextView timeText;
     private EditText urlInput;
+    private EditText searchInput;
+    private Spinner sourceSpinner;
+    private final DeezerClient deezerClient = new DeezerClient();
+    private final SoundCloudClient soundCloudClient = new SoundCloudClient();
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private SeekBar seekBar;
     private Button playPause;
 
@@ -103,6 +111,33 @@ public class MainActivity extends Activity {
         status = makeText("Загрузка музыкальной библиотеки…", 14, Color.LTGRAY);
         status.setMaxLines(3);
         content.addView(status, wrapParams());
+
+        LinearLayout searchRow = new LinearLayout(this);
+        searchRow.setOrientation(LinearLayout.HORIZONTAL);
+        searchInput = new EditText(this);
+        searchInput.setSingleLine(true);
+        searchInput.setHint("Artist or track");
+        searchInput.setHintTextColor(Color.LTGRAY);
+        searchInput.setTextColor(Color.WHITE);
+        searchInput.setBackgroundColor(Color.rgb(35, 35, 35));
+        searchInput.setPadding(dp(10), dp(8), dp(10), dp(8));
+        searchRow.addView(searchInput, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        sourceSpinner = new Spinner(this);
+        ArrayAdapter<String> sourceAdapter = new ArrayAdapter<>(
+                this, android.R.layout.simple_spinner_item,
+                new String[]{"Deezer", "SoundCloud", "Local library"});
+        sourceAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        sourceSpinner.setAdapter(sourceAdapter);
+        sourceSpinner.setSelection(2);
+        sourceSpinner.setBackgroundColor(Color.WHITE);
+        searchRow.addView(sourceSpinner, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        content.addView(searchRow, wrapParams());
+
+        Button searchButton = makeButton("Search / Load", v -> search());
+        content.addView(searchButton, wrapParams());
 
         urlInput = new EditText(this);
         urlInput.setSingleLine(true);
@@ -229,8 +264,45 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void search() {
+        final String query = searchInput.getText().toString().trim();
+        final String source = String.valueOf(sourceSpinner.getSelectedItem());
+        if ("Local library".equals(source)) {
+            loadLocalTracks();
+            return;
+        }
+        if (query.isEmpty()) {
+            status.setText("Enter an artist or track name");
+            return;
+        }
+        status.setText("Searching " + source + "…");
+        executor.execute(() -> {
+            try {
+                final List<Track> result = "SoundCloud".equals(source)
+                        ? soundCloudClient.search(query)
+                        : deezerClient.search(query);
+                runOnUiThread(() -> showResults(result, source + ": " + result.size() + " tracks"));
+            } catch (final Exception error) {
+                runOnUiThread(() -> status.setText("Search error: " + error.getMessage()));
+            }
+        });
+    }
+
+    private void showResults(List<Track> result, String message) {
+        tracks.clear();
+        tracks.addAll(result);
+        currentIndex = -1;
+        adapter.clear();
+        for (Track track : tracks) {
+            adapter.add(track.displayName());
+        }
+        adapter.notifyDataSetChanged();
+        status.setText(message);
+    }
+
     private void loadLocalTracks() {
         tracks.clear();
+        currentIndex = -1;
         String[] projection = {
                 MediaStore.Audio.Media._ID,
                 MediaStore.Audio.Media.TITLE,
@@ -304,19 +376,42 @@ public class MainActivity extends Activity {
         return value;
     }
 
-    private void playTrack(Track track) {
+    private void playTrack(final Track track) {
+        if ("soundcloud".equals(track.source)) {
+            releasePlayer();
+            currentTrack = track;
+            nowPlaying.setText(track.displayName());
+            status.setText("Resolving SoundCloud stream…");
+            executor.execute(() -> {
+                try {
+                    final String streamUrl = soundCloudClient.resolveStream(track);
+                    runOnUiThread(() -> {
+                        if (currentTrack == track) playResolvedTrack(track, streamUrl);
+                    });
+                } catch (final Exception error) {
+                    runOnUiThread(() -> {
+                        if (currentTrack == track) status.setText("SoundCloud error: " + error.getMessage());
+                    });
+                }
+            });
+            return;
+        }
+        playResolvedTrack(track, track.url);
+    }
+
+    private void playResolvedTrack(final Track track, String directUrl) {
         releasePlayer();
         currentTrack = track;
         nowPlaying.setText(track.displayName());
-        status.setText("Загрузка audio…");
+        status.setText("Loading audio…");
         player = new MediaPlayer();
         try {
             player.setAudioAttributes(new AudioAttributes.Builder()
                     .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
                     .setUsage(AudioAttributes.USAGE_MEDIA)
                     .build());
-            if (track.url != null) {
-                player.setDataSource(track.url);
+            if (directUrl != null) {
+                player.setDataSource(directUrl);
             } else {
                 player.setDataSource(this, track.uri);
             }
@@ -431,27 +526,8 @@ public class MainActivity extends Activity {
     protected void onDestroy() {
         handler.removeCallbacks(progressRunnable);
         releasePlayer();
+        executor.shutdownNow();
         super.onDestroy();
-    }
-
-    private static class Track {
-        final String title;
-        final String artist;
-        final long duration;
-        final Uri uri;
-        final String url;
-
-        Track(String title, String artist, long duration, Uri uri, String url) {
-            this.title = title;
-            this.artist = artist;
-            this.duration = duration;
-            this.uri = uri;
-            this.url = url;
-        }
-
-        String displayName() {
-            return title + (artist == null || artist.trim().isEmpty() ? "" : " — " + artist);
-        }
     }
 
     private class TrackAdapter extends ArrayAdapter<String> {

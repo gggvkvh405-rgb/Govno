@@ -150,8 +150,9 @@ npm run build:installer  # сборка ByAzen-Setup-<ver>.exe и ByAzen-portabl
 В каталоге `android/` находится автономный нативный Android-плеер без desktop-сервера:
 
 - локальная музыкальная библиотека через `MediaStore`;
+- онлайн-поиск через Deezer и SoundCloud;
 - play / pause, next / previous и перемотка;
-- воспроизведение прямой HTTP(S) ссылки на аудио.
+- воспроизведение preview Deezer, потоков SoundCloud и прямой HTTP(S) ссылки на аудио.
 
 Это отдельная нативная версия, а не WebView-обёртка desktop-приложения. Для сборки откройте `android/` в Android Studio или запустите workflow **Build ByAzen Android APK**. Готовый APK публикуется в GitHub Release `byazen-android`.
 
