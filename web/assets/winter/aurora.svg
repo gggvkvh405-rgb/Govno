@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 330" fill="none">
+ <defs>
+  <linearGradient id="sky" x2="0.13" y2="1">
+   <stop stop-color="#11193a"/><stop offset=".48" stop-color="#354690"/><stop offset=".72" stop-color="#9384dc"/><stop offset=".86" stop-color="#f8aadb"/>
+  </linearGradient>
+  <linearGradient id="halo" x2=".01" y2="1">
+   <stop stop-color="#84dbff" stop-opacity="0"/><stop offset=".42" stop-color="#68e8ef" stop-opacity=".16"/><stop offset=".87" stop-color="#71f6dc" stop-opacity=".75"/><stop offset="1" stop-color="#98fce2" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="lilac" x2=".1" y2="1">
+   <stop stop-color="#9d8aff" stop-opacity="0"/><stop offset=".75" stop-color="#b991ff" stop-opacity=".58"/><stop offset="1" stop-color="#b38aff" stop-opacity="0"/>
+  </linearGradient>
+<filter id="silk" x="-.1" y="-.4" width="1.2" height="1.8"><feGaussianBlur stdDeviation="9"/></filter></defs>
+ <g filter="url(#silk)">
+  <path d="M120 -70H960Q693 10 564 112T120 181Z" fill="url(#halo)"/>
+  <path d="M209 -44Q336 121 522 87T896 -44L857 22Q654 23 509 150T209 197Z" fill="url(#lilac)"/>
+  <path d="M485 155C643 154 713 -7 775 4S718 153 808 146S1006 -3 1145 97L1145 -74H536Z" fill="url(#halo)"/>
+  <path d="M770 -51H1160V118C1081 25 1030 35 926 87S790 218 770 104Z" fill="url(#lilac)"/>
+ </g></svg>

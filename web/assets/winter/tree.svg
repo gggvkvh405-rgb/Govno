@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-91 -26 182 266" fill="none">
+ <defs>
+  <radialGradient id="gold"><stop stop-color="#ffefa1"/><stop offset=".24" stop-color="#ffae49" stop-opacity=".72"/><stop offset="1" stop-color="#ffa257" stop-opacity="0"/></radialGradient>
+</defs>
+  <g id="tree">
+   <!-- Cedar stand and a snow-covered footprint behind the branches. -->
+   <ellipse cx="0" cy="228" rx="85" ry="12" fill="#051d32" opacity=".18"/>
+   <path fill="#90bdd9" d="M-86 225Q-66 212 -37 217Q6 207 48 217Q76 217 86 225C96 241 -87 242 -86 225Z"/>
+   <path fill="#e1f4ff" d="M-86 225Q-75 217 -58 218Q-49 211 -33 215Q0 208 38 216Q57 212 65 219Q83 218 86 225C79 236 -80 236 -86 225Z"/>
+   <path fill="#fff" d="M-86 225Q-75 217 -58 218Q-48 210 -28 215L-14 222Q-40 218 -48 224L-69 222Z M36 217Q57 212 65 219Q83 218 86 225L61 222L45 224Z"/>
+   <ellipse cx="0" cy="225" rx="36" ry="5" fill="#79a2c3" opacity=".55"/>
+   <path fill="#79402e" d="M-9 176H9V213H-9Z"/>
+   <path fill="#b46c42" d="M-7 190H-2V207H-7Z"/>
+   <path fill="#9d5036" d="M-26 205H26L22 225Q0 230 -22 225Z"/>
+   <path fill="#cd7944" d="M-22 206H8L7 226L-19 224Z"/>
+   <path stroke="#6b392e" stroke-width="1.5" opacity=".65" d="M-13 207L-11 225M-2 209V226M11 207L10 225"/>
+   <rect x="-28" y="203" width="56" height="7" rx="2" fill="#e69556"/>
+   <path fill="#fff" d="M-29 206Q-29 201 -18 202Q-14 200 -9 202Q-1 205 14 201Q28 200 29 205Q26 208 19 206Q13 205 12 210Q10 214 8 209Q6 205 -5 207Q-13 205 -19 208Q-26 209 -29 206Z"/>
+   <path fill="#f8fcff" d="M-42 226Q-35 221 -29 222Q-19 216 -13 223Q-7 221 -4 226Q-21 229 -42 226ZM10 226Q16 220 21 222Q30 215 36 223L46 226Z"/>
+   <path d="M0 0L-19 41L-12 39L-37 74L-23 71L-50 112L-32 106L-65 149L-43 145L-83 188Q0 201 83 188L43 145L65 149L32 106L50 112L23 71L37 74L12 39L19 41Z" fill="#085450"/>
+   <path d="M0 0L-19 41L3 35L19 41L6 24L-1 27ZM-12 39L-37 74L-8 66L19 69L37 74L16 47L16 56L-12 59L-4 49ZM-23 71L-50 112L-9 99L26 104L50 112L25 80L28 89L1 86L-26 96L-14 84ZM-32 106L-65 149L-30 137L-8 134L21 130L65 149L38 114L41 128L22 119L-2 124L-34 126L-26 118ZM-43 145L-83 188L-34 173L-15 177L39 167L83 188L51 150L54 162L19 156L0 162L-39 161Z" fill="#189489"/>
+   <path d="M0 0L-13 31L-3 25L3 29L10 24ZM-14 44L-33 69L-6 59L5 63L19 58L-12 56ZM-24 77L-43 103L-12 93L0 98L27 90L0 90L-20 92ZM-36 113L-59 143L-33 131L-14 135L12 127L-19 128L-34 126ZM-48 151L-75 181L-45 169L-32 172L5 164L-43 162Z" fill="#d6ffff"/>
+   <path d="M-15 35Q2 46 21 51M32 68Q22 90 -34 91M-43 106Q-20 125 46 126M59 145Q39 172 -62 172" stroke="#96744a" stroke-width="1.4"/>
+   <g fill="#ff7767"><circle cx="-11" cy="52" r="4"/><circle cx="12" cy="99" r="4.5"/><circle cx="-22" cy="142" r="5"/><circle cx="38" cy="178" r="5"/></g>
+   <g fill="#77ece8"><circle cx="2" cy="70" r="3.8"/><circle cx="-17" cy="105" r="4"/><circle cx="23" cy="140" r="4.4"/><circle cx="-40" cy="154" r="4.2"/></g>
+   <circle r="25" fill="url(#gold)"/>
+   <path d="M0 -15L4 -5L15 -4L6 3L9 14L0 8L-9 14L-6 3L-15 -4L-4 -5Z" fill="#fff0a2" stroke="#fff7df" stroke-width="1.4"/>
+  </g>
+</svg>

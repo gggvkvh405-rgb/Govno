@@ -1,0 +1,104 @@
+/* Material 3 — one continuous desktop surface. Keep custom wallpaper and palette layers. */
+html[data-ui-theme=md3e] body#desktop {
+  --gutter:5px;
+  --corner:14px;
+  --sheet-line:transparent;
+  --md3e-panel:color-mix(in srgb,var(--color-bg) 58%,var(--color-bg-alt));
+  --md3e-hover:color-mix(in srgb,var(--ink) 8%,transparent);
+  --dim:color-mix(in srgb,var(--ink) 60%,transparent);
+  & .app-shell {
+    --title-inset:5px;
+    --title-height:40px;
+    padding:6px 6px 6px 3px!important;
+    gap:4px 5px!important;
+  }
+  & .app-shell :is(#music-sidebar,#player.player,#queue-drawer:not([hidden])) {
+    border:0!important;box-shadow:none!important;
+    border-radius:var(--corner)!important;
+  }
+  & .app-shell .app-body > .main {border-radius:var(--corner)!important;box-shadow:none!important;border:none!important}
+  & .app-shell .main :is(#view,.topbar) {border-radius:0!important}
+  & .app-shell .main .titlebar {background:none!important;padding-inline:6px!important}
+  & .app-shell #music-sidebar {
+    padding-block:8px 4px!important;
+    & .nav-icon svg {width:21px;height:21px}
+    & .profile-avatar {border-radius:9px!important}
+  }
+  & .app-shell #view {
+    & .dashboard {isolation:isolate;padding-top:clamp(20px,2.4cqw,34px)!important}
+    & .desk-head {margin-bottom:16px!important}
+    & .wave-hero .wave-actions {margin-top:24px!important;flex-wrap:wrap}
+    & .wave-hero {
+      margin-bottom:clamp(23px,3cqw,38px)!important;
+      & .wave-actions #wave-play {width:132px!important}
+      & .wave-actions .wave-config[data-desk=tune] {width:50px!important}
+    }
+    & :is(.desk-head h2,.page-title,.settings-title,.music-page-heading h1) {
+      font-size:clamp(23px,2.85cqw,36px)!important;
+      font-weight:650!important;letter-spacing:-.045em!important;
+    }
+    & .desk-head em {font-weight:750!important;text-transform:none!important}
+    & #mix-rail {gap:clamp(12px,2.1cqw,30px)!important}
+    & #mix-rail button.mix-tile {
+      padding:0!important;background:none!important;border:0!important;box-shadow:none!important;
+      text-align:left!important;
+      & strong {font-weight:600!important;font-size:15px!important}
+      & small {color:var(--dim)!important;font-size:13px!important;font-weight:400!important}
+    }
+    & .mix-cover {
+      & i:not([style*="url"]) {
+        background:radial-gradient(ellipse at 42% 34%,#eee 0%,#999 20%,#222 43%,#060606 80%);
+        transform:none;
+      }
+      border-radius:10px!important;
+      & b {font-family:var(--text-font)!important;font-weight:700!important;font-size:22cqw!important}
+    }
+    & #mix-rail .mix-tile:nth-child(2n) .mix-cover i:not([style*="url"]) {background:conic-gradient(from 25deg at 70% 35%,#111,#aaa,#333,#000,#111)}
+    & #mix-rail .mix-tile:nth-child(3n) .mix-cover i:not([style*="url"]) {background:radial-gradient(ellipse at 70% 75%,#060606 15%,#bbb 45%,#212121 70%)}
+    & .recent-strip {grid-template-columns:repeat(auto-fit,minmax(min(100%,268px),1fr))!important;gap:6px 18px!important}
+    & :is(.panel,.surface,.settings-index,.track-list,.artist-section,.stats-card,.library-card) {
+      border-radius:14px!important;box-shadow:none!important;border-color:transparent!important;
+    }
+    & .track-row:not(:hover,.is-current,.is-playing) {background:none!important}
+    & :is(.mix-detail,.playlist-hero,.artist-hero) {border-radius:15px!important}
+  }
+  & .app-shell #queue-drawer {
+    & .drawer-row {border-radius:10px!important;padding-block:6px}
+    & .drawer-row:hover {background:var(--md3e-hover)!important}
+    & .drawer-row[draggable=false] {background:color-mix(in srgb,var(--desk-accent) 10%,transparent)!important}
+    & .drawer-play > span:first-child {border-radius:8px!important}
+    & h3 {color:var(--dim);font-size:12px;letter-spacing:.025em}
+  }
+}
+html[data-ui-theme=md3e]:not([data-wallpaper]) body#desktop .app-shell {
+  background:var(--color-bg)!important;
+  & :is(#music-sidebar,.main .titlebar) {background:transparent!important}
+  & .app-body > .main, & #player.player, & #queue-drawer {background:var(--md3e-panel)!important}
+}
+html[data-ui-theme=md3e] body#desktop .app-shell #player.player {
+  --seek-inset:var(--corner);
+  overflow:clip!important;overflow-clip-margin:7px;
+  height:72px!important;min-height:72px!important;padding:6px 12px!important;
+  & .player-track {gap:12px!important}
+  & .player-track #player-cover {--bar-art:50;width:50px!important;height:50px!important;flex-basis:50px!important}
+  & .player-center .player-controls {gap:8px!important}
+}
+@container transport (max-width:740px) {
+  html[data-ui-theme=md3e] body#desktop .app-shell #player.player {
+    & .player-center .player-controls {gap:3px!important}
+    & .player-track {gap:8px!important}
+    & .player-track #player-cover {--bar-art:40;width:40px!important;height:40px!important;flex-basis:40px!important}
+  }
+}
+html[data-ui-theme] body#desktop .app-shell #view .ui-style-grid {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))!important;
+}
+@container (max-width:570px) {
+  html[data-ui-theme=md3e] body#desktop .app-shell #view .dashboard #mix-rail {
+    grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));
+  }
+  html[data-ui-theme=md3e] body#desktop .app-shell #view .dashboard .wave-hero .pendants {opacity:.33}
+}
+@media (prefers-reduced-motion:reduce) {
+  html[data-ui-theme=md3e] #desktop .hero-wave svg {animation:none!important}
+}

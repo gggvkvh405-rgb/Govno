@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 91">
+<defs>
+ <linearGradient id="box" x2="0.85" y2="1"><stop stop-color="#ff6475"/><stop offset=".58" stop-color="#e62c50"/><stop offset="1" stop-color="#b91440"/></linearGradient>
+ <linearGradient id="silk"><stop stop-color="#ffb356"/><stop offset=".35" stop-color="#fff0af"/><stop offset=".68" stop-color="#ffdb84"/><stop offset="1" stop-color="#f8a049"/></linearGradient>
+ <path id="star" d="M0 -7 Q1 -1 5 0 Q1 1 0 7 Q-1 1 -5 0 Q-1 -1 0 -7" fill="#fff3cd"/>
+</defs>
+<g id="loop">
+<path d="M100 48C82 -2 41 -10 36 23C32 48 69 51 100 48Z" fill="url(#silk)"/>
+<path d="M90 44C71 20 48 13 49 28Q50 40 90 44" fill="#bc5734"/>
+</g>
+<use href="#loop" transform="translate(200 0) scale(-1 1)"/>
+<rect x="84" y="33" width="32" height="25" rx="11" fill="url(#silk)"/>
+<rect x="9" y="48" width="182" height="43" rx="9" fill="url(#box)"/>
+<path d="M84 48H116V91H84Z" fill="url(#silk)"/>
+<path d="M18 52H182" stroke="white" opacity=".42" stroke-width="3" stroke-linecap="round"/>
+</svg>

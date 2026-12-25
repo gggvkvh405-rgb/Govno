@@ -1,0 +1,68 @@
+/* The title bar and scrolling page share one surface, including on wallpaper. */
+#desktop .app-shell :is(.main,:where(#queue-drawer)) {
+  background:var(--desk-surface)!important;
+  border-radius:var(--corner)!important;
+  backdrop-filter:var(--panel-filter)!important;
+  box-shadow:none!important;
+}
+html[data-wallpaper] #desktop .app-shell :is(.main,:where(#queue-drawer)) {
+  background:color-mix(in srgb,var(--wall-chrome) 83%,transparent)!important;
+}
+html[data-palette-background-alt] #desktop .app-shell :is(.main,:where(#queue-drawer)) {
+  background:var(--palette-background-alt)!important;
+}
+html #desktop .app-shell .main :is(#view,.topbar,.titlebar) {
+  background:transparent!important;box-shadow:none!important;border:none!important;
+  border-radius:0!important;backdrop-filter:none!important;
+}
+#desktop .app-shell .main #view:not(:has(.settings-layout)) {backdrop-filter:none!important}
+#desktop .app-shell .main .titlebar {
+  background:transparent!important;
+
+}
+#desktop .app-shell .titlebar :is(.route,.win-btn) {
+  border-radius:clamp(9px,calc(var(--corner) - 8px),15px)!important;
+  width:32px;height:30px;flex-shrink:0;
+}
+#desktop .app-shell .titlebar .window-controls {align-items:center;gap:3px}
+#desktop .app-shell .hero-wave {mask-image:linear-gradient(transparent,black 48px)}
+#desktop .app-shell .dashboard {padding-top:6px}
+#desktop .app-shell #view .wave-actions #wave-play {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;text-align:center;padding:0 17px!important;
+  line-height:1!important;letter-spacing:normal;
+}
+#desktop .app-shell #wave-play svg {
+  display:block!important;width:16px!important;height:16px!important;flex:0 0 16px!important;
+  margin:0!important;padding:0!important;transform:none!important;position:static!important;
+}
+#desktop .app-shell #wave-play span {display:block;flex:none;margin:0;padding:0;line-height:16px}
+
+
+
+
+#desktop .nav-item:is([data-view="home"],[data-view="likes"]) svg {fill:currentColor}
+#desktop .nav-item[data-view=likes] svg path {fill:currentColor}
+#desktop #view .library-cover[style=""]::before {content:"♫";font-size:clamp(20px,4vw,48px);opacity:.5}
+#desktop #view [data-layout-mode=list] .library-cover[style=""]::before {font-size:20px}
+
+#desktop .app-shell {
+  --pane-inset: clamp(12px, 1.5vw, 16px);
+  --title-inset: var(--pane-inset);
+  --title-button: 30px;
+  --title-height: calc(var(--title-button) + 2 * var(--title-inset) - 1px);
+}
+html[data-ui-theme] body#desktop .app-shell .main .titlebar {
+  box-sizing:border-box;
+  flex:0 0 var(--title-height)!important;
+  height:var(--title-height)!important;
+  padding:calc(var(--title-inset) - 1px) var(--title-inset) var(--title-inset)!important;
+  & .window-controls {margin:0!important;padding:0!important;height:var(--title-button)!important}
+  & :is(.route,.win-btn) {
+    box-sizing:border-box;
+    flex:0 0 var(--title-button)!important;
+    width:var(--title-button)!important;
+    height:var(--title-button)!important;
+    min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;
+  }
+}

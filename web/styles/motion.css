@@ -1,0 +1,117 @@
+/* ================================================================== */
+/* v1.0.6 — анимации окон: модалки, плеер на весь экран, меню, тосты   */
+/* ================================================================== */
+
+@keyframes modal-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modal-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes modal-window-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.972); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes modal-window-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(10px) scale(0.982); }
+}
+@keyframes menu-drop-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes panel-fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes toast-pop-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-backdrop {
+  animation: modal-backdrop-in 0.2s ease both;
+}
+.modal-backdrop > .modal {
+  animation: modal-window-in 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.modal-backdrop.is-closing {
+  animation: modal-backdrop-out 0.16s ease both;
+  pointer-events: none;
+}
+.modal-backdrop.is-closing > .modal {
+  animation: modal-window-out 0.16s ease both;
+}
+
+.library-menu,
+.panel {
+  animation: panel-fade-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.toast {
+  animation: toast-pop-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Полноэкранный плеер и экран текста живут в DOM и плавно раскрываются. */
+.fullscreen-player,
+.lyrics-player {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.015);
+  transition:
+    opacity 0.32s ease,
+    transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s linear 0.32s;
+}
+.fullscreen-player.is-open,
+.lyrics-player.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  animation: none;
+  transition:
+    opacity 0.32s ease,
+    transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s linear 0s;
+}
+.fullscreen-player .fs-cover {
+  opacity: 0;
+  transform: translateY(22px) scale(0.97);
+  transition: opacity 0.42s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fullscreen-player.is-open .fs-cover {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.06s;
+}
+.fullscreen-player .fs-trackinfo,
+.fullscreen-player .fs-controls,
+.fullscreen-player .fs-actions,
+.fullscreen-player .fs-close {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.36s ease, transform 0.44s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fullscreen-player.is-open .fs-trackinfo { opacity: 1; transform: none; transition-delay: 0.1s; }
+.fullscreen-player.is-open .fs-controls { opacity: 1; transform: none; transition-delay: 0.16s; }
+.fullscreen-player.is-open .fs-actions { opacity: 1; transform: none; transition-delay: 0.2s; }
+.fullscreen-player.is-open .fs-close { opacity: 1; transform: none; transition-delay: 0.24s; }
+/* Панель текста открывается только вместе с режимом show-lyrics. */
+.fullscreen-player.show-lyrics .fs-lyrics {
+  transition-delay: 0.1s;
+}
+
+body.no-animations .modal-backdrop,
+body.no-animations .modal-backdrop > .modal,
+body.no-animations .library-menu,
+body.no-animations .panel,
+body.no-animations .toast,
+body.no-animations .fullscreen-player,
+body.no-animations .lyrics-player,
+body.no-animations .fullscreen-player .fs-cover,
+body.no-animations .fullscreen-player .fs-trackinfo,
+body.no-animations .fullscreen-player .fs-controls,
+body.no-animations .fullscreen-player .fs-actions,
+body.no-animations .fullscreen-player .fs-close,
+body.no-animations .fullscreen-player .fs-lyrics {
+  animation: none !important;
+  transition: none !important;
+}

@@ -1,0 +1,46 @@
+{
+  "productName": "ByAzen",
+  "version": "3.0.0",
+  "identifier": "fun.byazen.tauri.preview",
+  "build": {
+    "frontendDist": "web"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "ByAzen",
+        "width": 1150,
+        "height": 760,
+        "minWidth": 800,
+        "minHeight": 560,
+        "decorations": false,
+        "center": true,
+        "backgroundColor": "#090909",
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "capabilities": [
+        {
+          "identifier": "main",
+          "windows": [
+            "main"
+          ],
+          "permissions": [
+            "core:event:allow-listen",
+            "core:event:allow-unlisten",
+            "core:window:allow-start-dragging",
+            "core:webview:allow-set-webview-zoom"
+          ]
+        }
+      ]
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "icon.ico"
+    ]
+  }
+}

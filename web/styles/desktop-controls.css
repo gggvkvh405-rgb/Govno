@@ -1,0 +1,53 @@
+/* Desktop controls */
+#desktop .app-shell #view .settings-index-button {justify-content:flex-start;text-align:left;padding-block:9px}
+#desktop .app-shell #view .settings-index {gap:5px;padding:7px}
+#desktop .app-shell #view .settings-grid>.panel {--settings-row-gap:10px;--settings-header-gap:18px}
+#desktop .app-shell #view .settings-grid .setting-copy {gap:6px}
+#desktop .app-shell #view .settings-grid .action-row {gap:10px;align-items:center}
+#desktop .app-shell #view [data-action="clear-wallpaper"][hidden] {display:none!important}
+#desktop #view .wallpaper-options {
+  display:grid;grid-template-rows:1fr;opacity:1;margin:0;
+  transition:grid-template-rows .32s ease,opacity .22s ease,transform .28s ease;
+}
+#desktop #view .wallpaper-options[inert] {grid-template-rows:0fr;opacity:0;transform:translateY(-6px);pointer-events:none}
+#desktop #view .wallpaper-options>div {min-height:0;overflow:hidden}
+#desktop #view .wallpaper-options .setting-row {margin:var(--settings-row-gap) 0 0!important}
+#desktop .app-shell .titlebar .win-btn[data-win=min] {--signal:#ffbd2e}
+#desktop .app-shell .titlebar .win-btn[data-win=max] {--signal:#28c840}
+#desktop .app-shell .titlebar .win-btn[data-win=close] {--signal:#ff5f57}
+#desktop .app-shell .titlebar .window-controls .win-btn:hover:not(:disabled) {
+  background:var(--signal)!important;color:#16161a!important;box-shadow:none!important;
+}
+#desktop .app-shell .titlebar .win-btn svg {stroke:currentColor!important;color:inherit!important}
+#desktop .app-shell :is(.player-controls,.fs-controls) {align-items:center;justify-content:center}
+#desktop .app-shell #player .player-controls>button:not([hidden]),
+#desktop #fullscreen-player .fs-controls>button:not([hidden]) {
+  display:inline-grid;place-items:center;align-self:center;line-height:1;padding:0!important;margin:0!important;
+}
+#desktop :is(#player,#fullscreen-player) :is(.player-controls,.fs-controls) button svg {
+  display:block;margin:0!important;transform:none!important;position:static;flex:none;
+}
+#desktop .app-shell #shortcuts button:is([aria-current=page],[aria-busy=true],:focus-visible),
+#desktop .app-shell .sidebar .nav .nav-item[data-view=likes]:is(.is-active,:focus-visible) {
+  outline:2px solid var(--desk-accent)!important;outline-offset:2px!important;
+}
+#desktop .app-shell #shortcuts button[aria-busy=true] {cursor:progress;opacity:.76}
+#desktop .app-shell #shortcuts {padding-block:8px;gap:12px}
+#desktop .app-shell #shortcuts button {scroll-margin-block:6px}
+#desktop .app-shell .sidebar .nav-item:not([data-view=likes]):focus-visible {outline:2px solid var(--desk-accent)!important;outline-offset:1px}
+#desktop .app-shell #view .mix-tile:focus-visible {outline:2px solid var(--desk-accent)!important;outline-offset:2px}
+#desktop :is(#view,#player) .ai-mark {display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
+@media (prefers-reduced-motion: reduce) {
+  #desktop #view .wallpaper-options {transition:none!important}
+}
+#desktop.no-animations #view .wallpaper-options {transition:none!important}
+
+/* Keep the empty wallpaper section compact. */
+html:not([data-wallpaper]) #desktop #view #wallpaper-preview {display:none!important}
+html:not([data-wallpaper]) #desktop #view #wallpaper-preview + .action-row {margin-top:var(--settings-header-gap)}
+#desktop .app-shell #view .wallpaper-options[inert] {visibility:hidden;transition-property:visibility,grid-template-rows,opacity,transform;transition-delay:.32s,0s,0s,0s;transition-duration:0s,.32s,.22s,.28s}
+#desktop .app-shell #view .wallpaper-options:not([inert]) {visibility:visible}
+#desktop .app-shell #player .player-controls>button[hidden] {display:none!important}
+#desktop .app-shell #player .player-controls>button:not([hidden]) {height:30px}
+#desktop #player-title .ai-mark {margin-inline-start:6px;vertical-align:middle}
+#desktop .app-shell .sidebar:has(#shortcuts [aria-busy]) .nav .nav-item[data-view=likes].is-active:not(:focus-visible) {outline:none!important}

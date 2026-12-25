@@ -1,0 +1,152 @@
+/* Shared catalog and settings */
+#desktop #view .section-head {align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+#desktop #view .section-head .eyebrow {display:none}
+#desktop #view :is(.page-title,.artist-name,.collection-title) {font-size:clamp(32px,3.4cqw,54px);font-weight:730;letter-spacing:-.04em;line-height:1.12}
+#desktop #view :is(.page-subtitle,.collection-caption,.track-columns,.row-artist,.row-artist .artist-link,.row-time,.row-album,.setting-hint,.setting-value,.panel-text,.mood-sub,.settings-group-title) {font-size:13px;line-height:1.4;color:var(--dim) !important;font-weight:450}
+#desktop #view :is(.row-title,.setting-name) {font-size:15px;font-weight:600}
+#desktop #view .artist-link {border:0;text-decoration:none}
+#desktop #view .artist-link:hover {text-decoration:underline}
+#desktop #view .track-row {border:0 !important;box-shadow:none !important;border-radius:10px !important}
+#desktop #view .track-row:not(.is-current):not(:hover) {background:transparent !important}
+#desktop #view .track-row.is-current {background:var(--accent-soft) !important}
+#desktop #view .track-row:hover {background:var(--control-hover) !important}
+#desktop #view .track-row .row-actions {gap:3px}
+#desktop #view .track-list {padding-inline:0 !important;margin-inline:0}
+#desktop #view :is(.small-button,.tab-button,.settings-index-button,.text-input,.themed-select,.wave-play,.wave-config) {border-radius:9px !important;font-size:13px;font-weight:550;box-shadow:none !important}
+#desktop #view :is(.tab-button,.settings-index-button,.small-button:not(.primary-button,.danger,.artist-btn-primary,.onboarding-primary)):not(.is-active):not(:hover) {background:var(--control-hover) !important;border-color:transparent !important}
+#desktop #view :is(.tab-button,.settings-index-button).is-active {color:var(--accent-ink) !important;background:var(--desk-accent) !important;border-color:transparent !important}
+#desktop #view .panel-title {font-size:21px;letter-spacing:-.025em;font-weight:650}
+#desktop #view :is(.panel,.panel-wide,.settings-index,.artist-section,.artist-hero,.setting-row),#desktop .modal {box-shadow:none !important; border:0 !important;backdrop-filter:none !important}
+#desktop #view :is(.panel,.panel-wide,.artist-section,.artist-hero,.settings-index) {border-radius:14px !important;background:rgba(var(--text-rgb),.035) !important}
+#desktop #view .panel+.panel {margin-top:16px}
+#desktop #view .setting-row {border-radius:9px !important;background:transparent !important}
+#desktop #view .setting-row:hover {background:var(--control-hover) !important}
+#desktop #view .settings-index {padding:7px}
+#desktop #view .settings-index-button {min-height:40px}
+#desktop #view .settings-group-title {font-weight:650;letter-spacing:.09em}
+#desktop #view :is(.mood-grid,.card-grid) {gap:16px}
+#desktop #view .mood-card {display:flex;position:relative;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:5px;min-height:150px;padding:18px;box-shadow:none;border:0;border-radius:12px !important}
+#desktop #view .mood-grid .mood-card {background:color-mix(in srgb,var(--mood) 16%,var(--desk-surface)) !important}
+#desktop .mood-grid .mood-card:nth-child(1) {--mood:#7590ff}
+#desktop .mood-grid .mood-card:nth-child(2) {--mood:#ff7439}
+#desktop .mood-grid .mood-card:nth-child(3) {--mood:#70d3b7}
+#desktop .mood-grid .mood-card:nth-child(4) {--mood:#d18eda}
+#desktop #view .mood-title {font-size:18px;font-weight:650}
+#desktop .modal {border-radius:18px !important}
+#desktop .account-card-modal {border-radius:14px;padding:18px !important;background-color:var(--control-hover) !important}
+#desktop .account-name {font-size:24px;letter-spacing:-.02em}
+#desktop .modal :is(.small-button,.text-input,.tab-button) {border-radius:9px !important}
+#desktop .account-modal .profile-library-links {flex-wrap:wrap;gap:6px}
+#desktop .account-modal-token {margin-top:18px}
+#desktop #view .together-controls {display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+#desktop #view .together-controls label {display:grid;gap:7px;color:var(--dim)}
+#desktop #view .together-controls .small-button {height:36px}
+#desktop #view :is(.queue-next-label,.queue-current-label) {margin:18px 0 10px}
+#desktop #view .queue-current-label {color:var(--desk-accent)}
+#desktop #view .track-row :is(.row-play,.icon-button) {width:29px !important;height:29px !important}
+#desktop #player {--ui-control:29px}
+#desktop #player .mini-button {height:29px !important;width:29px !important}
+#desktop #player #play-button {width:35px !important;height:35px !important}
+#desktop #player .progress-row input[type=range] {height:14px !important}
+#desktop #player .player-meta {display:flex;flex-direction:column;align-items:stretch}
+#desktop #player .player-meta :is(strong,span){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#desktop #player :is(.player-actions:empty,.mini-button[style*="display: none"],.volume-wrap[style*="display: none"],.player-controls[style*="display: none"],.progress-row[style*="display: none"]) {display:none !important}
+#desktop #player .volume-wrap {min-width:85px}
+#desktop .wave-hero h1 span {position:relative;top:-.08em}
+#desktop .wave-hero .wave-actions {margin-top:19px}
+#desktop .wave-actions .wave-play {font-size:14px}
+#desktop .dashboard .mix-cover b {letter-spacing:-.01em;transform:scaleX(1.04)}
+#desktop .main .topbar {border-bottom-left-radius:0 !important;border-bottom-right-radius:0 !important}
+#desktop #view .mix-detail p {overflow-wrap:anywhere}
+#desktop .side-card .wave-bars {max-height:28px;overflow:visible}
+#desktop .side-card .wave-bars i {max-width:2px !important;min-width:1px !important}
+@container (max-width: 950px){
+  #desktop #player .mini-button {width:25px !important;height:26px !important}
+  #desktop #player .volume-wrap {min-width:62px}
+}
+@container (max-width: 720px){
+  #desktop #player .volume-wrap {min-width:40px}
+  #desktop .main #view {padding-inline:16px !important}
+  #desktop .main .settings-layout {display:block}
+  #desktop .main .settings-index {display:flex;flex-wrap:wrap;position:static}
+  #desktop #view .track-row .row-album {display:none}
+  #desktop #view .track-row {grid-template-columns:32px minmax(0,1fr) 40px auto !important}
+  #desktop #view .track-columns {display:none}
+  #desktop #view .setting-row {grid-template-columns:1fr;gap:10px}
+}
+html[data-wallpaper] #desktop .app-shell {background:var(--wall-veil) !important}
+html[data-wallpaper] #desktop .sidebar, html[data-wallpaper] #desktop #player {background:var(--wall-chrome) !important}
+html[data-wallpaper] #desktop :is(#view,.topbar) {background:color-mix(in srgb,var(--wall-chrome) 67%,transparent) !important}
+html[data-wallpaper] #desktop :is(.hero-wave) {display:none}
+html[data-wallpaper] #desktop #view {--dim:var(--wall-secondary);--wall-exposed-ink:var(--wall-ink);color:var(--wall-ink)}
+html[data-wallpaper] #desktop #view :is(.panel,.panel-wide,.settings-index) {background:color-mix(in srgb,var(--wall-surface) 55%,transparent) !important}
+html[data-wallpaper] #desktop #view :is(.desk-head em,.wave-hero h1 span) {color:color-mix(in srgb,var(--accent) 52%,var(--wall-ink))}
+html[data-palette-sidebar] #desktop .sidebar {background:var(--palette-sidebar) !important}
+html[data-palette-sidebar-button] #desktop .sidebar .nav-item:not(.is-active):not(:hover) {background:var(--palette-sidebar-button) !important}
+html[data-palette-sidebar-button-hover] #desktop .sidebar .nav-item:hover {background:var(--palette-sidebar-button-hover) !important}
+html[data-palette-sidebar-button-active] #desktop .sidebar .nav-item.is-active {background:var(--palette-sidebar-button-active) !important;color:var(--palette-menu-ink) !important}
+html[data-palette-player] #desktop #player {background:var(--palette-player) !important}
+html[data-palette-surface] #desktop #view .panel {background:var(--palette-surface) !important}
+html[data-palette-text-muted] #desktop #view {--dim:var(--palette-text-muted)}
+html[data-palette-background-alt] #desktop #view {background-color:var(--palette-background-alt)}
+html[data-surface-tone=light] #desktop {--desk-accent:var(--accent)}
+
+
+
+#desktop .app-shell {width:100vw;height:100vh}
+#desktop .desk-dialog {
+  width:min(440px,92vw); max-height:88vh; overflow:auto;
+  color:var(--ink);background:var(--material-modal);border:1px solid var(--control-border);
+  border-radius:18px;padding:22px;box-shadow:none;
+}
+.desk-dialog::backdrop {background:#0009}
+.desk-dialog header,.desk-dialog section label {display:flex;align-items:center;gap:12px}
+.desk-dialog header {justify-content:space-between;margin-bottom:16px}
+.desk-dialog h2 {margin:0;font-size:21px}
+.desk-dialog :is(p,output) {display:block;color:var(--dim);margin:12px 0;line-height:1.55}
+.desk-dialog :is(form,form label) {display:grid;gap:12px}
+.desk-dialog input {max-width:100%;accent-color:var(--accent)}
+.desk-dialog :is(.text-input,[type=file]) {width:100%;margin-bottom:6px}
+.desk-dialog section {max-height:38vh;overflow:auto;margin-bottom:16px}
+.desk-dialog section label {padding:8px;cursor:pointer}
+.desk-dialog section label:hover {background:var(--control-hover)}
+.desk-dialog button:disabled {opacity:.5}
+#desktop .account-card-modal.has-banner {background-size:cover !important;background-position:center !important;min-height:145px;background-color:#0008 !important;background-blend-mode:darken}
+#desktop .account-card-modal.has-banner :is(.account-name,.account-login,p) {color:white !important}
+#desktop .account-card-modal p {max-width:360px;overflow-wrap:anywhere;white-space:normal;margin:6px 0}
+#desktop .account-card-modal+button {margin:0 0 14px}
+#desktop .account-avatar, #desktop .avatar {background-position:center;background-size:cover}
+#desktop #view .tab-bar {flex-wrap:wrap}
+#desktop #view .lyrics-lines {width:min(820px,100%);margin:16px auto;padding:10px 0 18vh;background:none;box-shadow:none}
+#desktop #view .lyric-line {display:block; text-align:left;font-size:clamp(23px,2.6cqw,39px);line-height:1.32;padding:8px 0;font-weight:700;letter-spacing:-.025em}
+#desktop #view .lyric-line.is-active {color:var(--desk-accent)}
+#desktop :is(.fs-lyric-line,.lyric-line).is-active .lyric-word {opacity:.46;transition:opacity .15s}
+#desktop :is(.fs-lyric-line,.lyric-line).is-active .lyric-word.heard {opacity:1}
+#desktop .fs-stage .fs-play {box-shadow:none !important}
+#desktop #fullscreen-player .fs-lyrics {background:none !important;border:none !important;box-shadow:none !important}
+#desktop #fullscreen-player .fs-close {border-radius:11px !important}
+#desktop #fullscreen-player .fs-controls button:not(.fs-play) {background:transparent !important;border:0}
+#desktop #fullscreen-player .fs-controls button:not(.fs-play):hover {background:#ffffff19 !important}
+#desktop #view .lyrics-head {margin:8px 0 15px}
+
+
+
+#desktop #view .library-title-button {text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#desktop #view .library-copy {min-width:0}
+#desktop #view .library-actions {flex-wrap:wrap}
+#desktop #view .lyric-line {background:transparent !important;box-shadow:none !important}
+html[data-palette-lyrics-bg] #desktop #view .lyric-line {background:var(--palette-lyrics-bg) !important}
+#desktop #player .player-track {max-width:100%; overflow:hidden}
+#desktop #player .player-meta {flex-shrink:1; min-width:0 !important}
+#desktop #player .player-meta :is(strong,span) {overflow:hidden !important;white-space:nowrap !important}
+#desktop #player #player-cover {flex-shrink:0}
+#desktop .nav-item:focus-visible,#desktop .wave-play:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+@container(max-width:720px){
+ #desktop .main [id=view] .dashboard {padding-inline:16px}
+ #desktop .main:is(main) #view:has(.dashboard) {padding:0 !important}
+ #desktop #view .library-item {display:grid;grid-template-columns:48px minmax(0,1fr)}
+ #desktop #view .library-actions {grid-column:1/-1}
+ #desktop #player .player-meta {flex:1}
+ #desktop #player .player-track {gap:0}
+ #desktop #player .player-meta :is(strong,span) {font-size:12px !important}
+}

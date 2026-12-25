@@ -1,0 +1,38 @@
+[package]
+name="byazen-tauri"
+version="3.0.0"
+edition="2024"
+[dependencies]
+ureq = "2.10"
+uuid = { version = "1.11", features = ["v4"] }
+dirs = "5.0"
+cpal="0.16"
+windows-core="0.62"
+webview2-com="0.39"
+time={version="0.3",features=["formatting"]}
+tauri={version="2",features=["tray-icon"]}
+regex="1"
+windows-sys={version="0.61",features=["Win32_Security_Cryptography","Win32_Foundation","Win32_UI_Input_KeyboardAndMouse","Win32_UI_WindowsAndMessaging","Win32_System_Threading"]}
+serde_json="1"
+serde={version="1",features=["derive"]}
+reqwest={version="0.12",default-features=false,features=["native-tls","json","system-proxy"]}
+tokio={version="1",features=["time","sync","macros","rt-multi-thread","net","io-util"]}
+base64="0.22"
+rfd="0.15"
+
+hmac="0.12"
+sha2="0.10"
+[build-dependencies]
+tauri-build="2"
+tempfile="3"
+[profile.dev]
+debug=0
+[profile.release]
+opt-level=2
+strip=true
+
+
+
+[features]
+default=["custom-protocol"]
+custom-protocol=["tauri/custom-protocol"]

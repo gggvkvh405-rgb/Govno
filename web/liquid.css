@@ -1,0 +1,894 @@
+/* All materials stay local to the Liquid Glass design. */
+html[data-ui-theme="liquid-glass"] #desktop {
+  --corner:24px;
+  --button-corner:18px;
+  --lg-clear:color-mix(in srgb,var(--ink) 7%,transparent);
+  --lg-highlight:rgba(255,255,255,.36);
+  --lg-rim:inset 0 1px 1px var(--lg-highlight),inset 0 -1px 1px #ffffff18,
+           inset 0 0 0 1px var(--sheet-line),inset 1px 0 2px #ffffff12,0 6px 18px #0000000c;
+  --lg-face:linear-gradient(148deg,#ffffff10,transparent 30%,transparent 73%,#ffffff08);
+  --lg-sheen:inset 0 1px 1px var(--lg-highlight),inset 0 -1px 1px #0001,inset 0 0 0 1px #ffffff14;
+  --lg-player:var(--color-player);
+  --lg-chrome:color-mix(in srgb,var(--desk-surface) 85%,transparent);
+  --lg-filter:blur(calc(var(--glass-blur) * .46));
+
+  &.no-glass-blur {--lg-filter:blur(0px)}
+  & .app-shell :is(.sidebar,#player),
+  & .app-shell #view :is(.panel,.artist-hero,.artist-section,.settings-index),
+  & :is(.desk-dialog,.desk-menu,.themed-select-menu,.modal) {
+    box-shadow:var(--lg-rim)!important;
+  }
+  & .app-shell :is(.sidebar,#player),
+  & .app-shell #view .settings-index,
+  & :is(.desk-dialog,.desk-menu,.themed-select-menu) {
+    backdrop-filter:var(--lg-filter)!important;
+  }
+  &:not(.low-spec) .app-shell :is(.sidebar,#player)[data-lens] {
+    backdrop-filter:var(--lg-filter) var(--lg-map)!important;
+  }
+  & .app-shell #view .setting-row {border-radius:16px!important}
+  & .app-shell #view :is(.ui-style-card,.track-row) {border-radius:16px!important}
+  & .app-shell #view .collection-tabs {
+    width:fit-content;max-width:100%;padding:5px;gap:4px;
+    background:var(--lg-clear)!important;box-shadow:var(--lg-sheen)!important;
+    border-radius:24px;box-sizing:border-box;
+  }
+  & :is(.nav,.collection-tabs,.settings-index).lg-group {isolation:isolate;touch-action:pinch-zoom}
+  & .collection-tabs.lg-group {touch-action:pan-y pinch-zoom}
+  & .lg-group.lg-relative {position:relative!important}
+  & .lg-drop {
+    pointer-events:none;position:absolute;z-index:0;left:0;top:0;box-sizing:border-box;
+    border-radius:1000px;background:var(--lg-face),color-mix(in srgb,var(--desk-accent) 24%,var(--lg-clear));
+    box-shadow:var(--lg-rim),inset 0 0 8px #fff2,0 2px 6px #0001;
+  }
+  & .lg-drop.dragging {
+    background:var(--lg-face),color-mix(in srgb,var(--desk-accent) 33%,var(--lg-clear));
+    box-shadow:var(--lg-rim),inset 0 0 10px #fff4,0 5px 14px #0002;
+  }
+  &:not(.low-spec) .lg-drop[data-lens] {backdrop-filter:var(--lg-map) saturate(160%)}
+  & .app-shell .sidebar .nav.lg-group button.nav-item:not([data-view=likes]),
+  & .app-shell #view :is(.settings-index,.collection-tabs).lg-group > button {
+    z-index:1;position:relative;box-shadow:none!important;border-color:transparent!important;
+    color:var(--ink)!important;background:transparent!important;border-radius:999px!important;
+    opacity:.8;transform:none!important;translate:none!important;
+    &:hover:not(.is-active) {opacity:1;background:var(--lg-clear)!important}
+    &.is-active {opacity:1;color:color-mix(in srgb,var(--ink) 84%,var(--desk-accent))!important}
+  }
+  & .app-shell #view .collection-tab-count {color:inherit!important;opacity:.8}
+  & :is(#view,.modal,.desk-dialog,#fullscreen-player,.topbar) :is(.wave-play,.wave-config,.primary-button,.small-button,.tab-button,.eq-preset,.fs-text-button,.login-pill,.chip-toggle,.themed-select,.search-box),
+  & :is(#play-button,#fs-play) {
+    border-radius:999px!important;box-shadow:var(--lg-sheen)!important;
+  }
+  & :is(#view,.modal,.desk-dialog,#fullscreen-player) :is(.wave-play,.primary-button,.fs-text-button),
+  & #player #play-button,& #fullscreen-player #fs-play {box-shadow:var(--lg-sheen),0 3px 9px #0002!important;letter-spacing:-.02em}
+  & :is(#player,#view,#fullscreen-player,.desk-dialog,.modal,.topbar,body) .lg-press:not(.lg-art):is(#play-button,#fs-play,.lg-press),
+  & .lg-press:not(.lg-art) {
+    transform:none!important;transition:none!important;
+    scale:var(--lg-sx,1) var(--lg-sy,1)!important;
+    translate:var(--lg-x,0px) var(--lg-y,0px)!important;
+    background-image:radial-gradient(circle at var(--lg-px,50%) var(--lg-py,50%),rgb(255 255 255 / var(--lg-a,0)),transparent 86px)!important;
+  }
+}
+html[data-ui-theme="liquid-glass"][data-wallpaper] #desktop {
+  --lg-player:var(--wall-chrome);
+}
+html[data-ui-theme="liquid-glass"][data-surface-tone=light] #desktop {
+  --lg-highlight:rgba(255,255,255,.88);--lg-clear:#ffffff50;
+}
+html[data-ui-theme="liquid-glass"]:not([data-wallpaper]):not([data-palette-background]) #desktop .app-shell {
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 21%,var(--color-bg)),color-mix(in srgb,var(--accent) 6%,var(--color-bg)))!important;
+}
+
+html[data-ui-theme="liquid-glass"]:not([data-palette-sidebar]) #desktop .app-shell .sidebar {
+  background:var(--lg-face),color-mix(in srgb,var(--rail-tint) 62%,var(--lg-clear))!important;
+}
+html[data-ui-theme="liquid-glass"]:not([data-palette-player]) #desktop .app-shell #player {
+  background:var(--lg-face),color-mix(in srgb,var(--lg-player) 72%,var(--lg-clear))!important;
+}
+html[data-ui-theme="liquid-glass"]:not([data-palette-surface]) #desktop .app-shell #view :is(.settings-index,.panel,.artist-section,.artist-hero) {
+  background:var(--lg-face),color-mix(in srgb,var(--panel-tint) 74%,var(--lg-clear))!important;
+}
+html[data-ui-theme="liquid-glass"]:not([data-palette-surface-alt]) #desktop :is(.desk-dialog,.desk-menu,.themed-select-menu) {
+  background:var(--lg-face),color-mix(in srgb,var(--desk-surface) 86%,var(--lg-clear))!important;
+}
+
+/* One continuous sheet, including the draggable caption and search header. */
+html[data-ui-theme="liquid-glass"] #desktop .app-shell .main :is(.titlebar,.topbar,#view) {
+  background:transparent!important;box-shadow:none!important;border-radius:0!important;
+}
+html[data-ui-theme="liquid-glass"] {
+  & #desktop .app-shell :is(.main,#queue-drawer) {
+
+    backdrop-filter:var(--lg-window-filter)!important;
+  }
+  & #desktop {
+    --lg-window-filter:blur(calc(var(--glass-blur) * .28));
+    --lg-glaze:linear-gradient(145deg,#ffffff10,transparent 23%,transparent 78%,#ffffff05);
+  }
+  &:not([data-wallpaper]) #desktop .app-shell :is(.main,#queue-drawer,#music-sidebar,#player.player) {
+    backdrop-filter:none!important;
+  }
+  & #desktop.no-glass-blur {--lg-window-filter:blur(0px)}
+  & #desktop:not(.low-spec) .app-shell .main[data-lens] {
+    backdrop-filter:var(--lg-window-filter) var(--lg-map)!important;
+  }
+  &[data-wallpaper]:not([data-palette-background]) #desktop .app-shell {
+    background:color-mix(in srgb,var(--wall-veil) 44%,transparent)!important;
+  }
+  &[data-wallpaper]:not([data-palette-background-alt]) #desktop .app-shell .main {
+    background:var(--lg-glaze),var(--lg-wall)!important;
+  }
+  &[data-wallpaper] #desktop .app-shell .titlebar :is(.route,.win-btn):not(:disabled):not(:hover){
+    color:var(--wall-ink)!important;opacity:.82;
+  }
+  &[data-wallpaper] #desktop .app-shell .main #view :is(.recent-strip button,button.discovery-artist,.search-box),
+  &[data-wallpaper] #desktop .app-shell .main .topbar .search-box {
+    background:color-mix(in srgb,var(--wall-field) 64%,var(--lg-clear))!important;
+    box-shadow:var(--lg-sheen)!important;
+  }
+  &[data-wallpaper]:not([data-palette-surface]) #desktop .app-shell .main #view :is(.panel,.artist-hero,.artist-section){
+    background:var(--lg-face),color-mix(in srgb,var(--wall-field) 64%,var(--lg-clear))!important;
+    backdrop-filter:none!important;
+  }
+  & #desktop.season-banner .app-shell .main #view .dashboard .wave-hero {
+    --ice:color-mix(in srgb,var(--polar-0,#bdccdc) 27%,#f5f8ff);
+    --glint:color-mix(in srgb,var(--polar-2,#ebbf82) 23%,white);
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  & #desktop.season-banner .app-shell .main #view .dashboard .frost-scene {background:transparent!important}
+  & #desktop .app-shell .main #view :is(.row-artist,.row-album,.row-time,.setting-hint,.panel-text,.page-subtitle) {
+    opacity:1;
+  }
+  &[data-wallpaper]:not([data-palette-text-muted]) #desktop .app-shell .main #view :is(.row-artist,.row-album,.row-time,.setting-hint,.panel-text,.page-subtitle) {
+    color:var(--wall-secondary)!important;
+  }
+
+}
+
+#desktop #wallpaper {
+  transform:none!important;transition:opacity .25s ease!important;
+  filter:saturate(var(--wallpaper-saturate)) brightness(calc(1 - var(--wallpaper-dim) * .55))!important;
+}
+html[data-soft-wall] #desktop #wallpaper {
+  filter:saturate(var(--wallpaper-saturate)) brightness(calc(1 - var(--wallpaper-dim) * .55)) url("#wall-soften")!important;
+}
+#desktop #view .action-row,#desktop #overlay-host .action-row {overflow:visible!important}
+#desktop :is(#view,#player,#queue-drawer) :is(.row-title,.row-artist,.artist-tile-title,.artist-tile-sub,#player-title,#player-artist,.listen-top small,.listen-top strong) {
+  line-height:1.38!important;height:auto;max-height:none;padding-block:1px;
+}
+#desktop #player .player-meta {overflow:visible!important;min-width:0}
+#desktop #player .player-meta > :is(#player-title,#player-artist) {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-ui-theme=liquid-glass] #desktop {
+  --lg-card:color-mix(in srgb,var(--desk-surface) 35%,var(--lg-clear));
+  & :is(#view,#overlay-host,.desk-dialog) button:focus:not(:focus-visible) {outline:none!important}
+  & .app-shell #view .listen-page {--tile:var(--lg-card)}
+  & .app-shell #view :is(.listen-summary,.listen-grid section,.listen-empty,.listen-tabs,.mix-detail + .track-list),
+  & #overlay-host .world.modal :is(.surface,.profile-jump,.setup-content,.welcome-art) {
+    background:var(--lg-face),var(--lg-card)!important;
+    box-shadow:var(--lg-rim)!important;border-radius:20px!important;
+  }
+  & .app-shell #view .listen-tabs button {border-radius:999px!important;line-height:1.35}
+  & .app-shell #view .listen-tabs button[aria-pressed=true] {box-shadow:var(--lg-sheen)!important}
+  &:has(#overlay-host .world-backdrop) .app-shell {
+    opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:none!important;
+  }
+  & #overlay-host .world-backdrop {background:transparent!important;backdrop-filter:none!important}
+  & #overlay-host .world.modal {--dim:color-mix(in srgb,var(--ink) 80%,transparent)}
+  & #overlay-host .world.modal {
+    background:var(--lg-face),var(--lg-chrome)!important;
+    backdrop-filter:var(--lg-filter)!important;
+  }
+  & #overlay-host .modal:not(.world), & :is(.desk-menu,.themed-select-menu,.fs-mode-menu) {
+    background:var(--lg-face),color-mix(in srgb,var(--desk-surface) 84%,var(--lg-clear))!important;
+    box-shadow:var(--lg-rim)!important;backdrop-filter:var(--lg-filter)!important;
+  }
+}
+html[data-ui-theme=liquid-glass][data-wallpaper] #desktop {
+  --lg-card:color-mix(in srgb,var(--wall-field) 72%,var(--lg-clear));
+  --lg-chrome:var(--lg-wall);
+
+  & #overlay-host .world.modal {--dim:var(--wall-secondary);--ink:var(--wall-ink)}
+}
+
+html[data-ui-theme=liquid-glass]:not([data-wallpaper]) {
+  & #desktop .app-shell .main {
+    background:var(--lg-glaze),color-mix(in srgb,var(--desk-surface) 36%,transparent)!important;
+  }
+  &[data-palette-background-alt] #desktop .app-shell :is(.main,#queue-drawer) {
+    background:var(--lg-glaze),color-mix(in srgb,var(--palette-background-alt) 64%,transparent)!important;
+  }
+  &:not([data-palette-text-muted]) #desktop .app-shell .main #view {
+    --dim:color-mix(in srgb,var(--ink) 76%,transparent);
+    & :is(.panel-text,.setting-hint,.ui-style-sub,.page-subtitle,.row-artist,.row-time) {color:var(--dim)!important;opacity:1}
+  }
+  &:not([data-palette-surface]) #desktop .app-shell .main #view :is(.settings-index,.panel,.artist-hero,.artist-section){
+    background:var(--lg-face),var(--lg-clear)!important;
+    backdrop-filter:none!important;
+  }
+}
+html[data-ui-theme=liquid-glass] #desktop #view {
+  & :is(.mix-tile,.ui-style-card:not(.is-on),.recent-strip button,.discovery-artist) {
+    background:var(--lg-face),var(--lg-clear)!important;
+    box-shadow:var(--lg-sheen)!important;
+  }
+  & #mix-rail {gap:clamp(12px,1.5cqw,22px)}
+  & .mix-tile {padding:7px 7px 12px;border-radius:20px;box-sizing:border-box}
+  & .mix-tile:hover {background:var(--lg-face),var(--control-hover)!important}
+}
+
+html[data-ui-theme=liquid-glass]:not([data-wallpaper]) #desktop #overlay-host .world-backdrop {
+  background:radial-gradient(ellipse at top left,color-mix(in srgb,var(--accent) 34%,transparent),transparent 65%),var(--color-bg)!important;
+}
+html[data-ui-theme=liquid-glass]:not([data-wallpaper]) #desktop #overlay-host .world.modal {
+  background:var(--lg-glaze),color-mix(in srgb,var(--desk-surface) 40%,transparent)!important;
+}
+
+.seek-surface {display:contents}
+html[data-ui-theme=md3e] #desktop .app-shell #player {
+  --tone:var(--desk-accent);
+  background:color-mix(in srgb,var(--tone) 21%,var(--color-player))!important;
+  transition:background-color .45s;
+  &::before {
+    content:"";display:block!important;position:absolute;inset:0 auto 0 0;width:38%;pointer-events:none;
+    background:var(--playing-art) center 40%/cover;opacity:.38;mask-image:linear-gradient(90deg,black,transparent);
+    z-index:-1;
+  }
+  & .player-center {flex-direction:column;gap:9px}
+  & .player-controls {gap:4px}
+  & .player-controls :is(#prev-button,#play-button,#next-button) {
+    --base:clamp(34px,4vw,52px);
+    background:color-mix(in srgb,var(--tone) 30%,var(--color-player))!important;
+    color:var(--ink)!important;
+    flex:0 0 var(--base)!important;width:var(--base)!important;height:36px!important;border-radius:22px!important;
+    transition:flex-basis .32s cubic-bezier(.2,.8,.25,1.3),border-radius .32s,background-color .3s;
+    scale:1!important;transform:none!important;
+  }
+  & .player-controls #play-button {
+    --base:clamp(60px,6.8vw,88px);
+    background:var(--tone)!important;color:var(--accent-ink)!important;
+  }
+  & .player-controls:has(:is(#prev-button,#play-button,#next-button):active) :is(#prev-button,#play-button,#next-button):not(:active) {
+    flex-basis:calc(var(--base) - 5px)!important;
+  }
+  & .player-controls :is(#prev-button,#play-button,#next-button):active {
+    flex-basis:calc(var(--base) + 10px)!important;border-radius:10px!important;
+  }
+}
+html[data-ui-theme=md3e] #desktop.is-playing .app-shell #player .player-controls #play-button {border-radius:11px!important}
+html[data-ui-theme=liquid-glass] #desktop {
+  & .desk-dialog.stats-confirm {border-radius:32px!important;padding:20px!important}
+  & .stats-confirm footer {gap:10px}
+  & .stats-confirm footer button {flex:1;border-radius:999px!important;background:var(--lg-clear)!important;color:var(--ink)!important;box-shadow:var(--lg-sheen)!important}
+  & .stats-confirm footer .primary-button {color:#ff6965!important}
+}
+html[data-ui-theme=md3e] #desktop .desk-dialog {
+  background:color-mix(in srgb,var(--accent) 10%,var(--desk-surface))!important;
+  border-radius:28px!important;border:none!important;
+  & footer button {border-radius:999px!important}
+  &.stats-confirm footer .primary-button {background:#ae271e!important;color:white!important}
+  &.stats-confirm header h2 {flex:1;text-align:center;padding-left:28px}
+}
+html:is([data-ui-theme=md3e],[data-ui-theme=liquid-glass]) #desktop:not(.no-animations) .desk-dialog[open] {
+  animation:dialog-settle .33s cubic-bezier(.18,.7,.25,1) both!important;
+}
+@keyframes dialog-settle {from{opacity:0;transform:scale(1.065)}to{opacity:1;transform:none}}
+/* Sidebar width affects spacing and time labels, not the primary action. */
+html[data-ui-theme]:not([data-ui-theme=md3e]) body#desktop .app-shell #player.player #play-button {
+  flex:0 0 40px!important;width:40px!important;height:40px!important;
+}
+/* Shared transport, including the fullscreen and compact stages. */
+.seek-surface > i {display:none}
+html:is([data-ui-theme=md3e],[data-ui-theme=liquid-glass]) #desktop :is(#player,#fullscreen-player,#home-player) .seek-surface {
+  display:flex;align-items:center;min-width:0;flex:1;position:relative;height:18px;
+  & input[type=range] {position:relative;width:100%;margin:0;min-width:0;background:none!important;z-index:1}
+}
+html[data-ui-theme=md3e] #desktop :is(#fullscreen-player,#home-player) .seek-surface {
+  --seek-color:var(--tone,var(--accent));
+  & > i {display:block;position:absolute;inset:0 auto 0 0;width:max(0px,calc(var(--played,0%) - 5px));overflow:hidden;pointer-events:none}
+  & > i > svg {display:block;width:100%;height:100%;fill:none;stroke:var(--seek-color);stroke-width:2.5;stroke-linejoin:round}
+  &::after {
+    content:"";position:absolute;inset:7px 0;background:currentColor;opacity:.38;
+    border-radius:4px;clip-path:inset(0 0 0 calc(var(--played,0%) + 5px));pointer-events:none;
+  }
+  & input[type=range]::-webkit-slider-runnable-track {background:none!important;box-shadow:none!important;border:none!important;height:4px!important}
+  & input[type=range]::-webkit-slider-thumb {width:4px!important;height:16px!important;margin-top:-6px!important;opacity:1!important;background:var(--seek-color)!important;border-radius:4px!important}
+}
+html[data-ui-theme=md3e] #desktop :is(#fullscreen-player,#home-player) .seek-surface {--seek-color:color-mix(in srgb,var(--accent) 56%,white)}
+
+
+html[data-ui-theme=md3e] #desktop :is(#fullscreen-player,#home-player) .fs-controls {
+  gap:clamp(3px,.7vw,10px);
+  & button:is(#fs-play,#mobile-play,#fs-next,#fs-prev,#mobile-next,#mobile-prev){
+    --base:clamp(32px,5vw,48px);width:var(--base)!important;flex:0 1 var(--base)!important;
+    min-width:0!important;height:40px!important;border-radius:28px!important;
+    transition:flex-basis .35s cubic-bezier(.22,.75,.22,1.22),border-radius .28s!important;
+  }
+  & button:is(#fs-next,#fs-prev,#mobile-next,#mobile-prev){background:color-mix(in srgb,var(--accent) 32%,#2229)!important}
+  & button:is(#fs-play,#mobile-play){--base:clamp(52px,8vw,84px)}
+  &:has(:is(.fs-play,[id$="-prev"],[id$="-next"]):active) button:is(.fs-play,[id$="-prev"],[id$="-next"]):not(:active){flex-basis:calc(var(--base) - 5px)!important}
+  & button:is(.fs-play,[id$="-prev"],[id$="-next"]):active{flex-basis:calc(var(--base) + 10px)!important;border-radius:10px!important}
+}
+html[data-ui-theme=md3e] #desktop.is-playing :is(#fullscreen-player,#home-player) .fs-controls button.fs-play {border-radius:11px!important}
+html[data-ui-theme=liquid-glass] #desktop :is(#player,#view,#overlay-host,#fullscreen-player,body) .lg-press.lg-art {
+  box-shadow:inset 0 0 0 1px #fff8,inset 0 0 12px #fff4!important;
+}
+html[data-ui-theme=liquid-glass] #desktop :is(button,[role=button],summary,[role=menuitem],[role=tab]):not(:disabled):hover {filter:brightness(1.09)}
+html[data-ui-theme=md3e] #desktop :is(button,[role=button],summary,[role=menuitem],[role=tab]):not(:disabled):hover {filter:brightness(1.12)}
+html[data-ui-theme=md3e] #desktop :is(#view,#overlay-host,#player,#fullscreen-player,.sidebar,.desk-dialog) :is(.small-button,.primary-button,.mini-button,.icon-button,.wave-play,.wave-config,.eq-preset,.settings-index-button,.tab-button,.route,.fs-controls button,.fs-text-button,.profile-jump,.listen-tabs button,.nav-item:not([data-view=likes])):active {
+  border-radius:10px!important;filter:brightness(1.17);
+}
+
+html[data-ui-theme=liquid-glass] #desktop .lg-press.lg-art {
+  scale:var(--lg-sx,1) var(--lg-sy,1)!important;
+  translate:var(--lg-x,0px) var(--lg-y,0px)!important;
+}
+html[data-ui-theme=liquid-glass] #desktop :where(button,[role=button],summary,[role=menuitem],[role=tab]){
+  border-radius:999px;
+}
+html[data-ui-theme=md3e] #desktop :where(button,[role=button],summary,[role=menuitem],[role=tab]){
+  border-radius:20px;transition:background-color .2s,border-radius .28s;
+}
+
+/* Theme-specific controls share geometry, while flat and glass surfaces stay distinct. */
+#desktop .app-shell .sidebar .nav .rail-divider {
+  width:calc(100% - 20px)!important;opacity:1!important;transform:none!important;
+  background:color-mix(in srgb,var(--ink) 24%,transparent);transition:none!important;
+}
+#desktop .range-guide::after,#desktop .eq-band-track::after {z-index:0;opacity:.65}
+#desktop .range-guide input {position:relative;z-index:1}
+#desktop .eq-band-track input {z-index:1}
+#desktop #overlay-host .world.wizard {
+  & .setup-layout li {padding:0}
+  & .step-link {display:flex;align-items:center;width:100%;padding:8px 10px;gap:12px;
+    background:transparent;border:0;color:inherit;text-align:left;cursor:pointer;border-radius:inherit}
+  & .step-link:hover {background:var(--line)}
+  & li[aria-current] b {background:var(--accent);color:var(--accent-ink)}
+  & .setup-content h1 {margin-bottom:14px}
+  & .step-progress {height:5px;border-radius:8px;overflow:hidden;background:var(--line)}
+  & .step-progress i {display:block;height:100%;background:var(--accent);border-radius:8px}
+  & .step-guide {margin:14px 0 22px;line-height:1.55;font-size:14px}
+  & .setup-options button {min-height:38px;line-height:1.35}
+  & .setup-options button[aria-pressed=true]::before {content:"✓ ";font-weight:700}
+  & .setup-content footer {gap:12px;flex-wrap:wrap}
+  & .setup-content footer button:last-child {background:var(--accent)!important;color:var(--accent-ink)!important}
+}
+html[data-ui-theme=liquid-glass] #desktop #overlay-host .world.wizard {
+  & :is(.setup-preview,ol) {background:var(--lg-face),var(--lg-clear);border-radius:23px;padding:10px;box-shadow:var(--lg-rim)}
+  & :is(.setup-options button,li[aria-current],footer button) {box-shadow:var(--lg-sheen)!important;border-radius:24px!important;border:none!important}
+  & .setup-options button[aria-pressed=true] {background:color-mix(in srgb,var(--accent) 25%,var(--lg-clear));color:var(--ink)}
+}
+html[data-ui-theme=md3e] #desktop {
+  & #overlay-host .world.wizard {
+    background:var(--desk-surface)!important;
+    & :is(.setup-content,.setup-preview) {background:color-mix(in srgb,var(--accent) 8%,var(--desk-surface));border-radius:28px}
+    & :is(li[aria-current],.setup-options button[aria-pressed=true]) {background:color-mix(in srgb,var(--accent) 23%,var(--desk-surface));color:var(--ink);border-radius:15px}
+  }
+  & :is(#player,#view,#overlay-host,#fullscreen-player,.desk-dialog,.sidebar,.topbar) :is(button,[role=button],.chip-toggle,.themed-select):not(:focus-visible) {
+    box-shadow:none!important;border-color:transparent!important;outline:none!important;
+  }
+  & .app-shell #player .player-controls :is(#play-button,#prev-button,#next-button) {box-shadow:none!important;border:0!important}
+  & :is(button,[role=button]):focus-visible {outline:2px solid var(--accent)!important;outline-offset:2px}
+}
+html[data-ui-theme=liquid-glass] #desktop :is(.artist-link,.row-artist button,.player-meta button,.row-title button,.library-title-button) {
+  border-radius:0!important;background:none!important;box-shadow:none!important;border:0!important;
+}
+html[data-ui-theme=liquid-glass] #desktop :is(.desk-dialog,#overlay-host,#view,#fullscreen-player,.topbar,.sidebar) :is(.small-button,.primary-button,.wave-play,.wave-config,.eq-preset,.fs-text-button,.login-pill,.chip-toggle,.themed-select,.world-bar button,.setup-options button,.listen-tabs,.profile-jump) {
+  box-shadow:var(--lg-sheen)!important;
+}
+html[data-ui-theme=liquid-glass] #desktop :is(#player,#fullscreen-player,#home-player) :is(.mini-button,.fs-controls button):not(.fs-play):hover {
+  background-color:var(--lg-clear)!important;box-shadow:var(--lg-sheen)!important;border-radius:100px!important;
+}
+@media(max-width:760px){
+  #desktop #overlay-host .world.wizard .setup-layout {grid-template-columns:1fr!important}
+  #desktop #overlay-host .world.wizard .setup-layout aside {position:static}
+  #desktop #overlay-host .world.wizard ol {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* One glass grip across horizontal glass sliders. */
+html[data-ui-theme=liquid-glass] body#desktop :is(#player,#fullscreen-player,#home-player,#view,#overlay-host,.desk-dialog) input[type=range]:not(.eq-slider)::-webkit-slider-thumb {
+  width:14px!important;height:14px!important;margin-top:-5px!important;
+  opacity:1!important;border:0!important;border-radius:50%!important;background:linear-gradient(145deg,#ffffff85,#ffffff28 60%,#ffffff50)!important;
+  box-shadow:inset 0 0 0 1px #fffd,inset 0 1px 3px #fff8,0 1px 4px #0004!important;
+  transition:scale .18s ease-out;
+}
+html[data-ui-theme=liquid-glass] body#desktop :is(#player,#fullscreen-player,#home-player,#view,#overlay-host,.desk-dialog) input[type=range]:not(.eq-slider):active::-webkit-slider-thumb {scale:1.16}
+html[data-ui-theme=liquid-glass] body#desktop :is(#player,#fullscreen-player,#home-player,#view,#queue-drawer,.topbar) button:is(.mute-control,#quick-speed,.route,.row-play,.icon-button,.mini-button):not(:disabled):not(.lg-press) {
+  border-radius:999px!important;
+  background:var(--lg-face),var(--lg-clear)!important;
+  box-shadow:var(--lg-sheen)!important;
+  &:hover,&:focus-visible {background:var(--lg-face),color-mix(in srgb,var(--ink) 16%,transparent)!important;box-shadow:var(--lg-rim)!important}
+}
+html[data-ui-theme=md3e] body#desktop :is(#player,#fullscreen-player,#home-player,#view,#queue-drawer,.topbar) button:is(.mute-control,#quick-speed,.route,.row-play,.icon-button,.mini-button):not(:disabled) {
+  border-radius:12px!important;box-shadow:none!important;
+  background:color-mix(in srgb,var(--accent) 10%,transparent)!important;
+  &:hover {background:color-mix(in srgb,var(--accent) 22%,transparent)!important}
+}
+#desktop #overlay-host .world.modal.wizard {
+  & .world-scroll {padding:clamp(10px,2vh,22px) 2vw;min-height:0}
+  & .setup-layout {max-width:1090px;width:100%;grid-template-columns:clamp(190px,24vw,270px) minmax(0,1fr)!important;gap:18px;align-items:center}
+  & .setup-layout aside {position:static;gap:10px}
+  & .setup-layout li {padding:0}
+  & .step-link {padding:6px 10px}
+  & .setup-content {min-width:0;padding:clamp(14px,2.4vh,24px) 22px!important}
+  & .setup-content h1 {font-size:clamp(21px,2.1vw,28px);margin:4px 0 9px;line-height:1.18}
+  & .step-guide {margin:8px 0 12px;line-height:1.35}
+  & .setup-group {display:grid;grid-template-columns:24% minmax(0,1fr);align-items:center;gap:10px;margin:10px 0}
+  & .setup-options {gap:5px;margin:0}
+  & .setup-options button {display:inline-flex!important;align-items:center;justify-content:center;gap:5px;line-height:1.25;min-height:32px!important;height:auto;padding:6px 10px!important;white-space:nowrap}
+  & .profile-field {min-height:34px;margin:4px 0}
+  & footer {margin-top:12px;padding-top:12px}
+}
+@media (max-height:660px),(max-width:950px) {
+  #desktop #overlay-host .world.modal.wizard {
+    & .setup-content {padding:12px 16px!important}
+    & .setup-group {margin:6px 0}
+    & .setup-options button {min-height:29px!important;font-size:12px;padding:4px 8px!important}
+    & .step-guide {margin:6px 0}
+    & footer {margin-top:8px;padding-top:8px}
+    & .step-link {padding:3px 6px}
+  }
+}
+@media (max-width:820px) {
+  #desktop #overlay-host .world.modal.wizard {
+    & .setup-layout {grid-template-columns:1fr!important;gap:8px}
+    & .setup-preview {display:none}
+    & ol {display:grid;grid-template-columns:repeat(6,1fr);padding:4px}
+    & .step-link {font-size:0;gap:0;justify-content:center}
+    & .step-link b {font-size:13px}
+  }
+}
+
+/* Paint two separate caps so a clear thumb never magnifies the track. */
+html[data-ui-theme=liquid-glass] body#desktop {
+  & :is(#player,#fullscreen-player,#home-player,#view,#overlay-host,.desk-dialog) input[type=range]:not(.eq-slider)::-webkit-slider-runnable-track {
+    height:4px!important;box-shadow:none!important;border:0!important;
+    background:linear-gradient(to right,var(--color-accent) 0 max(0px,calc(var(--grip,var(--fill,0%)) - 7px)),
+      transparent max(0px,calc(var(--grip,var(--fill,0%)) - 7px)) calc(var(--grip,var(--fill,0%)) + 7px),
+      var(--contrast-track,#ffffff38) calc(var(--grip,var(--fill,0%)) + 7px) 100%)!important;
+  }
+  & .range-guide.at-grip::after {background:linear-gradient(currentColor 2px,transparent 2px calc(100% - 2px),currentColor calc(100% - 2px))}
+  & .app-shell .titlebar button.route {border-radius:999px!important;background:var(--lg-clear)!important}
+  & .app-shell #view .liked-filter {
+    border:1px solid transparent!important;border-radius:999px!important;
+    background:var(--lg-face),var(--lg-clear)!important;backdrop-filter:var(--lg-filter);
+    padding-inline:15px;transition:box-shadow .16s ease;
+    &:hover,&:focus-within {box-shadow:var(--lg-sheen)!important}
+    &:focus-within {outline:2px solid color-mix(in srgb,var(--accent) 70%,transparent)}
+    & input {background:none!important;box-shadow:none!important;border:none!important;outline:none!important;min-width:0}
+  }
+  & :is(#player,#view,#home-player,#fullscreen-player,#overlay-host,#queue-drawer,.desk-dialog,.sidebar,.titlebar,.topbar)
+    :is(#play-button,#fs-play,#quick-speed,button,[role=button]):not([data-shortcut],.lg-art,.tile-outline,.shortcut-cover,.ui-style-card,.nav-item,.profile-card,.winter-tree,.fs-lyric-line):not(:disabled) {
+    border-color:transparent!important;
+    &:not(:hover,:focus-visible) {box-shadow:none!important;outline:none!important}
+    &:hover {box-shadow:inset 0 0 0 1px #ffffff42,inset 0 1px 1px #ffffff38,inset 0 -3px 8px #fff1!important}
+    &:focus-visible {outline:2px solid var(--accent)!important;outline-offset:2px}
+  }
+}
+
+html[data-ui-theme=liquid-glass] body#desktop .sidebar #profile-card:hover #side-avatar {
+  outline:1px solid #ffffff70;
+  outline-offset:1px;
+}
+
+/* Keep the wallpaper itself visible through the page, including Material. */
+html[data-wallpaper][data-ui-theme] body#desktop .app-shell {
+  & #view :is(.settings-index,.settings-panel,.panel) {background:var(--wall-card)!important}
+  & #view .settings-index {background:var(--wall-chrome)!important}
+  & #player {background:var(--wall-chrome)!important}
+  & .sidebar {background-color:var(--wall-chrome)!important}
+}
+#desktop .desk-dialog:has(.radio-settings) {
+  width:min(620px,95vw);max-height:calc(100dvh - 24px);padding:18px 22px;
+  & header {margin-bottom:6px}
+  & form.radio-settings {gap:9px}
+  & h3 {margin:4px 0 0;line-height:1.25}
+  & .radio-options label {padding:10px;line-height:1.3}
+  & .radio-styles {gap:6px}
+  & .radio-styles label {padding:7px 11px;line-height:1.25;border-radius:var(--button-corner)}
+  & p {margin:2px 0;line-height:1.34;font-size:13px;color:var(--ink);opacity:.8}
+  & .radio-actions {margin-top:4px}
+}
+@media(max-height:600px){
+  #desktop .desk-dialog:has(.radio-settings) {
+    padding:12px 16px;width:min(720px,96vw);
+    & form.radio-settings {gap:5px}
+    & .radio-styles label {padding:5px 8px}
+    & .radio-options label {padding:6px 9px}
+  }
+}
+
+#desktop #view .sp-page {
+ display:grid;gap:16px;min-width:0;
+ & summary {cursor:pointer;font-weight:700}
+ & p {margin:14px 0;line-height:1.55}
+ & form {display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+ & label {flex:1 1 235px;display:grid;gap:7px;min-width:0}
+ & input {min-width:0;width:100%;padding:10px 12px}
+ & .sp-tools input {flex:1 1 210px}
+ & .sp-lists {display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+ & .sp-lists button {display:flex;gap:12px;justify-content:start;height:auto;text-align:left;white-space:normal;padding:10px}
+ & img {width:48px;height:48px;object-fit:cover;border-radius:8px}
+ & .sp-info:empty {display:none}
+ & .track-row button:is([data-action=download],[data-action=like]) {display:none!important}
+}
+
+/* One stationary wallpaper plane, even while the navigation rail resizes. */
+html[data-wallpaper] body#desktop #wallpaper{
+ position:fixed!important; inset:0!important; width:100vw!important;height:100vh!important;
+ background-size:var(--wallpaper-size,cover)!important;background-position:var(--wallpaper-position,center)!important;
+ background-repeat:var(--wallpaper-repeat,no-repeat)!important;transform:none!important
+}
+html[data-ui-theme] body#desktop #view .winter-stack button.winter-tree:not(#profile-card){
+ border:none!important;box-shadow:none!important;background:none!important;outline:none!important;
+ min-height:0!important;flex:1 1 auto!important;justify-content:center!important
+}
+#desktop #view .winter-tree:focus-visible .fir-label{outline:2px solid var(--accent)}
+#desktop #overlay-host .account-card-modal .account-name{display:flex;align-items:center;gap:7px;line-height:1.25}
+#desktop #overlay-host .account-name .plus-badge{display:inline-flex!important;align-items:center;justify-content:center;padding:0 6px!important;height:18px;line-height:1!important;margin:0!important;position:static!important;transform:none!important;align-self:center;vertical-align:middle}
+
+/* Clip composited text and animated covers at the home pane boundary. */
+#desktop.is-home-view .app-shell .main {
+  overflow:hidden!important;
+  clip-path:inset(0 round var(--corner,24px));
+}
+#desktop.is-home-view .app-shell .main #view {
+  clip-path:inset(0 0 1px 0 round 0 0 var(--corner,24px) var(--corner,24px));
+}
+
+/* Dialogs use a dense, theme-tinted base even over transparent wallpaper. */
+html[data-ui-theme] body#desktop {
+ --dialog-base:#17181b;
+ --dialog-fill:color-mix(in srgb,var(--accent) 10%,var(--dialog-base));
+}
+html[data-ui-theme][data-surface-tone=light] body#desktop {--dialog-base:#fcfcfe}
+html[data-ui-theme] body#desktop :is(.desk-dialog:has(.radio-settings),#overlay-host .modal.sound-modal) {
+ background:var(--dialog-fill)!important;
+ border:none!important;border-radius:28px!important;box-shadow:none!important;
+ color:var(--ink)!important;
+}
+html[data-ui-theme=liquid-glass] body#desktop :is(.desk-dialog:has(.radio-settings),#overlay-host .modal.sound-modal) {
+ background:var(--lg-face,linear-gradient(145deg,#fff1,transparent)),color-mix(in srgb,var(--dialog-fill) 97%,transparent)!important;
+ box-shadow:var(--lg-rim,inset 0 0 0 1px #fff3)!important;
+ backdrop-filter:blur(16px)!important;
+}
+html[data-ui-theme] body#desktop #overlay-host .modal.sound-modal{
+ width:min(680px,94vw);padding:20px!important;max-height:calc(100dvh - 28px)!important;
+ & .sound-head{align-items:center;margin:0 0 14px!important}
+ & .sound-head h2{font-size:21px;line-height:1.25}
+ & .sound-head-sub,& .sound-section-title,& .sound-section[hidden]{display:none!important}
+ & .sound-tabs{display:flex;gap:4px;padding:4px;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:24px;margin-bottom:12px}
+ & .sound-tabs button{flex:1;min-width:0;height:34px;background:transparent!important;border:none!important;border-radius:22px!important;color:var(--ink)!important}
+ & :is(.sound-tabs button[aria-pressed=true],.eq-power.is-on,.eq-preset.is-on){background:var(--accent)!important;color:var(--color-accent-ink)!important}
+ & .sound-section{gap:6px!important}
+ & .setting-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px;align-items:center;min-height:44px!important;padding:8px 12px!important;background:color-mix(in srgb,var(--ink) 5%,transparent)!important;border-radius:15px!important}
+ & .setting-row :is(.themed-select,.setting-control){min-width:0;width:100%!important}
+ & .setting-row input[type=range]{min-width:0;flex:1}
+ & :is(.setting-value,.setting-hint,.eq-hint,.eq-gain,.eq-freq){color:color-mix(in srgb,var(--ink) 75%,transparent)!important;line-height:1.4}
+ & .setting-value{white-space:nowrap;min-width:48px}
+ & .eq-toolbar,& .eq-presets{display:flex;flex-wrap:wrap;gap:6px}
+ & .eq-bands{margin-top:4px}
+ & .eq-band-track{height:clamp(94px,21vh,168px)}
+ & .eq-band-track input[type=range]{width:clamp(94px,21vh,168px)}
+}
+html[data-ui-theme] #desktop .app-shell #view .settings-grid>.panel{
+ --settings-row-gap:5px;--settings-header-gap:12px;padding:clamp(14px,1.7cqw,22px)!important;
+ & .setting-row{min-height:46px;padding:8px 10px!important;gap:14px}
+ & .setting-copy{gap:3px}
+ & .setting-hint{line-height:1.38!important;font-size:12px!important}
+}
+html[data-ui-theme=md3e] #desktop .app-shell #view .settings-grid .setting-row:is(:hover,:focus-within){
+ background:transparent!important;box-shadow:none!important;outline:none!important
+}
+html[data-ui-theme=md3e] #desktop :is(#overlay-host,#view,.desk-dialog,.sidebar,#player) :is(.themed-select,.themed-select-option,.small-button,.mini-button,.primary-button,.eq-preset){
+ border-color:transparent!important;box-shadow:none!important
+}
+html[data-ui-theme=md3e] #desktop .themed-select-menu .themed-select-option:is(.is-selected,[aria-selected=true]){
+ color:var(--ink)!important;background:color-mix(in srgb,var(--accent) 22%,transparent)!important;border-color:transparent!important
+}
+html[data-ui-theme]:not([data-key-nav]) body#desktop :is(#view,#overlay-host,#player,#fullscreen-player,.sidebar,.desk-dialog,.themed-select-menu) :is(button,[role=button],input[type=range],.themed-select):focus{
+ outline:none!important
+}
+
+html[data-ui-theme=md3e] body#desktop .themed-select-menu button.themed-select-option:is(:focus,.is-selected){
+ border-color:transparent!important;box-shadow:none!important;
+}
+html[data-ui-theme=md3e] body#desktop .themed-select-menu button.themed-select-option.is-selected::after{
+ content:'✓';margin-inline-start:auto;color:var(--ink);font-weight:700
+}
+
+html[data-ui-theme] body#desktop #fullscreen-player #fs-lyrics-panel button.fs-lyric-line{
+  background:none!important;box-shadow:none!important;border-color:transparent!important;
+  backdrop-filter:none!important;
+}
+html[data-ui-theme] body#desktop #fullscreen-player button.fs-lyric-line:hover:not(:focus-visible){outline:none!important}
+html[data-ui-theme] body#desktop dialog#keys-editor.desk-dialog.key-editor{
+  background:var(--dialog-fill)!important;
+}
+html[data-ui-theme=liquid-glass] body#desktop dialog#keys-editor.desk-dialog.key-editor {
+  background:var(--lg-face,linear-gradient(145deg,#fff1,transparent)),var(--dialog-fill)!important;
+}
+#desktop .app-shell #view #mix-rail{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.3cqw,22px);
+  margin:0;padding:6px 0;overflow:visible;scroll-snap-type:none
+}
+#desktop #mix-rail .mix-tile{min-width:0;width:100%;max-width:none}
+
+/* Share the material across the three panes. Explicit palette overrides win. */
+html[data-ui-theme=liquid-glass] body#desktop .app-shell {
+  --pane-glass:color-mix(in srgb,var(--desk-surface) 68%,var(--color-bg));
+}
+html[data-ui-theme=liquid-glass]:not([data-wallpaper]):not([data-palette-background]) body#desktop .app-shell {
+  background:color-mix(in srgb,var(--accent) 10%,var(--color-bg))!important;
+}
+html[data-ui-theme=liquid-glass][data-wallpaper] body#desktop .app-shell {
+  --pane-glass:var(--lg-wall,var(--wall-chrome));
+}
+html[data-ui-theme=liquid-glass]:not([data-palette-background-alt]) body#desktop .app-shell .app-body > .main,
+html[data-ui-theme=liquid-glass]:not([data-palette-background-alt]) body#desktop .app-shell #queue-drawer,
+html[data-ui-theme=liquid-glass]:not([data-palette-sidebar]) body#desktop .app-shell .app-body > .sidebar,
+html[data-ui-theme=liquid-glass]:not([data-palette-player]) body#desktop .app-shell > #player.player {
+  background:var(--lg-glaze),var(--pane-glass)!important;
+}
+#desktop .main > .sc-embed {
+  display:none;
+  width:calc(100% - 48px);
+  margin:8px 24px 0;
+  height:116px;
+  flex:none;
+  border:none;
+  border-radius:var(--button-corner,14px);
+}
+#desktop .main:has(#view .sc-page) > .sc-embed:not([hidden]) {display:block}
+#desktop #view .sc-page .sc-tabs {display:flex;flex-wrap:wrap;gap:8px}
+#desktop #view .sc-page .sc-notice:not(:empty) {margin-top:12px}
+#desktop #view .sc-page.sp-page .track-row button[data-action=like] {display:inline-flex!important}
+#desktop #view .sc-page .music-page-heading {justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* Desktop transport shares one centre line. The seek target spans the top rim. */
+html[data-ui-theme] body#desktop .app-shell #player.player {
+  container:transport / inline-size;
+  grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr)!important;
+  column-gap:8px!important;
+  --seek-inset:max(18px,var(--corner,24px));
+  padding-block:12px!important;
+  align-items:center;
+  & .player-center {
+    position:static!important;width:max-content!important;max-width:none!important;
+    display:flex;flex-direction:row!important;align-items:center;justify-content:center;
+    gap:clamp(5px,1cqw,14px)!important;
+  }
+  & .player-track {gap:16px!important}
+  & .player-track #player-cover {--bar-art:56;width:56px!important;height:56px!important;flex:0 0 56px!important}
+  & .player-controls {gap:6px!important;flex:none!important;width:max-content!important;margin:0!important;align-items:center;justify-content:center}
+  & .progress-row:not([hidden]) {display:contents}
+  & .progress-row span {
+    flex:0 0 40px;min-width:40px;text-align:center;line-height:14px;white-space:nowrap;
+    font-variant-numeric:tabular-nums;font-size:11px;
+  }
+  & #time-current {order:-1}
+  & #time-total {order:1}
+  & .progress-row .seek-surface {
+    display:flex;position:absolute;inset:0 var(--seek-inset) auto;
+    height:18px;align-items:center;z-index:6;cursor:pointer;
+  }
+  & .progress-row .seek-surface #progress {
+    display:block;position:relative;width:100%;height:18px!important;
+    min-width:0;margin:0;padding:0;cursor:pointer;touch-action:none;opacity:0!important;
+  }
+}
+@container transport (max-width:860px){
+  html[data-ui-theme] body#desktop .app-shell #player.player {
+    & .progress-row span {position:absolute;bottom:4px;pointer-events:none}
+    & #time-current {right:calc(50% + 7px);text-align:right}
+    & #time-current::after {content:"/";position:absolute;left:100%;width:14px;text-align:center;opacity:.65}
+    & #time-total {left:calc(50% + 7px);text-align:left}
+  }
+}
+
+
+/* Keep the full native range target, with paint anchored at the very top. */
+html[data-ui-theme] body#desktop .app-shell #player.player .progress-row .seek-surface {
+  --edge-color:var(--desk-accent,var(--accent));
+  & > i {display:none!important}
+  &::before, &::after {
+    content:"";position:absolute;pointer-events:none;top:0;bottom:auto;
+    opacity:1;clip-path:none;left:0;right:0;
+  }
+  &::before {
+    height:3px;border-radius:0 0 3px 3px;
+    background:linear-gradient(to right,var(--edge-color) 0 var(--played,0%),color-mix(in srgb,var(--ink) 23%,transparent) var(--played,0%) 100%);
+  }
+  &::after {
+    left:calc(var(--played,0%) - 6px);right:auto;
+    width:12px;height:12px;border-radius:50%;background:var(--edge-color);
+    box-shadow:inset 0 0 0 1px #fff6,0 1px 5px #0005;
+    top:3px;opacity:0;transform:translateY(-50%) scale(.4);transform-origin:center;
+  }
+  &:is(:hover,:active,:has(#progress:active),:has(#progress:focus-visible))::before {height:6px}
+  &:is(:hover,:active,:has(#progress:active),:has(#progress:focus-visible))::after {opacity:1;transform:translateY(-50%) scale(1)}
+}
+@media(prefers-reduced-motion:no-preference){
+  #desktop:not(.no-animations) #player .progress-row .seek-surface::before {transition:height .14s ease}
+  #desktop:not(.no-animations) #player .progress-row .seek-surface::after {transition:opacity .14s ease,transform .14s ease}
+}
+
+html[data-ui-theme] body#desktop .app-shell #player.player {
+  padding-inline:var(--pane-inset)!important;
+  & .player-track {padding-left:0!important}
+}
+html[data-ui-theme] body#desktop .app-shell .app-body > .main,
+html[data-ui-theme] body#desktop .app-shell #queue-drawer {
+  border:none!important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 21%,transparent),inset 0 1px 1px #ffffff20!important;
+}
+
+/* Keep the seek thumb centred above the edge without clipping its upper half. */
+html[data-ui-theme] body#desktop .app-shell #player.player:has(.seek-surface:is(:hover,:active,:focus-within)) {
+  overflow:clip!important;overflow-clip-margin:4px;
+}
+html[data-ui-theme] body#desktop .app-shell #player.player .player-right {
+  display:flex;align-items:center!important;justify-content:flex-end!important;gap:6px!important;
+  & .volume-wrap {width:32px!important;min-width:0!important;flex:0 0 32px!important;margin:0!important}
+  & :is(button.mini-button,#quick-speed,#desk-queue,#player-eq,button.mute-control) {
+    display:inline-flex;align-items:center!important;justify-content:center!important;
+    box-sizing:border-box;width:32px!important;height:32px!important;flex:0 0 32px!important;
+    margin:0!important;padding:0!important;line-height:1!important;
+    & svg {display:block;margin:0!important;position:static!important}
+  }
+  & #volume-panel {
+    position:fixed;inset:auto;margin:0;padding:0;border:0;width:54px;height:182px;
+    background:transparent;color:var(--ink);overflow:visible;
+    --volume-face:color-mix(in srgb,var(--desk-accent) 10%,var(--desk-surface));
+    --volume-radius:18px;
+    --volume-shadow:0 6px 18px #0003;
+    &::before {
+      content:"";position:absolute;inset:0 0 6px;border-radius:var(--volume-radius);
+      background:var(--volume-face);box-shadow:var(--volume-shadow);
+      backdrop-filter:var(--volume-filter,none);
+    }
+    & #volume-value {position:absolute;top:12px;left:0;width:100%;text-align:center!important;color:var(--ink)!important;font-weight:650;font-variant-numeric:tabular-nums}
+    & #volume {
+      position:absolute;left:50%;top:99px;width:126px!important;max-width:none!important;
+      height:32px!important;margin:0!important;padding:0!important;
+      transform:translate(-50%,-50%) rotate(-90deg)!important;cursor:pointer;touch-action:none;
+    }
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+  #desktop:not(.no-animations) #volume-panel:popover-open {animation:volume-rise .17s ease-out}
+}
+html[data-ui-theme][data-ui-theme=liquid-glass] body#desktop .app-shell #player.player .player-right #volume-panel {
+  --volume-filter:blur(20px) saturate(145%);
+  --volume-face:var(--lg-face,linear-gradient(145deg,#fff1,transparent)),color-mix(in srgb,var(--desk-surface) 84%,transparent);
+  --volume-shadow:var(--lg-rim,inset 0 0 0 1px var(--control-border)),0 6px 18px #0003;
+}
+html[data-ui-theme=liquid-glass] body#desktop .app-shell #player.player .player-right #volume-panel {--volume-radius:27px}
+@keyframes volume-rise {from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+#desktop .app-shell #view .dashboard .wave-hero {margin-bottom:16px}
+#desktop.season-banner .app-shell #view .dashboard .wave-hero {margin-bottom:10px;padding-block:4px 14px;min-height:clamp(200px,20cqw,310px)}
+#desktop .app-shell #view .dashboard #mix-section .desk-head {margin-bottom:8px}
+#desktop .app-shell #view #mix-rail {padding-top:3px}
+#desktop .app-shell {--queue-size:clamp(294px,28vw,380px)}
+#desktop .app-shell #queue-drawer:not([hidden]){
+  width:var(--queue-size);margin:0;padding:16px 10px 12px;
+  overflow:hidden;box-sizing:border-box;gap:0;isolation:isolate;
+  & header {padding:2px 8px 8px;gap:8px}
+  & header small {font-size:11px;font-variant-numeric:tabular-nums}
+  & h3 {margin:10px 8px 6px;font-size:12px;color:color-mix(in srgb,var(--ink) 76%,transparent)}
+  & > .drawer-row {background:color-mix(in srgb,var(--desk-accent) 15%,transparent);cursor:default;border-radius:14px}
+  & .drawer-content {overscroll-behavior:contain;scrollbar-width:thin;padding-bottom:5px;flex:1;overflow-x:hidden}
+  & .drawer-row {padding:5px 7px;gap:3px}
+  & .drawer-row .route {width:28px;height:28px;flex:0 0 28px;border-radius:50%;color:var(--ink);opacity:.74}
+  & .drawer-row .route:disabled {visibility:hidden}
+  & .drawer-row .route:hover {opacity:1;background:var(--control-hover)}
+  & .drawer-play {overflow:hidden;gap:9px}
+  & .drawer-play>span:last-child {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.35}
+  & .drawer-content .drawer-play>span:first-child {width:38px;height:38px;flex:0 0 38px}
+  & small,time {color:color-mix(in srgb,var(--ink) 70%,transparent)}
+  & > p {margin:8px;font-size:13px;line-height:1.5}
+}
+/* The queue and main surface share the row, not the content viewport. */
+#desktop .app-shell {
+  --queue-size:clamp(230px,27vw,360px);
+  &.drawer-open .main {margin-right:calc(var(--queue-size) + 10px)!important}
+  & .main :is(#view,.topbar) {width:100%!important}
+  & #queue-drawer:not([hidden]) {clip-path:inset(0 round var(--corner));border-radius:var(--corner)}
+  &:not(.drawer-open) #queue-drawer:not([hidden]) {clip-path:inset(0 0 0 100% round var(--corner))}
+}
+@media(prefers-reduced-motion:no-preference){
+  #desktop:not(.no-animations) .app-shell .main {transition:margin-right var(--panel-motion)}
+}
+html[data-ui-theme] body#desktop .app-shell.drawer-open #view .settings-layout {
+  display:grid!important;grid-template-columns:minmax(0,1fr) clamp(148px,14vw,200px)!important;gap:12px;
+  & .settings-content {min-width:0;container:preferences / inline-size}
+  & .ui-style-grid {grid-template-columns:1fr!important;gap:8px}
+  & .ui-style-card {display:grid!important;grid-template-columns:minmax(60px,23%) 1fr;gap:4px 12px;align-items:center;padding:12px}
+  & .ui-style-preview {grid-row:span 2;width:100%}
+  & .winter-stack {min-width:0;width:100%}
+}
+@container preferences (max-width:370px){
+  html[data-ui-theme] body#desktop .app-shell.drawer-open #view .settings-layout .ui-style-card {grid-template-columns:1fr}
+  html[data-ui-theme] body#desktop .app-shell.drawer-open #view .settings-layout .ui-style-preview {display:none}
+}
+html[data-ui-theme] body#desktop .app-shell #music-sidebar .rail-library :is(button[data-shortcut],button[data-view=likes]){
+  border:0!important;outline:none!important;box-shadow:none!important;
+  background:transparent!important;overflow:visible!important;
+  &:hover {background:var(--control-hover)!important}
+  &::before {content:none!important}
+  & .tile-outline {left:-5px!important;top:50%!important}
+}
+
+@container transport (max-width:780px){
+  html[data-ui-theme] body#desktop .app-shell #player.player {
+    & .player-controls {gap:4px!important}
+    & .player-right {gap:2px!important}
+    & .player-controls button:not(#play-button), & .player-right button {flex:0 0 24px!important;width:24px!important;min-width:0!important}
+  }
+}
+
+/* The primary action keeps its fill. Secondary actions light up on hover. */
+html[data-ui-theme]:not([data-ui-theme=md3e]) body#desktop :is(#player,#fullscreen-player)
+  :is(.player-controls,.player-right,.fs-controls) button:not(#play-button,#fs-play):not(:hover,:active,.lg-press) {
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  &:not(:focus-visible) {outline:none!important}
+}
+html[data-ui-theme=md3e] body#desktop #fullscreen-player .fs-stage .fs-controls #fs-play {
+  background:var(--desk-accent)!important;
+  color:var(--accent-ink)!important;
+}
+
+html[data-ui-theme] body#desktop .app-shell #view .dashboard .wave-hero .wave-actions {
+  align-items:center;gap:8px;margin-top:16px;
+  & :is(#wave-play,.wave-config) {
+    display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+    height:36px!important;min-height:36px!important;min-width:0!important;
+    padding:0 16px!important;margin:0!important;gap:8px!important;
+    & :is(svg,span) {position:static!important;margin:0!important;padding:0!important;line-height:16px!important;display:block}
+    & svg {width:16px!important;height:16px!important;flex:none}
+  }
+  & .wave-config[data-desk=tune] {width:36px!important;padding:0!important}
+}
+
+html[data-ui-theme] body#desktop #overlay-host .world.wizard .welcome-art {
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;
+  & img {flex:0 0 60px;width:60px;height:60px;object-fit:contain}
+  & > div {flex:1;min-width:0;margin:0;text-align:left}
+}
+html[data-ui-theme] body#desktop #fullscreen-player #fs-lyrics-panel button.fs-lyric-line {
+  height:auto!important;max-height:none!important;white-space:pre-wrap!important;overflow-wrap:anywhere;
+  flex:none;overflow:visible!important;line-height:1.28!important;padding-block:4px;
+}
+#desktop .layout-editor {
+  width:min(660px,94vw);max-height:90vh;overflow:auto;padding:22px;border-radius:var(--corner);
+  color:var(--ink);background:var(--desk-surface);border:1px solid var(--control-border);
+  & header,& footer,& label {display:flex;align-items:center;justify-content:space-between;gap:10px}
+  & h2 {margin:0;font-size:21px}
+  & h3 {margin:22px 0 10px;font-size:14px}
+  & p {font-size:13px;color:var(--dim);line-height:1.5}
+  & footer {margin-top:22px}
+  & .layout-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 24px;font-size:13px}
+  & .layout-preview,& .layout-preview>div {display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+  & .layout-preview {background:var(--color-player);border-radius:20px;padding:18px 10px;gap:26px}
+  & .layout-preview button {display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:0;background:var(--control-hover);color:var(--ink);cursor:grab}
+  & .layout-preview button[data-key=play] {background:var(--desk-accent);color:var(--accent-ink);width:40px;height:40px}
+  & .layout-preview button.target {outline:2px solid var(--desk-accent);outline-offset:2px}
+  & .layout-preview svg {width:17px;height:17px;pointer-events:none}
+}
+#desktop .layout-editor::backdrop {background:#0007;backdrop-filter:blur(8px)}
+@media(prefers-reduced-motion:no-preference){
+  #desktop:not(.no-animations) {
+    --panel-motion:.36s cubic-bezier(.22,.74,.24,1);
+    & :is(button,[role=button],.track-row,.ui-style-card,.themed-select,.shortcut-cover,.fs-lyric-line,.settings-index-button,.panel,.surface,.sidebar,.player) {
+      transition-timing-function:cubic-bezier(.22,.74,.24,1);
+    }
+    & :is(.layout-editor[open],.desk-dialog[open],.world .setup-content,.themed-select-menu,.desk-menu,.sound-modal,.account-modal,#view > .dashboard,#view > .settings-layout){
+      animation:mw-reveal .26s cubic-bezier(.22,.74,.24,1) both;
+    }
+    & .layout-preview button {transition:background-color .2s,scale .2s}
+    & .layout-preview button:hover {scale:1.06}
+  }
+}
+@keyframes mw-reveal {from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}

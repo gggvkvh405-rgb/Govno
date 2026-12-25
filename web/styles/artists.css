@@ -1,0 +1,53 @@
+/* ================================================================== */
+/* v1.7.1 — страница исполнителя: без подложки за песнями и с плитками */
+/* ================================================================== */
+
+/* Секции на странице исполнителя — часть страницы, а не отдельная панель. */
+.artist-section,
+.artist-section.is-wide {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+.artist-section > .panel-title {
+  margin: 0 0 10px;
+}
+.artist-section .track-list {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* Статистика исполнителя: нейтральные плитки с крупной цифрой. */
+.artist-stats {
+  gap: 8px;
+}
+.artist-stats > div,
+.artist-stats > div.artist-stat {
+  min-width: 92px;
+  padding: 10px 12px;
+  border: 1px solid rgba(var(--text-rgb), 0.12) !important;
+  border-radius: 12px !important;
+  background: rgba(var(--text-rgb), 0.06) !important;
+  color: var(--ink);
+  box-shadow: none !important;
+}
+.artist-stats strong {
+  display: block;
+  color: var(--ink) !important;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.artist-stats span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted) !important;
+  font-size: 10px;
+  line-height: 1.2;
+}

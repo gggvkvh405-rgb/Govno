@@ -1,233 +1,86 @@
-<div align="center">
-  <img width="600" src="assets/branding/spotube_banner.png" alt="ByAzen Logo">
+<p align="center">
+  <img src="web/assets/logo.png" width="128" alt="ByAzen">
+</p>
 
-A cross-platform extensible open-source music streaming platform.<br>
-Bring your own music metadata/playlist/audio-source with plugins created by community or by
-yourself. A small step towards the decentralized music streaming era!
+<h1 align="center">ByAzen</h1>
 
-<a href="https://spotube.org"><img alt="Visit the website" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/documentation/website_vector.svg"></a>
-<a href="https://discord.gg/uJ94vxB6vg"><img alt="Discord Server" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/social/discord-plural_vector.svg"></a>
+<p align="center">
+  Музыкальный плеер для Windows x64 на Rust и Tauri.<br>
+  Войди в Яндекс Музыку, чтобы слушать свою коллекцию и «Мою волну»,<br>
+  или выбери «Слушать как гость» для доступа к открытым трекам Audius.
+</p>
 
-<a href="https://patreon.com/krtirtho"><img alt="Support me on Patron" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/patreon-singular_vector.svg"></a>
-<a href="https://www.buymeacoffee.com/krtirtho"><img alt="Buy me a Coffee" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/buymeacoffee-singular_vector.svg"></a>
+<p align="center">
+  <a href="https://github.com/gggvkvh405-rgb/Govno/releases"><img src="https://img.shields.io/github/downloads/gggvkvh405-rgb/Govno/total?style=flat-square&amp;label=%D0%A1%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F&amp;labelColor=000000&amp;color=ffffff" height="26" alt="Скачивания ByAzen"></a>
+  <a href="https://github.com/gggvkvh405-rgb/Govno#readme"><img src="https://img.shields.io/badge/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%BD%D0%B0%20GitHub-000000?style=flat-square&amp;logo=github&amp;logoColor=ffffff" height="26" alt="Перейти на страницу проекта на GitHub"></a>
+</p>
 
-[![HackerNews](https://hackerbadge.vercel.app/api?id=39066136&type=dark)](https://news.ycombinator.com/item?id=39066136)
+## Возможности
 
-<a href="https://opencollective.com/spotube"><img src="https://opencollective.com/spotube/donate/button.png?color=blue" alt="Donate to our Open Collective" height="45"></a>
+| Хочется | Что сделать |
+| --- | --- |
+| Слушать без аккаунта | Выбери гостевой режим. Лайки и дизлайки помогают подбирать музыку по артистам, жанрам и настроению. История и оценки хранятся на устройстве. |
+| Открыть свою коллекцию | Войди по коду в Яндекс Музыку. Доступ к каталогу зависит от аккаунта и подписки. |
+| Найти музыку по вкусу | Настрой долю знакомых треков в «Моей волне» или запусти волну по песне. До пяти персональных миксов обновляются каждые 12 часов. |
+| Переставить кнопки | Открой «Настройки → Плеер → Настроить раскладку». Перетащи кнопки внутри группы или нажми две по очереди. |
+| Настроить звук | В «Звук и эквалайзер» выбери устройство вывода, настрой 10 полос эквалайзера, скорость и кроссфейд. |
 
----
+Выбери **Liquid Glass** или **MD3E**, включи цвета по обложке или установи свои обои. В полноэкранном плеере доступны формы обложки, винил, DJ-винил, кассета, катушки и CD. Когда у песни есть синхронный текст, нажми на строку, чтобы перейти к ней.
 
-![ByAzen Desktop](assets/feature-graphics/readme-hero.png)
-![ByAzen Mobile](assets/feature-graphics/readme-mobile.png)
+Для перемотки используй верхний край плеера, для громкости наведи курсор на динамик. В разделе «Горячие клавиши» можно задать сочетания для работы в окне и в фоне.
 
-****</div>
+Зимнее оформление включается автоматически с декабря по февраль: «Зимние миксы» на главной, снег с плеера можно смахнуть, а эффекты по отдельности меняются в **«Настройки → Оформление → Сезонное оформление»**.
 
-## 🌃 Features
+## Установка
 
-- 🧩 Plugin powered, supports any platform or custom music service through plugins.
-- 🗺️ Community driven plugins for popular platforms or create your own.
-- ⬇️ Freely downloadable tracks with tagged **metadata**.
-- 🖥️ 📱 Cross-platform support.
-- 🪶 Small size & less data usage.
-- 🕒 Time synced lyrics regardless of the plugin support.
-- ✋ No telemetry, diagnostics or user data collection.
-- 🚀 Native performance.
-- 📖 Open source/libre software.
-- 🔉 Playback control is done locally, not on the server.
+1. Скачай установщик `ByAzen-Setup-3.0.0.exe` со [страницы релизов](https://github.com/gggvkvh405-rgb/Govno/releases) и пройди шаги установщика. Для запуска без установки распакуй `ByAzen-Tauri-3.0.0.zip` целиком и открой `ByAzen.exe`.
+2. Если в Windows отсутствует [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/), установи его.
+3. В мастере настройки выбери внешний вид, звук и способ входа.
 
-### ⬇️ Download
+Сборка без цифровой подписи.
 
-Download ByAzen from the Official Website: https://spotube.org
+## Приватность
 
-### 🔄 Nightly Builds
+Счётчик активности из исходного проекта удалён: ByAzen не отправляет на сторонний сервер постоянный идентификатор устройства и не собирает телеметрию. Обращения к музыкальным сервисам (Яндекс Музыка, Audius, тексты песен) происходят только в рамках слушания и поиска, которые запрашивает пользователь.
 
-Grab the latest nightly builds of
-ByAzen [from the Offical Website](https://spotube.org/downloads/nightly).
+## Иконка
 
-<details>
-<summary>
-<h3 style="display: inline;">🕳️ Building from source [Click to expand]</h3>
-</summary>
-<hr/>
-<a href="https://github.com/team-spotube/spotube/actions"><img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/KRTirtho/spotube/spotube-release-binary.yml?+label=Build%20Status"></a>
+Логотип ByAzen — чёрно-белая иконка: чёрный скруглённый квадрат, белая буква «A» и белые бары звуковой волны справа от неё. Только цвета `#000000` и `#ffffff`.
 
-ByAzen is a Compose Multiplatform app.
+| Файл | Назначение |
+| --- | --- |
+| `icon.ico` | Иконка окна и установщика Windows (16–256 px) |
+| `web/assets/logo.png` | Логотип в интерфейсе (512×512) |
+| `assets/icon.svg` | Векторный исходник иконки |
 
-### 1. Prerequisites
+Чтобы перегенерировать растровые файлы из того же рисунка:
 
-- **JDK 21** to run Gradle (the Gradle daemon JDK and GraalVM are provisioned automatically).
-- **Rust** (`rustup` + `cargo`), for the `composeApp` library built
-  through [Gobley](https://gobley.dev).
-- **Android SDK**, only for Android builds.
-- **[ComposeNativeWebview](https://github.com/kdroidFilter/ComposeNativeWebview)**, which isn't on
-  Maven Central yet. Clone it at the commit pinned as `COMPOSE_WEBVIEW_COMMIT` in [
-  `spotube-release-binary.yml`](.github/workflows/spotube-release-binary.yml) and run
-  `./gradlew publishToMavenLocal` in it.
-- **Linux only: runtime libraries, including VLC.** Needed to run the app, including
-  `:composeApp:run`:
-
-  | Distro                   | Command                                                                                                                                                          |
-  | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-  | Debian/Ubuntu            | `sudo apt-get install libvlc5 vlc-plugin-base libwebkit2gtk-4.1-0 libgtk-3-0 libasound2 libgl1 libxtst6 libxi6 libxrender1`                                      |
-  | Fedora                   | `sudo dnf install vlc-libs webkit2gtk4.1 gtk3 alsa-lib mesa-libGL libXtst libXi libXrender` (`vlc-libs` needs [RPM Fusion](https://rpmfusion.org/Configuration)) |
-  | Arch / CachyOS / Manjaro | `sudo pacman -S vlc webkit2gtk-4.1 gtk3 alsa-lib libglvnd libxtst libxi libxrender`                                                                              |
-  | openSUSE                 | `sudo zypper install libvlc5 libwebkit2gtk-4_1-0 libgtk-3-0 libasound2 Mesa-libGL1 libXtst6 libXi6 libXrender1`                                                  |
-
-  On Ubuntu 24.04+/Debian 13, `libgtk-3-0` and `libasound2` are `libgtk-3-0t64` and `libasound2t64`;
-  apt resolves this itself.
-
-### 2. Run in development
-
-Desktop (JVM), fastest edit/run loop
-```bash
-./gradlew :composeApp:run
+```powershell
+python3 tools\make-icon.py
 ```
 
-Android debug APK
-```bash
-./gradlew :composeApp:assembleStableDebug
-```
-> Use `./gradlew :composeApp:assembleNightlyDebug` for the nightly channel.
+Нужен Pillow: `pip install Pillow`.
 
-Development builds stay fast: the release-only optimizations below are skipped.
+## Сборка из исходников для Windows x64
 
-### 3. Build the desktop app
+Нужны Rust с целевой платформой `x86_64-pc-windows-gnu`, MinGW-w64 в `tools/mingw64` и WebView2 Runtime. Для сборки установщика нужен NSIS 3, для тестов интерфейса — Node.js.
 
-A native build takes **about 10 minutes**, uses **every CPU core** and peaks at **~15 GB of RAM**.
-It only happens for the tasks below, never for `run`.
-
-**Native toolchain** (Nucleus downloads GraalVM CE on the first build; set `GRAALVM_HOME` to use
-your own):
-
-| OS      | Requirements                                                                                                                                                                                                                                                    |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Linux   | `gcc`, `zlib` headers, `patchelf`; `rpm` for `.rpm`, `fuse` + `zstd` for `.AppImage`. <br/>Debian/Ubuntu: `sudo apt-get install build-essential zlib1g-dev patchelf rpm fuse zstd`. <br/>Fedora: `sudo dnf install gcc zlib-devel patchelf rpm-build fuse zstd` |
-| macOS   | Xcode Command Line Tools (`xcode-select --install`)                                                                                                                                                                                                             |
-| Windows | Visual Studio Build Tools with "Desktop development with C++" (use an "x64 Native Tools" prompt if `native-image` can't find MSVC)                                                                                                                              |
-
-**Build and run the app folder:**
-
-```bash
-./gradlew :composeApp:createGraalvmNativeDistributable
-```
-> Output folder: composeApp/build/compose/binaries/main/graalvm-app/
-
-Build and launch in one step
-```bash
-./gradlew :composeApp:runGraalvmNativeDistributable
+```powershell
+git clone https://github.com/gggvkvh405-rgb/Govno.git
+Set-Location Govno
+rustup override set stable-x86_64-pc-windows-gnu
+Copy-Item tools/local.example.json tools/local.json
+.\build.ps1 -Release
+.\tools\package.ps1
+makensis setup.nsi
 ```
 
-Keep the `spotube` binary next to the libraries it was built with; it loads them from its own
-folder.
+Шаблон оставляет поля подключения к Яндекс Музыке пустыми. Для работы интеграции задай свои параметры в `tools/local.json` до сборки. Файл исключён из Git, но его содержимое входит в бинарный файл. Не используй личные токены.
 
-**Installers** (each OS builds only its own):
+[Карта модулей и проверка проекта](ARCHITECTURE.md)
 
-| OS               | Command                                                                 |
-| ---------------- | ----------------------------------------------------------------------- |
-| Linux            | `./gradlew :composeApp:packageGraalvmDeb :composeApp:packageGraalvmRpm` |
-| Linux (AppImage) | `./gradlew :composeApp:packageGraalvmAppImage -PappImage=true`          |
-| Windows          | `./gradlew :composeApp:packageGraalvmExe` (or `packageGraalvmMsi`)      |
-| macOS            | `./gradlew :composeApp:packageGraalvmDmg`                               |
-> Output folder: `composeApp/build/compose/binaries/main/graalvm-<format>`
+## Лицензия и происхождение
 
-> [!Tip]
-> Add `-Pnightly=true` for the nightly channel (separate icons and name).
+Код ByAzen распространяется по [лицензии MIT](LICENSE). ByAzen — ребрендинг проекта [meoWWave](https://github.com/Weeexzzz/meoWWave) (версия 3.0.0): название, иконка, установщик и ссылки на релизы заменены, счётчик активности удалён. У [Three.js](web/assets/vinyl/LICENSE.txt) и шрифта [Arco](web/assets/Arco-OFL.txt) свои лицензии. Проект не связан с Яндексом или Audius. Права на музыку, обложки и товарные знаки принадлежат их владельцам.
 
-<details>
-<summary>How the Linux AppImage bundle works</summary>
-
-- [`DownloadLinuxGtkBundleTask`](buildSrc/src/main/kotlin/org/spotube/gradle/DownloadLinuxGtkBundleTask.kt)
-  downloads the Ubuntu 24.04 packages (audio-only VLC via
-  [vlcj-bundler](https://github.com/team-spotube/vlcj-bundler-gradle-plugin), GTK 3, WebKitGTK 4.1,
-  glib-networking), keeps only what GTK/WebKit reach and relocates the libraries with `patchelf`.
-  Needs `ar`, `tar`, `zstd`, `readelf`, `patchelf`.
-- WebKitGTK has its helper-process path compiled in, so
-  [`AppImageEnvironment`](composeApp/src/jvmMain/kotlin/org/spotube/spotube/core/appimage/AppImageEnvironment.kt)
-  patches it to a relative path and moves to that directory at startup. It also sets
-  `GIO_EXTRA_MODULES` and `WEBKIT_DISABLE_DMABUF_RENDERER=1` (the bundled WebKitGTK 2.44 never
-  paints against a newer host Mesa).
-- `main()` must call `GraalVmInitializer.initialize()` first: the VLC loader and the environment
-  setup read `compose.application.resources.dir`.
-
-</details>
-
-### 4. Native build breaks, JVM works
-
-A native image is a closed world: everything reached through reflection, JNI or JNA (vlcj, Zipline,
-NewPipe, ktor, datastore, ...) must be declared at build time. Nucleus generates most of it; the
-rest lives in [`composeApp/graalvm/reachability-metadata.json`](composeApp/graalvm/reachability-metadata.json).
-
-Symptoms: `ClassNotFoundException`, `NoSuchMethodException` or `MissingReflectionRegistrationError`
-in the native binary, while `:composeApp:run` works.
-
-1. `./gradlew :composeApp:runWithNativeAgent` starts the app on the JVM with GraalVM's tracing agent.
-2. Use the broken feature, then **close the window normally**. Ctrl+C discards the recording.
-3. Commit the updated JSON in `composeApp/graalvm/` and rebuild.
-
-> [!Tip]
-> `./gradlew :composeApp:runGraalvmNative` is a faster debug loop: a quick `-Ob` build that names the
-> missing registration.
-
-> [!Warning]
-> Keep the hand-written `uk.co.caprica.vlcj.binding.lib.LibVlc` entry, or playback fails to initialize.
-
-### 5. Production vs development builds
-
-Production mode turns on automatically for `package*`, `create*`, `notarize*` and
-`nativeImageCompile` tasks. Force it with `-Pproduction=true|false`.
-
-| Area        | Development            | Production                                                                                                               |
-| ----------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Rust lib    | fast `debug` profile   | `release` with LTO and stripping (31 MB → 1.8 MB)                                                                        |
-| Desktop app | hot-reloadable JVM app | size-optimized (`-Os`) GraalVM native image                                                                              |
-| Native libs | all                    | host OS/CPU only; Skia loaded from `lib/`; on Linux ~10 KB `libjvm.so`/`libjava.so` shims instead of the JDK's 28 MB one |
-
-Android picks the Rust profile from its build type.
-
-### 6. Releases
-
-Run [`spotube-release-binary.yml`](.github/workflows/spotube-release-binary.yml) manually
-(`workflow_dispatch`) as `stable`, `beta` or `nightly`.
-
-- **Beta:** the stable build as a draft, tagged `v<version>-beta.N`. Set `betaNumber` in
-  `composeApp/build.gradle.kts` to N, and back to `null` for stable.
-- **Desktop:** each platform (Linux x86_64 and aarch64, Windows, macOS Apple silicon and Intel) builds its installers on its
-  own runner.
-- **Android:** a signed APK.
-
-</details>
-<hr/>
-
-## 📚 Resources
-
-**Core stack**
-- [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform.html)
-- [Compose Multiplatform](https://www.jetbrains.com/compose-multiplatform/)
-- [Compose Hot Reload](https://github.com/JetBrains/compose-hot-reload)
-- [Koin for KMP](https://insert-koin.io/docs/reference/koin-mp/kmp)
-- [Ktor client](https://ktor.io/docs/client-create-multiplatform-application.html)
-- [DataStore for KMP](https://developer.android.com/kotlin/multiplatform/datastore)
-
-**Desktop and native**
-- [Nucleus](https://github.com/kdroidFilter/Nucleus): desktop packaging and GraalVM integration
-- [ComposeNativeWebview](https://github.com/kdroidFilter/ComposeNativeWebview)
-- [GraalVM Native Image](https://www.graalvm.org/latest/reference-manual/native-image/) and its
-  [reachability metadata](https://www.graalvm.org/latest/reference-manual/native-image/metadata/)
-- [Gobley](https://gobley.dev): Rust in Kotlin Multiplatform
-- [vlcj](https://github.com/caprica/vlcj): VLC bindings for audio playback
-
-**Plugins**
-- [Zipline](https://github.com/cashapp/zipline): runs the JS plugins
-
-## 👥 The ByAzen team
-
-- [Kingkor Roy Tirtho](https://github.com/team-spotube) - The Founder, Maintainer and Lead Developer
-- [Owen Connor](https://github.com/owencz1998) - The Cool Discord Moderator
-- [Piotr Rogowski](https://github.com/karniv00l) - The MacOS Developer
-- [Rusty Apple](https://github.com/RustyApple) - The Mysterious Unknown Guy
-
-## 💼 License
-
-ByAzen is open source and licensed under the [AGPL-3.0-or-later](/LICENSE) License.
-
-<div align="center"><h4>© Copyright ByAzen 2026</h4></div>
+[Все версии](https://github.com/gggvkvh405-rgb/Govno/releases) · [Сообщить об ошибке](https://github.com/gggvkvh405-rgb/Govno/issues/new)

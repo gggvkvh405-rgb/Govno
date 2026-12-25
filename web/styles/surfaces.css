@@ -1,0 +1,436 @@
+/* ================================================================== */
+/* v1.0.2 — чистые поверхности                                         */
+/* Текст всегда на плотной подложке; размытие живёт только на обоях.   */
+/* ================================================================== */
+
+.app-shell {
+  background: var(--material-shell);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.app-shell::before { display: none !important; }
+
+/* Никаких фильтров на контейнерах с текстом. */
+.titlebar,
+.topbar,
+.player,
+.panel,
+.modal,
+.library-menu,
+.settings-index,
+.side-card,
+.search-box,
+.artist-hero,
+.artist-section,
+.fullscreen-player,
+.lyrics-player,
+.fs-lyrics,
+.settings-layout,
+.main,
+.view {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#wallpaper {
+  filter: blur(calc(var(--wallpaper-blur, 0px) + var(--glass-blur, 0px) * 0.65)) saturate(var(--wallpaper-saturate, 1));
+}
+body.fullscreen-player-open #wallpaper {
+  filter: blur(28px) saturate(1.08);
+  transform: scale(1.08);
+}
+
+.titlebar {
+  background: transparent;
+  border-bottom: 0;
+  box-shadow: none;
+}
+.topbar {
+  background: transparent;
+  border-bottom: 0;
+  box-shadow: none;
+  padding: 10px 24px 14px;
+}
+.sidebar {
+  background: var(--material-chrome);
+  border-right: 1px solid rgba(var(--text-rgb), 0.085);
+  box-shadow: none;
+}
+.main { background: transparent; }
+
+/* Панели: едва заметная светлая подложка поверх плотного фона. */
+.panel,
+.settings-index,
+.library-menu,
+.side-card,
+.artist-hero,
+.artist-section {
+  background-color: var(--material-panel, rgba(18, 18, 18, 0.94));
+  background-image: none;
+  border: 1px solid rgba(var(--text-rgb), 0.075);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(var(--text-rgb), 0.035);
+}
+.panel { border-radius: 18px; }
+.settings-index { border-radius: 16px; }
+.search-box {
+  background: rgba(var(--text-rgb), 0.055);
+  border-color: rgba(var(--text-rgb), 0.085);
+}
+.search-box:focus-within {
+  background: rgba(var(--text-rgb), 0.08);
+  border-color: rgba(var(--accent-rgb), 0.42);
+}
+.round-button,
+.login-pill.ghost {
+  background: rgba(var(--text-rgb), 0.055);
+  border-color: rgba(var(--text-rgb), 0.09);
+}
+
+/* Плеер: нижняя панель в тон сайдбару, без «чёрного лотка». */
+.player {
+  flex: 0 0 86px;
+  margin: 0;
+  padding: 10px 20px;
+  border: 0;
+  border-top: 1px solid rgba(var(--text-rgb), 0.08);
+  border-radius: 0;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: 0 -12px 34px rgba(0, 0, 0, 0.18);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 1.35fr) minmax(0, 1fr);
+  gap: 18px;
+}
+.player-track { justify-self: start; }
+.player-center { justify-self: center; width: 100%; max-width: 560px; min-width: 0; }
+.player-right { justify-self: end; flex-wrap: nowrap; }
+.player-cover { box-shadow: inset 0 0 0 1px rgba(var(--text-rgb), 0.10), 0 6px 16px rgba(0, 0, 0, 0.22); }
+
+/* ------------------------------------------------------------------ */
+/* Окно «Звук и эквалайзер»                                            */
+/* ------------------------------------------------------------------ */
+
+.sound-modal {
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  overflow: auto;
+  padding: 20px 22px 24px;
+  border-radius: 24px;
+  background: var(--material-modal);
+}
+.sound-head { align-items: flex-start; margin-bottom: 16px; }
+.sound-head-sub { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+.sound-modal-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.sound-section { display: block; }
+.sound-section-title {
+  margin: 0 2px 10px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.sound-modal .setting-row { padding: 8px 0; }
+
+.eq-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.eq-power {
+  height: 32px;
+  padding: 0 15px;
+  border: 1px solid rgba(var(--text-rgb), 0.12);
+  border-radius: 999px;
+  background: rgba(var(--text-rgb), 0.05);
+  color: var(--muted);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.eq-power:hover { color: var(--ink); }
+.eq-power.is-on {
+  border-color: transparent;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  box-shadow: 0 6px 18px rgba(var(--accent-rgb), 0.28);
+}
+.eq-presets {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.eq-preset {
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid rgba(var(--text-rgb), 0.10);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.eq-preset:hover { background: rgba(var(--text-rgb), 0.07); color: var(--ink); }
+.eq-preset.is-on {
+  border-color: rgba(var(--accent-rgb), 0.62);
+  background: rgba(var(--accent-rgb), 0.16);
+  color: var(--ink);
+}
+.eq-reset {
+  border: 0;
+  background: none;
+  color: var(--muted-2);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.eq-reset:hover { color: var(--ink); }
+
+/* Вертикальные полосы как в Яндекс Музыке. */
+.eq-bands {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 14px 12px 10px;
+  border: 1px solid rgba(var(--text-rgb), 0.09);
+  border-radius: 16px;
+  background: rgba(var(--text-rgb), 0.028);
+  overflow: hidden;
+  transition: opacity 0.18s ease;
+}
+.eq-bands.is-off { opacity: 0.4; }
+.eq-band {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.eq-band-track {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 168px;
+  align-items: center;
+  justify-content: center;
+}
+.eq-band-track input[type="range"] {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 168px;
+  height: 20px;
+  margin: 0;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+.eq-gain,
+.eq-freq {
+  color: var(--muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.eq-gain { color: var(--ink); font-weight: 700; }
+.eq-hint { margin: 10px 2px 0; color: var(--muted-2); font-size: 11px; }
+
+@media (max-width: 720px) {
+  .eq-band-track { height: 132px; }
+  .eq-band-track input[type="range"] { width: 132px; }
+  .eq-gain, .eq-freq { font-size: 9px; }
+  .eq-freq { transform: rotate(-45deg); }
+}
+
+
+
+/* ================================================================== */
+/* v1.0.3 — полоса сайдбара до верха, читаемый фуллскрин, посадка лого  */
+/* ================================================================== */
+
+/* Титульная строка принадлежит только основной колонке, поэтому
+   левая полоса начинается с самого верха окна. */
+.sidebar { height: 100%; padding-top: 0; }
+.side-brand {
+  min-height: 44px;
+  padding-top: 10px;
+  -webkit-app-region: drag;
+}
+.side-brand button,
+.side-brand a { -webkit-app-region: no-drag; }
+
+/* Полноэкранный плеер: плотная подложка вместо просвечивающего стекла. */
+.fullscreen-player {
+  background: var(--material-panel-strong);
+}
+.fs-body { grid-template-rows: minmax(0, 1fr); }
+.fs-lyrics { max-height: 100%; }
+.lyrics-player {
+  background: var(--material-panel-strong);
+}
+.fs-lyrics {
+  background: var(--material-panel);
+  border-color: rgba(var(--text-rgb), 0.13);
+}
+.fs-lyric-line {
+  color: rgba(var(--text-rgb), 0.68);
+  background: rgba(var(--text-rgb), 0.055);
+}
+.fs-lyric-line:hover { color: var(--ink); background: rgba(var(--text-rgb), 0.10); }
+.fs-lyric-line.is-active {
+  color: var(--ink);
+  border-color: rgba(var(--accent-rgb), 0.46);
+  background: rgba(var(--accent-rgb), 0.22);
+
+}
+.fs-lyrics-empty { color: rgba(var(--text-rgb), 0.72); }
+.fs-lyrics-source { color: rgba(var(--text-rgb), 0.66); }
+
+/* ================================================================== */
+/* v1.0.5 — списки в цвет темы, плотное размытие окон, ровный скролл   */
+/* ================================================================== */
+
+/* Нативный select остаётся для логики, но его рисует тематический контрол. */
+select.select-native { display: none !important; }
+
+.themed-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 132px;
+  height: 34px;
+  padding: 0 11px 0 12px;
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
+  border-radius: 10px;
+  background: var(--material-field);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 650;
+  text-align: left;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+.themed-select::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.7;
+}
+.themed-select:hover,
+.themed-select.is-open {
+  border-color: rgba(var(--accent-rgb), 0.5);
+  background: rgba(var(--accent-rgb),.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 0 0 2px rgba(var(--accent-rgb), 0.12);
+}
+.themed-select:active { transform: none; }
+.themed-select-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.themed-select-menu {
+  position: fixed;
+  z-index: 500;
+  min-width: 132px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid rgba(var(--accent-rgb), 0.38);
+  border-radius: 12px;
+  background: var(--material-modal);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  animation: themed-select-in 0.14s ease both;
+}
+@keyframes themed-select-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.themed-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: left;
+}
+.themed-select-option:hover,
+.themed-select-option:focus-visible {
+  border-color: rgba(var(--accent-rgb), 0.28);
+  background: rgba(var(--accent-rgb), 0.18);
+  color: var(--ink);
+  outline: none;
+}
+.themed-select-option.is-selected {
+  border-color: rgba(var(--accent-rgb), 0.40);
+  background: rgba(var(--accent-rgb), 0.26);
+  color: var(--accent);
+}
+
+/* Модальные окна: сильнее размываем и затемняем содержимое под ними. */
+.modal-backdrop {
+  background: rgba(var(--material-tint, var(--glass-tint)), 0.64);
+  backdrop-filter: blur(30px) saturate(150%);
+  -webkit-backdrop-filter: blur(30px) saturate(150%);
+}
+body.no-glass-blur .modal-backdrop {
+  backdrop-filter: blur(30px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(150%) !important;
+}
+body.fullscreen-player-open #wallpaper {
+  filter: blur(48px) saturate(145%);
+  transform: scale(1.12);
+}
+
+/* Настройки: стабильная ширина скроллбара и спокойная подсветка разделов. */
+.view {
+  scrollbar-gutter: stable;
+  overflow-anchor: none;
+}
+.settings-index {
+  overflow-anchor: none;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+.settings-index-button {
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+
+/* v1.0.5 — блок логотипа ниже кнопок окна, с воздухом сверху. */
+.side-brand {
+  align-items: flex-start;
+  margin-top: var(--grid-unit);
+  padding: calc(var(--grid-unit) * 2) calc(var(--grid-unit) * 2) calc(var(--grid-unit) * 2);
+}
+.side-brand .side-logo { margin-top: 2px; }
+
+/* v1.0.5 — индекс настроек не дрожит при прокрутке: без внутреннего
+   скроллбара и без масштабирования кнопок. */
+.settings-index {
+  overflow: visible;
+  overscroll-behavior: contain;
+}
+.settings-index-button {
+  transform: none !important;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}

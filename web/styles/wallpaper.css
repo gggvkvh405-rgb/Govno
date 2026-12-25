@@ -1,0 +1,140 @@
+/* Flat surfaces, no overlay across the transport or settings. */
+html[data-ui-theme] body .app-shell::before,
+html[data-ui-theme] body .player::before,
+html[data-ui-theme] body .player::after,
+html[data-ui-theme] body .panel::before,
+html[data-ui-theme] body .panel::after { background-image:none !important; }
+
+html[data-wallpaper] body {
+  --ink:var(--wall-ink);
+  --muted:var(--wall-secondary);
+  --muted-2:var(--wall-secondary);
+  --contrast-ink:var(--wall-ink);
+  --contrast-muted:var(--wall-secondary);
+  --contrast-faint:var(--wall-secondary);
+  --color-text:var(--wall-ink);
+  --color-text-muted:var(--wall-secondary);
+  --color-player-text:var(--wall-ink);
+  --color-lyrics-text:var(--wall-secondary);
+  --color-lyrics-active:var(--wall-link);
+  --contrast-track:rgba(var(--text-rgb),.34);
+  color:var(--wall-ink);
+}
+html[data-wallpaper][data-ui-theme] body .app-shell {
+  background:var(--wall-veil) !important;
+}
+html[data-wallpaper][data-ui-theme] body :is(.sidebar,.player,.search-box,.settings-index,.fs-lyrics,.mobile-lyrics-panel) {
+  background:var(--wall-chrome) !important;
+  color:var(--wall-ink) !important;
+}
+html[data-wallpaper][data-ui-theme] body :is(.settings-list-note,.panel,.panel-wide,.hero,.profile-card,.library-menu,.artist-section,.artist-hero,.empty-state,.mood-card,.artist-tile,.wave-now-playing) {
+  background-color:var(--wall-surface) !important;
+  color:var(--wall-ink) !important;
+}
+html[data-wallpaper][data-ui-theme] body :is(.modal,.themed-select-menu,.onboarding-window,.sound-modal,.account-modal,.update-card) {
+  background:var(--wall-dialog) !important;
+  color:var(--wall-ink) !important;
+}
+html[data-wallpaper][data-ui-theme] body :is(.setting-row,.ui-style-card,.cover-shape-card,.theme-choice,.text-input,.themed-select,.settings-index-button,.chip-toggle,.profile-card) {
+  background-color:var(--wall-field) !important;
+  border-color:rgba(var(--text-rgb),.21) !important;
+}
+html[data-wallpaper][data-ui-theme] body :is(.nav-item:not(.is-active),.win-btn,.mini-button,.icon-button,.row-play,.home-icon-action,.search-box,.search-box input,.fs-actions button,.fs-controls button:not(.fs-play),.settings-index-button,.setting-name,.side-title,.player-meta,.select,.text-input,.eq-preset,.ui-style-card,.cover-shape-card,.themed-select-option,.tab-button,.small-button:not(.danger):not(.primary-button):not(.onboarding-primary):not(.artist-btn-primary)) {
+  color:var(--wall-ink) !important;
+}
+html[data-wallpaper][data-ui-theme] body :is(.side-subtitle,.side-card-kicker,.side-card-text,.profile-copy small,.profile-arrow,.search-box kbd,.eyebrow,.page-subtitle,.panel-text,.setting-hint,.setting-value,.color-hex,.ui-style-sub,.theme-choice-sub,.track-card-artist,.row-artist,.row-time,.row-album,.artist-link,.volume-value,.volume-icon,.progress-row,.fs-progress-row,.fs-volume,.fs-artist,.fs-eyebrow,.player-meta span,.eq-freq,.eq-hint,.eq-gain,.sound-head-sub,.empty-text,.artist-meta-line,.library-copy small,.onboarding-text) {
+  color:var(--wall-secondary) !important;opacity:1 !important;
+}
+html[data-wallpaper][data-ui-theme] body .search-box input::placeholder {color:var(--wall-secondary) !important;opacity:1}
+html[data-wallpaper][data-ui-theme] body :is(.nav-icon,.nav-item svg,.mini-button svg,.icon-button svg,.win-btn svg,.fs-controls svg,.row-play svg,.player-controls svg,.fs-actions svg,.player-right svg) {color:inherit !important;opacity:1}
+html[data-wallpaper][data-ui-theme] body :is(.nav-item:not(.is-active),.mini-button:not(:disabled),.icon-button:not(:disabled),.win-btn,.search-box,.player-meta,.side-card,.profile-card){opacity:1 !important}
+html[data-wallpaper][data-ui-theme] body :is(.play-button,.fs-play,.nav-item.is-active,.primary-button,.onboarding-primary,.artist-btn-primary,.switch:checked) {
+  background-color:var(--accent) !important;color:var(--accent-ink) !important;
+}
+html[data-wallpaper][data-ui-theme] body .nav-item.is-active :is(span,svg) {color:var(--accent-ink) !important}
+html[data-wallpaper][data-ui-theme] body :is(.nav-item:not(.is-active):hover,.small-button:hover,.mini-button:hover,.icon-button:hover,.settings-index-button:hover,.themed-select-option:hover) {
+  background-color:rgba(var(--text-rgb),.15) !important;
+}
+html[data-wallpaper][data-ui-theme] body :is(.mini-button.is-active,.icon-button.is-active,.settings-index-button.is-active,.ui-style-card.is-on,.cover-shape-card.is-on,.eq-preset.is-on,.fs-controls button.is-on,.fs-actions button.is-on,.row-title.is-current,.tab-button.is-active,.themed-select-option.is-selected) {
+  color:var(--wall-link) !important;border-color:var(--wall-link) !important;
+}
+html[data-wallpaper] .wallpaper-preview span {background:#101116de!important;color:white!important}
+html[data-wallpaper] .track-list:not(.panel .track-list),html[data-wallpaper] .card-grid:not(.panel .card-grid) {background-color:var(--wall-surface);border-radius:var(--radius-panel,16px)}
+html[data-wallpaper][data-ui-theme] body :is(.track-row.is-current,.track-row.is-playing,.setting-row:hover) {background-color:rgba(var(--text-rgb),.08) !important}
+html[data-wallpaper] .win-btn.win-close:hover {background:#ae1c33!important;color:white!important}
+html[data-wallpaper][data-surface-tone="light"] .danger {color:#981228!important}
+html[data-wallpaper][data-surface-tone="dark"] .danger {color:#ffb6bd!important}
+
+html[data-wallpaper][data-ui-theme] body :is(.settings-group-title) {
+  background:var(--wall-surface);
+  color:var(--wall-ink);
+  padding-inline:16px;
+  border-radius:16px;
+  padding-block:10px;
+}
+html[data-wallpaper][data-ui-theme] body .window-controls {
+  background:var(--wall-chrome);
+  border-radius:14px;
+}
+html[data-wallpaper][data-ui-theme] body button.small-button.home-wave-cta,
+html[data-wallpaper][data-ui-theme] body button.small-button.home-wave-cta :is(svg,span) {
+  background-color:var(--accent) !important;
+  color:var(--accent-ink) !important;
+}
+
+
+/* Wallpaper sits directly behind the page heading and the home player. */
+html[data-wallpaper][data-ui-theme] body :is(.section-head,#home-player,#home-player .home-stage,.window-controls) {
+  background:transparent !important;
+  box-shadow:none !important;
+  border:0 !important;
+  backdrop-filter:none !important;
+}
+html[data-wallpaper][data-ui-theme] body .section-head {padding:0}
+html[data-wallpaper][data-ui-theme] body :is(.section-head > div:first-child,.section-head h1,.section-head .eyebrow,.section-head .page-subtitle,#home-player .fs-title,#home-player .fs-artist,#home-player .artist-link,#home-player .fs-progress-row,#home-player .fs-volume,.home-wave-label) {
+  color:var(--wall-exposed-ink) !important;
+}
+html[data-wallpaper][data-ui-theme] body :is(.window-controls .win-btn,#home-player .volume-icon,#home-player .volume-value) {
+  color:var(--wall-exposed-ink) !important;
+}
+html[data-wallpaper][data-ui-theme] body #home-player :is(.fs-controls,.fs-actions) button:not(.fs-play),
+html[data-wallpaper][data-ui-theme] body .section-head .action-row button {background:var(--wall-chrome)!important}
+html[data-wallpaper] #home-player input[type=range] {box-shadow:0 0 3px #0009}
+html[data-wallpaper] #home-player button:hover {filter:brightness(1.18)}
+html[data-ui-theme] body #view .track-list {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:0;
+  padding:4px 6px;border-radius:18px;container-type:inline-size;
+}
+html[data-ui-theme] body #view .track-list > .track-row {
+  display:grid;grid-template-columns:34px minmax(0,1.55fr) minmax(0,1fr) 48px auto;
+  gap:12px;align-items:center;padding:8px 10px;margin:0;min-width:0;
+  border:0!important;border-radius:12px;box-shadow:none!important;backdrop-filter:none!important;
+  background:transparent!important;transform:none!important;
+}
+html[data-ui-theme] body #view .track-list > .track-row:is(:hover,:focus-within,.is-current) {background:rgba(var(--text-rgb),.1)!important}
+#view .track-list .row-cover {flex-shrink:0}
+#view .track-list .row-time {text-align:right;font-variant-numeric:tabular-nums}
+#view .track-list :is(.row-copy,.row-title,.row-artist,.artist-link,.row-album,.library-copy) {min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view .track-list .row-actions {display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+#view .track-list .row-actions .icon-button {width:32px;height:32px;padding:0}
+html[data-wallpaper] body #view .track-row .row-play {background:var(--accent)!important;color:var(--accent-ink)!important}
+html[data-wallpaper] body #view .track-row .row-play svg {color:inherit!important}
+@container (max-width:660px) {
+  html[data-ui-theme] body #view .track-list > .track-row {grid-template-columns:32px minmax(0,1fr) 42px auto;gap:8px;padding-inline:5px}
+  .track-list .track-row .row-album {display:none}
+}
+@container (max-width:440px) {
+  html[data-ui-theme] body #view .track-list > .track-row {grid-template-columns:32px minmax(0,1fr) auto;gap:6px}
+  .track-list .track-row .row-time {display:none}
+}
+html[data-wallpaper] #view .library-item {background:var(--wall-surface);color:var(--wall-ink)}
+#view .library-actions {align-items:center}
+#view .library-copy {min-width:0}
+#view .library-copy strong {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#view .library-item {display:grid;grid-template-columns:48px minmax(125px,1fr) minmax(0,max-content)}
+@media(max-width:1100px){
+  #view .library-item {grid-template-columns:48px minmax(0,1fr)}
+  #view .library-actions {grid-column:1/-1;justify-content:flex-start}
+}
+@keyframes music-rise {from {opacity:0;translate:0 7px}to {opacity:1;translate:0 0}}
+@keyframes cover-in {from {opacity:0;scale:.94}to {opacity:1;scale:1}}

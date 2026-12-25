@@ -1,0 +1,80 @@
+/* Listening statistics */
+#desktop .profile-dialog .profile-stats-link {
+  display:flex;align-items:center;text-align:left;width:100%;gap:13px;
+  padding:12px 15px;margin:0 0 12px;border:0;border-radius:14px;
+  color:var(--ink);background:var(--accent-soft);transition:background .18s;
+}
+#desktop .profile-stats-link:hover {background:var(--control-hover)}
+#desktop .profile-stats-link span {flex:1;display:grid;gap:4px}
+#desktop .profile-stats-link strong {font-size:15px}
+#desktop .profile-stats-link small {font-size:12px}
+#desktop .profile-stats-link svg {width:20px;height:20px;flex-shrink:0}
+#desktop .profile-stats-link svg:first-child {width:28px;height:28px;color:var(--accent)}
+#desktop #view .listen-page {
+  --faint:color-mix(in srgb,var(--ink) 32%,var(--dim));
+  --hairline:color-mix(in srgb,var(--ink) 11%,transparent);
+  --tile:color-mix(in srgb,var(--ink) 5%,transparent);
+  color:var(--ink);container:listen/inline-size;max-width:1220px;margin:0 auto;
+  font-variant-numeric:tabular-nums;padding-bottom:10px;
+}
+html[data-wallpaper] #desktop #view .listen-page {--tile:var(--wall-dialog);--ink:var(--wall-ink);--dim:var(--wall-secondary)}
+#desktop #view .listen-page header,#desktop #view .listen-page footer {
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+}
+#desktop #view .listen-page h1,#desktop #view .listen-page h2 {margin:0;line-height:1.2;letter-spacing:-.03em;color:inherit}
+#desktop #view .listen-page h1 {font-size:clamp(25px,3cqw,34px)}
+#desktop #view .listen-page h2 {font-size:19px}
+#desktop #view .listen-page button {display:inline-flex;align-items:center;justify-content:center;line-height:1.25;font-size:13px;color:var(--faint);border:none;cursor:pointer;background:transparent;padding:7px 12px;border-radius:10px}
+#desktop #view .listen-page .listen-tabs {display:inline-flex;gap:3px;padding:3px;background:var(--tile);border-radius:13px}
+#desktop #view .listen-page .listen-tabs button {white-space:nowrap;font-weight:600}
+#desktop #view .listen-page button:hover:enabled {background:var(--control-hover);color:var(--ink)}
+#desktop #view .listen-page .listen-tabs button[aria-pressed=true],#desktop #view .listen-page .listen-empty button {background:var(--desk-accent)!important;color:var(--accent-ink)!important}
+#desktop #view .listen-page :is(.listen-summary,.listen-grid section,.listen-empty) {border:1px solid var(--hairline);border-radius:20px;background:var(--tile);min-width:0}
+#desktop #view .listen-summary {display:grid;grid-template-columns:1.2fr 1fr .85fr 1fr;gap:0;margin:18px 0 14px;padding-block:19px}
+#desktop #view .listen-summary>div {padding:0 clamp(14px,2.1cqw,26px);display:grid;gap:7px;align-content:center}
+#desktop #view .listen-summary>div+div {border-left:1px solid var(--hairline)}
+#desktop #view .listen-summary dt {text-wrap:balance;color:var(--faint);font-size:13px;line-height:1.35}
+#desktop #view .listen-summary dd {margin:0;font-size:clamp(20px,2.75cqw,30px);line-height:1.12;letter-spacing:-.035em;font-weight:750}
+#desktop #view .listen-summary>div:first-child dd {color:var(--desk-accent)}
+#desktop #view .listen-grid {display:grid;grid-template-columns:1.16fr 1fr;gap:14px}
+#desktop #view .listen-grid section {padding:16px clamp(14px,2cqw,24px) 12px}
+#desktop #view .listen-grid header {min-height:36px;margin-bottom:8px}
+#desktop #view .listen-grid ol {list-style:none;padding:0;margin:0}
+#desktop #view .listen-grid .listen-tabs {background:var(--hairline)}
+#desktop #view .listen-grid .listen-tabs button {font-size:12px;padding:6px 10px}
+#desktop #view .listen-pages {display:flex;align-items:center;font-size:12px;color:var(--faint);gap:7px}
+#desktop #view .listen-pages button {padding:6px}
+#desktop #view .listen-pages button:disabled {opacity:.3;cursor:default}
+#desktop #view .listen-pages svg {height:17px;width:17px}
+#desktop #view .listen-day {display:grid;align-items:center;grid-template-columns:5.5em minmax(0,1fr) 6.7em 4.2em;gap:9px;font-size:13px;min-height:41px}
+#desktop #view .listen-day :nth-last-child(-n+2) {text-align:right}
+#desktop #view .listen-day time {font-weight:550}
+#desktop #view .listen-day.silent,#desktop #view .listen-day span:last-child,#desktop #view .listen-day.listen-labels {color:var(--faint)}
+#desktop #view .listen-day.listen-labels {min-height:27px}
+#desktop #view .listen-meter {height:8px;border-radius:6px;background:var(--hairline)}
+#desktop #view .listen-meter i {display:block;border-radius:inherit;height:100%;background:var(--desk-accent)}
+#desktop #view .listen-top {max-height:314px;overflow:auto;overscroll-behavior:contain}
+#desktop #view .listen-top li {display:flex;align-items:center;gap:12px;min-height:45px;padding:5px 0;font-size:13px}
+#desktop #view .listen-top li+li {border-top:1px solid var(--hairline)}
+#desktop #view .listen-top li div {flex:1;min-width:0}
+#desktop #view .listen-top li :is(small,strong) {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+#desktop #view .listen-top small {color:var(--faint);font-size:12px}
+#desktop #view .listen-top li>span:last-child {font-weight:650}
+#desktop #view .listen-rank {width:26px;height:26px;display:grid;place-items:center;background:var(--hairline);color:var(--ink);font-weight:650;border-radius:8px}
+#desktop #view .listen-top li:first-child .listen-rank {background:var(--desk-accent);color:var(--accent-ink)}
+#desktop #view .listen-page footer {margin-top:12px;color:var(--faint);font-size:12px;padding-left:4px}
+#desktop #view .listen-page footer button {font-size:12px}
+#desktop #view .listen-page footer button:hover {color:#ff8585}
+#desktop #view .listen-empty {display:grid;justify-items:center;gap:14px;text-align:center;padding:35px 14px}
+#desktop #view .listen-empty svg {width:42px;height:42px;color:var(--desk-accent)}
+#desktop #view .listen-empty strong {font-size:18px}
+@container listen (max-width:740px) {
+  #desktop #view .listen-grid {grid-template-columns:1fr}
+  #desktop #view .listen-summary {grid-template-columns:repeat(2,1fr);row-gap:16px}
+  #desktop #view .listen-summary>div:nth-child(3){border-left:0}
+  #desktop #view .listen-day {min-height:36px}
+}
+@container listen (max-width:395px) {
+  #desktop #view .listen-day {grid-template-columns:1fr auto 4.2em}
+  #desktop #view .listen-day :nth-child(2) {display:none}
+}

@@ -1,0 +1,243 @@
+#desktop .app-shell .sidebar button#rail-toggle svg {margin:0!important;display:block}
+/* Keep the chosen cover silhouette inside the card, including square corners. */
+#desktop .app-shell #view :is(.recent-strip button,button.discovery-artist, .discover .recent-strip button) {
+  border-radius:14px!important;
+  overflow:hidden;
+  min-width:0;
+  padding:8px!important;
+}
+#desktop .app-shell #view .recent-strip button {height:auto;min-height:62px}
+#desktop #startup-splash .splash-brand strong {
+  font:400 clamp(29px,6vh,52px)/1 "Arco Wave",sans-serif!important;
+  letter-spacing:0;color:#fff;
+}
+#desktop #startup-splash .splash-brand p {margin-top:12px;color:#c9cacf;font-size:14px}
+#desktop #startup-splash .splash-brand {top:calc(50% + min(12vh,96px))}
+#desktop #startup-splash:not(.is-leaving-center) .splash-brand {opacity:1;animation:none}
+#desktop #startup-splash .splash-status {bottom:6vh;width:min(320px,64vw)}
+#desktop #startup-splash .splash-cat {width:clamp(72px,18vh,148px)}
+
+#desktop #startup-splash .splash-ww {
+  display:flex;
+  align-items:center;
+  gap:.09em;
+  font:400 min(19vh,23vw,160px)/1 "Arco Wave",sans-serif;
+  letter-spacing:0;
+  white-space:nowrap;
+}
+#desktop #startup-splash:not(.splash-intro) :is(.splash-cat,.splash-ww){opacity:1}
+#desktop #startup-splash.splash-intro:not(.is-leaving-center) :is(.splash-cat,.splash-ww){animation:none}
+#desktop #startup-splash.is-leaving-center .splash-cat {animation:none;opacity:1}
+@media(max-height:500px){
+  #desktop #startup-splash .splash-brand p{margin-top:4px;font-size:12px}
+  #desktop #startup-splash .splash-status{bottom:4vh}
+}
+#desktop #fullscreen-player .vinyl-toolbar {overflow:visible;background:#141519e8}
+#desktop .vinyl-toolbar #model-toggle {min-width:132px;justify-content:flex-start}
+#model-toggle::after {content:"";width:6px;height:6px;margin-left:auto;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);transition:transform .18s}
+#model-toggle[aria-expanded=true]::after {transform:rotate(225deg)}
+#model-options[hidden]{display:none!important}
+#model-options {
+  position:absolute;top:calc(100% + 7px);left:-1px;width:174px;padding:5px;
+  max-height:calc(100vh - 90px);overflow-y:auto;border-radius:16px;
+  background:#16171bf7;border:1px solid #ffffff24;
+  display:grid;gap:3px;
+}
+#desktop:not(.no-animations) #model-options:not([hidden]) {animation:models-in .16s ease-out}
+@keyframes models-in {from {opacity:0;transform:translateY(-5px)}}
+#desktop #fullscreen-player .vinyl-toolbar #model-options button {display:flex!important;justify-content:flex-start!important;gap:12px!important;padding:0 14px!important;height:36px}
+#desktop .vinyl-toolbar #model-options button svg {display:block}
+#desktop :is(.desk-menu,.themed-select-menu,.wave-menu,[role=menu],#model-options,.vinyl-toolbar) {
+  background:color-mix(in srgb,var(--desk-surface) 94%,transparent)!important;
+  color:var(--ink)!important;
+  backdrop-filter:blur(28px) saturate(125%)!important;
+  border:1px solid var(--control-border)!important;
+}
+#desktop #fullscreen-player .vinyl-toolbar :is(#model-options,#model-toggle,#vinyl-reset) {color:var(--ink)!important}
+#desktop #fullscreen-player .vinyl-toolbar #model-options button {
+ display:grid!important;grid-template-columns:20px 1fr!important;justify-items:start!important;
+ text-align:left!important;align-items:center!important;border-radius:9px!important;
+}
+#desktop #fullscreen-player .vinyl-toolbar #model-options button svg {width:17px!important;height:17px!important;justify-self:center}
+#desktop #fullscreen-player .vinyl-toolbar #model-options button span {text-align:left!important;justify-self:start!important}
+#desktop #fullscreen-player .vinyl-toolbar #model-options button[aria-pressed=false] {color:inherit!important}
+#desktop #fullscreen-player .vinyl-toolbar #model-options button[aria-pressed=false]:hover {background:var(--control-hover)!important}
+#desktop :is(.desk-menu button,.vinyl-toolbar button):focus:not(:focus-visible){outline:none!important}
+#desktop #seed-info:not([hidden]) {display:flex;align-items:center;gap:8px;margin-top:12px}
+#seed-info span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#desktop #view #seed-clear {display:grid;place-items:center;flex:none;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:var(--control-hover);color:inherit;cursor:pointer}
+#desktop #view #seed-clear:hover {background:var(--control-pressed)}
+#seed-clear svg {width:15px;height:15px;pointer-events:none}
+
+#fullscreen-player {--cover-period:32s}
+#fs-artwork {display:contents}
+#fs-ring,#fs-ring-toggle {display:none}
+#desktop.show-spectrum #fullscreen-player:not(.vinyl-mode) #fs-ring-toggle {
+ display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:11px;
+ border:1px solid #fff3;background:#14141a69;color:white;cursor:pointer;
+}
+#desktop #fs-ring-toggle:is(:hover,[aria-pressed=true]) {background:#fff!important;color:#141418!important}
+#desktop #fullscreen-player:not(.vinyl-mode) {
+
+ & #fs-artwork {
+   display:block;position:relative;flex:none;width:min(var(--art-size),100%);aspect-ratio:1;
+   margin:0;z-index:2;isolation:isolate;
+ }
+ & #fs-artwork #fs-cover {
+   margin:0!important;width:100%!important;height:100%!important;max-height:none!important;
+   border-radius:var(--cover-radius)!important;mask:var(--cover-mask) center / 100% 100% no-repeat!important;
+   transform:none!important;
+   box-shadow:none!important;
+ }
+ & #fs-ring {position:absolute;inset:-45%;width:190%;height:190%;pointer-events:none;z-index:0;transition:opacity .35s}
+}
+#desktop:not(.is-playing) #fs-ring {opacity:.24}
+
+@media (prefers-reduced-motion:no-preference) {
+ /* Rotate the mask, its image and the edge coordinate system as a single unit. */
+ #desktop:not(.no-animations)[data-cover-motion]:not([data-cover-motion=off]) #fullscreen-player:not(.vinyl-mode) #fs-artwork {
+   animation:rotate-cover var(--cover-period,18s) linear infinite paused;
+   & #fs-cover {animation:none!important;rotate:none!important}
+ }
+ #desktop:is(.cover-square,.cover-rounded,.cover-arch):not(.no-animations)[data-cover-motion]:not([data-cover-motion=off]) #fullscreen-player:not(.vinyl-mode) #fs-artwork {
+
+   margin-bottom:calc(var(--art-size) * .14 - var(--art-gap));
+ }
+ #desktop.is-playing[data-cover-motion=playing] #fullscreen-player:not(.vinyl-mode) #fs-artwork,
+ #desktop[data-cover-motion=hover] #fullscreen-player:not(.vinyl-mode) #fs-artwork:hover {
+   animation-play-state:running!important
+ }
+}
+#desktop.fs-visualizer-off #fullscreen-player #fs-wave {display:none!important}
+
+
+#desktop.show-spectrum.fs-ring-mode #fullscreen-player:not(.vinyl-mode) #fs-wave {display:none!important}
+#desktop.show-spectrum.fs-ring-mode #fullscreen-player:not(.vinyl-mode) #fs-ring {display:block}
+@media(min-width:940px){
+ #desktop .app-shell #view .settings-layout {display:grid!important;grid-template-columns:minmax(0,1fr) clamp(166px,17vw,208px)!important;align-items:start!important;gap:18px}
+ #desktop .app-shell #view .settings-content {min-width:0}
+ #desktop .app-shell #view .settings-layout .settings-index {position:sticky!important;top:0;display:flex;flex-direction:column!important;flex-wrap:nowrap!important;width:100%;min-width:0;box-sizing:border-box;overflow:visible}
+ #desktop .app-shell #view .settings-layout .settings-index .settings-index-button {width:100%!important;justify-content:flex-start;flex:none;white-space:normal;text-align:left}
+}
+
+/* Fill each thumbnail slot. Only fullscreen artwork needs rotation clearance. */
+body#desktop :is(.track-cover,.row-cover,.catalog-cover,.chart-cover,
+ .artist-tile-cover,.artist-cover,.library-cover,.library-menu-cover,.lyrics-cover,
+ .mix-cover,.pick-image,.drawer-play > span:first-child,.recent-strip button > span,.discovery-artist > span) {
+ scale:1!important;
+}
+body#desktop #mobile-cover {scale:.88!important}
+body#desktop:not(.no-animations) :is(.artist-tile:hover .artist-tile-cover) {
+ scale:1.045!important;
+}
+
+#desktop .themed-select-label{line-height:1.45!important;min-height:1.45em;padding-block:2px!important;box-sizing:content-box}
+#desktop .themed-select-option{line-height:1.45!important;min-height:34px;box-sizing:border-box;overflow-wrap:anywhere;white-space:normal}
+#desktop .themed-select{min-height:calc(1.45em + 14px)}
+#desktop .season-group{margin:12px 0 0;border-top:1px solid var(--hairline)}
+#desktop .season-group summary{cursor:pointer;padding:15px 4px;line-height:1.4;font-weight:650;color:var(--ink)}
+#desktop .season-group .setting-hint:empty{display:none}
+#desktop .season-group .setting-row:has(.switch){min-height:46px;padding-block:8px}
+#desktop .themed-select-label{min-width:0}
+#desktop .themed-select-label:not(:has(.cover-shape-demo)){display:block}
+
+/* The favourite tile and the playlist tiles share the same 40px artwork slot. */
+#desktop .app-shell .sidebar .nav button.nav-item[data-view=likes]::before {content:none!important}
+#desktop .app-shell .sidebar .nav button.nav-item[data-view=likes]{background:transparent!important}
+#desktop .app-shell .sidebar .nav button.nav-item[data-view=likes] .nav-icon.shortcut-cover{
+  display:grid;place-items:center;flex:none;width:40px;height:40px;margin:0;
+  background:#353363!important;color:#eeeaff!important;border-radius:var(--cover-radius,20%)!important;
+}
+#desktop .sidebar .nav button[data-view=likes] .nav-icon svg{width:20px;height:20px;scale:1!important;transform:none!important}
+#desktop .app-shell .sidebar :is(#shortcuts button,button.nav-item[data-view=likes]) .shortcut-cover{scale:1!important}
+#desktop:not(.no-animations) .app-shell .sidebar :is(#shortcuts button,button.nav-item[data-view=likes]) .shortcut-cover{
+ transition:scale .18s ease,filter .18s ease!important;
+}
+#desktop:not(.no-animations) .app-shell .sidebar :is(#shortcuts button,button.nav-item[data-view=likes]):hover .shortcut-cover{
+ scale:1.025!important;filter:brightness(1.15);
+}
+#desktop .app-shell #player #player-cover {scale:1!important;background-size:cover;background-position:center;image-rendering:auto}
+
+/* Leave the layout slot intact while insetting the spinning square by 1px per side. */
+#desktop.cover-square .app-shell #player #player-cover {
+  scale:calc(1 - 2 / var(--bar-art,50))!important;
+}
+
+/* Follow the artwork mask, including concave shapes. */
+#desktop .app-shell .sidebar :is(#shortcuts button,button.nav-item[data-view=likes]) {outline:none!important}
+#desktop .app-shell .sidebar :is(#shortcuts button,button.nav-item[data-view=likes]) .shortcut-cover{
+ position:relative;width:40px!important;height:40px!important;min-width:40px;flex:none;transform:none!important;
+}
+#desktop .app-shell .sidebar .tile-outline{
+ position:absolute;display:block;left:-5px;top:50%;margin-top:-25px;width:50px;height:50px;pointer-events:none;
+ background:color-mix(in srgb,var(--desk-accent) 78%,white);
+ mask:var(--tile-outline) center/100% 100% no-repeat;opacity:0;transition:opacity .22s;
+}
+#desktop .app-shell .sidebar :is(#shortcuts button,button.nav-item[data-view=likes]):is([aria-current=page],[aria-busy=true],.is-active,:focus-visible) .tile-outline{opacity:1}
+#desktop .app-shell #view :is(.action-row,.music-page-tools,.artist-actions,.wave-actions,.library-actions),
+#desktop .modal .action-row {align-items:center;gap:8px;flex-wrap:wrap}
+#desktop :is(#view,.modal,.desk-dialog) :is(.small-button,.tab-button,.primary-button,.wave-play,.wave-config,.eq-preset){
+ display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;line-height:1.3;
+}
+#desktop :is(#view,.modal) :is(.action-row,.music-page-tools,.artist-actions,.wave-actions,.library-actions) :is(.small-button,.primary-button,.wave-play,.tab-button){
+ width:fit-content!important;min-width:0!important;max-width:100%;flex:0 1 auto;padding:8px 14px!important;min-height:36px!important;height:auto!important;box-sizing:border-box;
+}
+#desktop :is(#view,.modal) :is(.action-row,.music-page-tools,.artist-actions,.wave-actions) :is(.icon-button,.wave-config:not(.frost-open),.collection-like){
+ display:inline-grid;place-items:center;flex:0 0 36px;width:36px!important;min-width:36px!important;height:36px!important;padding:0!important;
+}
+#desktop :is(#view,.modal) :is(.small-button,.icon-button,.wave-play,.tab-button,.mini-button,.wave-config) svg{display:block;flex:none;margin:0}
+#desktop #view .catalog-page .music-page-heading{
+ display:flex;align-items:center;flex-wrap:nowrap;gap:clamp(16px,2.4cqw,32px);padding:16px 0 22px;margin-bottom:12px;
+}
+#desktop #view .catalog-page .catalog-cover{
+ width:clamp(134px,19cqw,218px);height:auto;aspect-ratio:1;flex:none;scale:1!important;box-shadow:none;
+}
+#desktop #view .catalog-page .music-page-copy{flex:1;min-width:0}
+#desktop #view .catalog-page .music-label{display:grid;gap:7px;min-width:0;width:100%;text-align:left}
+#desktop #view .catalog-page .music-page-title{
+ font-size:clamp(26px,4cqw,52px)!important;font-weight:780!important;line-height:1.1!important;overflow-wrap:anywhere;margin:0;
+}
+#desktop #view .catalog-page .eyebrow{letter-spacing:.11em;color:var(--desk-accent);margin:0}
+#desktop #view .catalog-byline{font-size:15px;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
+#desktop #view .catalog-page :is(.collection-caption,.catalog-description){
+ color:color-mix(in srgb,var(--ink) 76%,transparent)!important;line-height:1.45;margin:0;overflow-wrap:anywhere;
+}
+#desktop #view .catalog-description{max-width:74ch;font-size:13px}
+#desktop #view .catalog-page .music-page-tools{display:flex;justify-content:flex-start;margin:16px 0 0;gap:8px}
+@container(max-width:620px){
+ #desktop #view .catalog-page .music-page-heading{align-items:flex-start}
+ #desktop #view .catalog-page .catalog-cover{width:100px}
+ #desktop #view .catalog-page .music-page-title{font-size:24px!important}
+}
+
+#desktop .app-shell #view :is(.music-page-tools,.artist-actions,.action-row,.wave-actions) button:is(.small-button,.primary-button,.wave-play,.wave-config,.collection-like){
+ min-height:36px!important;line-height:1.3!important;justify-content:center!important;align-items:center!important;gap:8px!important;
+}
+#desktop .app-shell #view :is(.music-page-tools,.artist-actions,.action-row,.wave-actions) button>span {margin:0;line-height:inherit}
+#desktop .app-shell #view :is(.music-page-tools,.artist-actions,.action-row,.wave-actions) button>svg {margin:0!important;align-self:center}
+#desktop .app-shell #view .wave-actions .frost-open {width:auto!important;min-width:0!important;padding-inline:14px!important}
+
+#desktop .range-guide {position:relative;display:flex;align-items:center;min-width:0;height:24px}
+#desktop .setting-control > .range-guide {flex:1 1 0;width:100%}
+#desktop .range-guide > input.slider {width:100%!important;flex:1 1 auto!important;min-width:0!important;margin:0}
+#desktop .range-guide::after,#desktop .eq-band-track::after {
+  content:"";position:absolute;left:var(--neutral);top:calc(50% - 9px);width:2px;height:18px;border-radius:2px;
+  transform:translateX(-50%);background:currentColor;opacity:.72;pointer-events:none;
+}
+#desktop .eq-band-track {position:relative}
+#desktop .eq-band-track::after {top:calc(50% - 1px);left:50%;width:22px;height:2px}
+#desktop .setting-control:has([data-setting=textWeight]) {grid-template-columns:minmax(0,1fr) 108px!important}
+#desktop [data-value-for=textWeight] {min-width:108px!important;white-space:nowrap}
+#desktop.show-spectrum #player #player-spectrum {
+  border-radius:inherit!important;overflow:clip!important;contain:paint;
+  display:grid!important;grid-template-columns:repeat(var(--spectrum-columns),minmax(0,1fr));
+  column-gap:clamp(1px,.22vw,3px);padding:0;box-sizing:border-box;
+}
+#desktop.show-spectrum #fullscreen-player #fs-wave {overflow:clip!important}
+#desktop.show-spectrum #player #player-spectrum i {width:100%!important;min-width:0}
+
+
+
+#desktop .desk-dialog.stats-confirm {width:min(420px,92vw);padding:24px}
+#desktop .stats-confirm footer {display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
+#desktop .stats-confirm footer button {width:auto;min-width:100px;height:38px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center}

@@ -1,0 +1,493 @@
+/* Winter artwork, player snow and seasonal dialog. */
+.splash-cat > img {display:block;width:100%;height:100%;object-fit:contain}
+#desktop.season-intro .app-shell .sidebar .side-logo {position:relative;overflow:visible}
+#desktop.season-intro :is(.side-logo,.splash-cat)::after {
+  content:"";position:absolute;inset:0;pointer-events:none;background:center / contain no-repeat url("cap.svg");
+}
+#desktop.season-intro #startup-splash ~ .app-shell .side-logo::after {visibility:hidden}
+#desktop.season-banner .app-shell #view .wave-hero {
+  isolation:isolate;position:relative;border-radius:clamp(16px,2.1cqw,30px);
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  padding:clamp(21px,2.45cqw,38px) clamp(22px,3cqw,50px);
+  min-height:clamp(240px,24.5cqw,392px);
+  margin:2px 0 clamp(22px,2.45cqw,38px);
+  color:#fff;--ink:#fff;--desk-accent:#c7e9ff;--accent-ink:#121832;
+  --control-hover:#394770;--control-pressed:#53669e;
+}
+#desktop .frost-scene {
+  position:absolute;inset:0;z-index:-1;overflow:hidden;container-type:size;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(112deg,#0d173a 9%,#273775 77%,#594b98);
+}
+#desktop .frost-scene::before, #desktop .winter-sample::before {
+  content:"";position:absolute;inset:0;background:right bottom / auto 100% no-repeat url("valley.svg");
+  mask-image:linear-gradient(90deg,transparent max(6%,100% - 339cqh),#000 max(46%,100% - 246cqh));
+}
+#desktop .frost-scene::after {
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 2% 12%,#4252a57a,transparent 50%),linear-gradient(to right,#0a1435b0 0%,#0d173957 25%,transparent 54%);
+  border-radius:inherit;box-shadow:inset 0 0 0 1px #daeaff23;
+}
+#desktop.season-banner .app-shell .wave-hero .hero-wave {
+  display:block;position:absolute;inset:2% 0 auto;height:67%;z-index:0;
+  mask-image:linear-gradient(to right,transparent 11%,black 42%,transparent 80%);
+}
+#desktop.season-banner .app-shell .wave-hero .hero-wave svg {stroke:#b3f4ff;opacity:.44}
+#desktop.season-banner .app-shell #view .wave-hero h1 {
+  font-size:clamp(42px,4.35cqw,78px);
+  color:#fff!important;
+}
+#desktop.season-banner .app-shell #view .wave-hero h1 span {color:#bce5ff!important}
+#desktop.season-banner #view .frost-date {
+  display:flex;gap:8px;align-items:center;color:#e3eeff;
+  font:650 clamp(12px,1.08cqw,16px)/1.35 "Segoe UI",sans-serif;
+  letter-spacing:.015em;margin-bottom:clamp(12px,1.27cqw,21px)
+}
+#desktop .frost-date svg,#desktop .wave-actions .frost-open svg {
+  display:block;width:17px!important;height:17px!important;flex:none;
+}
+#desktop.season-banner .wave-hero #seed-info {max-width:min(100%,45cqw);color:white!important}
+#desktop.season-banner .app-shell #view .wave-hero #seed-info span {color:white!important}
+#desktop.season-banner .app-shell #view .wave-hero .wave-actions {
+  margin-top:clamp(17px,1.85cqw,28px);flex-wrap:wrap;gap:8px;max-width:100%;
+}
+#desktop.season-banner .app-shell #view .wave-hero :is(.wave-config,.wave-play) {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;
+  background:#273561e8!important;border:1px solid #d6e5ff45!important;color:#fff!important;
+  padding:0 15px!important;font-weight:650!important;line-height:1.2;
+}
+#desktop.season-banner .app-shell #view .wave-hero .wave-config[data-desk=tune] {width:39px;padding:0!important}
+#desktop.season-banner .app-shell #view .wave-hero .wave-config:hover {background:#445796!important}
+#desktop.season-banner .app-shell #view .wave-hero .wave-play {
+  background:#c5e8ff!important;color:#0d1741!important;border-color:transparent!important;
+}
+#desktop.season-banner .app-shell #view .wave-hero .wave-play:hover {background:#e5f6ff!important}
+#desktop.season-banner .app-shell #view .wave-hero .wave-actions :is(.wave-play,.wave-config) :is(span,svg) {color:inherit!important}
+#desktop.season-banner .app-shell #view .wave-hero .wave-actions .frost-open {
+  background:#47579bd9!important;border-color:#c3d6ff66!important
+}
+#desktop.season-banner .app-shell #view .wave-hero .wave-actions .frost-open:hover {background:#576db6!important}
+#desktop.season-banner .app-shell #view .wave-hero .wave-actions .frost-open svg {color:#ffdc94!important}
+#desktop.season-banner .wave-hero button:focus-visible {outline:2px solid white!important;outline-offset:3px}
+#desktop .winter-sample {
+  height:clamp(132px,18cqw,196px);border-radius:16px;margin-block:var(--settings-header-gap,16px) 0!important;
+  position:relative;overflow:hidden;container-type:size;background:linear-gradient(115deg,#121d46,#40538a);
+}
+#desktop .frost-flurry {position:absolute;inset:0;mask-image:linear-gradient(90deg,#0002 8%,black 47%)}
+@media (prefers-reduced-motion:no-preference) {
+  #desktop.winter-flakes:not(.no-animations,.low-spec,.fullscreen-player-open) .frost-flurry::before,
+  #desktop.winter-flakes:not(.no-animations,.low-spec,.fullscreen-player-open) .frost-flurry::after {
+    content:"";position:absolute;inset:-240px -48px 0;
+    background:url("snow.svg") repeat;
+    animation:winter-fall calc(10s / var(--snow-speed,1)) linear infinite;opacity:.72;
+  }
+  #desktop.winter-flakes:not(.no-animations,.low-spec,.fullscreen-player-open) .frost-flurry::after {
+    background-size:270px 180px;animation-duration:calc(16s / var(--snow-speed,1));animation-delay:calc(-8s / var(--snow-speed,1));
+    --fall:180px;--drift:-18px;opacity:.48;top:-180px;
+  }
+
+  #desktop:not(.no-animations) .frost-dialog[open] {animation:winter-entry .29s cubic-bezier(.15,.83,.3,1)}
+  #desktop:not(.no-animations) .unwrapped .gift-info {animation:winter-entry .35s ease-out}
+}
+@keyframes winter-fall {
+  0% {transform:translate(0,0)}
+  50% {transform:translate(var(--drift,22px),calc(var(--fall,240px) / 2))}
+  100% {transform:translate(0,var(--fall,240px))}
+}
+@keyframes winter-entry {from {opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@container (max-width:900px){
+  #desktop.season-banner .app-shell #view .wave-hero .frost-scene::before {
+    mask-image:linear-gradient(to right,transparent 6%,#0003 29%,black 62%);
+  }
+}
+@container (max-width:640px){
+  #desktop.season-banner .app-shell #view .wave-hero .frost-scene::before {
+    background-size:auto 226px; background-position:right -28px top;
+    mask-image:linear-gradient(to bottom,black 52%,transparent 226px),linear-gradient(to right,transparent 19%,black 71%);
+    mask-composite:intersect;
+  }
+  #desktop.season-banner .app-shell #view .wave-hero {padding:18px;min-height:220px}
+  #desktop.season-banner .app-shell #view .wave-hero h1 {font-size:clamp(31px,7cqw,42px)}
+  #desktop.season-banner .wave-hero #seed-info {max-width:90%}
+  #desktop.season-banner .app-shell #view .wave-hero .wave-actions #wave-play {min-width:100px;padding:0 12px!important}
+}
+@container (max-width:385px){
+  #desktop.season-banner .app-shell #view .wave-hero .wave-actions .frost-open {padding:0 9px!important}
+  #desktop.season-banner .app-shell #view .wave-hero .wave-actions {gap:5px}
+  #desktop.season-banner .app-shell #view .wave-hero .frost-scene::before {background-position:right -48px top;opacity:.75}
+}
+
+/* Seasonal picker in the top layer; surrounding application colours are untouched. */
+#desktop dialog.frost-dialog {
+  color-scheme:dark;box-sizing:border-box;overflow:auto;isolation:isolate;width:min(596px,92vw);
+  max-height:90vh;padding:0;margin:auto;background:#11182f!important;color:#f6f9ff!important;
+  border:1px solid #aebffc42;border-radius:26px;box-shadow:0 24px 95px #01041670;
+  --ink:#f6f9ff;--dim:#b3c2e0;--accent:#bce5ff;
+}
+#desktop dialog.frost-dialog::backdrop {background:#02071a9c;backdrop-filter:blur(11px)}
+#desktop .frost-top {position:relative;isolation:isolate;display:grid;align-content:center;gap:10px;min-height:160px;padding:24px}
+#desktop .frost-top .frost-scene::before {background-position:right -18px bottom;mask-image:linear-gradient(90deg,transparent 12%,#0004 40%,black 67%)}
+#desktop .frost-top #frost-heading {font:800 clamp(24px,5vw,33px)/1.15 "Segoe UI",sans-serif;letter-spacing:-.04em;margin:0;color:#fff!important}
+#desktop .frost-top .frost-clock {font:600 14px/1.35 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:#d4e5ff!important}
+#desktop .frost-content {display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:16px 18px 19px}
+#desktop .frost-dialog button {color:inherit!important;cursor:pointer;border:none;background:none;display:flex;align-items:center;gap:14px;text-align:left;transition:background .18s,transform .18s}
+#desktop .frost-dialog button:focus-visible {outline:2px solid #b2d8ff!important;outline-offset:1px}
+#desktop .frost-dialog .frost-close {
+  width:35px;height:35px;display:grid;place-items:center;place-content:center;position:absolute;top:13px;right:13px;padding:0;
+  border-radius:50%;background:#0b153ec2!important;border:1px solid #e8f4ff4a
+}
+#desktop .frost-dialog .frost-close:hover {background:#192858!important}
+#desktop .frost-dialog .frost-close svg {width:16px;height:16px;pointer-events:none}
+#desktop .frost-list {display:grid;gap:3px}
+#desktop .frost-choice {border-radius:16px;width:100%;padding:11px 12px}
+#desktop .frost-choice:is(:hover,[aria-busy]) {background:#273254!important}
+#desktop .frost-dialog .frost-choice>span:nth-child(2) {flex:1;min-width:0}
+#desktop .frost-dialog .frost-choice>svg {margin:0 0 0 auto!important;flex:none;color:#b9c9ee;width:20px;height:20px}
+#desktop .frost-icon {
+  display:grid;place-items:center;flex:none;width:52px;aspect-ratio:1;border-radius:15px;
+  color:#fff!important;background:linear-gradient(130deg,#86e3ed,#4564cc 64%,#332c78);
+}
+#desktop .frost-icon svg {width:54%;height:54%;color:#fff!important}
+#desktop .frost-icon.frost-mug {background:linear-gradient(130deg,#ffbb82,#cd5874 61%,#833d78)}
+#desktop .frost-icon.frost-star {background:linear-gradient(130deg,#d2acff,#8655e6 63%,#443e97)}
+#desktop .mix-detail .frost-icon {width:clamp(136px,16vw,194px);border-radius:22px}
+#desktop .frost-dialog :is(strong,small){display:block;font:700 16px/1.3 "Segoe UI",sans-serif;color:white!important}
+#desktop .frost-dialog small {font-size:13px;font-weight:500;color:#bdcbee!important;margin-top:3px}
+#desktop .frost-dialog .frost-present {
+  border-radius:18px;padding:16px;width:100%;min-width:0;
+  background:#212e53!important;border:1px solid #aabfff36
+}
+#desktop .frost-dialog .frost-present:hover {background:#2b3a68!important}
+#desktop .frost-dialog .frost-present .frost-icon {color:#ffd884!important;background:none;width:38px}
+#desktop .frost-dialog .frost-present .frost-icon svg {color:inherit!important;width:85%;height:85%}
+#desktop .frost-dialog .gift-action {
+  display:flex;align-items:center;justify-content:center;gap:5px;border-radius:24px;background:#cae7ff;
+  color:#131d49!important;padding:10px 16px;font:700 13px/1.3 "Segoe UI",sans-serif;margin-left:auto;flex:none;
+}
+#desktop .gift-action svg {width:15px;height:15px;color:inherit!important}
+#desktop .frost-dialog .gift-info {min-width:0}
+#desktop .frost-dialog .gift-info strong {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#desktop .frost-message {color:#bfceef;font-size:13px;text-align:center}
+#desktop .frost-message:empty {display:none}
+#desktop .frost-dialog[aria-busy] button:not(.frost-close){cursor:progress;opacity:.7}
+@media (max-width:520px) {
+  #desktop .frost-content {padding:10px}
+  #desktop .frost-dialog .frost-present {padding:11px;gap:8px}
+  #desktop .frost-dialog .frost-present .frost-icon {display:none}
+  #desktop .frost-dialog .gift-action {padding:8px}
+  #desktop .frost-top .frost-scene::before {opacity:.55}
+}
+
+
+#desktop #winter-snow {
+  position:fixed;inset:0;width:100%;height:100%;z-index:90;
+  pointer-events:none!important;user-select:none;contain:strict;
+}
+#desktop .winter-stack {display:contents}
+#desktop .winter-tree {display:none}
+#desktop.winter-on .winter-stack {
+  display:flex;flex-direction:column;align-self:start;min-width:0;
+  position:sticky;top:0;gap:14px;
+}
+#desktop.winter-on .app-shell #view .winter-stack .settings-index {position:static;width:100%}
+#desktop.winter-on #view .winter-tree {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  min-width:0;width:100%;height:auto;margin:0;padding:4px;
+  border:none;box-shadow:none;background:none;cursor:pointer;color:var(--ink);
+  border-radius:18px;
+}
+#desktop .winter-tree .fir {
+  display:block;height:clamp(64px,calc(100vh - 530px),212px);aspect-ratio:182/266;
+  background:center / contain no-repeat url("tree.svg");
+  transform-origin:50% 95%;transition:transform .28s,filter .28s;
+}
+#desktop .winter-tree .fir svg {display:block;width:100%!important;height:100%!important;fill:#ffcc56;color:#ffcc56}
+#desktop .winter-tree .fir g {fill:#ffcc56;transition:opacity .32s,fill .32s}
+#desktop .winter-tree .fir-label {
+  display:block;border-radius:20px;padding:5px 12px;font-size:12px;line-height:1.35;
+  color:inherit;background:color-mix(in srgb,currentColor 7%,transparent);transition:background .22s;
+}
+#desktop .winter-tree:hover .fir-label {background:color-mix(in srgb,currentColor 13%,transparent)}
+#desktop .winter-tree:hover .fir {transform:scale(1.045)}
+#desktop .winter-tree:active .fir {transform:scale(.97)}
+#desktop .winter-tree[data-lights=off] .fir g {opacity:0}
+#desktop .winter-tree[data-lights=off] .fir {filter:saturate(.6) brightness(.84)}
+#desktop .winter-tree[data-lights=chase] .fir g {animation:fir-chase 2.46s var(--phase) infinite ease-in-out}
+#desktop .winter-tree[data-lights=pulse] .fir g {fill:#88eaff;animation:fir-pulse 3s infinite ease-in-out}
+#desktop .winter-tree[data-lights=rainbow] .fir g {fill:hsl(var(--h) 95% 67%);animation:fir-hue 4s var(--phase) infinite linear}
+@keyframes fir-chase {0%,45%,100%{opacity:.18} 16%,24%{opacity:1;fill:#fff6a4}}
+@keyframes fir-pulse {0%,100%{opacity:.2} 50%{opacity:1}}
+@keyframes fir-hue {0%,100%{fill:#ff7984} 25%{fill:#ffe373} 50%{fill:#45ffd3} 75%{fill:#bc8eff}}
+#desktop:is(.no-animations,.low-spec) .winter-tree * {animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+  #desktop .winter-tree * {animation:none!important;transition:none!important}
+}
+
+@media(min-width:940px){
+ #desktop .app-shell #view .settings-layout {grid-template-columns:minmax(0,1fr) clamp(220px,19vw,264px)!important}
+ #desktop.winter-on #view .winter-stack {gap:12px;max-height:calc(100vh - 180px);overflow-y:auto}
+ #desktop.winter-on .app-shell #view .winter-stack .settings-index {position:static!important;display:grid!important;grid-template-columns:1fr;gap:6px;flex:none;padding:9px}
+ #desktop.winter-on .app-shell #view .winter-stack .settings-index .settings-index-button {min-height:clamp(36px,5.3vh,46px)!important;padding:8px 15px!important;font-size:14px;justify-content:flex-start}
+ #desktop.winter-on #view .winter-stack .winter-tree {flex:none;flex-direction:column;gap:4px;padding:0}
+ #desktop.winter-on #view .winter-tree .fir {height:clamp(145px,calc(64vh - 277px),274px);width:auto;flex:none}
+}
+@media(max-width:939px){
+ #desktop.winter-on .app-shell #view .settings-layout {display:flex;flex-direction:column-reverse;gap:14px}
+ #desktop.winter-on .winter-stack {position:static;align-self:stretch}
+ #desktop.winter-on #view .winter-tree .fir {height:150px}
+ #desktop.winter-on .app-shell #view .winter-stack .settings-index {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+}
+/* The sky is behind the moon, trees and mountain silhouettes. */
+#desktop {
+  --polar-0:#20b4b9;--polar-1:#5267d8;--polar-2:#a151d2;
+}
+#desktop .wave-hero .frost-scene {
+  background:linear-gradient(112deg,#0d173a 9%,color-mix(in srgb,var(--polar-1) 39%,#0e1840) 69%,color-mix(in srgb,var(--polar-2) 47%,#122052));
+}
+#desktop .wave-hero .frost-lights {
+  position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(107deg,var(--polar-1) 15%,var(--polar-0) 45%,var(--polar-2) 63%,var(--polar-0) 84%,var(--polar-1));
+  background-size:125% 100%;
+  mask:right bottom / auto 100% no-repeat url("aurora.svg");
+}
+#desktop .wave-hero .frost-scene::before {background-image:url("ridge.svg")}
+#desktop.season-banner .app-shell .wave-hero .hero-wave svg {stroke:var(--polar-0)}
+@media(prefers-reduced-motion:no-preference) {
+  #desktop.season-banner:not(.no-animations,.low-spec,.fullscreen-player-open) .wave-hero .frost-lights {
+    animation:polar-flow 39s ease-in-out infinite alternate;
+  }
+}
+@keyframes polar-flow {0%{transform:translate(-3%,1%) scale(1.07)}45%{transform:translate(0,-3%) scale(1.14)}100%{transform:translate(3%,2%) scale(1.08)}}
+#desktop.show-spectrum #fullscreen-player #fs-wave i {
+  background:linear-gradient(to top,var(--polar-1),var(--polar-0) 55%,var(--polar-2))!important;
+}
+#desktop.show-spectrum.is-playing #fullscreen-player #fs-wave {opacity:.23}
+
+.splash-present {display:none}
+#desktop.season-intro #startup-splash {
+  --box-size:clamp(82px,20vh,170px);
+  & .splash-present {
+    display:block;position:absolute;left:50%;top:48%;translate:-50% 0;width:var(--box-size);
+    aspect-ratio:200/104;background:url("parcel.svg") center/contain no-repeat;
+    transform-origin:50% 92%;pointer-events:none;
+  }
+  & .splash-present::before {
+    content:"";position:absolute;left:0;bottom:84%;width:100%;aspect-ratio:200/91;
+    background:url("lid.svg") center/contain no-repeat;filter:drop-shadow(0 3px 2px #60032635);transform-origin:65% 85%;
+  }
+  & .splash-cat {width:calc(var(--box-size)*.8);top:calc(48% - var(--box-size)*.27)}
+  &:not(.splash-intro) .splash-cat {visibility:hidden}
+  & .splash-brand {top:calc(48% + var(--box-size)*.62)}
+  &:not(.splash-intro) .splash-present {animation:gift-wiggle 2.4s ease-in-out infinite}
+  &.splash-intro .splash-present::before {animation:gift-open .73s cubic-bezier(.27,.58,.43,1) both}
+  &.splash-intro:not(.is-leaving-center) .splash-cat {animation:gift-pop .87s cubic-bezier(.2,.8,.24,1) both}
+  &.is-leaving-center .splash-present {animation:gift-away .4s .21s ease-in both}
+  &.splash-intro .splash-present::after {
+    content:"";position:absolute;top:3%;left:50%;width:4px;height:4px;border-radius:50%;
+    background:#fff4bb;color:#ffdf8d;
+    box-shadow:-5em -2em, -3em -5em 0 -1px white, -4em -4em, 4em -1em, 5em -4em 0 1px,
+      3em -6em 0 -1px white, 5.2em .5em 0 -1px white,-5em 1em;
+    font-size:calc(var(--box-size)*.14);
+    animation:gift-stars .77s .14s ease-out both;
+  }
+}
+@keyframes gift-wiggle {
+  0%,45%,100% {transform:none} 64% {transform:scale(1.025,.965)} 80% {transform:scale(.99,1.02)}
+}
+@keyframes gift-open {
+  0% {transform:none} 38% {transform:translate(54%,-125%) rotate(18deg)}
+  68% {opacity:1} 100% {opacity:0;transform:translate(123%,23%) rotate(56deg)}
+}
+@keyframes gift-pop {
+  0%,12% {transform:translateY(60%) scale(.48);opacity:0}
+  24% {opacity:1} 69% {transform:translateY(-9%) scale(1.05) rotate(-5deg)}
+  100% {transform:none;opacity:1}
+}
+@keyframes gift-away {to{opacity:0;transform:translateY(12%) scale(.85)}}
+@keyframes gift-stars {from{opacity:0;transform:scale(.3)} 25%{opacity:1} to{opacity:0;transform:scale(1.35) translateY(-18px)}}
+
+/* No sprite is painted until the stored season and motion preferences are known. */
+#desktop.boot-pending #startup-splash :is(.splash-cat,.splash-ww,.splash-brand,.splash-present) {visibility:hidden!important}
+#desktop.season-intro :is(.side-logo,.splash-cat)>img {clip-path:inset(29% 0 0)}
+#desktop .ww-winter, #desktop.season-intro .splash-ww > span {display:none}
+#desktop.season-intro #startup-splash .splash-ww {
+  top:44%;filter:drop-shadow(0 0 24px #18aa602b)
+}
+#desktop.season-intro .ww-winter {display:block;width:2.16em;height:auto;overflow:visible}
+@media (prefers-reduced-motion:no-preference) {
+  #desktop.season-intro:not(.no-animations,.low-spec) #ww-light .ww-bulb {
+    animation:ww-lamp 1.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes ww-lamp {from{opacity:.68}to{opacity:1}}
+#desktop.season-banner .app-shell .wave-hero .hero-wave {
+  z-index:1;inset:2% 0 auto;height:73%;mask-image:linear-gradient(to right,transparent 11%,black 37%,black 78%,transparent);
+}
+#desktop .app-shell .hero-wave svg {mask-image:none;opacity:.5}
+#desktop.season-banner .app-shell .wave-hero .hero-wave svg {
+  stroke:color-mix(in srgb,var(--polar-0) 52%,#e0ffff);opacity:.62;stroke-width:1.75;
+}
+html[data-wallpaper] #desktop .app-shell .hero-wave {display:block}
+@media(prefers-reduced-motion:no-preference){
+  #desktop:not(.no-animations,.low-spec) .app-shell .hero-wave path {
+    animation:ribbon-front 21s linear infinite;
+  }
+  #desktop:not(.no-animations,.low-spec) .app-shell .hero-wave svg + svg path {
+    animation:ribbon-depth 34s linear infinite;
+  }
+  #desktop:not(.is-playing) .app-shell :is(.hero-wave path,.frost-lights),
+  #desktop.fullscreen-player-open .app-shell :is(.hero-wave path,.frost-lights),
+  #desktop:has(#overlay-host .modal-backdrop) .app-shell :is(.hero-wave path,.frost-lights) {
+    animation-play-state:paused!important;
+  }
+}
+
+#desktop #winter-snow[popover] {background:transparent;padding:0;border:0;margin:0;max-width:none;max-height:none}
+#desktop #winter-snow::backdrop {background:transparent;pointer-events:none}
+#desktop.season-banner .app-shell #view .dashboard .wave-hero {
+ --desk-accent:inherit;--accent-ink:inherit;--ink:inherit;color:inherit;
+ --ice:var(--desk-accent);
+ --sky:color-mix(in srgb,var(--polar-0,#bdccdc) 24%,#0b0c11);
+ border:0!important;border-radius:0;box-shadow:none!important;background:transparent!important;
+ overflow:visible;padding-inline:0;margin-top:0;
+
+}
+#desktop.season-banner .app-shell #view .dashboard .frost-scene {
+ inset:-6px -24px -8px;background:transparent;
+ mask-image:linear-gradient(transparent,#0001 12px,#0005 28px,#000b 46px,#000e 60px,black 76px,black 80%,transparent);
+}
+@container(max-width:720px){
+ #desktop.season-banner .app-shell #view .dashboard .frost-scene{inset-inline:-16px}
+}
+
+#desktop.season-banner .app-shell #view .dashboard .wave-hero .frost-scene:before {
+ background:url("ornaments.svg") right top / min(66%,200cqh) auto no-repeat;z-index:2;
+ mask-image:none;opacity:1;
+}
+#desktop.season-banner .app-shell #view .dashboard .frost-scene:after {
+ content:none;background:none;box-shadow:none;
+}
+#desktop.season-banner .dashboard .wave-hero .frost-lights {opacity:.16}
+#desktop.season-banner .app-shell #view .dashboard .wave-hero .hero-wave svg {opacity:.34;stroke:var(--ice)}
+#desktop.season-banner .app-shell #view .dashboard .wave-hero h1 span,
+#desktop.season-banner .app-shell #view .dashboard .frost-date {color:var(--ice)!important}
+#desktop.season-banner .app-shell #view .dashboard .wave-hero .wave-actions :is(.wave-config,.frost-open) {
+ background:color-mix(in srgb,var(--sky) 86%,white)!important;border-color:#ffffff30!important;
+}
+#desktop.season-banner .app-shell #view .dashboard .wave-hero .wave-actions .frost-open svg {color:var(--ice)!important}
+#desktop.season-banner .app-shell #view .dashboard .wave-hero .wave-play {background:var(--ice)!important;color:var(--accent-ink)!important}
+#desktop.season-banner .dashboard .wave-hero .wave-actions button:hover {filter:brightness(1.16)}
+@container(max-width:670px) {
+ #desktop.season-banner .app-shell #view .dashboard .wave-hero .frost-scene:before {
+   background-size:76% auto;right:-5%;mask-image:none;
+ }
+}
+
+
+
+
+#desktop #overlay-host .modal.update-modal {
+ width:min(520px,92vw);padding:0 22px 20px;max-height:90vh;overflow:auto;
+ border-radius:var(--corner,22px);display:block;
+}
+#desktop #overlay-host .update-modal .modal-head {
+ position:relative;isolation:isolate;margin:0 -22px 18px;padding:24px 22px;
+ background:color-mix(in srgb,var(--accent) 12%,#101117);color:white;overflow:hidden;
+}
+#desktop.winter-on #overlay-host .update-modal .modal-head:before {
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:url("ornaments.svg") right 20px top / auto 100% no-repeat;
+ mask-image:linear-gradient(90deg,transparent 46%,black 66%);
+}
+#desktop #overlay-host .update-modal .modal-head h2 {font-size:21px;line-height:1.16;color:white!important;margin:7px 0 14px}
+#desktop #overlay-host .update-modal .modal-head button {
+ position:absolute;right:10px;top:10px;display:grid;place-items:center;
+ width:32px;height:32px;padding:0;background:#10111780;color:white;
+}
+#desktop .update-brand {font-size:13px;font-weight:800;color:#ffffffbd}
+#desktop .update-versions {display:flex;align-items:center;gap:10px;font-size:13px;color:#ffffffcb}
+#desktop .update-versions strong {background:#ffffff21;color:white;padding:5px 10px;border-radius:10px}
+#desktop #overlay-host .update-modal .update-caption {margin:0 0 7px;font-size:15px}
+#desktop #overlay-host .update-modal .update-notes-box {
+ padding:0;margin:0;border:0;background:none;line-height:1.55;font-size:13px;max-height:28vh;
+ overflow-wrap:anywhere;border-radius:0;color:inherit;
+}
+#desktop #overlay-host .update-modal .account-modal-actions {
+ display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 0;
+}
+#desktop #overlay-host .update-modal .account-modal-actions button {width:100%;margin:0;min-height:37px}
+#desktop #overlay-host .update-modal .account-modal-actions .onboarding-primary {
+ grid-column:1/-1;min-height:42px;background:var(--desk-accent,var(--accent))!important;color:var(--accent-ink)!important;
+}
+#desktop #overlay-host .update-modal .account-modal-actions [data-extra-action="update-skip"] {
+ grid-column:1/-1;background:none!important;border:none;color:inherit;opacity:.72;font-size:12px;
+}
+#desktop .update-progress-wrap {overflow-wrap:anywhere}
+#desktop .update-progress-wrap[hidden] {display:none!important}
+#desktop .update-progress-wrap.is-error .update-progress-track {display:none}
+@media(max-width:520px){
+ #desktop.winter-on #overlay-host .update-modal .modal-head:before {opacity:.3}
+}
+
+#desktop .app-shell .hero-wave svg {position:absolute;inset:0 auto auto 0;width:100%;height:100%;max-width:none;display:block}
+#desktop .app-shell .hero-wave svg + svg {opacity:.13!important;stroke-width:1.2}
+#desktop.season-banner .app-shell #view .dashboard .wave-hero .hero-wave svg + svg {stroke:var(--glint)}
+#desktop.season-banner .app-shell #view .dashboard .wave-hero {
+ --tint:color-mix(in srgb,var(--polar-1,#8098b4) 74%,white);
+ --glint:color-mix(in srgb,var(--polar-2,#ebbf82) 48%,white);
+
+}
+#desktop.season-banner .app-shell #view .dashboard .wave-hero h1 {color:var(--ink)!important}
+#desktop.season-banner .app-shell #view .dashboard .wave-hero .wave-actions :is(.wave-config,.frost-open){
+ color:var(--glint)!important;border-color:color-mix(in srgb,var(--ice) 38%,transparent)!important;
+}
+#desktop.season-banner .app-shell #view .dashboard .wave-hero .frost-scene:has(.pendants):before {content:none}
+#desktop.season-aurora .wave-hero .pendants {filter:drop-shadow(0 0 5px color-mix(in srgb,var(--glint) 26%,transparent))}
+#desktop .frost-scene .pendants {position:absolute;top:0;right:0;width:min(66%,200cqh);height:auto;z-index:2;pointer-events:none}
+@container(max-width:670px){#desktop .frost-scene .pendants{width:76%;right:-5%}}
+#midnight-fireworks:popover-open {position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;background:transparent;margin:0;padding:0;border:0;pointer-events:none;overflow:hidden}
+
+#desktop:not(.season-tree) #view .winter-stack .winter-tree,#desktop:not(.season-countdown) .dashboard .frost-date,#desktop:not(.season-mixes) .dashboard .frost-open,#desktop:not(.season-aurora) .wave-hero .frost-lights,#desktop:not(.season-ornaments) .wave-hero .pendants {display:none!important}
+#desktop:not(.season-ornaments) .wave-hero .frost-scene:before{content:none!important}
+#desktop:not(.season-palette) .wave-hero {--polar-0:#7197bf;--polar-1:#557caa;--polar-2:#b89455}
+#desktop .winter-sample:before {background-image:url("ornaments.svg");mask:none}
+#desktop .winter-sample{background:linear-gradient(115deg,#101722,var(--polar-1))}
+
+/* Inherit the active palette in the seasonal picker. */
+#desktop dialog.frost-dialog {
+  color-scheme:inherit;background:var(--desk-surface)!important;color:var(--ink)!important;
+  border:1px solid var(--line);border-radius:var(--corner);font-family:var(--font);
+  &::backdrop {background:#0006;backdrop-filter:blur(10px)}
+  & .frost-top {min-height:120px;padding:24px;gap:7px}
+  & .frost-scene {background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--accent) 32%,transparent),transparent 80%),var(--control-hover)}
+  & .frost-scene::before {background:none}
+  & .frost-scene::after {background:none;box-shadow:none}
+  & .frost-top #frost-heading {font:800 28px/1.18 var(--font);color:var(--ink)!important}
+  & .frost-top .frost-clock {font:600 14px/1.4 var(--font);color:var(--ink)!important;opacity:.8}
+  & .frost-list {gap:6px}
+  & .frost-choice {padding:10px 12px;border-radius:var(--button-corner)}
+  & .frost-choice>svg {color:var(--ink);opacity:.7}
+  & strong,& small,& .gift-action {color:var(--ink)!important;font-family:inherit}
+  & small {opacity:.78}
+  & .frost-choice .frost-icon {width:46px;background:var(--accent-soft);border-radius:15px}
+  & .frost-icon svg,& .frost-present .frost-icon {color:var(--accent)!important}
+  & .frost-present {background:var(--accent-soft)!important;border:0;border-radius:var(--button-corner)}
+  & .gift-action {background:var(--accent);color:var(--accent-ink)!important}
+  & .frost-close {background:var(--control-hover)!important}
+  & button:is(:hover,[aria-busy]) {background:var(--control-hover)!important}
+  & button:focus-visible {outline-color:var(--accent)!important}
+  & .frost-message {color:var(--ink)}
+}
+html[data-ui-theme=liquid-glass] #desktop dialog.frost-dialog {
+  background:var(--lg-face),color-mix(in srgb,var(--desk-surface) 82%,transparent)!important;
+  backdrop-filter:blur(25px);box-shadow:var(--lg-rim);
+  & button:hover {box-shadow:var(--lg-sheen)}
+}
+html[data-ui-theme=md3e] #desktop dialog.frost-dialog {
+  border:none;border-radius:28px;
+  & .frost-choice {background:var(--control-hover);border-radius:10px}
+  & .frost-choice:first-child {border-radius:20px 20px 10px 10px}
+  & .frost-choice:last-child {border-radius:10px 10px 20px 20px}
+  & .frost-choice:hover {background:var(--accent-soft)!important}
+}
+
+#desktop.winter-on.season-tree #view .winter-stack button.winter-tree {display:flex!important;flex-direction:column!important;align-items:center;gap:6px}

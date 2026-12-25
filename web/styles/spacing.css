@@ -1,0 +1,87 @@
+/* ================================================================== */
+/* v1.0.5 — единый ритм Apple HIG: шаг 8 px, воздух 28 px,            */
+/* спокойные скругления и плеер, приклеенный к нижнему краю окна.      */
+/* ================================================================== */
+
+:root {
+  --grid-unit: 8px;
+  --grid-gutter: 16px;
+  --grid-margin: 28px;
+  --grid-rail: 264px;
+  --hig-radius-panel: 20px;
+  --hig-radius-control: 12px;
+  --hig-hairline: rgba(var(--text-rgb), 0.08);
+}
+
+/* Каркас: сайдбар и контент в одном ритме, ничего лишнего под плеером. */
+.app-shell { padding: 0; }
+.app-body { grid-template-columns: var(--grid-rail) minmax(0, 1fr); }
+.sidebar { padding: 8px 14px 14px; gap: 6px; }
+.side-brand { gap: 12px; padding: 18px 12px 20px; }
+.nav-item { height: 44px; padding: 0 14px; border-radius: var(--hig-radius-control); font-size: 13px; }
+
+.topbar { padding: 10px var(--grid-margin) 16px; gap: 10px; }
+.search-box { height: 44px; border-radius: 14px; padding: 0 14px; }
+.search-box kbd { border-radius: 6px; }
+
+.view { padding: 0 var(--grid-margin) 24px; }
+.section-head { margin-bottom: 20px; gap: 16px; }
+.page-title { font-size: 33px; line-height: 1.06; letter-spacing: -0.03em; }
+.page-subtitle { margin-top: 6px; font-size: 13px; }
+
+/* Панели: одинаковый внутренний отступ и скругление во всех разделах. */
+.panel { padding: 24px; border-radius: var(--hig-radius-panel); }
+.panel-title { font-size: 15px; letter-spacing: -0.01em; }
+.settings-layout { grid-template-columns: minmax(0, 1fr) 208px; gap: 24px; }
+.settings-index {
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 16px;
+}
+.settings-index-button { height: 40px; margin: 0; padding: 0 12px; border-radius: 10px; font-size: 12px; }
+.settings-group-title { margin: 28px 0 4px; padding-bottom: 10px; font-size: 11px; letter-spacing: 0.12em; }
+.settings-list-note { padding: 12px 16px; border-radius: 12px; font-size: 12px; line-height: 1.45; }
+
+.setting-row { padding: 16px 0; gap: 20px; grid-template-columns: minmax(0, 1fr) minmax(0, 240px); }
+.setting-name { font-size: 13px; }
+.setting-hint { margin-top: 4px; font-size: 12px; line-height: 1.4; }
+.setting-control { grid-template-columns: minmax(0, 1fr) 60px; gap: 14px; }
+.small-button, .select { height: 36px; border-radius: 10px; }
+.small-button { padding: 0 14px; }
+.wallpaper-preview { height: 128px; border-radius: 14px; }
+
+/* Плеер — последняя строка окна: без полей, скруглений и зазора снизу. */
+.player {
+  flex: 0 0 96px;
+  margin: 0 !important;
+  padding: 12px var(--grid-margin) 14px;
+  border: 0;
+  border-top: 1px solid var(--hig-hairline);
+  border-radius: 0 !important;
+  gap: 24px;
+}
+.player-track { gap: 14px; }
+.player-cover { width: 48px; height: 48px; flex-basis: 48px; border-radius: 12px; }
+.player-meta strong { font-size: 13px; }
+.player-meta span { font-size: 11px; margin-top: 3px; }
+.player-center { max-width: 620px; gap: 8px; }
+.play-button { width: 48px; height: 48px; }
+.progress-row { gap: 12px; }
+.progress-row span { flex: 0 0 36px; font-size: 11px; }
+.player-right { gap: 8px; }
+.volume-wrap input { width: 96px; }
+
+@media (max-width: 1180px) {
+  :root { --grid-margin: 20px; }
+  .settings-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+/* Настройки: один столбец панелей — подписи не рвутся по слогам. */
+.settings-grid { grid-template-columns: minmax(0, 1fr) !important; }
+.settings-grid > .panel,
+.settings-grid > .panel-wide { grid-column: 1 / -1 !important; }
+.setting-row { grid-template-columns: minmax(200px, 1fr) minmax(0, 300px); }
+.setting-hint { max-width: 52ch; }
+.settings-layout { align-items: start; }

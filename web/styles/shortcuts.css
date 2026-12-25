@@ -1,0 +1,52 @@
+/* Shortcut editor */
+#desktop #view [data-keys-open].small-button {background:var(--accent-soft)!important;color:var(--ink)!important}
+#desktop #view #hotkey-summary {line-height:1.55!important}
+#desktop .search-box kbd[hidden],#desktop dialog.key-editor [hidden] {display:none!important}
+#desktop dialog.key-editor[open] {
+  --key-edge:color-mix(in srgb,var(--ink) 11%,transparent);
+  display:flex;flex-direction:column;gap:13px;width:min(620px,94vw);height:min(746px,92vh);max-height:92vh;
+  overflow:hidden;padding:22px 24px;color:var(--ink)!important;border-radius:var(--corner)!important;
+  background:color-mix(in srgb,var(--color-bg-alt) 94%,var(--accent) 6%)!important;
+  border:1px solid var(--key-edge)
+}
+#desktop .key-editor :is(header,footer,.key-hint,.key-scope,.key-row) {display:flex;align-items:center;gap:10px;flex-shrink:0;margin:0}
+#desktop .key-editor header {justify-content:space-between}
+#desktop .key-editor h2 {margin:0;font-size:23px;letter-spacing:-.03em}
+#desktop .key-editor .key-scope {background:var(--control-hover);gap:4px;padding:4px;border-radius:var(--button-corner)}
+#desktop .key-editor button {cursor:pointer;color:inherit;border:0;background:transparent;font:inherit;font-weight:550;border-radius:var(--button-corner)}
+#desktop .key-editor .key-scope button {flex:1;padding:10px 12px;color:inherit!important;font-size:14px}
+#desktop .key-editor .key-scope [aria-pressed=true],#desktop .key-editor .key-save {
+  background:var(--accent)!important;color:var(--accent-ink)!important
+}
+#desktop .key-editor .key-hint {min-height:32px;justify-content:space-between}
+#desktop .key-editor .key-hint span,#desktop .key-editor .key-message {font-size:13px;line-height:1.4;color:color-mix(in srgb,var(--ink) 76%,transparent)!important}
+#desktop .key-editor .key-hint .switch {flex-shrink:0;border:1px solid var(--control-border)!important}
+#desktop .key-editor .key-list {min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;border-block:1px solid var(--key-edge);padding:0 3px 8px}
+#desktop .key-editor .key-list h3 {margin:20px 8px 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 64%,var(--accent))!important}
+#desktop .key-editor .key-row {padding:6px 6px 6px 10px;min-height:48px;border-radius:var(--button-corner);gap:6px}
+#desktop .key-editor .key-row>span {flex:1;min-width:0;font-size:14px;line-height:1.28;overflow-wrap:anywhere}
+#desktop .key-editor .key-row:hover,#desktop .key-editor button:not(:disabled):hover {background:var(--control-hover)}
+#desktop .key-editor .key-combo {display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;font-size:13px;min-width:157px;padding:4px 10px;background:var(--control-hover)}
+#desktop .key-editor .key-combo small {font-size:13px;opacity:.76}
+#desktop .key-editor .key-combo kbd {display:inline-flex;align-items:center;justify-content:center;padding:3px 6px;background:var(--control-hover);border:1px solid var(--key-edge);border-radius:6px;font:inherit;min-width:23px}
+#desktop .key-editor .key-combo i {opacity:.55;font-style:normal}
+#desktop .key-editor .key-row.listening .key-combo {outline:1.5px solid var(--accent);background:var(--accent-soft)!important}
+#desktop .key-editor .key-row .key-clear {display:grid;place-items:center;width:30px;height:30px;opacity:.7;padding:0}
+#desktop .key-editor .key-clear svg {width:15px;height:15px}
+#desktop .key-editor .key-clear:disabled {opacity:0;pointer-events:none}
+#desktop .key-editor .key-message {min-height:19px}
+#desktop .key-editor .key-message.key-error {color:#ffac9f!important}
+html[data-surface-tone=light] #desktop .key-editor .key-message.key-error {color:#9e281d!important}
+#desktop .key-editor footer {justify-content:end}
+#desktop .key-editor footer button {padding:10px 17px;font-size:14px;background:var(--control-hover)}
+#desktop .key-editor footer .key-reset {margin-right:auto;background:none}
+#desktop:not(.no-animations) .key-editor[open] {animation:desk-arrive .2s ease-out backwards}
+#desktop:not(.no-animations) .key-editor button {transition:background-color .15s ease,scale .15s ease}
+#desktop:not(.no-animations) .key-editor button:active {scale:.97}
+@media (max-height:660px) {
+  #desktop dialog.key-editor[open] {padding-block:15px;gap:9px}
+  #desktop .key-editor .key-row {padding-block:4px;min-height:44px}
+}
+@container(max-width:780px) {
+  #desktop .app-shell #view .settings-index {flex-wrap:wrap}
+}

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ByAzen</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="desktop.css">
+  <link rel="stylesheet" href="assets/vinyl/style.css">
+  <link rel="stylesheet" href="assets/winter/style.css">
+  <link rel="stylesheet" href="liquid.css">
+  <link rel="stylesheet" href="styles/material-workspace.css">
+</head>
+<body id="desktop" class="boot-pending">
+  <div id="startup-splash" class="boot-splash">
+    <canvas class="splash-black" aria-hidden="true"></canvas>
+
+    <div class="splash-ww" aria-hidden="true">
+      <span>A</span>
+      <svg class="ww-winter" viewBox="0 0 248 92" aria-hidden="true"><path fill="#fff" d="M58 90 L104 4 L150 90 L131 90 L104 38 L77 90 Z"/><path fill="#000" d="M104 36 L118 62 L90 62 Z"/><g fill="#fff"><rect x="166" y="34" width="10" height="24" rx="5"/><rect x="184" y="26" width="10" height="40" rx="5"/><rect x="202" y="30" width="10" height="32" rx="5"/><rect x="220" y="20" width="10" height="52" rx="5"/></g></svg>
+    </div>
+    <span class="splash-cat" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
+    <span class="splash-present" aria-hidden="true"></span>
+    <div class="splash-brand" aria-hidden="true"><strong>ByAzen</strong><p>музыка в твоей волне</p></div>
+    <div class="splash-status" role="status" aria-label="Загружаю оформление">
+      <span class="splash-meter" role="progressbar" aria-label="Загрузка" aria-valuenow="0"><i><svg aria-hidden="true"><path/></svg></i></span>
+      <span class="splash-percent" aria-hidden="true">0%</span>
+    </div>
+  </div>
+
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+    <filter id="wall-soften" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="wall-blur" edgeMode="duplicate" stdDeviation="0"/>
+    </filter>
+  </defs></svg>
+  <div id="wallpaper" aria-hidden="true"></div>
+  <div id="wallpaper-shade" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <div class="app-body">
+      <aside class="sidebar" id="music-sidebar">
+        <div class="side-brand" title="ByAzen">
+          <button type="button" class="side-logo" aria-label="На главную"><img src="assets/logo.png" alt=""></button>
+          <span class="rail-name">ByAzen</span>
+
+        </div>
+
+        <nav class="nav">
+          <button type="button" class="nav-item is-active" data-view="home">
+            <span class="nav-icon"><svg data-icon="home" viewBox="0 0 24 24"></svg></span>
+            <span>Главное</span>
+          </button>
+          <button type="button" class="nav-item" data-view="search">
+            <span class="nav-icon"><svg data-icon="search" viewBox="0 0 24 24"></svg></span>
+            <span>Поиск</span>
+          </button>
+          <button type="button" class="nav-item" data-view="likes">
+            <span class="nav-icon"><svg data-icon="heart" viewBox="0 0 24 24"></svg></span>
+            <span>Любимое</span>
+          </button>
+          <button type="button" class="nav-item" data-view="library">
+            <span class="nav-icon"><svg data-icon="library" viewBox="0 0 24 24"></svg></span>
+            <span>Коллекция</span>
+          </button>
+          <button type="button" class="nav-item" data-view="settings">
+            <span class="nav-icon"><svg data-icon="settings" viewBox="0 0 24 24"></svg></span>
+            <span>Настройки</span>
+          </button>
+        </nav>
+
+        <div id="shortcuts" aria-label="Плейлисты"></div><div class="side-spacer"></div>
+
+        <div class="side-card">
+          <div class="side-card-kicker">Сейчас играет</div>
+          <div class="side-card-title" id="side-now-title">Тишина</div>
+          <div class="side-card-text" id="side-now-artist">Выбери трек — и здесь появится настроение</div>
+          <div class="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <button type="button" id="rail-toggle" aria-controls="music-sidebar" aria-expanded="false" aria-label="Развернуть боковую панель">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          <span>Свернуть меню</span></button>
+        <button type="button" class="profile-card" id="profile-card">
+          <span class="avatar" id="side-avatar">В</span>
+          <span class="profile-copy">
+            <strong id="side-user-name">Гость</strong>
+            <small id="side-user-status">Войдите в аккаунт</small>
+          </span>
+          <span class="profile-arrow">›</span>
+        </button>
+      </aside>
+
+      <main class="main">
+        <header class="titlebar">
+          <button class="route" id="go-back" title="Назад (Alt + ←)" disabled><svg data-icon="back"></svg></button>
+          <button class="route" id="go-forward" title="Вперёд (Alt + →)" disabled><svg data-icon="forward"></svg></button>
+          <div class="titlebar-drag"></div>
+          <div class="window-controls">
+            <button type="button" class="win-btn" data-win="min" aria-label="Свернуть">
+              <svg data-icon="minimize" viewBox="0 0 24 24"></svg>
+            </button>
+            <button type="button" class="win-btn" data-win="max" aria-label="Развернуть">
+              <svg data-icon="maximize" viewBox="0 0 24 24"></svg>
+            </button>
+            <button type="button" class="win-btn win-close" data-win="close" aria-label="Закрыть">
+              <svg data-icon="close" viewBox="0 0 24 24"></svg>
+            </button>
+          </div>
+        </header>
+        <header class="topbar">
+          <label class="search-box">
+            <svg data-icon="search" viewBox="0 0 24 24"></svg>
+            <input id="search-input" type="search" autocomplete="off" placeholder="Трек, артист, альбом или ссылка Яндекс Музыки">
+            <kbd>Ctrl K</kbd>
+          </label>
+          <button type="button" class="login-pill" id="login-button">Код</button>
+          <button type="button" class="login-pill ghost" id="guest-button" data-action="guest">Слушать как гость</button>
+        </header>
+
+        <section id="view" class="view" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <footer class="player" id="player">
+      <div class="player-track">
+        <div class="player-cover" id="player-cover" role="button" tabindex="0" title="Развернуть плеер" aria-label="Развернуть плеер">
+          <svg data-icon="note" viewBox="0 0 24 24"></svg>
+        </div>
+        <div class="player-meta">
+          <strong id="player-title">Ничего не играет</strong>
+          <span id="player-artist">Включи первый трек</span>
+        </div>
+      </div>
+
+      <div class="player-center">
+        <div class="player-controls">
+          <span class="player-actions" id="player-actions-left"></span>
+          <button type="button" class="mini-button action-dislike" id="dislike-button" data-player-action="dislike" aria-label="Не нравится" title="Не нравится">
+            <svg data-icon="dislike" viewBox="0 0 24 24"></svg>
+          </button>
+          <button type="button" class="mini-button toggle-button" id="shuffle-button" aria-label="Перемешать" title="Перемешивание">
+            <svg data-icon="shuffle" viewBox="0 0 24 24"></svg>
+          </button>
+          <button type="button" class="mini-button" id="prev-button" aria-label="Предыдущий">
+            <svg data-icon="prev" viewBox="0 0 24 24"></svg>
+          </button>
+          <button type="button" class="play-button" id="play-button" aria-label="Играть">
+            <svg data-icon="play" class="icon-play" viewBox="0 0 24 24"></svg>
+            <svg data-icon="pause" class="icon-pause" viewBox="0 0 24 24"></svg>
+          </button>
+          <button type="button" class="mini-button" id="next-button" aria-label="Следующий">
+            <svg data-icon="next" viewBox="0 0 24 24"></svg>
+          </button>
+          <button type="button" class="mini-button repeat-button" id="repeat-button" aria-label="Повтор" title="Повтор">
+            <svg data-icon="repeat" viewBox="0 0 24 24"></svg>
+            <span id="repeat-badge"></span>
+          </button>
+          <button type="button" class="mini-button action-like" data-player-action="like" aria-label="В любимое" title="В любимое">
+            <svg data-icon="heartFill" viewBox="0 0 24 24"></svg>
+          </button>
+          <span class="player-actions" id="player-actions-controls"></span>
+        </div>
+        <div class="progress-row">
+          <span id="time-current">0:00</span>
+          <div class="seek-surface"><i aria-hidden="true"></i><input id="progress" type="range" min="0" max="1000" value="0" aria-label="Позиция трека"></div>
+          <span id="time-total">0:00</span>
+        </div>
+      </div>
+
+      <div class="player-right">
+        <button class="mini-button" id="desk-queue" title="Очередь"><svg data-icon="queue"></svg></button>
+        <span class="player-actions" id="player-actions-right"></span>
+        <button type="button" class="mini-button" id="player-eq" aria-label="Эквалайзер" title="Эквалайзер">
+          <svg data-icon="eq" viewBox="0 0 24 24"></svg>
+        </button>
+        <div class="volume-wrap">
+          <svg class="volume-icon" data-icon="speaker" viewBox="0 0 24 24"></svg>
+          <input id="volume" type="range" min="0" max="100" value="82" aria-label="Громкость">
+          <span class="volume-value" id="volume-value">82%</span>
+        </div>
+
+      </div>
+    </footer>
+  </div>
+
+  <div id="fullscreen-player" class="fullscreen-player" aria-hidden="true">
+    <div class="fs-backdrop" id="fs-backdrop" aria-hidden="true"></div>
+    <button type="button" class="fs-close" id="fs-close" aria-label="Закрыть полноэкранный плеер"><svg data-icon="close" viewBox="0 0 24 24"></svg></button>
+    <div class="vinyl-toolbar" role="group" aria-label="Вид плеера">
+      <button type="button" id="view-cover" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m3 16 6-6 5 5 3-3 4 4"/></svg>Обложка</button>
+      <button type="button" id="view-vinyl" data-model="vinyl" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12a6 6 0 0 1 6-6m0 12a6 6 0 0 0 6-6"/></svg>Винил</button>
+      <button type="button" id="view-dj" data-model="dj" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2z M16 9h3m-1 0v7 M13 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>DJ-винил</button>
+      <button type="button" id="view-cassette" data-model="cassette" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2 M5 20l2-4h10l2 4 M7 8h10a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4 M8 10h.1m7.9 0h.1"/></svg>Кассета</button>
+      <button type="button" id="view-reel" data-model="reel" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 18h16 M11 10a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0 M22 10a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0 M6.5 10h.1m10.9 0h.1"/></svg>Катушки</button>
+      <button type="button" id="view-cd" data-model="cd" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M6 13l2 3m8-8 2 3"/></svg>CD</button>
+      <button type="button" id="vinyl-reset" aria-label="Вернуть исходный ракурс" title="Вернуть исходный ракурс"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg></button>
+    </div>
+    <div class="fs-wave" id="fs-wave" aria-hidden="true"></div>
+    <div class="fs-body">
+      <section class="fs-stage">
+        <div id="fs-artwork"><canvas id="fs-ring" aria-hidden="true"></canvas><div class="fs-cover" id="fs-cover"></div></div>
+        <div id="vinyl-stage">
+          <div id="vinyl-view" tabindex="0" role="group" aria-label="3D-проигрыватель. Перетаскивайте мышью или используйте стрелки. Колесо меняет масштаб, двойной щелчок возвращает исходный ракурс."></div>
+          <span id="vinyl-guide">Поворот мышью　·　Масштаб колёсиком</span>
+        </div>
+        <div class="fs-trackinfo">
+          <div class="fs-eyebrow">Сейчас играет</div>
+          <div class="fs-title" id="fs-title">Ничего не играет</div>
+          <div class="fs-artist" id="fs-artist">Включите трек</div>
+        </div>
+        <div class="fs-progress-row">
+          <span id="fs-time-current">0:00</span>
+          <div class="seek-surface"><i aria-hidden="true"></i><input id="fs-progress" type="range" min="0" max="1000" value="0" aria-label="Позиция трека"></div>
+          <span id="fs-time-total">0:00</span>
+        </div>
+        <div class="fs-volume">
+          <svg class="volume-icon" data-icon="speaker" viewBox="0 0 24 24"></svg>
+          <input id="fs-volume" type="range" min="0" max="100" value="82" aria-label="Громкость">
+          <span class="volume-value" id="fs-volume-value">82%</span>
+        </div>
+        <div class="fs-controls">
+          <button type="button" id="fs-shuffle" aria-label="Перемешивание"><svg data-icon="shuffle" viewBox="0 0 24 24"></svg></button>
+          <button type="button" id="fs-prev" aria-label="Предыдущий"><svg data-icon="prev" viewBox="0 0 24 24"></svg></button>
+          <button type="button" id="fs-play" class="fs-play" aria-label="Играть"><svg data-icon="play" viewBox="0 0 24 24"></svg></button>
+          <button type="button" id="fs-next" aria-label="Следующий"><svg data-icon="next" viewBox="0 0 24 24"></svg></button>
+          <button type="button" id="fs-repeat" aria-label="Повтор"><svg data-icon="repeat" viewBox="0 0 24 24"></svg></button>
+        </div>
+        <div class="fs-actions">
+          <button type="button" id="fs-dislike" aria-label="Не нравится" title="Не нравится">
+            <svg data-icon="dislike" viewBox="0 0 24 24"></svg>
+          </button>
+          <button type="button" id="fs-text" class="fs-text-button">Текст песни</button>
+          <button type="button" id="fs-like" aria-label="В любимое" title="В любимое">
+            <svg data-icon="heartFill" viewBox="0 0 24 24"></svg>
+          </button>
+        </div>
+      </section>
+      <section class="fs-lyrics" id="fs-lyrics-panel">
+        <div class="fs-lyrics-head">
+          <span>Текст песни</span>
+          <details class="fs-lyrics-tools" id="fs-lyrics-tools">
+            <summary title="Источник и синхронизация текста" aria-label="Источник и синхронизация текста"><span class="fs-lyrics-source" id="fs-lyrics-source"></span><svg data-icon="eq"></svg></summary>
+            <div class="fs-lyrics-options"></div>
+          </details>
+        </div>
+        <div class="fs-lyrics-lines" id="fs-lyrics-lines"></div>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast-host" aria-live="polite"></div>
+  <div id="overlay-host"></div>
+  <audio crossorigin="anonymous" id="audio" preload="metadata"></audio>
+  <audio crossorigin="anonymous" id="audio-next" preload="none"></audio>
+  <script src="bridge.js"></script><script src="modules/hotkeys/bindings.js"></script>
+  <script src="modules/utils/browser.js"></script>
+  <script src="modules/theme/wallpaper-options.js"></script>
+  <script src="modules/audio/decks.js"></script>
+  <script src="modules/theme/color.js"></script>
+  <script src="modules/ui/icons.js"></script>
+  <script src="modules/api/favorites.js"></script>
+  <script src="modules/theme/contrast.js"></script>
+  <script src="modules/ui/ranges.js"></script>
+  <script src="modules/theme/appearance.js"></script>
+  <script src="modules/theme/presets.js"></script>
+  <script src="modules/theme/wallpaper.js"></script>
+  <script src="modules/ui/profile.js"></script>
+  <script src="modules/ui/player.js"></script>
+  <script src="modules/audio/queue.js"></script>
+  <script src="modules/api/statistics.js"></script>
+  <script src="modules/audio/sleep.js"></script>
+  <script src="modules/audio/volume.js"></script>
+  <script src="modules/audio/fades.js"></script>
+  <script src="modules/audio/settings.js"></script>
+  <script src="modules/audio/sources.js"></script>
+  <script src="modules/audio/playback.js"></script>
+  <script src="modules/api/seed-wave.js"></script>
+  <script src="modules/audio/transport.js"></script>
+  <script src="modules/audio/crossfade.js"></script>
+  <script src="modules/api/actions.js"></script>
+  <script src="modules/ui/cards.js"></script>
+  <script src="modules/ui/home.js"></script>
+  <script src="modules/ui/lists.js"></script>
+  <script src="modules/ui/preferences.js"></script>
+  <script src="modules/ui/views.js"></script>
+  <script src="modules/api/wave.js"></script>
+  <script src="modules/api/library.js"></script>
+  <script src="modules/api/session.js"></script>
+  <script src="modules/ui/navigation.js"></script>
+  <script src="modules/ui/actions.js"></script>
+  <script src="modules/ui/files.js"></script>
+  <script src="modules/ui/save-settings.js"></script>
+  <script src="modules/ui/compact-player.js"></script>
+  <script src="modules/ui/events.js"></script>
+  <script src="modules/ui/startup.js"></script>
+  <script src="modules/ui/components.js"></script>
+  <script src="modules/theme/palette.js"></script>
+  <script src="modules/theme/cover.js"></script>
+  <script src="modules/ui/catalog-header.js"></script>
+  <script src="modules/audio/equalizer.js"></script>
+  <script src="modules/api/collection.js"></script>
+  <script src="modules/ui/catalog.js"></script>
+  <script src="modules/lyrics/timeline.js"></script>
+  <script src="modules/lyrics/genius.js"></script>
+  <script src="modules/visualizer3d/spectrum.js"></script>
+  <script src="modules/visualizer3d/contour.js"></script>
+  <script src="modules/visualizer3d/bars.js"></script>
+  <script src="modules/ui/queue.js"></script>
+  <script src="modules/ui/stats.js"></script>
+  <script src="modules/ui/account.js"></script>
+  <script src="modules/audio/output.js"></script>
+  <script src="modules/ui/sound.js"></script>
+  <script src="modules/theme/configurator.js"></script>
+  <script src="modules/ui/settings.js"></script>
+  <script src="modules/api/markers.js"></script>
+  <script src="modules/ui/select.js"></script>
+  <script src="modules/ui/refresh.js"></script>
+  <script src="modules/api/updates.js"></script>
+  <script src="modules/ui/commands.js"></script>
+  <script src="modules/visualizer3d/fullscreen.js"></script>
+  <script src="modules/ui/onboarding.js"></script>
+  <script src="modules/ui/eq-visibility.js"></script>
+  <script src="modules/audio/interface.js"></script>
+  <script src="modules/ui/player-layout.js"></script>
+  <script src="modules/ui/sidebar.js"></script>
+  <script src="modules/api/mixes.js"></script>
+  <script src="modules/ui/dashboard.js"></script>
+  <script src="modules/ui/menus.js"></script>
+  <script src="modules/ui/dialogs.js"></script>
+  <script src="modules/api/import.js"></script>
+  <script src="modules/api/history.js"></script>
+  <script src="modules/api/radio.js"></script>
+  <script src="modules/ui/radio.js"></script>
+  <script src="modules/ui/collection.js"></script>
+  <script src="modules/ui/search.js"></script>
+  <script src="modules/ui/drawer.js"></script>
+  <script src="modules/audio/controls.js"></script>
+  <script src="modules/hotkeys/editor.js"></script>
+  <script src="renderer.js"></script>
+  <script src="renderer-extra.js"></script>
+  <script src="modules/visualizer3d/player.js"></script>
+  <script src="assets/winter/season.js"></script>
+  <script src="desktop.js"></script>
+  <script src="liquid.js"></script>
+</body>
+</html>

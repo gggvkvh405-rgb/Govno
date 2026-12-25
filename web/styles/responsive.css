@@ -1,0 +1,65 @@
+/* ------------------------------------------------------------------ */
+/* Toasts                                                              */
+/* ------------------------------------------------------------------ */
+
+#toast-host {
+  position: fixed;
+  right: 26px;
+  bottom: 118px;
+  z-index: 1000;
+  display: none !important;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  max-width: 360px;
+  padding: 11px 15px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(var(--glass-tint), .94);
+  color: var(--ink);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(18px);
+  font-size: 12px;
+  animation: toast-in 0.25s ease both;
+}
+.toast.is-error { border-color: rgba(var(--accent-rgb), 0.46); }
+.toast.is-out { animation: toast-out 0.3s ease both; }
+
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+
+/* ------------------------------------------------------------------ */
+/* Responsive                                                          */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 1180px) {
+  .app-body { grid-template-columns: 216px minmax(0, 1fr); }
+  .sidebar { padding-left: 12px; padding-right: 12px; }
+  .nav-item.is-active::before { left: -12px; }
+  .track-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mood-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .settings-grid { grid-template-columns: minmax(0, 1fr); }
+  .panel-wide { grid-column: auto; }
+  .hero { grid-template-columns: minmax(0, 1fr) 210px; }
+}
+
+@media (max-width: 900px) {
+  .app-body { grid-template-columns: 78px minmax(0, 1fr); }
+  .side-brand > div:last-child,
+  .nav-item > span:last-child,
+  .side-card,
+  .profile-copy,
+  .profile-arrow { display: none; }
+  .side-brand { justify-content: center; padding-left: 0; padding-right: 0; }
+  .nav-item { justify-content: center; padding: 0; }
+  .profile-card { justify-content: center; }
+  .player { grid-template-columns: minmax(150px, 0.8fr) minmax(260px, 1.2fr); }
+  .player-right { display: none; }
+  .track-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { grid-template-columns: 1fr; }
+  .hero-art { display: none; }
+}

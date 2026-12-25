@@ -1,0 +1,294 @@
+/* v1.0.6 — ползунки: мягкий магнит к значениям по умолчанию. */
+input[type="range"]::-webkit-slider-thumb {
+  transition: box-shadow 0.16s ease, transform 0.16s ease;
+}
+input[type="range"].is-magnet::-webkit-slider-thumb {
+  transform: scale(1.14);
+  box-shadow: 0 0 0 7px rgba(var(--accent-rgb), 0.22), 0 1px 4px rgba(0, 0, 0, 0.34);
+}
+input[type="range"].is-magnet::-moz-range-thumb {
+  box-shadow: 0 0 0 7px rgba(var(--accent-rgb), 0.22), 0 1px 4px rgba(0, 0, 0, 0.34);
+}
+/* ================================================================== */
+/* v1.0.7 — затемнение обоев, плавное окно текста, меню аккаунта       */
+/* ================================================================== */
+
+/* Затемнение применяется к самой картинке обоев, а не ко всему окну. */
+#wallpaper {
+  filter: blur(calc(var(--wallpaper-blur, 0px) + var(--glass-blur, 0px) * 0.65))
+    saturate(var(--wallpaper-saturate, 1))
+    brightness(calc(1 - var(--wallpaper-dim, 0.30) * 0.55));
+  transform: scale(1.06);
+}
+body.fullscreen-player-open #wallpaper {
+  filter: blur(48px) saturate(145%) brightness(calc(1 - var(--wallpaper-dim, 0.38) * 0.55));
+  transform: scale(1.12);
+}
+#wallpaper-shade { display: none !important; }
+
+/* Окно текста в полноэкранном плеере: мягкое раскрытие. */
+.fullscreen-player { padding-top: clamp(64px, 8vh, 92px); }
+.fs-close { z-index: 8; }
+.fs-lyrics {
+  transform-origin: right center;
+  filter: blur(9px);
+  transition:
+    opacity 0.5s ease 0.1s,
+    transform 0.78s cubic-bezier(0.22, 0.9, 0.25, 1),
+    filter 0.62s ease 0.1s;
+}
+.fullscreen-player.show-lyrics .fs-lyrics { filter: blur(0); }
+.fs-lyric-line { animation-duration: 0.62s; }
+
+/* Страница текста: строки появляются мягко, а не одним куском. */
+.lyrics-lines .lyric-line {
+  animation: panel-fade-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* На узком окне панель текста не заезжает под крестик. */
+@media (max-width: 900px) {
+  .fullscreen-player.show-lyrics .fs-lyrics { margin-top: 6px; max-height: 46vh; }
+  .fs-lyrics-head { padding-right: 42px; }
+}
+
+/* Меню аккаунта по клику на карточку профиля. */
+.account-modal {
+  width: min(520px, 92vw);
+  padding: 22px;
+}
+.account-modal .modal-head { margin-bottom: 8px; }
+.account-card-modal {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 16px 0 18px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  background: rgba(var(--accent-rgb), 0.08);
+}
+.account-card-modal .account-avatar { width: 46px; height: 46px; flex: 0 0 46px; }
+.account-modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.account-modal-token { display: flex; gap: 8px; margin-top: 14px; }
+.account-modal-token input { flex: 1 1 auto; min-width: 0; }
+.account-modal-hint { margin: 10px 2px 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+/* ================================================================== */
+/* v1.0.8 — полноэкранный плеер и текст в стиле референса              */
+/* ================================================================== */
+
+.fullscreen-player {
+  background: rgba(10, 8, 14, 0.42);
+}
+.fs-backdrop {
+  position: absolute;
+  inset: -12%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(64px) saturate(1.18) brightness(0.52);
+  transform: scale(1.12);
+  opacity: 0.95;
+  transition: background-image 0.5s ease, opacity 0.4s ease;
+  pointer-events: none;
+}
+.fullscreen-player::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: transparent;
+}
+.fs-body { position: relative; z-index: 1; }
+
+/* Левая колонка: волна, обложка, подписи, прогресс, компактные кнопки. */
+.fs-stage {
+  align-items: flex-start;
+  text-align: left;
+  gap: 14px;
+  max-width: 420px;
+  justify-self: center;
+}
+.fullscreen-player.show-lyrics .fs-stage { transform: none; opacity: 1; }
+.fs-wave {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  width: 220px;
+  height: 42px;
+  opacity: 0.9;
+}
+.fs-wave i {
+  flex: 1 1 auto;
+  height: calc(16% + var(--h, 40) * 1%);
+  border-radius: 2px;
+  background: rgba(var(--text-rgb), 0.52);
+  animation: fs-wave-bar 1.15s ease-in-out infinite alternate;
+  animation-delay: calc(var(--d, 0) * -60ms);
+}
+@keyframes fs-wave-bar {
+  from { transform: scaleY(0.5); opacity: 0.5; }
+  to { transform: scaleY(1); opacity: 0.95; }
+}
+body.is-paused .fs-wave i { animation-play-state: paused; }
+.fs-cover {
+  width: min(38vh, 340px);
+  max-width: 100%;
+  justify-self: start;
+  border-radius: 10px;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.fs-trackinfo { width: 100%; text-align: left; }
+.fs-eyebrow { display: none; }
+.fs-trackinfo .fs-title { margin-top: 2px; font-size: clamp(20px, 2.2vw, 26px); font-weight: 800; }
+.fs-artist { margin-top: 5px; font-size: 12.5px; color: var(--muted); }
+.fs-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  color: var(--muted);
+  font-size: 11px;
+}
+.fs-progress-row input { flex: 1 1 auto; min-width: 0; }
+.fs-progress-row span { flex: 0 0 34px; font-variant-numeric: tabular-nums; }
+.fs-progress-row span:last-child { text-align: right; }
+.fs-controls { gap: 16px; margin-top: 2px; }
+.fs-controls button { width: 36px; height: 36px; }
+.fs-controls .fs-play { width: 44px; height: 44px; }
+.fs-controls svg { width: 20px; height: 20px; display: block; margin: 0; }
+.fs-actions { justify-content: flex-start; margin-top: 4px; }
+.fs-actions button { font-size: 11px; padding: 6px 12px; }
+
+/* Текст: крупные строки без плашек, активная — яркая. */
+.fs-lyrics {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 10px 0 0;
+}
+.fs-lyrics-head {
+  opacity: 0.45;
+  border-bottom: 0;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  padding-bottom: 16px;
+}
+.fs-lyrics-lines { gap: clamp(12px, 2vh, 22px); padding: 30px 0 54px 0; }
+.fs-lyric-line {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0;
+  padding: 0;
+  font-size: clamp(24px, 3.4vw, 42px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: rgba(var(--text-rgb), 0.24);
+}
+.fs-lyric-line:hover { color: rgba(var(--text-rgb), 0.55); background: none; }
+.fs-lyric-line.is-active {
+  color: var(--ink);
+  transform: none;
+
+}
+.fs-lyric-line.is-active::before { display: none; }
+/* Догоняющие правки для экрана текста. */
+.fs-lyrics { padding: 6px 10px 0 8px; }
+.fs-lyrics-head { padding-left: 2px; }
+.fullscreen-player .fs-cover { border-radius: 10px !important; }
+/* Угол панели не должен срезать первую букву заголовка. */
+.fs-lyrics { padding: 20px 14px 0 20px; }
+.fs-lyrics-head { padding-left: 0; }
+/* ================================================================== */
+/* v1.0.9 — иконки по центру, кнопки большого плеера по центру         */
+/* ================================================================== */
+
+svg[data-icon] { display: block; }
+.nav-icon svg,
+.mini-button svg,
+.player-controls svg { stroke-width: 1.9; }
+
+.fs-stage { align-items: center; text-align: center; }
+.fs-cover { justify-self: center; }
+.fs-wave { align-self: center; }
+.fs-trackinfo { text-align: center; }
+.fs-progress-row,
+.fs-controls,
+.fs-actions { justify-content: center; }
+
+/* Текст без тяжёлых эффектов — прокрутка и подсветка отзывчивее. */
+.fs-lyric-line {  will-change: color, transform; }
+.fs-lyric-line.is-active {  }
+.fs-lyrics-lines { mask-image: none; }
+/* Настройки обложки действуют и на нижний плеер, и на большой экран. */
+body.cover-rounded .player-cover { border-radius: 12px; }
+body.cover-square .player-cover { border-radius: 6px; }
+body.cover-circle .player-cover { border-radius: 50%; }
+body.no-covers .player-cover { display: none; }
+body.cover-rounded .row-cover { border-radius: 10px; }
+body.cover-square .row-cover { border-radius: 6px; }
+body.cover-circle .row-cover { border-radius: 50%; }
+/* ================================================================== */
+/* v1.1.0 — скругления, обводки, сайдбар, большой плеер               */
+/* ================================================================== */
+
+/* Скругление панелей следует настройке корnerRadius. */
+.panel,
+.settings-index,
+.modal,
+.library-menu,
+.side-card,
+.wallpaper-preview { border-radius: var(--r-xl); }
+
+/* Обводки заметнее отличаются от подложки. */
+.panel,
+.settings-index,
+.modal,
+.library-menu,
+.side-card,
+.track-row,
+.search-box { border-color: rgba(var(--text-rgb), 0.18); }
+
+/* Отдельное размытие сайдбара. */
+.sidebar {
+  backdrop-filter: blur(var(--sidebar-blur, 24px)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--sidebar-blur, 24px)) saturate(150%);
+}
+
+/* Большой плеер: плотный фон, крестик на всю область, форма обложки. */
+.fullscreen-player { background: rgb(8, 7, 12) !important; }
+.fs-close { width: 46px; height: 46px; }
+/* Кликабельная область крестика: сама кнопка крупнее, иконка остаётся компактной. */
+.fs-close {
+  position: absolute;
+  top: 10px; right: 14px;
+  width: 64px; height: 64px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.fs-close svg {
+  width: 20px; height: 20px;
+  pointer-events: none;
+}
+.fs-close:hover { background: rgba(var(--accent-rgb), 0.16); border-color: rgba(var(--accent-rgb), 0.4); }
+body.cover-circle .fs-cover { border-radius: 50% !important; }
+body.cover-square .fs-cover { border-radius: 6px !important; }
+body.cover-rounded .fs-cover { border-radius: 10px !important; }
+
+/* Волна в сайдбаре: больше и тоньше столбиков. */
+.wave-bars i { flex: 1 1 0; width: auto; min-width: 2px; }
+
+/* Правый блок плеера: одинаковые отступы и размеры кнопок. */
+.player-right { gap: 10px; }
+.player-right .mini-button { width: 34px; height: 34px; }
+.volume-wrap { gap: 8px; }
+
+/* Окно обновления */
+.update-modal { width: min(520px, 92vw); }
+.update-modal .account-modal-actions { margin-top: 18px; }

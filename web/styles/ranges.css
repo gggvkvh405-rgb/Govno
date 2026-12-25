@@ -1,0 +1,75 @@
+/* Единая математика всех горизонтальных ползунков во всех 3 темах:
+   classic и liquid-glass: track 4px, thumb 14px -> margin-top: -5px
+   md3e: track 6px, thumb 6x18px -> margin-top: -6px */
+input[type="range"]:not(.eq-slider) {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  height: 22px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  vertical-align: middle;
+}
+input[type="range"]:not(.eq-slider)::-webkit-slider-runnable-track {
+  height: 4px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, var(--color-accent) 0 var(--fill, 0%), var(--contrast-track, rgba(var(--text-rgb), 0.20)) var(--fill, 0%) 100%) !important;
+}
+input[type="range"]:not(.eq-slider)::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 14px !important;
+  height: 14px !important;
+  margin-top: -5px !important;
+  border-radius: 50% !important;
+  border: 0 !important;
+  background: var(--color-accent) !important;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35) !important;
+}
+html[data-ui-theme="liquid-glass"] input[type="range"]:not(.eq-slider)::-webkit-slider-thumb {
+  background: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(0, 0, 0, 0.14) !important;
+}
+html[data-ui-theme="md3e"] input[type="range"]:not(.eq-slider)::-webkit-slider-runnable-track {
+  height: 6px !important;
+}
+html[data-ui-theme="md3e"] input[type="range"]:not(.eq-slider)::-webkit-slider-thumb {
+  width: 6px !important;
+  height: 18px !important;
+  margin-top: -6px !important;
+  border-radius: 999px !important;
+  background: var(--color-accent) !important;
+  box-shadow: 0 0 0 2px var(--color-surface-alt) !important;
+}
+
+/* Строгая центровка иконок в абсолютно всех кнопках. */
+.small-button,
+.icon-button,
+.mini-button,
+.collection-like,
+.fs-close,
+.modal-head button,
+.row-actions button,
+.library-actions button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px;
+  line-height: 1 !important;
+}
+.icon-button,
+.mini-button,
+.collection-like,
+.fs-close,
+.row-actions button {
+  padding: 0 !important;
+}
+.small-button svg,
+.collection-like svg,
+.fs-close svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  flex-shrink: 0;
+  margin: 0 !important;
+}

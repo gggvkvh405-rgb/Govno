@@ -1,0 +1,116 @@
+/* Keep the same alignment and track sizing throughout both directions. */
+#desktop .app-shell {
+  --panel-motion: .32s cubic-bezier(.32,0,.28,1);
+  & .sidebar {
+    & .side-brand {justify-content:flex-start;padding:0 12px}
+    & .nav .nav-item:not([data-view=likes]), & .side-card {width:calc(100% - 16px)}
+    & #shortcuts button, & .nav .nav-item[data-view=likes], & button#profile-card.profile-card {width:calc(100% - 20px)}
+    & .side-card {justify-content:flex-start}
+    & .side-card svg {margin-left:12px;flex:none}
+    & button#rail-toggle {display:grid!important;grid-template-columns:44px minmax(0,1fr);justify-items:center;gap:8px;width:calc(100% - 16px);padding:0!important;overflow:hidden}
+    & button#rail-toggle span {display:block;justify-self:start;font-size:14px;font-weight:600;opacity:0}
+    & .nav .nav-item[data-view=likes]{background:none!important}
+    & .nav .nav-item[data-view=likes] .nav-icon{height:40px;width:40px;border-radius:4px;background:#353363!important;color:#eeeaff!important}
+    & .nav .nav-item[data-view=likes]::before{left:0;width:100%}
+    & #shortcuts button {justify-items:start}
+    & #shortcuts .pinned::after{right:auto;left:28px}
+  }
+  &.rail-open .sidebar button#rail-toggle span {opacity:1}
+}
+#desktop .app-shell #queue-drawer {
+  clip-path:inset(0 0 0 0 round 16px);
+  visibility:visible;
+}
+#desktop .app-shell:not(.drawer-open) #queue-drawer {
+  visibility:hidden;pointer-events:none;clip-path:inset(0 0 0 100% round 16px);
+}
+@container(min-width:1120px){
+  #desktop .app-shell:not(.drawer-open) .main :is(#view,.topbar){width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+  #desktop:not(.no-animations) .app-shell{
+    transition:grid-template-columns var(--panel-motion),padding var(--panel-motion),gap var(--panel-motion);
+    & #queue-drawer {transition:clip-path var(--panel-motion),visibility .32s}
+    & .main :is(#view,.topbar){transition:width var(--panel-motion)}
+    & .sidebar {
+      & :is(.nav-item>span:last-child,.rail-history,.rail-playlist,.profile-copy,.rail-name,#rail-toggle span){
+        transition:opacity var(--panel-motion),transform var(--panel-motion),visibility .32s;
+      }
+      & #rail-toggle svg{transition:transform var(--panel-motion)}
+      & :is(.nav-item,#shortcuts button,.side-card,#profile-card,#rail-toggle){
+        transition:background-color .18s,color .18s,translate .18s,transform .18s;
+      }
+      & :is(.nav-item,#shortcuts button,.side-card,#profile-card,#rail-toggle):hover{translate:0 -2px}
+      & :is(.nav-icon svg,.shortcut-cover,.side-card svg,#side-avatar,#rail-toggle svg){
+        transition:scale .18s ease,filter .18s ease,transform var(--panel-motion);
+      }
+      & .nav-item:hover .nav-icon svg{transform:none}
+      & :is(.nav-item,#shortcuts button,.side-card,#profile-card,#rail-toggle):hover :is(.nav-icon svg,.shortcut-cover,svg,#side-avatar){scale:1.08}
+    }
+  }
+}
+
+#desktop .app-shell #player {
+  --slot:30px;--slot-gap:8px;
+  & :is(.player-controls,.player-right){gap:var(--slot-gap)!important;align-items:center}
+  & :is(.player-controls,.player-right) :is(button.mini-button,.mute-control):not([hidden]){
+    width:var(--slot)!important;height:var(--slot)!important;min-width:0!important;
+    flex:0 0 var(--slot)!important;padding:0!important;margin:0!important;align-items:center;justify-content:center;
+  }
+  & #quick-speed{width:auto!important;min-width:var(--slot)!important;height:var(--slot);padding:0;font-size:12px}
+  & #quick-speed:not([hidden]){flex-basis:auto!important}
+}
+@container(max-width:1140px){#desktop .app-shell #player{--slot:26px;--slot-gap:4px}}
+@container(max-width:960px){#desktop .app-shell #player{--slot:24px;--slot-gap:3px}}
+
+
+#desktop #fullscreen-player:not(.vinyl-mode) .fs-stage{
+  --art-size:calc(.85 * var(--art-factor,1) * min(40vh,390px,55vw,max(110px,calc(72vh - 200px))));
+  --art-gap:clamp(6px,1.5vh,14px);
+  gap:var(--art-gap);
+  & #fs-cover{
+    position:relative;z-index:2;flex:none;scale:1;
+    width:var(--art-size);max-width:100%;
+  }
+  & .fs-trackinfo{position:relative;z-index:1}
+}
+@media(prefers-reduced-motion:no-preference){
+  #desktop:not(.no-animations,.cover-circle)[data-cover-motion]:not([data-cover-motion=off]) #fullscreen-player:not(.vinyl-mode) #fs-cover{
+    margin-bottom:calc(var(--art-size) * .14 - var(--art-gap));
+  }
+}
+
+#desktop #fullscreen-player #fs-backdrop{filter:blur(64px) saturate(1.15) brightness(.42)}
+#desktop #fullscreen-player .fs-stage{
+  --muted:#f2f2f4;--dim:#f2f2f4;--ink:white;
+  & :is(#fs-title,#fs-artist,#fs-volume-value,#fs-time-current,#fs-time-total,.volume-icon,#fs-text){
+    color:white!important;opacity:1!important;
+  }
+  & .fs-controls button:not(#fs-play){color:white!important;opacity:1!important}
+  & .fs-controls button:not(#fs-play):is(.is-on,.is-active,[aria-pressed=true]){
+    color:color-mix(in srgb,var(--accent) 32%,white)!important;
+    background:#0005!important;
+  }
+  & .fs-controls button svg{color:inherit!important;opacity:1!important}
+  & #fs-play{background:white!important;color:#101014!important}
+  & #fs-text{background:#0005!important}
+  & #fs-text:hover{background:#0009!important}
+}
+#desktop .audio-genres [aria-busy=true]{cursor:progress;opacity:.8}
+
+#desktop .palette-dots{display:inline-flex;vertical-align:middle;gap:3px;margin-right:12px}
+#desktop .palette-dots i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px #8886}
+#desktop .app-shell .sidebar .side-brand .rail-name {
+  font-family:"Arco Wave",sans-serif!important;
+  font-weight:400!important;
+  font-synthesis:none;
+  letter-spacing:0;
+}
+#desktop .app-shell:not(.rail-open) .sidebar button#rail-toggle {
+  grid-template-columns:100% 0;
+  gap:0;
+  place-items:center;
+}
+
+/* Isolate track and settings layout from neighbours during rail and queue resizes. */
+#desktop .app-shell #view :is(.settings-grid > .panel,.track-row,.mix-tile) {contain:layout style}

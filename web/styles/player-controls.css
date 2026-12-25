@@ -1,0 +1,403 @@
+/* ------------------------------------------------------------------ */
+/* v1.3.3 — единый стиль плеера: главная = полноэкранный               */
+/* ------------------------------------------------------------------ */
+
+.mobile-player {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: min(520px, 100%);
+  margin: 0 auto 22px;
+  padding: clamp(20px, 4vw, 34px) clamp(18px, 4vw, 40px);
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.mobile-player::before {
+  content: none;
+  display: none;
+}
+
+.mobile-player > * { position: relative; }
+
+.mobile-cover-wrap {
+  width: min(300px, 72%);
+  max-width: 320px;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.mobile-track-meta { text-align: center; }
+.mobile-kicker { display: none; }
+.mobile-title { font-size: clamp(20px, 2.6vw, 26px); font-weight: 800; letter-spacing: 0; }
+.mobile-artist { font-size: 13px; }
+
+.mobile-progress-row {
+  width: 100%;
+  max-width: 420px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.mobile-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.mobile-controls .mini-button {
+  width: 34px; height: 34px;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink);
+}
+.mobile-controls .mini-button svg { width: 18px; height: 18px; }
+.mobile-controls .mini-button.is-active { border-color: var(--accent); color: var(--accent); }
+.mobile-controls .play-button {
+  width: 46px; height: 46px;
+  border-radius: 50% !important;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: none;
+}
+.mobile-controls .play-button svg { width: 18px; height: 18px; }
+
+.mobile-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mobile-actions .mobile-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+  font-size: 11px;
+  cursor: pointer;
+}
+.mobile-actions .mobile-pill svg { width: 15px; height: 15px; flex: 0 0 15px; }
+.mobile-actions .mobile-pill.is-active { color: var(--accent); border-color: rgba(var(--accent-rgb), 0.5); }
+
+.mobile-actions.mobile-tools {
+  gap: 8px;
+  margin-top: 2px;
+}
+.mobile-actions.mobile-tools .mini-button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50% !important;
+}
+.mobile-actions.mobile-tools .mini-button svg { width: 17px; height: 17px; }
+
+.mobile-volume {
+  width: 100%;
+  max-width: 320px;
+  color: var(--muted);
+}
+
+.mobile-lyrics-panel {
+  border-radius: var(--r-lg, 22px);
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  background: rgba(10, 8, 14, 0.55);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+}
+
+body.cover-circle .mobile-cover-wrap,
+body.cover-circle .mobile-cover { border-radius: 50% !important; }
+body.cover-square .mobile-cover-wrap,
+body.cover-square .mobile-cover { border-radius: 6px !important; }
+/* ------------------------------------------------------------------ */
+/* v1.3.4 — идеальное центрирование иконок в кнопках                   */
+/* ------------------------------------------------------------------ */
+
+:where(.icon-button, .row-play, .track-card-play, .mini-button,
+  .player-controls > button, .player-right > button, .player-actions button,
+  .fs-controls button, .chart-cover, .action-button, .control-button,
+  .small-button, .tab-button, .settings-tab, .row-actions .icon-button,
+  .library-menu-chip, .chip-toggle, .toggle-button, .repeat-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+:where(.icon-button svg, .row-play svg, .track-card-play svg, .mini-button svg,
+  .nav-item svg, .player-controls button svg, .player-right button svg,
+  .player-actions button svg, .fs-controls button svg, .action-button svg,
+  .control-button svg, .small-button svg, .tab-button svg, .settings-tab svg,
+  .library-menu-chip svg, .chip-toggle svg, .toggle-button svg, .repeat-button svg) {
+  display: block;
+  margin: 0;
+  flex: 0 0 auto;
+}
+/* ------------------------------------------------------------------ */
+/* v1.4.0 — дизайн-полировка: плавные hover, акцентный прогресс        */
+/* ------------------------------------------------------------------ */
+
+.track-card {
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+}
+.track-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(var(--accent-rgb), 0.14);
+}
+.track-card .track-cover { transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.track-card:hover .track-cover { transform: scale(1.04); }
+
+.track-row {
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.track-row:hover { transform: translateX(3px); }
+
+.play-button,
+.play-button svg { transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s ease, box-shadow 0.2s ease; }
+.play-button:hover { transform: scale(1.06); box-shadow: 0 10px 26px rgba(var(--accent-rgb), 0.4); }
+
+/* Прогресс: акцентное свечение бегунка. */
+input[type="range"]::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.18);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.18); box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0.28); }
+
+/* Мягкое появление только при реальной смене раздела.
+   Перерисовки внутри раздела (догрузка волны, настройки) не анимируются. */
+#view.view-enter {
+  animation: view-enter 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes view-enter {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+body.no-animations #view.view-enter { animation: none; }
+
+/* Кнопки действий: аккуратный hover-подъём. */
+.small-button,
+.icon-button,
+.mini-button,
+.nav-item { transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease; }
+.small-button:hover { transform: translateY(-1px); }
+.nav-item:hover .nav-icon svg { transform: scale(1.08); }
+.nav-icon svg { transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* Панель «Контакты»: ссылки-кнопки подчёркнуты. */
+[data-extra-action="open-url"] { text-decoration: none; }
+
+/* Аккуратные фокус-кольца для клавиатуры. */
+button:focus-visible { outline: 2px solid rgba(var(--accent-rgb), 0.7); outline-offset: 2px; }
+/* ------------------------------------------------------------------ */
+/* v1.4.5 — плотная непрозрачная подложка: никакого просвечивания      */
+/* ------------------------------------------------------------------ */
+
+html,
+body {
+  background: var(--color-bg, #050505);
+}
+
+#wallpaper {
+  background-color: var(--color-bg, #050505);
+  background-image: none;
+}
+
+#wallpaper-shade {
+  display: none !important;
+}
+
+.app-shell {
+  background: var(--material-shell, var(--color-bg, #050505)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.sidebar {
+  background: var(--material-chrome, rgba(16, 16, 16, 0.62)) !important;
+  -webkit-backdrop-filter: blur(var(--sidebar-blur, 24px)) saturate(120%);
+  backdrop-filter: blur(var(--sidebar-blur, 24px)) saturate(120%);
+}
+
+.titlebar,
+.topbar {
+  background: transparent;
+}
+
+/* v1.4.8 — процент у ползунка громкости */
+.volume-value {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 30px;
+  text-align: right;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.mobile-volume .volume-value {
+  min-width: 32px;
+}
+
+/* v1.4.9 — прямые углы сайдбара */
+.sidebar {
+  border-radius: 0 !important;
+}
+
+/* v1.4.11 — форма обложек из настроек применяется во всех списках */body.cover-rounded :is(.track-cover, .row-cover, .catalog-cover, .chart-cover,
+  .artist-cover, .playlist-cover, .album-cover, .player-cover, .lyrics-cover,
+  .cover-art, .mobile-cover-wrap, .mobile-cover, .fs-cover) {
+  border-radius: 12px !important;
+}
+
+body.cover-square :is(.track-cover, .row-cover, .catalog-cover, .chart-cover,
+  .artist-cover, .playlist-cover, .album-cover, .player-cover, .lyrics-cover,
+  .cover-art, .mobile-cover-wrap, .mobile-cover, .fs-cover) {
+  border-radius: 4px !important;
+}
+
+body.cover-circle :is(.track-cover, .row-cover, .catalog-cover, .chart-cover,
+  .artist-cover, .playlist-cover, .album-cover, .player-cover, .lyrics-cover,
+  .cover-art, .mobile-cover-wrap, .mobile-cover, .fs-cover) {
+  border-radius: 50% !important;
+}
+
+/* v1.4.12 — ползунок громкости в большом плеере */
+.fs-volume {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 240px) 30px;
+  align-items: center;
+  justify-content: center;
+  justify-items: center;
+  gap: 8px;
+  width: min(320px, 100%);
+  margin: 12px auto 0;
+  color: var(--muted);
+}
+
+.fs-volume svg {
+  width: 17px;
+  height: 17px;
+  justify-self: center;
+}
+
+.fs-volume input {
+  width: 100%;
+  min-width: 0;
+  max-width: 240px;
+}
+
+.fs-volume .volume-value {
+  justify-self: end;
+  width: 30px;
+}
+
+/* ------------------------------------------------------------------ */
+/* v1.5.5 — главная: плеер один в один как большой, очередь в шторке    */
+/* ------------------------------------------------------------------ */
+
+.home-stage {
+  width: min(520px, 100%);
+  max-width: 520px;
+  gap: 14px;
+}
+
+.home-stage .fs-cover {
+  width: min(38vh, 340px);
+}
+
+.home-stage .fs-trackinfo {
+  width: 100%;
+}
+
+.home-stage .fs-title {
+  margin-top: 2px;
+}
+
+.home-stage .fs-artist {
+  margin-top: 5px;
+}
+
+.home-stage .fs-controls {
+  margin-top: 2px;
+}
+
+.home-stage .fs-actions {
+  margin-top: 4px;
+}
+
+.home-stage .fs-controls button.is-active,
+.home-stage .fs-actions button.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Кнопки «Не нравится» / «В любимое» / «Очередь» — только иконки. */
+.home-stage .fs-actions button.home-icon-action {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-stage .fs-actions button.home-icon-action svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  margin: 0;
+}
+
+/* Очередь на главной: список вместо волны */
+.home-queue-empty {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 18px 8px;
+  text-align: center;
+}
+
+.home-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+/* v1.5.6 — крестик большого плеера: меньше и кликается всей площадью */
+.fs-close {
+  top: 12px;
+  right: 14px;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 14px;
+}
+
+/* Прозрачный слой на всю прямоугольную площадь: скруглённые углы тоже ловят клик. */
+.fs-close::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+}
+
+.fs-close svg {
+  position: relative;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+}
+
+/* ================================================================== */

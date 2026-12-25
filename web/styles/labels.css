@@ -1,0 +1,106 @@
+/* Separate headings, their descriptions and the controls they introduce. */
+#view .section-head > div:first-child {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+#view .section-head :is(.eyebrow,.page-title,.page-subtitle) { margin-block: 0; }
+
+#view .settings-grid > .panel {
+  --settings-row-gap: 12px;
+  --settings-header-gap: 16px;
+  container: settings-panel / inline-size;
+}
+#view .settings-grid > .panel > * { margin-block: 0; }
+#view .settings-grid > .panel > * + * { margin-block-start: var(--settings-row-gap); }
+#view .settings-grid > .panel > .panel-title + * { margin-block-start: var(--settings-header-gap); }
+#view .settings-grid > .panel > .panel-title + .panel-text { margin-block-start: 7px; }
+#view .settings-grid > .panel > .panel-title + .panel-text + * { margin-block-start: var(--settings-header-gap); }
+#view .settings-grid > .panel > .font-presets-row { gap: 8px; }
+#view .settings-grid > .panel > :empty:not(input):not(button) { margin-block: 0; }
+
+#view .settings-group-title {
+  background: transparent !important;
+  box-shadow: none !important;
+  margin: 12px 0 0;
+  min-height: 36px;
+  padding: 7px 2px;
+  line-height: 1.35;
+}
+#view .settings-grid > .settings-group-title:first-child { margin-top: 0; }
+#view .settings-grid .setting-row,
+#overlay-host .sound-modal .setting-row {
+  min-block-size: 48px;
+  padding-block: 10px;
+  column-gap: 16px;
+  row-gap: 9px;
+}
+#view .settings-grid .setting-copy,
+#overlay-host .sound-modal .setting-copy { display: grid; gap: 5px; min-width: 0; }
+#view .settings-grid .setting-hint,
+#overlay-host .sound-modal .setting-hint { margin: 0; overflow-wrap: anywhere; }
+#view .settings-grid .setting-row :is(.action-row,.setting-control) { min-width: 0; }
+#view .settings-grid .setting-row .action-row { gap: 8px; }
+
+#overlay-host :is(.sound-modal,.theme-config,.profile-dialog,.update-modal) .modal-head {
+  margin-bottom: 18px;
+  column-gap: 16px;
+}
+#overlay-host .modal-head .sound-head-sub { margin-top: 7px; }
+#overlay-host .sound-section { display: grid; row-gap: 10px; }
+#overlay-host .sound-section > * { margin-block: 0; }
+#overlay-host .sound-section > .sound-section-title { margin-block-end: 3px; }
+#overlay-host .sound-modal-body { row-gap: 24px; }
+#overlay-host .theme-config-group summary { padding-block: 9px; }
+#overlay-host .theme-config-row { padding-block: 8px; gap: 10px; }
+
+@container settings-panel (max-width: 430px) {
+  #view .settings-grid .setting-row:has(> :is(.setting-control,.action-row,.text-input,.themed-select)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #view .settings-grid .setting-row > .action-row { justify-content: flex-start; }
+  #view .settings-grid .setting-row > .themed-select { justify-self: start; max-width: 100%; }
+}
+
+/* Leave the wallpaper visible around titles, player labels and the sidebar spectrum. */
+:root[data-ui-theme] body .sidebar .side-card {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+html[data-wallpaper][data-ui-theme] body :is(#home-player .fs-progress-row,#home-player .fs-volume) { width: min(100%, 440px); }
+html[data-wallpaper][data-ui-theme] body #home-player .fs-volume { width: min(100%, 315px); }
+html[data-wallpaper][data-ui-theme] body .detailed-tracks .track-columns > span { color: inherit !important; }
+html[data-wallpaper][data-ui-theme] body .detailed-tracks .track-columns { color: var(--wall-exposed-ink); }
+
+:is(.wave-bars,.fs-wave) {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1px, .17vw, 3px);
+  min-width: 0;
+}
+.wave-bars { margin-top: 11px; height: 23px; }
+.fullscreen-player .fs-wave {
+  width: min(190px, 100%);
+  height: 17px;
+  justify-self: center;
+  margin-inline: auto;
+  opacity: .92;
+}
+body :is(.wave-bars,.fs-wave) > i {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+  transform: scaleY(var(--wave-level, 0));
+  transform-origin: center bottom;
+  opacity: .87;
+  animation: none;
+  transition: transform 55ms linear, opacity 140ms ease;
+}
+body:not(.is-playing) :is(.wave-bars,.fs-wave) > i {
+  transform: scaleY(.18);
+  opacity: .44;
+}

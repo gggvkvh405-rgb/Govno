@@ -1,0 +1,743 @@
+/* ================================================================== */
+/* Material Design 3 Expressive (MD3E)                                */
+/* Принцип: тональная иерархия без блюра, смелая Expressive-типогра-  */
+/* фика, крупные скругления 28px, карточки-строки настроек, морфинг   */
+/* активных кнопок и выразительные толстые слайдеры с вертикальной    */
+/* ручкой                                                             */
+/* ================================================================== */
+
+html[data-ui-theme="md3e"] {
+  --radius-panel: 28px;
+  --radius-control: 18px;
+  --radius-field: 16px;
+  --radius-pill: 999px;
+}
+html[data-ui-theme="md3e"] body {
+  font-family: var(--text-font, "Google Sans", "Segoe UI Variable Display", Roboto, "Segoe UI", sans-serif);
+}
+html[data-ui-theme="md3e"] .topbar {
+  padding: 16px 28px 18px;
+}
+html[data-ui-theme="md3e"] .view {
+  padding: 4px 28px 28px;
+}
+html[data-ui-theme="md3e"] .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.16);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+html[data-ui-theme="md3e"] .page-title {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+html[data-ui-theme="md3e"] .page-subtitle {
+  font-size: 14.5px;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+html[data-ui-theme="md3e"] .panel-title {
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+html[data-ui-theme="md3e"] .settings-group-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+  margin: 18px 0 8px 6px;
+}
+html[data-ui-theme="md3e"] .settings-grid {
+  gap: 24px;
+}
+html[data-ui-theme="md3e"] .sidebar {
+  padding: 14px 16px 18px;
+  gap: 10px;
+  background: var(--color-sidebar, var(--color-bg-alt));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-right: 1px solid var(--color-border);
+}
+html[data-ui-theme="md3e"] .nav {
+  gap: 6px;
+}
+html[data-ui-theme="md3e"] .nav-item {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px !important;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.18s ease, color 0.18s ease, border-radius 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+html[data-ui-theme="md3e"] .nav-item.is-active {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-color: transparent;
+  font-weight: 750;
+}
+html[data-ui-theme="md3e"] .panel,
+html[data-ui-theme="md3e"] .panel-wide,
+html[data-ui-theme="md3e"] .hero,
+html[data-ui-theme="md3e"] .empty-state,
+html[data-ui-theme="md3e"] .side-card,
+html[data-ui-theme="md3e"] .profile-card,
+html[data-ui-theme="md3e"] .library-menu,
+html[data-ui-theme="md3e"] .modal,
+html[data-ui-theme="md3e"] .sound-modal,
+html[data-ui-theme="md3e"] .account-modal,
+html[data-ui-theme="md3e"] .update-card,
+html[data-ui-theme="md3e"] .settings-index,
+html[data-ui-theme="md3e"] .track-card,
+html[data-ui-theme="md3e"] .album-card,
+html[data-ui-theme="md3e"] .playlist-card,
+html[data-ui-theme="md3e"] .recommend-card,
+html[data-ui-theme="md3e"] .queue-panel,
+html[data-ui-theme="md3e"] .themed-select-menu {
+  padding: 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-ui-theme="md3e"] .settings-index {
+  padding: 10px;
+}
+/* Фирменный приём Android 16 / Material 3 Expressive: каждая строка настроек —
+   отдельная тональная мини-карточка с мягким скруглением и зазором. */
+html[data-ui-theme="md3e"] .setting-row {
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  border-radius: 16px;
+  background: var(--color-surface-alt);
+  border: none;
+}
+html[data-ui-theme="md3e"] .setting-row:last-child {
+  margin-bottom: 0;
+}
+html[data-ui-theme="md3e"] .panel-text {
+  margin-bottom: 16px;
+}
+html[data-ui-theme="md3e"] .action-row {
+  margin-top: 16px;
+}
+html[data-ui-theme="md3e"] .setting-name {
+  font-size: 14.5px;
+  font-weight: 650;
+}
+html[data-ui-theme="md3e"] .setting-hint {
+  font-size: 12px;
+  margin-top: 2px;
+}
+html[data-ui-theme="md3e"] .modal,
+html[data-ui-theme="md3e"] .sound-modal,
+html[data-ui-theme="md3e"] .account-modal,
+html[data-ui-theme="md3e"] .update-card {
+  border-radius: 32px !important;
+  background: var(--color-surface-alt);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.30);
+}
+html[data-ui-theme="md3e"] .track-row {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 10px 14px;
+  border-radius: 20px !important;
+  transition: background 0.16s ease;
+}
+html[data-ui-theme="md3e"] .track-row:hover {
+  background: rgba(var(--accent-rgb), 0.10);
+}
+html[data-ui-theme="md3e"] .track-row.is-current {
+  background: rgba(var(--accent-rgb), 0.18);
+  border-color: rgba(var(--accent-rgb), 0.30);
+}
+html[data-ui-theme="md3e"] .player {
+  margin: 0;
+  padding: 12px 24px;
+  border-radius: 0 !important;
+  background: var(--color-surface-alt);
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-ui-theme="md3e"] .search-box {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px !important;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+}
+html[data-ui-theme="md3e"] .search-box:focus-within {
+  border-color: var(--accent);
+  background: var(--color-surface);
+}
+html[data-ui-theme="md3e"] .small-button {
+  min-height: 40px;
+  padding: 0 20px;
+  border-radius: 999px !important;
+  background: rgba(var(--accent-rgb), 0.18);
+  color: var(--ink);
+  border: 1px solid rgba(var(--accent-rgb), 0.24);
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background 0.16s ease, border-radius 0.18s cubic-bezier(0.2, 0, 0, 1), transform 0.12s ease;
+}
+html[data-ui-theme="md3e"] .small-button:hover {
+  background: rgba(var(--accent-rgb), 0.28);
+}
+html[data-ui-theme="md3e"] .small-button:active {
+  transform: scale(0.98);
+}
+html[data-ui-theme="md3e"] .play-button,
+html[data-ui-theme="md3e"] .fs-play {
+  border-radius: 50% !important;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+html[data-ui-theme="md3e"] .themed-select,
+html[data-ui-theme="md3e"] .select,
+html[data-ui-theme="md3e"] .text-input {
+  min-height: 40px;
+  border-radius: 16px !important;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+html[data-ui-theme="md3e"] .slider {
+  height: 22px;
+}
+html[data-ui-theme="md3e"] .slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+}
+html[data-ui-theme="md3e"] .slider::-webkit-slider-thumb {
+  width: 6px;
+  height: 20px;
+  margin-top: -7px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-surface-alt);
+}
+html[data-ui-theme="md3e"] input[type="checkbox"].switch {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 28px;
+  border-radius: 999px !important;
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+}
+html[data-ui-theme="md3e"] input[type="checkbox"].switch::after {
+  width: 20px;
+  height: 20px;
+  left: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+html[data-ui-theme="md3e"] input[type="checkbox"].switch:checked {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+html[data-ui-theme="md3e"] input[type="checkbox"].switch:checked::after {
+  transform: translate(20px, -50%);
+}
+html[data-ui-theme="md3e"] .chip-toggle:has(input:checked),
+html[data-ui-theme="md3e"] .tab-button.is-active,
+html[data-ui-theme="md3e"] .eq-preset.is-on,
+html[data-ui-theme="md3e"] .eq-power.is-on {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-color: transparent;
+}
+
+/* ================================================================== */
+/* v1.7.4 — окно первого запуска (онбординг)                          */
+/* ================================================================== */
+
+.onboarding-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(var(--glass-tint), 0.58);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+.onboarding-window {
+  width: min(460px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: 24px;
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--control-border, rgba(var(--text-rgb), 0.14));
+  background: var(--material-panel-strong, rgba(24, 24, 28, 0.9));
+  box-shadow: var(--shadow-lg, 0 30px 90px rgba(0, 0, 0, 0.58));
+}
+.onboarding-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.onboarding-kicker {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.onboarding-step {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.onboarding-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+.onboarding-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.onboarding-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.theme-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--control-border, rgba(var(--text-rgb), 0.14));
+  border-radius: var(--radius-panel);
+  background: var(--material-field, rgba(255, 255, 255, 0.04));
+  text-align: left;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.theme-choice.is-on {
+  border-color: var(--accent);
+  background: var(--accent-soft, rgba(var(--accent-rgb), 0.14));
+}
+.theme-choice-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.theme-choice-sub {
+  font-size: 11px;
+  color: var(--muted-2);
+}
+.onboarding-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+}
+html[data-ui-theme="liquid-glass"] .onboarding-window {
+  background: var(--material-modal);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+html[data-ui-theme="md3e"] .onboarding-window {
+  background: var(--color-surface-alt);
+  border-radius: 32px !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+}
+.onboarding-window {
+  width: min(520px, calc(100vw - 48px));
+}
+.onboarding-welcome {
+  align-items: center;
+  text-align: center;
+  padding: 10px 0 6px;
+}
+.onboarding-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--accent-rgb), 0.14);
+  margin-bottom: 6px;
+}
+.onboarding-logo img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+.onboarding-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.onboarding-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(var(--text-rgb), 0.22);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+.onboarding-dot.is-on {
+  width: 20px;
+  background: var(--accent);
+}
+.onboarding-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 6px;
+}
+.onboarding-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.onboarding-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.onboarding-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border, rgba(var(--text-rgb), 0.16));
+  background: rgba(var(--text-rgb), 0.05);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.onboarding-pill.is-on {
+  background: var(--accent);
+  color: var(--color-accent-ink, #090b10);
+  border-color: transparent;
+}
+.onboarding-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+.onboarding-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border, rgba(var(--text-rgb), 0.14));
+  background: rgba(var(--text-rgb), 0.04);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.onboarding-toggle strong {
+  display: block;
+  font-size: 13px;
+}
+.onboarding-toggle small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+.onboarding-check {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(var(--text-rgb), 0.10);
+  color: var(--muted);
+}
+.onboarding-toggle.is-on .onboarding-check {
+  background: var(--accent);
+  color: var(--color-accent-ink, #090b10);
+}
+.onboarding-auth-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.onboarding-primary {
+  background: var(--accent) !important;
+  color: var(--color-accent-ink, #090b10) !important;
+  border-color: transparent !important;
+  font-weight: 700 !important;
+}
+.update-notes-box {
+  max-height: 190px;
+  overflow: auto;
+  white-space: pre-wrap;
+  padding: 12px 14px;
+  margin: 12px 0;
+  border-radius: 14px;
+  border: 1px solid var(--color-border, rgba(var(--text-rgb), 0.12));
+  background: rgba(var(--text-rgb), 0.04);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.update-progress-wrap {
+  margin: 12px 0;
+}
+.update-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(var(--text-rgb), 0.12);
+  overflow: hidden;
+}
+.update-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.18s ease;
+}
+.update-progress-text {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.update-progress-wrap.is-error .update-progress-text {
+  color: #ff6b6b;
+}
+
+/* ================================================================== */
+/* v1.7.6 — главная без полосы снизу, кнопка «Моя волна» и центровка  */
+/* ================================================================== */
+
+/* Скрытый нижний плеер на главной не должен оставлять полосу ни в одной теме. */
+html[data-ui-theme] body.is-home-view .player,
+body.is-home-view .player {
+  flex: 0 0 0px !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+/* Компактная адаптивная главная: весь плеер и нижний ряд кнопок всегда влезают. */
+.wave-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.wave-page .section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+html[data-ui-theme="md3e"] .wave-page .page-title {
+  font-size: 30px;
+}
+.home-wave-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px;
+  padding: 0 18px !important;
+  min-height: 40px;
+  border-radius: 999px !important;
+  background: var(--accent) !important;
+  color: var(--color-accent-ink, #090b10) !important;
+  border: 1px solid transparent !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 22px rgba(var(--accent-rgb), 0.28);
+}
+.home-wave-cta:hover {
+  filter: brightness(1.06);
+}
+.home-wave-cta svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  flex-shrink: 0;
+}
+.wave-page .mobile-player-shell {
+  margin: auto 0;
+  padding: 4px 0 8px;
+}
+.home-stage {
+  gap: 10px !important;
+}
+.home-stage .fs-cover {
+  width: clamp(148px, 28vh, 250px) !important;
+  height: clamp(148px, 28vh, 250px) !important;
+}
+.home-stage .fs-controls {
+  margin-top: 0 !important;
+}
+.home-stage .fs-actions {
+  margin-top: 2px !important;
+  padding-bottom: 4px;
+}
+
+/* Единая центровка всех значков и одинаковые пропорции иконок везде. */
+.play-button,
+.fs-play,
+.fs-controls button,
+.icon-button,
+.mini-button,
+.home-icon-action,
+.fs-text-button,
+.win-btn,
+.row-play,
+.player-controls button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  padding: 0;
+}
+.fs-text-button {
+  padding: 0 14px !important;
+  gap: 7px;
+}
+.fs-play svg,
+.fs-controls button svg,
+.icon-button svg,
+.mini-button svg,
+.home-icon-action svg,
+.fs-text-button svg,
+.nav-item svg,
+.win-btn svg,
+.row-play svg,
+.player-controls button:not(.play-button) svg {
+  display: block;
+  flex-shrink: 0;
+  margin: 0 !important;
+}
+.play-button svg {
+  flex-shrink: 0;
+  margin: 0 !important;
+}
+.play-button .icon-pause { display: none !important; }
+body.is-playing .play-button .icon-play { display: none !important; }
+body.is-playing .play-button .icon-pause { display: block !important; }
+.play-button,
+.fs-play {
+  border-radius: 50% !important;
+}
+.fs-controls button svg,
+.player-controls button svg,
+.icon-button svg,
+.home-icon-action svg,
+.nav-item svg {
+  width: 18px;
+  height: 18px;
+}
+.play-button svg,
+.fs-play svg {
+  width: 20px;
+  height: 20px;
+}
+.mini-button svg,
+.fs-text-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ================================================================== */
+/* v1.8.0 — рабочие настройки текста и идеальная геометрия switch     */
+/* ================================================================== */
+
+/* Базовая (Classic) геометрия переключателей с идеальной центровкой. */
+input[type="checkbox"].switch {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 24px;
+}
+input[type="checkbox"].switch::after {
+  left: 2px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+}
+input[type="checkbox"].switch:checked::after {
+  transform: translate(18px, -50%);
+}
+
+/* Все настройки текста (размер, жирность, интервалы, тень/свечение, шрифт)
+   применяются реально во всех темах и на всех ключевых элементах. */
+body {
+  font-family: var(--text-font, var(--font)) !important;
+  letter-spacing: var(--text-spacing, 0px);
+  line-height: calc(1.4 * var(--text-line-height, 1));
+}
+.page-title {
+  font-size: calc(30px * var(--text-scale, 1)) !important;
+  font-weight: var(--text-weight, 700) !important;
+  letter-spacing: var(--text-spacing, -0.02em) !important;
+  line-height: calc(1.15 * var(--text-line-height, 1)) !important;
+
+}
+.panel-title {
+  font-size: calc(17px * var(--text-scale, 1)) !important;
+  font-weight: var(--text-weight, 700) !important;
+  letter-spacing: var(--text-spacing, 0px) !important;
+  line-height: calc(1.25 * var(--text-line-height, 1)) !important;
+
+}
+.setting-name,
+.row-title,
+.nav-item > span:last-child,
+.player-meta strong {
+  font-size: calc(14px * var(--text-scale, 1)) !important;
+  font-weight: var(--text-weight, 600) !important;
+  letter-spacing: var(--text-spacing, 0px) !important;
+  line-height: calc(1.35 * var(--text-line-height, 1)) !important;
+
+}
+.setting-hint,
+.page-subtitle,
+.panel-text,
+.row-artist {
+  font-size: calc(12.5px * var(--text-scale, 1)) !important;
+  letter-spacing: var(--text-spacing, 0px) !important;
+  line-height: calc(1.45 * var(--text-line-height, 1)) !important;
+
+}
+.fs-title {
+  font-size: calc(28px * var(--text-scale, 1)) !important;
+  font-weight: var(--text-weight, 700) !important;
+  letter-spacing: var(--text-spacing, 0px) !important;
+
+}
+
+/* ================================================================== */
+/* v1.8.1 — единые ровные ползунки, центровка кнопок и профиль автора */
+/* ================================================================== */

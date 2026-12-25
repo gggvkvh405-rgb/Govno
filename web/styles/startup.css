@@ -1,0 +1,115 @@
+/* ------------------------------------------------------------------ */
+/* ByAzen: заставка, единый стиль кнопок, темы и палитра обложки      */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --cover-rgb: 255, 255, 255;
+  --cover-2-rgb: 235, 235, 235;
+  --cover-3-rgb: 190, 190, 190;
+  --cover-4-rgb: 200, 200, 200;
+  --contrast-ink: var(--color-text, #f5f5f5);
+  --contrast-muted: rgba(var(--text-rgb), 0.66);
+  --contrast-faint: rgba(var(--text-rgb), 0.44);
+  --contrast-hover: rgba(var(--text-rgb), 0.1);
+  --contrast-border: rgba(var(--text-rgb), 0.16);
+  --contrast-track: rgba(var(--text-rgb), 0.2);
+}
+
+/* Логотип в интерфейсе — тот же файл, что и заставка. */
+.brand-glyph, .side-logo { overflow: hidden; padding: 0; }
+.brand-glyph img, .side-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.side-logo { background: none; box-shadow: 0 8px 22px rgba(var(--accent-rgb), .24); }
+
+/* Все кнопки одного размера и стиля. */
+button, .small-button, .primary-button, .ghost-button, .login-pill, .chip-toggle, .fs-actions button {
+  font-family: inherit; font-weight: 700; cursor: pointer;
+}
+.primary-button, .small-button, .ghost-button, .login-pill, .fs-actions button {
+  height: 36px; min-height: 36px; border-radius: 12px; padding: 0 14px;
+  font-size: 12px; line-height: 1; display: inline-flex; align-items: center;
+  justify-content: center; gap: 8px;
+}
+.primary-button { background: var(--color-accent); color: var(--color-accent-ink); }
+.primary-button svg, .small-button svg, .fs-actions button svg { width: 16px; height: 16px; flex: 0 0 16px; margin: 0; }
+.icon-button, .mini-button, .player-actions button, .player-controls > button, .player-right > button {
+  width: 34px; height: 34px; flex: 0 0 34px; border-radius: 11px;
+  display: inline-grid; place-items: center; padding: 0;
+}
+.player-controls .play-button { width: 46px; height: 46px; flex-basis: 46px; border-radius: 50%; }
+.fs-controls button { width: 40px; height: 40px; border-radius: 13px; }
+.fs-controls .fs-play { width: 54px; height: 54px; border-radius: 50%; }
+.fs-actions { flex-wrap: wrap; }
+.library-actions .small-button { height: 36px; padding: 0 14px; font-size: 12px; }
+
+/* Галочки и переключатели — одинаковые, мягкие, в цвет темы. */
+input[type="checkbox"].switch {
+  -webkit-appearance: none; appearance: none; position: relative; flex: 0 0 40px;
+  width: 40px; height: 22px; border-radius: 999px; margin: 0;
+  border: 1px solid var(--color-border); background: rgba(255, 255, 255, .12);
+  transition: background .2s ease, border-color .2s ease; cursor: pointer;
+}
+input[type="checkbox"].switch::after {
+  content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px;
+  border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
+  transition: transform .22s cubic-bezier(.16, 1, .3, 1);
+}
+input[type="checkbox"].switch:checked::after { transform: translateX(18px); }
+.chip-toggle input[type="checkbox"] {
+  -webkit-appearance: none; appearance: none; position: relative; width: 16px; height: 16px;
+  margin: 0; border-radius: 5px; border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, .08); cursor: pointer;
+}
+.chip-toggle input[type="checkbox"]:checked { background: var(--color-accent); border-color: var(--color-accent); }
+.chip-toggle input[type="checkbox"]:checked::after {
+  content: "✓"; position: absolute; inset: 0; display: grid; place-items: center;
+  color: var(--color-accent-ink); font-size: 11px; font-weight: 900;
+}
+.chip-toggle { height: 34px; padding: 0 12px; border-radius: 999px; }
+
+/* Семантические цвета применяются ко всем зонам интерфейса. */
+.sidebar { background: var(--color-sidebar); border-right-color: var(--color-border); }
+.nav-item { background: var(--color-sidebar-button); color: var(--color-text-muted); }
+.nav-item:hover { background: var(--color-sidebar-button-hover); color: var(--color-text); }
+.nav-item.is-active { background: rgba(255, 255, 255, 0.22); color: var(--color-accent-ink); }
+.player { border-color: var(--color-border); background: var(--color-player); }
+.player-meta strong, .side-card-title, .row-title { color: var(--color-player-text); }
+.panel, .modal, .library-menu { border-color: var(--color-border); background: var(--color-surface); }
+.panel-strong, .modal { background: var(--color-surface-alt); }
+.wallpaper-preview {
+  background-size: var(--wallpaper-size, cover);
+  background-position: var(--wallpaper-position, center);
+  background-repeat: var(--wallpaper-repeat, no-repeat);
+  filter: blur(0);
+}
+body, .panel-text, .setting-name, .side-title, .fs-artist, .fs-title, .device-code-hint,
+.device-code-status, .modal-head h2, .empty-state h3, .section-head p, .page-subtitle {
+  color: var(--color-text);
+}
+.setting-hint, .side-subtitle, .row-artist, .row-album, .muted { color: var(--color-text-muted); }
+.color-input, .text-input, .select { border-color: var(--color-border); color: var(--color-text); }
+
+/* Полноэкранный плеер и текст — на палитре текущей обложки. */
+.fullscreen-player, .lyrics-player {
+  background: var(--material-panel-strong);
+  background-color: transparent;
+}
+.fullscreen-player::before, .lyrics-player::before {
+  background: transparent;
+}
+.fs-lyrics {
+  border-color: rgba(var(--cover-rgb), .34);
+  background: var(--material-panel);
+}
+.lyric-line { color: var(--color-lyrics-text); }
+.lyric-line.is-active {
+  color: var(--color-lyrics-active); background: rgba(var(--cover-rgb), .28);
+}
+.fs-lyric-line { color: var(--color-lyrics-text); background: var(--color-lyrics-bg); }
+.fs-lyric-line.is-active {
+  color: var(--color-lyrics-active); border-color: rgba(var(--cover-rgb), .52);
+  background: rgba(var(--cover-rgb), .2); box-shadow: 0 10px 30px rgba(var(--cover-rgb), .18);
+}
+.player-actions .action-dislike.is-active {
+  color: var(--color-accent); background: rgba(var(--accent-rgb), .14);
+}
+.developer-line { margin-top: 10px; color: var(--color-text-muted); font-size: 11px; }

@@ -1,0 +1,69 @@
+/* Гибкая настройка текста */
+body {
+  color: var(--ink);
+  font-family: var(--text-font, var(--font));
+}
+.page-title,
+.section-title,
+.panel-title,
+.setting-name,
+.nav-item > span:last-child,
+.player-meta strong,
+.row-title,
+.fs-title,
+.fs-lyric-line {
+  font-family: var(--text-font, var(--font));
+  font-weight: var(--text-weight, 600);
+  letter-spacing: var(--text-spacing, 0);
+  line-height: var(--text-line-height, 1.45);
+}
+.page-title { font-size: calc(clamp(26px, 3vw, 38px) * var(--text-scale, 1)); }
+.fs-title { font-size: calc(clamp(24px, 3.4vw, 44px) * var(--text-scale, 1)); }
+body.text-gradient .page-title,
+body.text-gradient .fs-title,
+body.text-gradient .fs-lyric-line.is-active,
+body.text-gradient .panel-title {
+  background: var(--text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+}
+body.text-gradient .fs-lyric-line.is-active { transform: translateX(6px); }
+.page-title,
+.fs-title,
+.panel-title {  }
+.titlebar-brand,
+.win-btn,
+.side-card-title,
+.player-meta strong,
+.row-title,
+.section-title,
+.fs-eyebrow,
+.fs-actions button { color: var(--ink); }
+
+@media (max-width: 900px) {
+  .player-right > #download-current { display: none; }
+  .fs-body,
+  .fullscreen-player.show-lyrics .fs-body { grid-template-columns: 1fr; gap: 16px; }
+  .fs-lyrics { max-height: 42vh; max-width: none; }
+}
+
+.app-shell, .fullscreen-player, .modal-backdrop, #visualizer, .lyrics-player {width:100vw;height:100vh}
+
+/* Настройки: один длинный список с заголовками категорий. */
+.settings-list-note {
+  margin: 0 0 16px; padding: 11px 14px; border-radius: 14px;
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  background: rgba(var(--accent-rgb), 0.08); color: var(--muted); font-size: 12px;
+}
+.settings-grid { grid-template-columns: minmax(0, 1fr); }
+.settings-group-title {
+  grid-column: 1 / -1;
+  margin: 28px 2px 2px; padding-bottom: 9px;
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.22);
+  color: var(--accent); font-size: 12px; font-weight: 850;
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+.settings-group-title:first-child { margin-top: 4px; }
+.settings-tabs { display: none !important; }

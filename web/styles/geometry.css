@@ -1,0 +1,95 @@
+/* ================================================================== */
+/* v1.7.4 — единый ритм: один набор радиусов и отступов             */
+/* Все "панельные" поверхности используют радиус --radius-panel,    */
+/* элементы управления — --radius-control, чипы/пилюли — 999px.      */
+/* ================================================================== */
+
+:root {
+  --r-xl: 26px;
+  --r-lg: 20px;
+  --r-md: 16px;
+  --r-sm: 12px;
+  --radius-panel: 20px;
+  --radius-control: 12px;
+  --radius-field: 12px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --grid-margin: 24px;
+  --hig-radius-panel: 20px;
+  --hig-radius-control: 12px;
+}
+
+/* Единые поверхности (панели, герой, пустые состояния, сайд-карточки,
+   модальные окна, библиотечные меню, карточки и т.п.). */
+.panel,
+.panel-wide,
+.hero,
+.empty-state,
+.side-card,
+.profile-card,
+.library-menu,
+.modal,
+.sound-modal,
+.account-modal,
+.update-card,
+.stat-grid div,
+.annotation,
+.settings-index {
+  border-radius: var(--radius-panel) !important;
+}
+
+/* Карточки и элементы управления. */
+.nav-item,
+.small-button,
+.select,
+.text-input,
+.color-input,
+.settings-index-button,
+.empty-icon {
+  border-radius: var(--radius-control) !important;
+}
+.nav-item,
+.chip-toggle,
+.tab-button,
+.action-chip,
+.badge,
+.tag,
+.library-menu-chip {
+  border-radius: var(--radius-pill) !important;
+}
+
+/* Единые отступы: воздух — кратные 4 px. */
+.panel,
+.panel-wide,
+.hero,
+.empty-state,
+.modal,
+.sound-modal,
+.account-modal,
+.update-card,
+.library-menu {
+  padding: 24px;
+}
+.side-card,
+.profile-card,
+.stat-grid div,
+.annotation {
+  padding: 16px;
+}
+.setting-row { padding: 12px 0; }
+.topbar { padding: 12px 24px 16px; }
+.view { padding: 0 24px 24px; }
+.sidebar { padding: 8px 16px 16px; gap: 8px; }
+.nav { gap: 4px; }
+.nav-item { border-radius: var(--radius-control) !important; }
+.settings-grid { gap: 20px; }
+.settings-layout { gap: 24px; }
+.settings-index { padding: 8px; }
+.action-row { gap: 8px; margin-top: 16px; }
+.search-box { border-radius: var(--radius-control) !important; }

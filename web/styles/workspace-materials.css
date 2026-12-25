@@ -1,0 +1,99 @@
+/* Workspace geometry and materials. The wallpaper is filtered just once. */
+#desktop {
+  --rail:60px; --gutter:10px; --corner:18px; --button-corner:12px;
+  --panel-tint:color-mix(in srgb,var(--color-surface-alt) 64%,var(--control-hover));
+  --rail-tint:var(--color-sidebar);
+  --desk-surface:color-mix(in srgb,var(--color-bg-alt) 70%,var(--color-bg));
+  --dim:var(--color-text-muted);
+  --sheet-line:color-mix(in srgb,var(--color-border) 52%,transparent);
+}
+html[data-ui-theme=liquid-glass] #desktop {
+  --corner:19px;--button-corner:12px;
+  --sheet-line:color-mix(in srgb,var(--color-border) 72%,transparent);
+}
+html[data-ui-theme=md3e] #desktop {
+  --corner:29px;--button-corner:30px;
+  --rail-tint:color-mix(in srgb,var(--accent) 10%,var(--desk-surface));
+  --panel-tint:color-mix(in srgb,var(--accent) 6%,var(--color-bg-alt));
+  --desk-surface:color-mix(in srgb,var(--accent) 3%,var(--color-bg-alt));
+  --sheet-line:transparent;
+}
+
+#desktop #wallpaper {
+  filter:blur(var(--wallpaper-blur)) saturate(var(--wallpaper-saturate)) brightness(calc(1 - var(--wallpaper-dim) * .55))!important;
+  opacity:var(--wallpaper-opacity)!important;
+  transform:scale(1.01)!important;
+}
+#desktop #wallpaper .wallpaper-video {filter:none!important;opacity:1!important;transform:none}
+#desktop .app-shell {backdrop-filter:none!important;gap:var(--gutter);padding:var(--gutter)!important}
+#desktop .app-shell .sidebar {margin-top:0;height:100%;border-radius:var(--corner)!important;padding:6px 0!important;background:var(--rail-tint)!important}
+#desktop .sidebar .side-card {justify-content:center;cursor:pointer;background:none!important;border:none!important;border-radius:var(--button-corner)!important;color:var(--dim)!important}
+#desktop .sidebar .side-card:hover {background:var(--control-hover)!important;color:var(--ink)!important}
+#desktop .sidebar .side-card svg {width:19px;height:19px}
+#desktop .app-shell :is(.sidebar,#player,#queue-drawer,.topbar),
+#desktop .app-shell #view :is(.panel,.settings-index,.artist-hero,.artist-section),
+#desktop .app-shell #view:not(:has(.settings-layout)) {backdrop-filter:var(--panel-filter)!important}
+#desktop .app-shell #view:has(.settings-layout) {backdrop-filter:none!important}
+#desktop .app-shell :is(#view,#player,.sidebar,#queue-drawer) {
+  border-radius:var(--corner)!important;box-shadow:inset 0 0 0 1px var(--sheet-line)!important
+}
+#desktop .app-shell [data-page=search] #view,#desktop .app-shell[data-page=search] #view {border-radius:0 0 var(--corner) var(--corner)!important;border-top:0;box-shadow:none!important}
+#desktop .app-shell .topbar {border-radius:var(--corner) var(--corner) 0 0!important;padding:20px 24px 0!important}
+#desktop .app-shell #view :is(.panel,.panel-wide,.settings-index,.artist-section,.artist-hero,.ui-style-card) {
+  border-radius:var(--corner)!important;background:var(--panel-tint)!important;
+  box-shadow:inset 0 0 0 1px var(--sheet-line)!important
+}
+#desktop .app-shell #view .ui-style-card.is-on {background:var(--accent-soft)!important;box-shadow:inset 0 0 0 2px var(--accent)!important}
+#desktop .app-shell #view :is(.ui-style-name,.ui-style-sub) {line-height:1.4;overflow-wrap:anywhere}
+#desktop .app-shell #view .ui-style-sub {color:var(--dim)!important}
+#desktop .app-shell #view :is(.small-button,.tab-button,.settings-index-button,.text-input,.themed-select,.wave-play,.wave-config,.setting-row,.track-row,.chip-toggle),
+#desktop .app-shell :is(.search-box,.sidebar .nav-item,.avatar) {border-radius:var(--button-corner)!important}
+#desktop .app-shell #view .settings-grid {gap:16px!important}
+#desktop .app-shell #view .settings-grid>.panel {margin:0!important;padding:clamp(16px,2cqw,26px)!important;--settings-row-gap:7px;--settings-header-gap:16px}
+#desktop .app-shell #view .settings-group-title {display:flex;align-items:center;min-height:26px;margin:12px 0 -4px;padding:0 6px;scroll-margin-top:16px;color:var(--ink)!important}
+#desktop .app-shell #view .settings-group-title:first-child {margin-top:0}
+#desktop .app-shell #view .settings-grid .setting-row {min-height:54px;padding:12px 14px!important;align-items:center!important}
+#desktop .app-shell #view .setting-copy {display:grid;align-content:center;gap:5px}
+#desktop .app-shell #view .setting-copy>* {margin:0;line-height:1.35}
+#desktop .app-shell #view .settings-grid .setting-control {align-items:center;gap:12px}
+#desktop .app-shell #view .setting-control .setting-value {min-width:52px;font-variant-numeric:tabular-nums;color:var(--ink)!important}
+#desktop .app-shell #view .chip-row {display:flex;gap:8px;flex-wrap:wrap}
+#desktop .app-shell #view label.chip-toggle {color:var(--ink)!important;background:var(--control-hover)!important;display:inline-flex;align-items:center;padding:9px 13px;gap:8px;border:0!important}
+#desktop .app-shell #view label.chip-toggle:has(input:checked) {background:var(--accent-soft)!important;color:var(--ink)!important}
+#desktop .app-shell #view .settings-index {top:0;align-self:start}
+#desktop .app-shell #view .settings-index-button {display:flex;align-items:center;padding-inline:14px}
+#desktop .app-shell #view .small-button:disabled {opacity:.55;cursor:default}
+#desktop .app-shell #player {
+  position:relative;isolation:isolate;overflow:hidden!important;background:var(--color-player)!important;
+  padding:12px 17px!important;min-height:88px!important;
+  grid-template-columns:minmax(0,1fr) clamp(258px,38%,650px) minmax(0,1fr);
+  --ink:var(--color-player-text);--dim:color-mix(in srgb,var(--ink) 76%,transparent);
+}
+#desktop .app-shell #player .player-track {overflow:visible;gap:14px;padding-left:6px}
+#desktop .app-shell #player .player-cover {width:48px;height:48px;flex:0 0 48px;box-shadow:none!important;margin:0}
+#desktop .app-shell #player .player-center {gap:9px}
+#desktop .app-shell #player .player-controls {gap:clamp(5px,.8cqw,13px)}
+#desktop .app-shell #player #play-button {height:40px!important;width:40px!important;flex-basis:40px}
+#desktop .app-shell #player #player-title {color:var(--ink)!important}
+#desktop .app-shell #player :is(#player-artist,.progress-row span,#volume-value) {color:var(--dim)!important;font-variant-numeric:tabular-nums}
+#desktop .app-shell #player .volume-wrap {min-width:96px;width:144px;max-width:144px;flex:0 1 144px;gap:5px;margin:0}
+#desktop .app-shell #player #volume-value {display:inline-block!important;text-align:right;font-size:12px;line-height:1.3;min-width:35px}
+#desktop .app-shell #player #volume {flex:1 1 74px;min-width:24px}
+#desktop #fullscreen-player .fs-controls {display:flex;align-items:center;justify-content:center;gap:clamp(3px,1vw,14px)}
+#desktop #fullscreen-player .fs-controls button[hidden] {display:none!important}
+#desktop #fullscreen-player .fs-controls :is(#fs-like,#fs-dislike).is-on {color:var(--accent)!important}
+#desktop #fullscreen-player .fs-controls :is(#fs-like,#fs-dislike) svg {width:19px;height:19px}
+#desktop #player #player-spectrum,#desktop #fs-wave {display:none!important}
+#desktop.show-spectrum #player #player-spectrum,#desktop.show-spectrum #fs-wave {
+  display:flex!important;position:absolute;inset:0;align-items:end;gap:3px;pointer-events:none;
+  width:100%;height:100%;margin:0;opacity:0;z-index:-1;transition:opacity .4s ease;
+}
+#desktop.show-spectrum #player #player-spectrum i,#desktop.show-spectrum #fs-wave i {
+  display:block!important;flex:1;max-width:none!important;height:100%!important;
+  background:var(--accent)!important;transform-origin:bottom;transform:scaleY(var(--wave-level,0));border-radius:5px 5px 0 0;
+}
+#desktop.show-spectrum.is-playing #player #player-spectrum {opacity:.17}
+#desktop.show-spectrum.is-playing #fs-wave {opacity:.1}
+#desktop.show-spectrum #fullscreen-player .fs-stage {isolation:isolate;position:relative}
+#desktop.show-spectrum[data-spectrum-mode=wave] :is(#player #player-spectrum,#fs-wave) i {transform-origin:center;border-radius:20px}
+#desktop.show-spectrum[data-spectrum-mode=wave] :is(#player #player-spectrum,#fs-wave) {align-items:center}

@@ -1,0 +1,33 @@
+/* Wallpaper surfaces, then per-element overrides. */
+html[data-wallpaper] #desktop {
+  --rail-tint:var(--wall-chrome);--panel-tint:color-mix(in srgb,var(--wall-surface) 73%,transparent);
+  --sheet-line:color-mix(in srgb,var(--wall-ink) 13%,transparent);
+}
+html[data-wallpaper][data-ui-theme=md3e] #desktop {--panel-tint:color-mix(in srgb,var(--wall-surface) 82%,var(--accent) 10%)}
+html[data-wallpaper] #desktop .app-shell #player {background:color-mix(in srgb,var(--wall-chrome) 88%,var(--color-player))!important}
+
+html[data-wallpaper] #desktop .app-shell :is(#view,.topbar) {background:color-mix(in srgb,var(--wall-chrome) 83%,transparent)!important}
+html[data-wallpaper] #desktop .app-shell #view .settings-index {background:var(--wall-dialog)!important}
+html[data-wallpaper] #desktop .app-shell #view .chip-toggle {color:var(--wall-ink)!important}
+html[data-wallpaper] #desktop .app-shell #view .setting-row :is(.setting-name,.setting-value) {color:var(--wall-ink)!important}
+html[data-wallpaper] #desktop .app-shell #view .setting-row .setting-hint {color:var(--wall-secondary)!important}
+html[data-artwork-theme] #desktop .app-shell .nav-item.is-active {background:var(--accent-soft)!important;color:var(--wall-link,var(--accent))!important}
+html[data-artwork-theme]:not([data-wallpaper]) #desktop .app-shell .nav-item.is-active {color:var(--accent)!important}
+html[data-artwork-theme] #desktop .app-shell .sidebar {background:color-mix(in srgb,var(--rail-tint) 88%,var(--accent-2))!important}
+html[data-palette-background] #desktop .app-shell {background:var(--palette-background)!important}
+html[data-palette-background-alt] #desktop .app-shell :is(#view,.topbar,.search-box) {background:var(--palette-background-alt)!important}
+html[data-palette-surface] #desktop .app-shell #view :is(.panel,.panel-wide,.settings-index,.artist-section,.artist-hero) {background:var(--palette-surface)!important}
+html[data-palette-surface-alt] #desktop :is(.modal,.desk-dialog,.panel-strong,.desk-menu,.themed-select-menu) {background:var(--palette-surface-alt)!important}
+html[data-palette-border] #desktop {--sheet-line:var(--palette-border);--control-border:var(--palette-border)}
+html[data-palette-border] #desktop .app-shell #view :is(.setting-row,.themed-select,.text-input) {box-shadow:inset 0 0 0 1px var(--palette-border)!important}
+html[data-palette-text] #desktop .app-shell #view,
+html[data-palette-text] #desktop .app-shell #view :is(.page-title,.setting-row .setting-name,.setting-row .setting-value,.row-title,.artist-tile-title,.panel-title,.settings-group-title,.desk-head h2,.wave-hero h1,.ui-style-name) {color:var(--palette-text)!important}
+html[data-palette-text-muted] #desktop .app-shell #view :is(.panel-text,.setting-row .setting-hint,.row-artist,.row-artist .artist-link,.page-subtitle,.row-album,.ui-style-sub,.artist-tile-sub,.row-time) {color:var(--palette-text-muted)!important}
+html[data-palette-sidebar] #desktop .app-shell .sidebar {background:var(--palette-sidebar)!important}
+html[data-palette-sidebar-button] #desktop .app-shell .sidebar .nav .nav-item:not(.is-active):not(:hover) {background:var(--palette-sidebar-button)!important}
+html[data-palette-sidebar-button-hover] #desktop .app-shell .sidebar .nav .nav-item:hover {background:var(--palette-sidebar-button-hover)!important}
+html[data-palette-sidebar-button-active] #desktop .app-shell .sidebar .nav .nav-item.is-active {background:var(--palette-sidebar-button-active)!important;color:var(--palette-menu-ink)!important}
+html[data-palette-player] #desktop .app-shell #player {background:var(--palette-player)!important}
+html[data-palette-player-text] #desktop .app-shell #player :is(#player-title,#player-artist,.progress-row span,#volume-value) {color:var(--palette-player-text)!important}
+html[data-palette-lyrics-text] #desktop :is(#fullscreen-player .fs-lyric-line,#view .lyric-line):not(.is-active) {color:var(--palette-lyrics-text)!important}
+html[data-palette-lyrics-active] #desktop :is(#fullscreen-player .fs-lyric-line,#view .lyric-line).is-active {color:var(--palette-lyrics-active)!important}
