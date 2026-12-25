@@ -1,0 +1,59 @@
+name: Build ByAzen Windows EXE
+
+on:
+  push:
+    branches:
+      - arena/4aa1ab9c-govno
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - name: Build ByAzen executable
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          npm run build -- --no-bundle
+          $root = (Get-Location).Path
+          $exe = Join-Path $root 'src-tauri\target\release\byazen-player.exe'
+          if (-not (Test-Path $exe)) {
+            throw "Expected executable not found: $exe"
+          }
+          Copy-Item -Force $exe 'ByAzen.exe'
+
+      - name: Create portable package
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File scripts/build-portable.ps1
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: byazen-windows-x64
+          path: |
+            ByAzen.exe
+            dist/ByAzen-portable.zip
+          if-no-files-found: error
