@@ -45,6 +45,26 @@ struct Data {
     serial: AtomicU64,
     downloads: PathBuf,
 }
+// Keys compiled in from tools/local.json can be overridden at runtime by a
+// local.json placed in the app-data dir or next to the executable (exe dir wins).
+// Only non-empty string values override, so the empty template never clobbers real keys.
+fn merge_keys(base: &mut Value, extra: &Value) {
+    let Some(extra) = extra.as_object() else { return };
+    for (k, v) in extra {
+        if v.as_str().is_some_and(|s| !s.is_empty()) {
+            base[k.clone()] = v.clone();
+        }
+    }
+}
+fn load_key_overrides(keys: &mut Value, paths: &[PathBuf]) {
+    for path in paths {
+        if let Ok(text) = fs::read_to_string(path) {
+            if let Ok(extra) = serde_json::from_str::<Value>(&text) {
+                merge_keys(keys, &extra);
+            }
+        }
+    }
+}
 fn main() {
     tauri::Builder::default()
         .register_asynchronous_uri_scheme_protocol("sound", stream::serve)
@@ -85,6 +105,15 @@ fn main() {
                 .as_str()
                 .map(PathBuf::from)
                 .unwrap_or(app.path().download_dir()?.join("ByAzen"));
+            let mut keys: Value = serde_json::from_str(include_str!("../tools/local.json"))?;
+            let exe_dir = std::env::current_exe()
+                .ok()
+                .and_then(|p| p.parent().map(Path::to_path_buf));
+            let mut override_paths = vec![dir.join("local.json")];
+            if let Some(exe_dir) = exe_dir {
+                override_paths.push(exe_dir.join("local.json"));
+            }
+            load_key_overrides(&mut keys, &override_paths);
             let data = Data {
                 favorites: Default::default(),
                 dislikes: Default::default(),
@@ -92,7 +121,7 @@ fn main() {
                 auth: Mutex::new(local::load(&dir)),
                 dir,
                 settings: Mutex::new(settings),
-                keys: serde_json::from_str(include_str!("../tools/local.json"))?,
+                keys,
                 downloads,
                 serial: AtomicU64::new(0),
                 client: reqwest::Client::builder()
@@ -119,6 +148,17 @@ fn main() {
         .invoke_handler(tauri::generate_handler![ipc::dispatch,output::output_pcm])
         .run(tauri::generate_context!())
         .expect("ByAzen");
+}
+#[test]
+fn key_overrides() {
+    let mut keys = json!({"CLIENT_ID":"","HMAC_SECRET":"compiled"});
+    load_key_overrides(&mut keys, &[]); // no files: unchanged
+    assert_eq!(keys["HMAC_SECRET"], "compiled");
+    merge_keys(&mut keys, &json!({"CLIENT_ID":"real-id","HMAC_SECRET":""}));
+    assert_eq!(keys["CLIENT_ID"], "real-id"); // non-empty overrides
+    assert_eq!(keys["HMAC_SECRET"], "compiled"); // empty does not clobber
+    merge_keys(&mut keys, &json!("not-an-object"));
+    assert_eq!(keys["CLIENT_ID"], "real-id");
 }
 #[test]
 fn settings() {

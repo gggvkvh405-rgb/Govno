@@ -1,6 +1,7 @@
 /target/
 /gen/
 /tools/local.json
+/local.json
 /tools/mingw64/
 /tools/*.log
 /portable/
