@@ -1,9 +1,6 @@
 name: Build ByAzen Windows EXE
 
 on:
-  push:
-    branches:
-      - arena/4aa1ab9c-govno
   workflow_dispatch:
 
 permissions:
@@ -59,18 +56,14 @@ jobs:
           if-no-files-found: error
 
       - name: Publish Windows release
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -e
-          tag="byazen-windows-x64"
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$tag" ByAzen.exe dist/ByAzen-portable.zip --clobber --repo "$GITHUB_REPOSITORY"
-          else
-            gh release create "$tag" ByAzen.exe dist/ByAzen-portable.zip \
-              --repo "$GITHUB_REPOSITORY" \
-              --title "ByAzen Windows x64" \
-              --notes "ByAzen Windows x64: EXE and portable package." \
-              --prerelease
-          fi
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: byazen-windows-x64
+          name: ByAzen Windows x64
+          body: ByAzen Windows x64: EXE and portable package.
+          prerelease: true
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          files: |
+            ByAzen.exe
+            dist/ByAzen-portable.zip
