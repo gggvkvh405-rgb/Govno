@@ -1,6 +1,9 @@
 name: Build ByAzen Windows EXE
 
 on:
+  push:
+    branches:
+      - arena/4aa1ab9c-govno
   workflow_dispatch:
 
 permissions:
@@ -67,3 +70,9 @@ jobs:
           files: |
             ByAzen.exe
             dist/ByAzen-portable.zip
+
+      - name: Verify Windows release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release view byazen-windows-x64 --repo "$GITHUB_REPOSITORY" --json url
